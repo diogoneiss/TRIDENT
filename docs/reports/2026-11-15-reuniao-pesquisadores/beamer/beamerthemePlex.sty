@@ -1,0 +1,153 @@
+% Plex editorial: a port of the HTML deck shown to the researchers on 2026-11-15.
+% IBM Plex Sans for text, Plex Sans Condensed SemiBold for titles, Plex Mono for numbers.
+% Colours are the comum.tex palette; load this theme before \input{../comum}, and the
+% palette names resolve when the templates run.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemePlex}[2026/11/16 Plex editorial]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sfdefault,scale=0.94]{plex-sans}
+\RequirePackage[scale=0.92]{plex-mono}
+\RequirePackage{tikz}
+
+% ---- fonts ----------------------------------------------------------------
+\newcommand*{\trplexcond}{\fontfamily{plxSans-TLF}\fontseries{sbc}\selectfont}
+\newcommand*{\trplexsemi}{\fontseries{sb}\selectfont}
+\newcommand*{\trplexmono}{\ttfamily}
+
+% Letter-spaced small capitals for the eyebrow and the footline (no microtype on pdflatex here).
+\ExplSyntaxOn
+\seq_new:N \l__plex_words_seq
+\seq_new:N \l__plex_words_seq_mapped
+\cs_generate_variant:Nn \seq_set_split:Nnn { NVV }
+\cs_new_protected:Npn \plex_spaced:n #1
+  {
+    \tl_set:Ne \l_tmpa_tl { \text_uppercase:n {#1} }
+    \seq_set_split:NVV \l__plex_words_seq \c_space_tl \l_tmpa_tl
+    \seq_clear:N \l__plex_words_seq_mapped
+    \seq_map_inline:Nn \l__plex_words_seq
+      {
+        \seq_put_right:Nn \l__plex_words_seq_mapped
+          { \text_map_inline:nn {##1} { ####1 \kern 0.14em } \kern -0.14em }
+      }
+    \seq_use:Nn \l__plex_words_seq_mapped { \hspace{0.55em} }
+  }
+\NewDocumentCommand{\trplexspaced}{m}{ \plex_spaced:n {#1} }
+\ExplSyntaxOff
+
+% ---- geometry and chrome ------------------------------------------------------
+\setbeamersize{text margin left=9mm, text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamercolor{normal text}{fg=trink, bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=trblue}
+\setbeamercolor{frametitle}{fg=trink, bg=}
+\setbeamercolor{title}{fg=trink}
+\setbeamercolor{subtitle}{fg=trgray}
+\setbeamercolor{alerted text}{fg=trorange}
+\setbeamercolor{item}{fg=trblue}
+
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+
+% ---- frame title: eyebrow above a condensed title ---------------------------------
+% \sobretitulo{text} sets the eyebrow for the frames that follow (the HTML deck's per-slide
+% eyebrow, which is not always the section name); empty falls back to the section name.
+\def\plexsobre{}
+\newcommand{\sobretitulo}[1]{\gdef\plexsobre{#1}}
+\setbeamertemplate{frametitle}{%
+  \vskip 3.4mm
+  \ifx\plexsobre\@empty\def\plexeyebrow{\secname}\else\def\plexeyebrow{\plexsobre}\fi
+  \ifx\plexeyebrow\@empty\else
+    {\fontsize{8.5}{10}\selectfont\trplexsemi\color{trmuted}\expandafter\trplexspaced\expandafter{\plexeyebrow}\par}%
+    \vskip 1.2mm
+  \fi
+  {\usebeamerfont{frametitle}\trplexcond\color{trink}\insertframetitle\par}%
+  \vskip 0.5mm
+}
+
+% ---- footline: trgrid rule, section left, n / N right, trblue progress line --------------
+\newlength{\plexprogress}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox to \paperwidth{\hskip 9mm{\color{trgrid}\rule{\dimexpr\paperwidth-18mm\relax}{0.4pt}}\hfill}%
+  \vskip 1.4mm
+  \hbox to \paperwidth{%
+    \hskip 9mm
+    {\fontsize{8.5}{10}\selectfont\color{trmuted}\trplexspaced{\secname}}%
+    \hfill
+    {\fontsize{9}{10}\selectfont\trplexmono\color{trmuted}\insertframenumber\,/\,\inserttotalframenumber}%
+    \hskip 9mm}%
+  \vskip 2.4mm
+  \setlength{\plexprogress}{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}%
+  \hbox to \paperwidth{{\color{trblue}\rule{\plexprogress}{1.2pt}}\hfill}%
+}
+
+% ---- lists ------------------------------------------------------------------
+\setbeamertemplate{itemize item}{\raisebox{0.22em}{\color{trblue}\rule{0.38em}{0.38em}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.25em}{\color{trmuted}\rule{0.3em}{0.3em}}}
+\setlength{\leftmargini}{1.4em}
+
+% ---- title page: thin trblue band on the left, big condensed title ---------------------
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[trblue] (current page.north west) rectangle ([xshift=0.01\paperwidth]current page.south west);
+  \end{tikzpicture}%
+  \vfill
+  \begin{minipage}{\textwidth}
+    \raggedright
+    {\fontsize{31}{35}\selectfont\trplexcond\color{trink}\inserttitle\par}
+    \vskip 4mm
+    {\fontsize{17}{21}\selectfont\color{trgray}\insertsubtitle\par}
+    \ifx\plexlede\@empty\else
+      \vskip 6mm
+      {\begin{minipage}{0.86\textwidth}\raggedright\color{trgray}\plexlede\end{minipage}\par}
+    \fi
+    \vskip 10mm
+    {\color{trblue}\rule{14mm}{1.2pt}}\par
+    \vskip 3mm
+    {\small\trplexsemi\color{trink}\insertauthor\par}
+    \vskip 1mm
+    {\small\color{trmuted}\insertinstitute\par}
+    \vskip 1mm
+    {\small\trplexmono\color{trmuted}\insertdate\par}
+  \end{minipage}
+  \vfill\vfill
+}
+
+% \lede{text}: the paragraph under the subtitle on the title page.
+\def\plexlede{}
+\newcommand{\lede}[1]{\gdef\plexlede{#1}}
+
+% No section divider frames: the deck keeps the HTML deck's 27 slides, and the eyebrow and the
+% footline already name the section.
+
+% ---- speaker notes (\note{...}; shown by notas.tex, hidden in deck.tex) ---------------------
+\setbeamerfont{note page}{size=\small}
+\setbeamertemplate{note page}{%
+  \vskip 4mm
+  {\fontsize{8.5}{10}\selectfont\trplexsemi\color{trmuted}\insertframenumber\,/\,\inserttotalframenumber\quad\insertframetitle\par}%
+  \vskip 3mm
+  {\usebeamerfont{note page}\raggedright\setlength{\parskip}{2.5mm}\insertnote\par}}
+
+% ---- hooks from comum.tex, drawn in this theme's look -----------------------------
+% \destaque: a pale trwash box with a 2pt trblue rule on its left.
+\newcommand{\destaque}[1]{%
+  \par\medskip\noindent
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{trwash}{%
+    {\color{trblue}\vrule width 2pt}%
+    \hspace{3.2mm}%
+    \parbox{\dimexpr\linewidth-2pt-6.4mm\relax}{%
+      \raggedright\vspace*{2.2mm}%
+      {\color{trink}#1\par}%
+      \vspace*{2.2mm}}%
+    \hspace{3.2mm}}%
+  \endgroup\par}
+% \legenda: a muted caption.
+\newcommand{\legenda}[1]{\par\smallskip{\footnotesize\color{trmuted}#1\par}}
+
+\endinput

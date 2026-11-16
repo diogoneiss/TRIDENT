@@ -1,0 +1,101 @@
+% Six frames from the 2026-11-15 deck, the same in every theme proposal, so themes compare on equal content.
+% Text copied from slides.template.html (verified 2026-11-16). Uses only \destaque, \legenda and the
+% \v... verdict macros from comum.tex; everything else is plain Beamer.
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\section{Classificação}
+
+\begin{frame}{Por que o pré-treino não aparece: o ajuste fino o apaga}
+  Congelamos o encoder e treinamos só o classificador por cima, para ver o que o pré-treino deixa;
+  depois liberamos o encoder (E132).
+
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+    \foreach \y/\lab/\w/\val/\col in {
+        0/{encoder aleatório, congelado}/0.05/{0 (base)}/trgray,
+        -0.62/{encoder pré-treinado, congelado}/0.50/{+0,009}/trblue,
+        -1.24/{aleatório + ajuste fino completo}/5.78/{+0,103}/trgray,
+        -1.86/{pré-treinado + ajuste fino completo}/6.00/{+0,107}/trblue} {
+      \node[anchor=east, text=trgray] at (-0.15, \y) {\lab};
+      \fill[trmid, rounded corners=1.5pt] (0, \y-0.19) rectangle (6, \y+0.19);
+      \fill[\col, rounded corners=1.5pt] (0, \y-0.19) rectangle (\w, \y+0.19);
+      \node[anchor=west, font=\small\ttfamily] at (6.15, \y) {\val};
+    }
+  \end{tikzpicture}
+  \legenda{Macro-F1 em relação ao encoder aleatório congelado; cinza, encoder aleatório; azul, pré-treinado.
+  Quatro arquivos: biodeg, kc2, vehicle e spambase a 60\% de falta, sob MNAR.}
+  \raggedright
+  \destaque{O pré-treino deixa algo útil, ao menos cerca de um ponto. O ajuste fino aprende dez vezes mais
+  e chega ao mesmo lugar de qualquer início.}
+\end{frame}
+
+\section{MCAR, MAR e MNAR}
+
+\begin{frame}{No MNAR, o próprio valor decide quem some}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \[ P(\text{célula } i \text{ da coluna } j \text{ some}) \;\propto\; \Phi(\lambda \, z_{ij}) \]
+      \begin{itemize}\small
+        \item $z_{ij}$: o valor padronizado na própria coluna; $\Phi$: a normal acumulada; $\lambda$: a
+              inclinação, 0,5 por padrão.
+        \item Cada coluna perde o mesmo número de células que perdia sob MCAR; o peso só decide
+              \textbf{quais}, num sorteio sem reposição.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \setlength{\tabcolsep}{3.5pt}
+      \begin{tabular}{@{}r r r r r c@{}}
+        \toprule
+        paciente & creat. & $z$ & $\Phi(0{,}5z)$ & peso & sorteio \\
+        \midrule
+        1 & 0,7 & $-0{,}89$ & 0,33 &  8\% & 0,7 \\
+        2 & 0,8 & $-0{,}78$ & 0,35 &  9\% & \textcolor{trblue}{\textbf{---}} \\
+        3 & 0,9 & $-0{,}67$ & 0,37 &  9\% & 0,9 \\
+        4 & 1,0 & $-0{,}56$ & 0,39 & 10\% & 1,0 \\
+        5 & 1,2 & $-0{,}34$ & 0,43 & 11\% & \textcolor{trblue}{\textbf{---}} \\
+        6 & 1,6 & $+0{,}10$ & 0,52 & 13\% & 1,6 \\
+        7 & 2,4 & $+0{,}97$ & 0,69 & 17\% & 2,4 \\
+        8 & 3,5 & $+2{,}18$ & 0,86 & 22\% & \textcolor{trblue}{\textbf{---}} \\
+        \bottomrule
+      \end{tabular}
+      \legenda{Exemplo ilustrativo: creatinina (mg/dL) de oito pacientes, 3 de 8 células escondidas.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Imputação sob MCAR}
+
+\begin{frame}{Contra os clássicos fortes e o TabPFN v2, por tabela e taxa}
+  \centering
+  \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{mcar_heatmap}
+  \legenda{Leitura K; negativo, em azul, favorece o TRIDENT. Figura da dissertação (cap.~5).}
+\end{frame}
+
+\section{MIMIC-IV}
+
+\begin{frame}{O híbrido na MIMIC-IV: nunca pior que H, e às vezes igual a ele}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}l l r l r l@{}}
+    \toprule
+    tabela · desenho & estudo & $-$ H & & $-$ TabPFN v2 & \\
+    \midrule
+    cardio · células medidas     & E173 & $-0{,}0025$ & \vmelhor & $-0{,}0462$ & \vmelhor \\
+    SOFA · células medidas       & E173 & $-0{,}0017$ & \vequiv  & $-0{,}0183$ & \vmelhor \\
+    cardio · transplante         & E163 & $-0{,}0034$ & \vequiv  & $-0{,}0674$ & \vmelhor \\
+    SOFA · transplante           & E163 & $-0{,}0151$ & \vmelhor & $+0{,}0054$ & \vsemdif \\
+    mimic-wide · células medidas & E178 & $+0{,}0000$ & \vequiv  & $-0{,}0990$ & \vmelhor \\
+    mimic-wide · transplante     & E178 & $+0{,}0000$ & \vequiv  & $-0{,}0575$ & \vmelhor \\
+    \bottomrule
+  \end{tabular}
+  \legenda{Híbrido implantável (a regra de um peso por tabela) menos H e menos o TabPFN v2; negativo favorece o híbrido.}
+  \begin{itemize}
+    \item Nas tabelas da coorte, o híbrido nunca fica pior que H.
+    \item Na mimic-wide, o TabPFN fica tão atrás que a regra escolhe o próprio H.
+  \end{itemize}
+\end{frame}

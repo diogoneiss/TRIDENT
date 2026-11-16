@@ -1,0 +1,111 @@
+% Theme proposal "dissertacao": the slides read as pages of the dissertation.
+% Latin Modern (T1) serif body, trnavy frame titles over a hairline, a three-part small-caps footline,
+% and section dividers set like a thesis chapter opening.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usefonttheme{serif}
+\input{../comum}
+\title[TRIDENT]{TRIDENT sob dados faltantes}  % short form for the footline only
+
+% ---------- geometry -------------------------------------------------------
+\newlength{\trmargem}\setlength{\trmargem}{0.7cm}
+\setbeamersize{text margin left=\trmargem, text margin right=\trmargem}
+\setbeamertemplate{navigation symbols}{}
+
+% ---------- colours (palette only) ----------------------------------------
+\setbeamercolor{normal text}{fg=trink,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=trnavy}
+\setbeamercolor{frametitle}{fg=trnavy,bg=}
+\setbeamercolor{title}{fg=trnavy}
+\setbeamercolor{subtitle}{fg=trgray}
+\setbeamercolor{footline}{fg=trmuted}
+\setbeamercolor{alerted text}{fg=trbad}
+\setbeamercolor{itemize item}{fg=trnavy}
+\setbeamercolor{itemize subitem}{fg=trnavy}
+
+% ---------- fonts ---------------------------------------------------------
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
+\setbeamerfont{title}{size=\huge,series=\mdseries}
+\setbeamerfont{subtitle}{size=\large,shape=\itshape}
+\setbeamerfont{footline}{size=\footnotesize,shape=\scshape}
+
+% ---------- lists ---------------------------------------------------------
+\setbeamertemplate{itemize item}{\raisebox{0.1ex}{\small\textbullet}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.1ex}{\footnotesize\textendash}}
+\setlength{\leftmargini}{1.2em}
+
+% ---------- frame title: navy serif over a thin navy rule ----------------------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=\trmargem,rightskip=\trmargem,sep=0pt]{frametitle}%
+    \vbox{}\vskip0.5cm%
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \nointerlineskip\vskip0.17cm%
+    \hbox{\hskip\trmargem{\color{trnavy}\rule{\dimexpr\paperwidth-2\trmargem\relax}{0.6pt}}}%
+    \vskip0.1cm%
+  \end{beamercolorbox}%
+}
+
+% ---------- footline: author | short title . section | n / N, small caps, thin separators ----
+\newcommand{\trparte}[2][0.27]{\makebox[#1\dimexpr\paperwidth-2\trmargem\relax][c]{#2}}
+\newcommand{\trsep}{{\color{trgrid}\vrule width 0.4pt height 1.6ex depth 0.5ex}}
+\setbeamertemplate{footline}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \hbox to \paperwidth{\hskip\trmargem
+    {\color{trgrid}\rule{\dimexpr\paperwidth-2\trmargem\relax}{0.4pt}}\hss}%
+  \vskip0.12cm%
+  \hbox to \paperwidth{\hskip\trmargem
+    \trparte{\insertshortauthor}\llap{\trsep}%
+    \trparte[0.46]{\insertshorttitle\ \textperiodcentered\ \insertsectionhead}%
+    \llap{\trsep}\trparte{\insertframenumber\,/\,\inserttotalframenumber}%
+    \hss}%
+  \vskip0.28cm%
+}
+
+% ---------- title page: a thesis cover, centred ------------------------------
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{center}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \vskip0.35cm
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+    \vskip0.55cm
+    {\color{trnavy}\rule{0.32\textwidth}{0.4pt}}\par
+    \vskip0.55cm
+    {\large\insertauthor\par}
+    \vskip0.2cm
+    {\color{trgray}\scshape\insertinstitute\par}
+    \vskip0.15cm
+    {\color{trmuted}\insertdate\par}
+  \end{center}
+  \vfill
+}
+
+% ---------- section divider: a chapter opening, left-aligned ------------------
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \vskip0pt plus 1fill
+    {\color{trmuted}\large\scshape seção\par}
+    \vskip0.1cm
+    {\color{trnavy}\fontsize{64}{64}\selectfont\insertsectionnumber\par}
+    \vskip0.35cm
+    {\color{trnavy}\rule{0.18\textwidth}{0.6pt}}\par
+    \vskip0.45cm
+    {\color{trink}\huge\insertsectionhead\par}
+    \vskip0pt plus 1.6fill
+  \end{frame}
+}
+
+% ---------- hooks from comum.tex ------------------------------------------
+% \destaque: the claim, in italic beside a thin navy rule, like a stated result.
+\renewcommand{\destaque}[1]{\par\medskip\noindent
+  \hbox{{\color{trnavy}\vrule width 1pt}\hspace{0.8em}%
+    \parbox[c]{\dimexpr\linewidth-1pt-0.8em\relax}{\vskip0.15ex\itshape #1\vskip0.25ex}}\par}
+% \legenda: a caption, small and muted.
+\renewcommand{\legenda}[1]{\par\smallskip{\footnotesize\color{trgray}#1}\par}
+
+\begin{document}
+\input{../amostra}
+\end{document}

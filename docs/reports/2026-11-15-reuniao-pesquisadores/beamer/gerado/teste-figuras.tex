@@ -1,0 +1,98 @@
+% Test driver for gerado/figuras.tex: one frame per figure at a typical size, each box outlined in red.
+% Build from the beamer folder: pdflatex -output-directory=gerado gerado/teste-figuras.tex (twice).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Plex}
+\input{preambulo}
+\input{gerado/figuras}
+\renewcommand\trfigcaixa{\draw[red!60,line width=0.2pt] (0,0) rectangle (\trfigW,\trfigH);}
+\begin{document}
+\section{Teste}
+\sobretitulo{figClsPretrain · 142 mm × 4 cm}
+\begin{frame}{O pré-treino não move o macro-F1}
+\figClsPretrain{142mm}{4cm}
+\legenda{Sem menos com pré-treino, IC 95\% sobre 450 pares.}
+\end{frame}
+\sobretitulo{figPipeline · 142 mm × 4 cm}
+\begin{frame}{Decode por coluna}
+\figPipeline{142mm}{4cm}
+\legenda{Em azul, o que acrescentamos ao TRIDENT do artigo.}
+\end{frame}
+\sobretitulo{figMecanismos · 75 mm × 45 mm}
+\begin{frame}{Mudamos quais células somem, não quantas}
+\begin{columns}[c]
+\column{0.42\textwidth}\footnotesize Texto da coluna da esquerda.
+\column{0.55\textwidth}\figMecanismos{75mm}{45mm}
+\end{columns}
+\end{frame}
+\sobretitulo{tabDatasets · coluna de 0,87 (a largura natural é cerca de 122 mm)}
+\begin{frame}{Nove tabelas completas, com falta injetada}
+\begin{columns}[t]
+\column{0.09\textwidth}\footnotesize De 522 a 45.312 linhas.
+\column{0.87\textwidth}\sbox0{\tabDatasets}\typeout{TABDATASETS WIDTH \the\wd0\space COLUMN \the\linewidth}\tabDatasets
+\end{columns}
+\end{frame}
+\sobretitulo{figVereditos · 142 mm × 4 cm}
+\begin{frame}{Contra os imputadores clássicos}
+\figVereditos{142mm}{4cm}
+\end{frame}
+\sobretitulo{figVereditosTabpfn · 142 mm × 2 cm}
+\begin{frame}{Contra o TabPFN v2}
+\figVereditosTabpfn{142mm}{2cm}
+\end{frame}
+\sobretitulo{figHibrido · 142 mm × 50 mm}
+\begin{frame}{Sob MCAR, a validação escolhe a mistura}
+\figHibrido{142mm}{50mm}
+\end{frame}
+\sobretitulo{figMimic · 142 mm × 4 cm}
+\begin{frame}{MIMIC-IV}
+\figMimic{142mm}{4cm}
+\end{frame}
+\sobretitulo{142 mm × 3 cm}
+\begin{frame}{As florestas se adaptam à altura}
+\figClsPretrain{142mm}{3cm}
+
+\figMimic{142mm}{3cm}
+\end{frame}
+\sobretitulo{\textbackslash linewidth numa coluna}
+\begin{frame}{Figura numa coluna}
+\begin{columns}[t]
+\column{0.38\textwidth}\footnotesize Texto.
+\column{0.58\textwidth}\figVereditos{\linewidth}{3.4cm}
+\end{columns}
+\end{frame}
+% ---- the calls the section files make (secoes/*.tex, 2026-11-16) ----
+\sobretitulo{seções · figClsPretrain numa coluna de 0,47 × 3,6 cm}
+\begin{frame}{O pré-treino não move o macro-F1}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}\footnotesize Texto.\end{column}
+\begin{column}{0.47\textwidth}\figClsPretrain{\linewidth}{3.6cm}\end{column}
+\end{columns}
+\end{frame}
+\sobretitulo{figClsPretrain numa coluna de 0,47 × 4,3 cm (mínimo)}
+\begin{frame}{O pré-treino não move o macro-F1}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}\footnotesize Texto.\end{column}
+\begin{column}{0.47\textwidth}\figClsPretrain{\linewidth}{4.3cm}\end{column}
+\end{columns}
+\end{frame}
+\sobretitulo{seções · figPipeline 142 mm × 2,6 cm}
+\begin{frame}{Pipeline}
+\figPipeline{\linewidth}{2.6cm}
+\end{frame}
+\sobretitulo{seções · figVereditos × 2,3 cm e figVereditosTabpfn × 2,9 cm}
+\begin{frame}{Contagens}
+\figVereditos{\linewidth}{2.3cm}
+
+\figVereditosTabpfn{\linewidth}{2.9cm}
+\end{frame}
+\sobretitulo{seções · figHibrido 142 mm × 4,1 cm}
+\begin{frame}{Híbrido}
+\figHibrido{\linewidth}{4.1cm}
+\end{frame}
+\sobretitulo{seções · figMimic × 1,9 cm (pedido) e × 2,8 cm (mínimo)}
+\begin{frame}{MIMIC}
+\figMimic{\linewidth}{1.9cm}
+
+\figMimic{\linewidth}{2.8cm}
+\end{frame}
+\end{document}

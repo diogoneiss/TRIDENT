@@ -1,0 +1,15 @@
+% Beamer port of docs/reports/2026-11-15-reuniao-pesquisadores-slides.html, Plex editorial theme.
+% Build: python gerar.py (data figures from ../extracts), then pdflatex deck.tex twice.
+% notas.tex builds the same deck with the speaker notes on a second screen.
+% 10pt: body text at about the share of slide height the HTML deck used (3 to 4 %).
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Plex}
+\input{preambulo}
+\input{gerado/figuras}
+\providecommand{\plexnotas}{\setbeameroption{hide notes}}
+\plexnotas
+\begin{document}
+\input{secoes/a-abertura-classificacao}
+\input{secoes/b-avaliacao-mcar}
+\input{secoes/c-fora-mcar-fim}
+\end{document}

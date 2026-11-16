@@ -1,0 +1,35 @@
+% Shared by every theme proposal: palette (same hex as the dissertation's main.tex and make_figures.py)
+% and verdict helpers. A theme loads this in its preamble, then \input{amostra} in the document.
+\usepackage[brazil]{babel}
+\usepackage{booktabs,array,tikz,amsmath,graphicx}
+\usepackage{xcolor}
+\graphicspath{{../../figuras/}}  % theme folders sit at temas/<tema>/
+\definecolor{trblue}{HTML}{2A78D6}
+\definecolor{trorange}{HTML}{EB6834}
+\definecolor{trgray}{HTML}{52514E}
+\definecolor{trink}{HTML}{0B0B0B}
+\definecolor{trmuted}{HTML}{74726C}
+\definecolor{trgrid}{HTML}{E4E3DC}
+\definecolor{trmid}{HTML}{F0EFEC}
+\definecolor{trnavy}{HTML}{184F95}
+\definecolor{trgood}{HTML}{006300}
+\definecolor{trbad}{HTML}{B02A2A}
+\definecolor{trwash}{HTML}{E5EEFA}
+
+% Verdict words: colour plus the word, never colour alone.
+\newcommand{\vmelhor}{\textcolor{trgood}{\textbf{melhor}}}
+\newcommand{\vpior}{\textcolor{trbad}{\textbf{pior}}}
+\newcommand{\vsemdif}{sem diferença}
+\newcommand{\vequiv}{equivalente}
+
+\title{TRIDENT sob dados faltantes}
+\subtitle{Insuficiente para classificar, competitivo para imputar}
+\author{Diogo Neiss}
+\institute{PPGCC · UFMG}
+\date{novembro de 2026}
+
+% Theme hooks with neutral defaults; a theme may \renewcommand them.
+% \destaque{text}: the slide's one-sentence claim.
+\providecommand{\destaque}[1]{\par\medskip{\color{trblue}\rule[-0.3em]{2pt}{1.2em}}\hspace{0.6em}\textbf{#1}\par}
+% \legenda{text}: a figure or table caption.
+\providecommand{\legenda}[1]{\par\smallskip{\footnotesize\color{trmuted}#1}\par}

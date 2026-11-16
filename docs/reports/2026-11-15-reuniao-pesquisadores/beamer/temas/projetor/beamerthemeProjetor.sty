@@ -1,0 +1,138 @@
+% Projetor: high-contrast Beamer theme for a weak projector in a bright room.
+% Source Sans (regular text, semibold titles), full-width trblue title band, slim trblue footline,
+% light content area throughout. Colours come only from ../comum.tex, which tema.tex loads first.
+\ProvidesPackage{beamerthemeProjetor}[2026/11/16]
+
+\RequirePackage[LGR,T1]{fontenc}
+\RequirePackage[default,lining,tabular]{sourcesanspro}
+% This MiKTeX's pdftex.map lacks the Source Sans entries; load the package's own map so the
+% Type 1 fonts embed without touching the installation.
+\pdfmapfile{+SourceSansThree.map}
+% One family on screen: \ttfamily (the bar values) also prints in Source Sans, tabular figures.
+\renewcommand*{\ttdefault}{SourceSansThree-TLF}
+\RequirePackage{tikz}
+% Math letters, digits and Greek also come from Source Sans (its LGR shapes), so a formula reads in
+% the same face as the text around it; operators beyond those stay Computer Modern.
+\usefonttheme{professionalfonts}
+\DeclareFontSubstitution{LGR}{SourceSansThree-TLF}{m}{n}
+\RequirePackage[italic,LGRgreek]{mathastext}
+% Source Sans is narrower than Computer Modern; a slightly tighter relation space matches it.
+\thickmuskip=3mu plus 3mu
+
+% ---------------------------------------------------------------- size ladder
+% Body stays at the 12pt class size; the smaller steps the content asks for (\small, \footnotesize)
+% sit closer together so tables and captions still fit inside wide margins.
+\makeatletter
+\renewcommand{\small}{\@setfontsize\small{10}{12.5}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{9}{11}}
+\makeatother
+
+% ---------------------------------------------------------------- geometry
+\newlength{\prjmargin}\setlength{\prjmargin}{1.0cm}
+\setbeamersize{text margin left=\prjmargin, text margin right=\prjmargin}
+\setbeamertemplate{navigation symbols}{}
+\renewcommand{\baselinestretch}{1.1}
+
+% semibold series for chrome
+\newcommand{\prjsemibold}{\fontseries{sb}\selectfont}
+
+% ---------------------------------------------------------------- colours
+\setbeamercolor{normal text}{fg=trink, bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=trblue}
+\setbeamercolor{alerted text}{fg=trorange}
+\setbeamercolor{frametitle}{fg=white, bg=trblue}
+\setbeamercolor{footline band}{fg=white, bg=trblue}
+\setbeamercolor{itemize item}{fg=trblue}
+\setbeamercolor{itemize subitem}{fg=trblue}
+\setbeamercolor{math text}{fg=trink}
+
+% ---------------------------------------------------------------- fonts
+\setbeamerfont{frametitle}{size=\large, series=\prjsemibold}
+\setbeamerfont{title}{size=\Huge, series=\bfseries}
+\setbeamerfont{subtitle}{size=\large, series=\mdseries}
+\setbeamerfont{author}{size=\large, series=\prjsemibold}
+\setbeamerfont{institute}{size=\normalsize}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{footline}{size=\footnotesize, series=\prjsemibold}
+
+% ---------------------------------------------------------------- frame title: full-width band
+\newlength{\prjbandht}\setlength{\prjbandht}{1.25cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, ht=\prjbandht, dp=0pt]{frametitle}%
+    \vbox to \prjbandht{\vfil
+      \hbox{\hspace*{\prjmargin}%
+        \parbox{\dimexpr\paperwidth-2\prjmargin\relax}{%
+          \raggedright\usebeamerfont{frametitle}\linespread{1.0}\selectfont
+          \insertframetitle\par}}%
+      \vfil}%
+  \end{beamercolorbox}%
+  \vskip 0.05cm
+}
+
+% ---------------------------------------------------------------- footline: slim band
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=0.42cm, dp=0.17cm,
+      leftskip=\prjmargin, rightskip=\prjmargin]{footline band}%
+    \usebeamerfont{footline}%
+    \insertsectionhead\hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+}
+
+% ---------------------------------------------------------------- lists: small trblue squares, air
+\setbeamertemplate{itemize item}{\raisebox{0.16em}{\color{trblue}\rule{0.42em}{0.42em}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2em}{\color{trblue}\rule{0.32em}{0.32em}}}
+\setbeamertemplate{enumerate item}{\color{trblue}\prjsemibold\insertenumlabel.}
+\addtobeamertemplate{itemize/enumerate body begin}{}{\setlength{\itemsep}{0.45em}}
+\addtobeamertemplate{itemize/enumerate subbody begin}{}{\setlength{\itemsep}{0.25em}}
+
+% ---------------------------------------------------------------- title page
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[trblue] ([yshift=-1.3cm]current page.north west) rectangle ([yshift=-5.3cm]current page.north east);
+    \fill[trorange] ([yshift=-5.3cm]current page.north west) rectangle ([yshift=-5.48cm]current page.north east);
+    \node[anchor=base west, inner sep=0pt, text=white]
+      at ([xshift=\prjmargin, yshift=-3.35cm]current page.north west)
+      {\usebeamerfont{title}\inserttitle};
+    \node[anchor=base west, inner sep=0pt, text=white]
+      at ([xshift=\prjmargin, yshift=-4.35cm]current page.north west)
+      {\usebeamerfont{subtitle}\insertsubtitle};
+    \node[anchor=base west, inner sep=0pt, text=trink]
+      at ([xshift=\prjmargin, yshift=-6.45cm]current page.north west)
+      {\usebeamerfont{author}\insertauthor};
+    \node[anchor=base west, inner sep=0pt, text=trgray]
+      at ([xshift=\prjmargin, yshift=-7.15cm]current page.north west)
+      {\usebeamerfont{institute}\insertinstitute};
+    \node[anchor=base west, inner sep=0pt, text=trgray]
+      at ([xshift=\prjmargin, yshift=-7.75cm]current page.north west)
+      {\usebeamerfont{date}\insertdate};
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------- section divider
+\AtBeginSection{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[trblue] ([yshift=-1.2cm]current page.west) rectangle ([yshift=1.2cm]current page.east);
+      \fill[trorange] ([yshift=-1.2cm]current page.west) rectangle ([yshift=-1.38cm]current page.east);
+      \node[anchor=base west, text=trwash, inner sep=0pt, font=\Huge\bfseries]
+        at ([xshift=\prjmargin, yshift=-0.32cm]current page.west) {\insertsectionnumber};
+      \node[anchor=base west, text=white, inner sep=0pt, font=\Huge\bfseries]
+        at ([xshift=\prjmargin+1.4cm, yshift=-0.32cm]current page.west) {\insertsectionhead};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+% ---------------------------------------------------------------- tables
+\renewcommand{\arraystretch}{1.08}
+
+% ---------------------------------------------------------------- shared hooks, restyled
+% comum.tex is loaded first and \providecommand's both hooks; the theme replaces them.
+\renewcommand{\destaque}[1]{%
+  \par\medskip\noindent
+  \hbox{{\color{trorange}\vrule width 5pt}\hspace{0.75em}%
+    \parbox[c]{\dimexpr\linewidth-5pt-0.75em\relax}{%
+      \vspace{0.3em}\raggedright\bfseries\color{trink}#1\par\vspace{0.3em}}}%
+  \par}
+\renewcommand{\legenda}[1]{\par\smallskip{\footnotesize\color{trgray}\linespread{1.05}\selectfont#1\par}}

@@ -1,0 +1,268 @@
+% HTML slides 18–27 of ../slides.template.html: "7 · MNAR e MAR" through "Fim".
+% Local helpers (prefix plexC, so they do not clash with the other sections):
+% \plexCtres{...}: the HTML's h3 inside a column; \plexChl{...}: a highlighted cell (td.hl);
+% \plexCpick{...}: a cell of the chosen row (tr.pick), used after \escolhido.
+\providecommand{\plexCtres}[1]{{\trplexsemi\color{trblue}#1\par}\vspace{0.6mm}}
+\providecommand{\plexChl}[1]{\cellcolor{trwash}\textcolor{trblue}{\textbf{#1}}}
+\providecommand{\plexCpick}[1]{\textcolor{trblue}{\textbf{#1}}}
+
+% ---- slide 18 ---------------------------------------------------------------------
+\section{7 · MNAR e MAR}
+\sobretitulo{7 · Imputação fora do MCAR}
+\begin{frame}[t]{Sob MNAR e MAR, a posição se mantém}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\plexCtres{MNAR}
+\vspace{1mm}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{3mm}
+  \item Todo imputador subestima os valores escondidos; o TRIDENT é o que menos desloca o viés em 9 dos 10 arquivos MNAR.
+  \item \textbf{Contra a referência simples:} H vence nos 7 casos com a inclinação padrão; não há diferença na inclinação 1,0, e H perde na 2,0 (E46).
+  \item \textbf{Contra o TabPFN v2:} H é melhor em 6 de 10 e nunca pior, em taxas (20\% e 60\%) onde já não perdia sob MCAR (E58).
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\plexCtres{MAR}
+\vspace{1mm}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{3mm}
+  \item \textbf{Contra os clássicos fortes e o TabPFN v2:} o TRIDENT não perde terreno do MCAR para o MAR em seis tabelas; a vantagem encolhe só em biodeg a 60\%, um caso em doze (E64).
+  \item \textbf{Contra a referência simples:} a vantagem encolhe a 60\% nas três tabelas numéricas pequenas, mas H nunca fica atrás dela.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{Cerca de 1,5 minuto. No MNAR, o viés é medido nos preenchimentos de K, entre dez métodos; os 10 arquivos são os sete pares de tabela e taxa e três degraus extras da inclinação em biodeg a 60\%; a vantagem sobre a referência simples encolhe em spambase e biodeg a 60\%, e a varredura de inclinação é em biodeg. O TabPFN não ganha terreno ao passar do MCAR para o MNAR. Leitura possível: quando um valor alto some, as colunas correlacionadas da mesma linha ainda o denunciam, e um modelo que lê a linha inteira aproveita isso.\par
+No MAR, um primeiro estudo, em quatro tabelas, sugeria perda de terreno; com seis tabelas a 20\% e 60\%, sorteio e sementes novos, isso não se sustentou.\par
+Tentamos fazer o modelo explorar o mecanismo. Sob MAR, máscaras de decode por propensão não melhoraram (E65). Sob MNAR, o [NULL] sozinho nas lacunas do decode foi pior (E67); uma variante do TRIDENT cujo decode distingue a lacuna real da própria máscara lê o padrão de lacunas sob MNAR moderado, a primeira evidência de que o [NULL] carrega essa informação, mas custa acurácia em 11 de 11 variantes (E81).}
+\end{frame}
+
+% ---- slide 19 ---------------------------------------------------------------------
+\section{8 · Híbrido}
+\sobretitulo{8 · O híbrido com o TabPFN v2}
+\begin{frame}[t]{Por que misturar: os dois erram em lugares diferentes}
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1.8mm}
+  \item Dois termômetros com o mesmo erro médio, mas com erros independentes, dão em média uma leitura melhor que qualquer um sozinho: os erros se cancelam em parte.
+  \item \textbf{Mistura meio a meio} dos preenchimentos numéricos do TRIDENT e do TabPFN: melhor que os dois em 10 de 15 variantes (E60), mas só em 3 de 9 nas tabelas e sementes de outro estudo.
+  \item \textbf{Um peso por coluna}, escolhido com a tabela completa: melhor que os dois em 13 de 21. Mas usa os valores apagados, que um modelo em uso não tem.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\plexCtres{A primeira versão implantável falhou}
+\vspace{0.6mm}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1.8mm}
+  \item Escolher um peso por coluna nas células observadas da validação deixou o híbrido pior que o TabPFN em 5 de 10 variantes difíceis (E82).
+  \item Numa leitura feita depois, com os pesos de oráculo, o mesmo híbrido ficava no nível do TabPFN, pior só em 2 das 10: o que falhava era a escolha, não a mistura.
+  \item Com cerca de 20 células de validação por coluna, escolher entre cinco pesos é, em boa parte, ajustar ruído.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{As variantes difíceis são aquelas em que a mistura meio a meio não superava o TabPFN. Pela convexidade do erro quadrático, a mistura nunca fica atrás dos dois ao mesmo tempo nas células numéricas; por isso a evidência de complementaridade é vencer o melhor dos dois. O 3 de 9 é o E66, o mínimo que a sua regra aceitava como complementaridade; a mistura não alcança o TabPFN em credit-g, cuja vantagem está nas células categóricas, que a média não toca. As cerca de 20 células por coluna são de biodeg a 80\%: cerca de 860 células observadas de validação por dobra, em 41 colunas (de 13 a 30 por coluna na primeira dobra).}
+\end{frame}
+
+% ---- slide 20 ---------------------------------------------------------------------
+\sobretitulo{8 · O híbrido com o TabPFN v2}
+\begin{frame}[t]{A regra implantável: um peso para a tabela inteira}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\small
+\noindent\colorbox{trwash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering
+$\text{preenchimento} = w\cdot\text{H} + (1 - w)\cdot\text{TabPFN},$\\
+$w \in \{0;\ 0,25;\ 0,5;\ 0,75;\ 1\}$}}
+\vspace{0.5mm}
+\begin{enumerate}
+  \setlength{\itemsep}{0.2mm}
+  \item Divide as células \textbf{observadas} da validação em 5 grupos e esconde um grupo por vez, como \code{[MASK]}.
+  \item H e o TabPFN preenchem as células escondidas; o valor verdadeiro é o que estava lá.
+  \item Escolhe o \emph{w} de menor erro somando todas as colunas numéricas, cada uma na sua escala.
+  \item Nas categóricas, uma escolha só: o TabPFN, se acertar mais que H; senão, H.
+\end{enumerate}
+\vspace{-1mm}
+\nota{\footnotesize Uma escolha para a tabela inteira usa todas as células de validação de uma vez (cerca de 860 em biodeg a 80\%), em vez de cerca de 20 por coluna. Nada na regra usa a tabela completa.}
+\end{column}
+\begin{column}{0.41\textwidth}
+\footnotesize
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\aboverulesep}{0.3ex}\setlength{\belowrulesep}{0.4ex}
+\begin{tabular}{rrrr}
+\toprule
+verdade & H & TabPFN & mistura, \emph{w} = 0,25\\
+\midrule
+2,0 & 2,4 & 1,8 & \plexChl{1,95}\\
+1,5 & 1,3 & 1,6 & \plexChl{1,53}\\
+3,0 & 3,5 & 2,8 & \plexChl{2,98}\\
+1,2 & 1,0 & 1,4 & \plexChl{1,30}\\
+2,4 & 2,9 & 2,2 & \plexChl{2,38}\\
+\bottomrule
+\end{tabular}
+\legenda{\scriptsize Exemplo ilustrativo: cinco células observadas escondidas da validação}
+\vspace{1.5mm}
+\begin{tabular}{lr}
+\toprule
+\emph{w} & erro\\
+\midrule
+0 (só TabPFN) & 0,170\\
+\escolhido \plexCpick{0,25} & \plexCpick{0,014}\\
+0,5 & 0,058\\
+0,75 & 0,299\\
+1 (só H) & 0,740\\
+\bottomrule
+\end{tabular}
+\legenda{\scriptsize Erro quadrático somado, por peso de H}
+\end{column}
+\end{columns}
+\note{No exemplo, em cada célula H e o TabPFN erram em sentidos opostos, H por mais (0,2 a 0,5) e o TabPFN por menos (0,1 a 0,2); nenhum dos dois sozinho é o melhor, e a regra escolhe 25\% de H e 75\% de TabPFN. Os valores são inventados; a conta é a mesma do código (table\_rule). Em caso de empate, a regra prefere a mistura meio a meio. Cada coluna numérica entra dividida pelo desvio-padrão do treino, para que nenhuma domine a soma. Como foi escrita depois da refutação do E82, a regra foi confirmada em sementes novas (E90, E91).}
+\end{frame}
+
+% ---- slide 21 ---------------------------------------------------------------------
+\sobretitulo{8 · O híbrido com o TabPFN v2}
+\begin{frame}[t]{Sob MCAR, a validação escolhe a mistura}
+\vspace{1mm}
+Em 26 variantes MCAR, com as sementes do desenvolvimento, o híbrido nunca é pior que H e é pior que o TabPFN só em credit-g a 80\%, por +0,0068 (E174).\par
+\vspace{2mm}
+\centering
+\figHibrido{\linewidth}{4.1cm}
+\raggedright
+\legenda{\scriptsize Diferença de \code{impute\_score} por tabela e taxa de falta: híbrido menos H (esq.) e menos TabPFN v2 (dir.); negativo favorece o híbrido. O veredito, na cor da célula, vem do IC 95\% sobre quinze pares. Células vazias: variantes fora do E174.}
+\note{Cerca de 1,5 minuto. Entre as variantes sintéticas, o híbrido vale só sob MCAR. É melhor que H em 19 e que o TabPFN em 16. Em sementes novas, não foi pior que H nem que o TabPFN em nenhuma de 17 variantes e foi melhor que H em 14 (E90, E91). Em kc2, a menor tabela, os intervalos são largos: contra H a 20\%, −0,0913 tem IC 95\% de [−0,1880; +0,0054], e por isso fica sem diferença. Nas variantes difíceis, aquelas em que a média meio a meio não superava o TabPFN, o híbrido em geral alcança o TabPFN, mas raramente o supera. O híbrido precisa do TabPFN na hora de preencher; sob MAR e MNAR sintéticos a leitura foi mista (E93) e, no MNAR com inclinação 2,0, o híbrido perde para H em dois conjuntos de sementes (E170, E172). Sementes do desenvolvimento: 101/202/303.}
+\end{frame}
+
+% ---- slide 22 ---------------------------------------------------------------------
+\section{9 · MIMIC-IV}
+\sobretitulo{9 · MIMIC-IV}
+\begin{frame}[t]{Lacunas reais de UTI: a decisão clínica de não medir}
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1mm}
+  \item Coorte de 11.082 internações de UTI com suspeita de infecção, em duas tabelas: \textbf{cardio} (sinais vitais, exames e vasopressores; 22 atributos) e os componentes do \textbf{SOFA}, escore de disfunção orgânica (17).
+  \item \textbf{mimic-wide:} outra tabela do mesmo banco, com a primeira internação de UTI de \emph{todo} paciente, sem o filtro de infecção: 65.366 linhas, 23 sinais vitais e exames das primeiras 30 horas, mais idade, sexo e tipo de admissão. É bem maior que o contexto de 10.000 linhas do TabPFN v2.
+  \item A falta é informativa: morrem 19,9\% dos pacientes com lactato medido e 7,9\% dos sem.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\plexCtres{Dois desenhos com verdade célula a célula}
+\vspace{0.6mm}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1mm}
+  \item \textbf{Células medidas escondidas:} as lacunas naturais ficam como entrada, e pontuamos células medidas que escondemos.
+  \item \textbf{Padrões transplantados:} o padrão real de lacunas de um paciente é copiado para outro que tinha tudo medido.
+\end{itemize}
+\nota{Um terceiro desenho, o classificador de óbito (E150), julga o que se faz com as lacunas reais. Nenhum dos três pontua uma lacuna verdadeira: um lactato que não foi pedido não é igual a um que foi.}
+\end{column}
+\end{columns}
+\note{Cerca de 1,5 minuto. A MIMIC-IV é uma base de prontuários desidentificados de um hospital de Boston, de acesso credenciado pelo PhysioNet. Até aqui, toda falta foi injetada por um mecanismo que nós escrevemos; aqui, não existe valor verdadeiro para a lacuna. O transplante mantém quais exames faltam juntos num paciente real, e conhecemos o valor de cada lacuna; mas os doadores são mais graves que a coorte, com mortalidade de 33,5\% e 25,4\%, contra 16,5\%, e o transplante é, no máximo, MAR. Na mimic-wide, sob MCAR, TRIDENT e TabPFN empatam: o tamanho da tabela sozinho não explica a vantagem.}
+\end{frame}
+
+% ---- slide 23 ---------------------------------------------------------------------
+\sobretitulo{9 · MIMIC-IV}
+\begin{frame}[t]{Com padrões reais, o TRIDENT fica à frente da referência simples e, na mimic-wide, do TabPFN v2}
+% The HTML stacks list and chart; with a two-line title, a stacked chart got under 2 cm, so they sit side by side.
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.40\textwidth}
+\footnotesize
+\begin{itemize}
+  \setlength{\itemsep}{1mm}
+  \item \textbf{Referência simples:} melhor por cerca de 1,5\% do escore dela nas células medidas escondidas (E148) e, na leitura K, por cerca de 5\% e 3\% com padrões transplantados.
+  \item \textbf{mimic-wide}, a tabela com a primeira internação de todo paciente (65.366 linhas): melhor que o TabPFN v2 por cerca de 13\% do escore dele nas células medidas escondidas e 6\% com transplante; sob MCAR, a diferença fica abaixo da margem de 1\% (E176).
+  \item Preencher melhor não ajudou a prever óbito: numa regressão logística, só os indicadores de falta ajudaram, na tabela do SOFA (E150).
+\end{itemize}
+\end{column}
+\begin{column}{0.57\textwidth}
+\figMimic{\linewidth}{4.3cm}
+\legenda{\scriptsize TRIDENT menos cada oponente, IC 95\%; negativo favorece o TRIDENT. Contra o TabPFN, só a mimic-wide tem teste; na coorte (marcadores vazados), a comparação é descritiva.}
+\end{column}
+\end{columns}
+\note{Cerca de 1,5 minuto. No transplante, as diferenças para a referência simples são −0,0455 no cardio e −0,0272 no SOFA (E149). Contra o TabPFN na coorte, de forma descritiva: com transplante, o TRIDENT fica à frente no cardio e atrás no SOFA; o híbrido vem no próximo slide. Na mimic-wide, as diferenças para o TabPFN v2 são −0,0991 e −0,0577. Sementes 42/7/13.\par
+Treinado com só 10.000 linhas por dobra, o TRIDENT mantém 84\% e 82\% da vantagem na mimic-wide, que acompanha os padrões reais de lacuna mais do que o tamanho da tabela (E177); o E180, em andamento, separa o efeito das linhas do efeito dos passos de otimização.}
+\end{frame}
+
+% ---- slide 24 ---------------------------------------------------------------------
+\sobretitulo{9 · MIMIC-IV}
+\begin{frame}[t]{O híbrido na MIMIC-IV: nunca pior que H, e às vezes igual a ele}
+\vspace{1mm}
+\small
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llrlrl}
+\toprule
+tabela · desenho & estudo & − H & & − TabPFN v2 & \\
+\midrule
+cardio · células medidas & E173 & −0,0025 & \vmelhor & −0,0462 & \vmelhor\\
+SOFA · células medidas & E173 & −0,0017 & \vequiv & −0,0183 & \vmelhor\\
+cardio · transplante & E163 & −0,0034 & \vequiv & −0,0674 & \vmelhor\\
+SOFA · transplante & E163 & −0,0151 & \vmelhor & +0,0054 & \vsemdif\\
+mimic-wide · células medidas & E178 & +0,0000 & \vequiv & −0,0990 & \vmelhor\\
+mimic-wide · transplante & E178 & +0,0000 & \vequiv & −0,0575 & \vmelhor\\
+\bottomrule
+\end{tabular}
+\par\raggedright
+\legenda{\scriptsize\centering Híbrido implantável (a regra de um peso por tabela) menos H e menos o TabPFN v2; negativo favorece o híbrido\par}
+\vspace{2mm}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1.4mm}
+  \item Nas tabelas da coorte, o híbrido nunca fica pior que H. No SOFA com transplante, onde H fica atrás do TabPFN, ele é melhor que H e não se distingue do TabPFN.
+  \item Na mimic-wide, o TabPFN fica tão atrás que a regra escolhe o próprio H: o híbrido não estraga nada, mas também não acrescenta.
+\end{itemize}
+\note{Sementes: E173, 101/202/303 (repetido em 4545/5656/6767 com o mesmo resultado); E163, 42/7/13 (repetido no E166, em 4545/5656/6767); E178, 42/7/13. O ganho sobre H no cardio com células medidas é de 0,3\% a 0,5\% do escore de H. É preciso dizer uma exceção: com os padrões permutados entre as linhas, no SOFA, o híbrido fica pior que o TabPFN nos dois conjuntos de sementes (+0,0111 e +0,0149). Na mimic-wide, sob MCAR, há um pequeno ganho sobre H (−0,0024) e sobre o TabPFN (−0,0062). O híbrido foi adotado, no método, para as duas tabelas da coorte, e não para a mimic-wide, onde não melhora H em nenhum dos dois desenhos principais (E178).}
+\end{frame}
+
+% ---- slide 25 ---------------------------------------------------------------------
+\section{10 · Conclusões}
+\sobretitulo{10 · Conclusões}
+\begin{frame}[t]{O mesmo encoder, dois vereditos}
+\begin{enumerate}
+  \setlength{\itemsep}{1.6mm}
+  \item \textbf{Classificação:} insuficiente. Com todos os rótulos, o pré-treino não muda o macro-F1, e o TabPFN v2, sem ajuste de nenhum dos lados, supera o TRIDENT em todos os níveis; o TRIDENT lidera MLP, SAINT e TabNet de 40\% a 80\%, mas sobre o MLP só por cerca de um ponto.
+  \item \textbf{Imputação:} competitivo. Vence a referência simples e os clássicos fortes na maioria das variantes e mantém a posição sob MAR e MNAR; diante do TabPFN v2, não perde nas numéricas até 60\% e perde a 80\% e nas mais categóricas.
+  \item \textbf{Híbrido:} com o TabPFN v2, quase nunca perde para nenhum dos dois sob MCAR.
+  \item \textbf{Imputação em dados clínicos reais:} à frente da referência simples e, com padrões reais numa tabela maior, do TabPFN v2. Preencher melhor, porém, não ajudou a prever óbito.
+  \item \textbf{Falta informativa:} o \code{[NULL]} lê a falta, mas não mostramos que vença a imputação com indicador.
+\end{enumerate}
+\note{Cerca de 1 minuto.}
+\end{frame}
+
+% ---- slide 26 ---------------------------------------------------------------------
+\section{10 · Limites}
+\sobretitulo{10 · Limites}
+\begin{frame}[t]{O que ainda não sabemos}
+\vspace{3mm}
+\begin{itemize}
+  \setlength{\itemsep}{4mm}
+  \item MNAR só em tabelas numéricas, nada fora do MCAR acima de 60\% de falta, e um único MAR sintético.
+  \item Na MIMIC-IV, nenhum desenho pontua uma lacuna verdadeira, e há uma só coorte, de um hospital.
+\end{itemize}
+\note{Cerca de 1 minuto. Os intervalos por variante tratam as 15 dobras como independentes e são otimistas: com a correção de Nadeau–Bengio, 3 das 16 vitórias de K sobre a referência simples no desenvolvimento e 1 das 11 na confirmação virariam ``sem diferença''. As dobras da confirmação voltaram a estudos posteriores depois da leitura única.}
+\end{frame}
+
+% ---- slide 27 ---------------------------------------------------------------------
+% The HTML end slide: eyebrow, an h1 instead of an h2, and a lede, vertically centred.
+\section{Fim}
+\sobretitulo{TRIDENT}
+\begin{frame}[c]
+\begin{minipage}{\textwidth}
+\raggedright
+{\fontsize{8.5}{10}\selectfont\trplexsemi\color{trmuted}\expandafter\trplexspaced\expandafter{\plexsobre}\par}
+\vskip 2.5mm
+{\fontsize{31}{35}\selectfont\trplexcond\color{trink}Obrigado. Perguntas?\par}
+\vskip 6mm
+\begin{minipage}{0.86\textwidth}\raggedright\color{trgray}Os números vêm do nosso registro de experimentos; o identificador entre parênteses, como (E87), remete a cada experimento.\end{minipage}\par
+\end{minipage}
+\note{A classificação e o híbrido são as seções que mais costumam gerar perguntas.}
+\end{frame}

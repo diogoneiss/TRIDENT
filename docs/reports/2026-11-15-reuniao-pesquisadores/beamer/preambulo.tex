@@ -1,0 +1,77 @@
+% Shared preamble of the Beamer port of the 2026-11-15 deck. Load after \usetheme{Plex}.
+% Palette: the same hex as the HTML deck and the dissertation (main.tex, scripts/make_figures.py).
+\usepackage[brazil]{babel}
+\usepackage{icomma}                 % 0,5 in math mode without a space after the comma
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{graphicx}
+
+\definecolor{trblue}{HTML}{2A78D6}
+\definecolor{trorange}{HTML}{EB6834}
+\definecolor{tramber}{HTML}{EDA100}
+\definecolor{traqua}{HTML}{1BAF7A}
+\definecolor{trgray}{HTML}{52514E}
+\definecolor{trink}{HTML}{0B0B0B}
+\definecolor{trmuted}{HTML}{74726C}
+\definecolor{traxis}{HTML}{C3C2B7}
+\definecolor{trgrid}{HTML}{E4E3DC}
+\definecolor{trmid}{HTML}{F0EFEC}
+\definecolor{trneutral}{HTML}{C9C7BF}
+\definecolor{trnavy}{HTML}{184F95}
+\definecolor{trgood}{HTML}{0CA30C}
+\definecolor{trgoodink}{HTML}{006300}
+\definecolor{trbad}{HTML}{D03B3B}
+\definecolor{trbadink}{HTML}{B02A2A}
+\definecolor{trwash}{HTML}{E5EEFA}
+\definecolor{trgoodwash}{HTML}{DDF1DD}
+\definecolor{trbadwash}{HTML}{F8E0E0}
+% the four MNAR slopes of the mechanism chart, light to dark
+\definecolor{trord1}{HTML}{86B6EF}
+\definecolor{trord2}{HTML}{3987E5}
+\definecolor{trord3}{HTML}{1C5CAB}
+\definecolor{trord4}{HTML}{0D366B}
+
+% Characters the HTML text uses that T1 Plex lacks.
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00F7}{\ensuremath{\div}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+
+% ---- text helpers -------------------------------------------------------------------
+\newcommand{\code}[1]{\texttt{#1}}
+% Verdict words: colour plus the word, never colour alone.
+\newcommand{\vmelhor}{\textcolor{trgoodink}{\textbf{melhor}}}
+\newcommand{\vpior}{\textcolor{trbadink}{\textbf{pior}}}
+\newcommand{\vsemdif}{sem diferença}
+\newcommand{\vequiv}{equivalente}
+% \nota{...}: the HTML's plain .note (amber left rule); \destaque{...} (from the theme) is its .note.claim.
+\newcommand{\nota}[1]{%
+  \par\medskip\noindent
+  \begingroup\setlength{\fboxsep}{0pt}%
+  {\color{tramber}\vrule width 2pt}\hspace{3.2mm}%
+  \parbox{\dimexpr\linewidth-2pt-3.2mm\relax}{\raggedright\small\color{trgray}#1}%
+  \endgroup\par}
+% Example tables: a hidden cell and the chosen row.
+\newcommand{\lacuna}{\cellcolor{trwash}\textcolor{trblue}{\textbf{---}}}
+\newcommand{\escolhido}{\rowcolor{trwash}}
+% \fonte{...}: the small source line under a slide (the HTML's .src).
+\newcommand{\fonte}[1]{\par\vfill{\scriptsize\color{trmuted}#1\par}}
+
+% ---- title page --------------------------------------------------------------------
+\title{TRIDENT sob dados faltantes}
+\subtitle{Insuficiente para classificar, competitivo para imputar}
+\author{Diogo Neiss}
+\institute{PPGCC · UFMG}
+\date{novembro de 2026 · experimentos E19–E180}

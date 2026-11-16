@@ -1,0 +1,131 @@
+% HTML slides 1-8 of ../slides.template.html: Abertura through "3 · Imputação".
+% Text and notes verbatim from the HTML; see ../CONVENCOES.md.
+
+% ---- the HTML's .ladder (slides 5 and 6): label right-aligned, a trmid track with a bar, the value in mono.
+% \aDegrau{bar colour}{label}{bar width as a fraction of the track}{value}
+\newlength{\aDegrauTrilho}
+\newcommand{\aDegrau}[4]{%
+  \par\noindent
+  \setlength{\aDegrauTrilho}{0.46\linewidth}%
+  \makebox[0.38\linewidth][r]{\small\color{trgray}#2}\hspace{0.02\linewidth}%
+  \makebox[\aDegrauTrilho][l]{\raisebox{-1.0mm}{\rlap{\color{trmid}\rule{\aDegrauTrilho}{3.5mm}}{\color{#1}\rule{#3\aDegrauTrilho}{3.5mm}}}}%
+  \hspace{0.02\linewidth}%
+  \makebox[0.10\linewidth][l]{\small\trplexmono\color{trink}#4}%
+  \par\vspace{1.0mm}}
+
+% ---- 1 · Abertura -------------------------------------------------------------------------
+\section{Abertura}
+\sobretitulo{}
+\lede{O TRIDENT é um Transformer tabular, proposto na UFMG, que representa cada célula faltante por um token aprendido e pré-treina reconstruindo células escondidas. Perguntamos se esse desenho ajuda a classificar e a imputar quando faltam dados.}
+\begin{frame}[plain]
+  \titlepage
+  \note{Cerca de 30 segundos. O TRIDENT foi proposto por Rigueira et al. (BRACIS 2025), aqui na UFMG; partimos do código publicado e o estendemos. A pergunta é dupla: o token aprendido para a falta e o pré-treino de reconstrução ajudam a classificar? E ajudam a imputar?}
+\end{frame}
+
+% ---- 2 · Resumo ---------------------------------------------------------------------------
+\section{Resumo}
+\sobretitulo{Resumo}
+\begin{frame}[t]{O que encontramos}
+  \begin{enumerate}\setlength{\itemsep}{3.4mm}
+    \item \textbf{Na classificação, o TRIDENT é insuficiente.} Com todos os rótulos, o pré-treino não move o macro-F1, e o TabPFN v2, sem ajuste de nenhum dos lados, fica à frente em todos os níveis de falta.
+    \item \textbf{Na imputação, o quadro se inverte.} Com um \emph{decode} por coluna, o TRIDENT vence a referência simples na maioria das variantes e mantém a posição quando a falta não é aleatória.
+    \item \textbf{Combinado com o TabPFN v2}, quase nunca perde para nenhum dos dois quando a falta é aleatória.
+    \item \textbf{Imputando tabelas de UTI da MIMIC-IV, com padrões reais de falta,} o TRIDENT erra menos que a referência simples e, numa tabela maior, também que o TabPFN v2, uma vantagem que acompanha os padrões reais de lacuna.
+  \end{enumerate}
+  \note{Cerca de 1 minuto. Tudo isto volta adiante; aqui, só o necessário para acompanhar. A referência simples é o melhor, em cada execução, entre média/moda, kNN, HGB e LightGBM. O TabPFN v2 é um modelo de fundação pré-treinado em tabelas sintéticas, que lê até 10.000 linhas de treino como contexto e prevê sem ajuste. MCAR é a falta ao acaso; no MAR, a falta depende de outras colunas; no MNAR, do próprio valor que falta.\par
+  Na imputação, os números são diferenças de impute\_score entre o TRIDENT e o oponente, e negativo favorece o TRIDENT; na classificação, diferenças de macro-F1. Contra o TabPFN v2, o TRIDENT nunca perde nas tabelas numéricas até 60\% de falta e lidera na maioria delas; o TabPFN lidera a 80\% e nas duas tabelas mais categóricas.}
+\end{frame}
+
+% ---- 3 · O TRIDENT ------------------------------------------------------------------------
+\section{1 · O TRIDENT}
+\sobretitulo{1 · O TRIDENT}
+\begin{frame}[t]{A falta como token, não como média}
+  \begin{itemize}\setlength{\itemsep}{3.2mm}
+    \item Cada linha vira uma sequência de tokens, um por coluna, aberta por um token \code{[CLS]} que resume a linha.
+    \item Uma célula faltante vira o token \code{[NULL]} da sua coluna, aprendido como qualquer outro. Um paciente sem lactato medido recebe \code{[NULL]}, e não a média da coluna.
+    \item \textbf{Pré-treino:} células observadas são escondidas atrás de \code{[MASK]}, e o modelo prevê a representação de cada uma.
+    \item \textbf{Classificação:} depois, um classificador é ajustado sobre o \code{[CLS]}.
+    \item O artigo avaliou o modelo em nove tabelas públicas com falta completamente aleatória (MCAR) de 0\% a 80\%, medindo o macro-F1.
+  \end{itemize}
+  \note{Cerca de 1 minuto. Representar a falta por um vetor aprendido permite, em princípio, tratá-la como informação, e não como ruído. [CLS] é um token posto no início de cada linha; a saída dele no encoder resume a linha inteira e alimenta o classificador. O TRIDENT foi proposto para classificar; começamos por aí, e a imputação vem depois.}
+\end{frame}
+
+% ---- 4 · Classificação: pré-treino --------------------------------------------------------
+\section{2 · Classificação}
+\sobretitulo{2 · Classificação}
+\begin{frame}[t]{O pré-treino não move o macro-F1}
+  % Stacked, as in the HTML: the forest needs the full width to keep its labels apart.
+  % The list stays \footnotesize: at \small the forest drops below 2.7cm and its six row labels collide.
+  \begin{itemize}\footnotesize\setlength{\itemsep}{0.4mm}
+    \item O artigo relata que o pré-treino acrescenta cerca de 1,7 ponto de macro-F1 (a média do F1 de cada classe) sob falta.
+    \item Medimos nas mesmas nove tabelas, com e sem pré-treino lado a lado: dez dobras × cinco sementes × nove tabelas = 450 pares por nível de falta.
+    \item Na nossa configuração anterior e nos padrões do código original, a diferença ficou dentro de ±0,01, a margem que tratamos como empate, em todos os níveis; a 60\%, no máximo 0,7 ponto de ganho (E87).
+  \end{itemize}
+  \vspace{0.5mm}
+  \figClsPretrain{\linewidth}{3.3cm}
+  \legenda{Sem menos com pré-treino, IC 95\% sobre 450 pares; abaixo de zero, o pré-treino ajuda. A faixa é a margem de ±0,01; a linha, o ganho do artigo.}
+  \fonte{Entre parênteses, o experimento correspondente no nosso registro: (E87) é o experimento 87.}
+  \note{Cerca de 1,5 minuto. O macro-F1 dá o mesmo peso a todas as classes e por isso penaliza quem acerta só a classe majoritária. Dez dobras e cinco sementes por nível. Os hiperparâmetros ajustados por tabela no artigo não estão no repositório; medimos as duas configurações que o código permite executar: 300 épocas de pré-treino e 150 de ajuste fino na nossa versão anterior (E87), e 40 em cada etapa nos padrões do original (E118).}
+\end{frame}
+
+% ---- 5 · Classificação: o ajuste fino apaga o pré-treino ----------------------------------
+\sobretitulo{2 · Classificação}
+\begin{frame}[t]{Por que o pré-treino não aparece: o ajuste fino o apaga}
+  Congelamos o encoder e treinamos só o classificador por cima, para ver o que o pré-treino deixa; depois liberamos o encoder (E132).
+  \par\vspace{2mm}
+  \aDegrau{trmuted}{encoder aleatório, congelado}{0.006}{0 (base)}
+  \aDegrau{trblue}{encoder pré-treinado, congelado}{0.086}{+0,009}
+  \aDegrau{trmuted}{aleatório + ajuste fino completo}{0.963}{+0,103}
+  \aDegrau{trblue}{pré-treinado + ajuste fino completo}{1.000}{+0,107}
+  \vspace{0.4mm}
+  \legenda{Macro-F1 em relação ao encoder aleatório congelado; cinza, encoder aleatório; azul, pré-treinado. Quatro arquivos: biodeg, kc2, vehicle e spambase a 60\% de falta, sob MNAR.}
+  \destaque{O pré-treino deixa algo útil, ao menos cerca de um ponto. O ajuste fino aprende dez vezes mais e chega ao mesmo lugar de qualquer início. Taxa menor no encoder, encoder congelado no início, menos épocas e outros agendamentos da taxa não preservaram o pré-treino (E133–E135).}
+  \note{Cerca de 1 minuto. Os números: FP − FR = +0,0092 [+0,0013; +0,0171]; o ajuste fino acrescenta +0,0979 ao encoder pré-treinado e +0,1031 ao aleatório; a última barra é a soma das duas primeiras diferenças. O um ponto é um piso: as cabeças congeladas ainda melhoravam ao fim das 150 épocas. Nos quatro irmãos MCAR desses arquivos, o pré-treino congelado deixa +0,016. As curvas de perda mostram o ajuste fino com mínimo de validação entre as épocas 13 e 24, igual nos dois inícios. Pergunta natural a seguir: e se houver poucos rótulos para o ajuste fino aprender?}
+\end{frame}
+
+% ---- 6 · Classificação: poucos rótulos ----------------------------------------------------
+\sobretitulo{2 · Classificação}
+\begin{frame}[t]{Com poucos rótulos, o pré-treino volta a contar}
+  Se o ajuste fino apaga o pré-treino porque há rótulos de sobra, tirar rótulos do ajuste fino deveria trazê-lo de volta. O pré-treino continua vendo todas as linhas, sem rótulo.
+  \par\vspace{2.4mm}
+  \aDegrau{trblue}{10\% dos rótulos}{1.000}{+0,029}
+  \aDegrau{trblue}{25\%}{0.752}{+0,022}
+  \aDegrau{trblue}{50\%}{0.541}{+0,016}
+  \aDegrau{trmuted}{todos os rótulos}{0.138}{+0,004}
+  \vspace{0.4mm}
+  \legenda{Com menos sem pré-treino, em macro-F1, por fração de rótulos no ajuste fino. De 10\% a 50\%, os quatro arquivos MNAR e seus irmãos MCAR (E140, E138); com todos os rótulos, só os quatro MNAR (E131).}
+  \vspace{1mm}
+  \begin{itemize}\small\setlength{\itemsep}{0.8mm}
+    \item Nas 21 variantes, com um quarto dos rótulos: +0,010, 8 variantes melhores e nenhuma pior; com a correção de Nadeau–Bengio, o intervalo cruza o zero (E141).
+    \item É um contraste contra o mesmo modelo sem pré-treino; não medimos esse regime contra outros modelos.
+  \end{itemize}
+  \note{Cerca de 1 minuto. A curva junta três estudos: 10\% e 50\% do E140 e 25\% do E138, nas mesmas sementes e com a validação também reduzida; o ponto com todos os rótulos vem do E131, em outras sementes e com toda a validação escolhendo a época; descritivamente, o ganho cresce com a escassez e se fecha a 80\% de falta. A correção de Nadeau–Bengio alarga o intervalo para levar em conta que as dobras compartilham dados de treino. Perder rótulos custa caro: com um quarto deles, o próprio TRIDENT pré-treinado perde cerca de 0,094 de macro-F1 (E136).}
+\end{frame}
+
+% ---- 7 · Classificação: outros modelos ----------------------------------------------------
+\sobretitulo{2 · Classificação}
+\begin{frame}[t]{Diante de outros modelos, a posição é modesta}
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item \textbf{TabPFN v2}, um modelo de fundação pré-treinado em tabelas sintéticas que prevê sem ajuste; sem ajuste de nenhum dos lados, fica à frente em todos os níveis, de +0,018 a +0,037 de macro-F1 (TabPFN − TRIDENT), com probabilidades balanceadas por classe (E92).
+    \item \textbf{MLP, SAINT e TabNet}, com o mesmo orçamento de ajuste: de 40\% a 80\%, o TRIDENT lidera os três; sobre o MLP, por cerca de um ponto, e sem diferença a 80\% (E99).
+    \item \textbf{O \code{[NULL]}:} ficou sem resposta se ele aproveita a falta informativa (quando faltar já diz algo sobre o rótulo) tão bem quanto preencher a célula e acrescentar uma coluna 0/1 que marca a falta; a estimativa pende contra o \code{[NULL]} (E155).
+  \end{itemize}
+  \destaque{\textbf{Para classificar, o TRIDENT é insuficiente:} o pré-treino não ajuda com todos os rótulos e o TabPFN v2 fica à frente. A liderança sobre MLP, SAINT e TabNet se sustenta, mas sobre o MLP é de cerca de um ponto.}
+  \note{Cerca de 1,5 minuto. As vitórias do TRIDENT em credit-g e electricity numa primeira medida vinham da sua perda ponderada por classe, diante de um TabPFN que, em credit-g, previa a classe majoritária; desaparecem com o balanceamento. Na tabela completa, o TRIDENT fica atrás do MLP (E107). Sob falta não aleatória (MNAR) a 60\%, não há veredito contra o MLP em dois conjuntos de sementes (E115, E120). SAINT é um Transformer tabular com atenção entre colunas e entre linhas; TabNet, uma rede que escolhe atributos por atenção sequencial.\par
+  Falta informativa é quando faltar já diz algo sobre o rótulo. Antes, o protocolo parou duas vezes numa checagem prévia, fixada no pré-registro, de que o desenho detectava o efeito (E128).}
+\end{frame}
+
+% ---- 8 · Imputação: o que mudamos ---------------------------------------------------------
+\section{3 · Imputação}
+\sobretitulo{3 · Imputação: o que mudamos}
+\begin{frame}[t]{Para imputar: um \emph{decode} por coluna no lugar do classificador}
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item Uma cabeça por coluna, sobre o mesmo encoder, devolve o valor da célula escondida, e não a sua representação.
+    \item A classificação continua idêntica por padrão.
+    \item Buscar hiperparâmetros não levou o modelo à frente da referência simples (E21); a configuração atual saiu de mudanças de método pré-registradas.
+  \end{itemize}
+  \vspace{1.6mm}
+  \figPipeline{\linewidth}{2.8cm}
+  \legenda{Em azul, o que acrescentamos ao TRIDENT do artigo.}
+  \note{Cerca de 1 minuto. Daqui em diante, o mesmo encoder serve à imputação. A busca no perfil completo de hiperparâmetros superou os padrões em pendigits e letter a 20\%, mas não venceu a referência simples em nenhuma das sete variantes (E21); a busca reduzida, refeita sobre a configuração atual, não superou os padrões em nenhuma das cinco variantes com arquivo promovido (E39). Pré-registrar, aqui, é fixar a hipótese, os braços, as variantes, as sementes e a regra de decisão numa entrada do nosso registro de experimentos antes da primeira execução. No pré-treino, o alvo passou a ser normalizado; o decode longo tem 450 épocas.}
+\end{frame}

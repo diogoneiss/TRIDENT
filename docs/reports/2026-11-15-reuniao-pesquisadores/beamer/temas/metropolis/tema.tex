@@ -1,0 +1,111 @@
+% Proposta "metropolis": o tema metropolis instalado, com Fira Sans (pdflatex), recolorido na paleta
+% TRIDENT. Título do quadro claro (tinta sobre o fundo) com a barra de progresso fina em trblue logo
+% abaixo; páginas de seção do metropolis com progresso; rodapé com a seção e n / N.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% --- Fontes (pdflatex): Fira Sans regular, negrito em semibold, algarismos alinhados e tabulares
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,semibold,lining,tabular]{FiraSans}
+\usepackage[scale=0.94]{FiraMono}
+
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=progressbar,
+          block=fill,titleformat=regular]{metropolis}
+
+% Matemática com as letras e os gregos da própria Fira, para a fórmula combinar com o texto
+\usefonttheme{professionalfonts}
+\usepackage[italic,LGRgreek]{mathastext}
+
+\input{../comum}
+
+% --- Cores: só a paleta de comum.tex, fundo claro em todos os quadros
+\setbeamercolor{normal text}{fg=trink,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=trblue}
+\setbeamercolor{alerted text}{fg=trorange}
+\setbeamercolor{example text}{fg=trblue}
+\setbeamercolor{palette primary}{fg=trink,bg=white}
+\setbeamercolor{frametitle}{fg=trink,bg=white}
+\setbeamercolor{title}{fg=trink}
+\setbeamercolor{subtitle}{fg=trgray}
+\setbeamercolor{author}{fg=trink}
+\setbeamercolor{institute}{fg=trgray}
+\setbeamercolor{date}{fg=trgray}
+\setbeamercolor{section title}{fg=trink}
+\setbeamercolor{title separator}{fg=trblue}
+\setbeamercolor{progress bar}{fg=trblue,bg=trgrid}
+\setbeamercolor{progress bar in head/foot}{fg=trblue,bg=trgrid}
+\setbeamercolor{progress bar in section page}{fg=trblue,bg=trgrid}
+\setbeamercolor{footline}{fg=trgray}
+\setbeamercolor{itemize item}{fg=trblue}
+\setbeamercolor{itemize subitem}{fg=trblue}
+
+% --- Tamanhos e espessuras
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{section title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{page number in head/foot}{size=\footnotesize}
+\makeatletter
+\setlength{\metropolis@progressinheadfoot@linewidth}{1.2pt}
+\setlength{\metropolis@progressonsectionpage@linewidth}{1.2pt}
+\setlength{\metropolis@titleseparator@linewidth}{1.6pt}
+\makeatother
+% Uma só margem lateral para corpo, título do quadro e rodapé
+\newlength{\trmargem}\setlength{\trmargem}{5mm}
+\setbeamersize{text margin left=\trmargem,text margin right=\trmargem}
+
+% --- Título do quadro claro: tinta sobre o fundo, a barra de progresso trblue logo abaixo.
+% Mesmo desenho do metropolis (faixa de largura total), com respiro vertical um pouco menor.
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0pt,leftskip=\trmargem,rightskip=\trmargem]{frametitle}%
+    \usebeamerfont{frametitle}%
+    \rule{0pt}{1.85em}\insertframetitle\rule[-0.75em]{0pt}{0.75em}%
+  \end{beamercolorbox}%
+  \usebeamertemplate*{progress bar in head/foot}}
+
+% --- Rodapé: seção à esquerda, n / N à direita, em faixa baixa
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.6ex,leftskip=\trmargem,rightskip=\trmargem]{footline}%
+    \usebeamerfont{page number in head/foot}%
+    \insertsectionhead\hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}
+
+% Marcador de lista: quadrado plano trblue
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\rule{0.36em}{0.36em}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.25em}{\rule{0.28em}{0.28em}}}
+
+% --- Página de título do metropolis, com a altura útil do quadro (a original usa \paperheight
+% inteiro e transborda); mesmo conteúdo, mesma ordem, na margem comum
+\makeatletter
+\setbeamertemplate{title page}{%
+  \begin{minipage}{\textwidth}
+    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+    \usebeamertemplate*{title separator}
+    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+    \ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
+    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+  \end{minipage}\par\vspace{2em}}
+\setbeamertemplate{title separator}{%
+  \begin{tikzpicture}
+    \fill[trblue] (0,0) rectangle (\textwidth, \metropolis@titleseparator@linewidth);
+  \end{tikzpicture}\par}
+\makeatother
+
+% --- Ganchos de comum.tex no estilo plano do metropolis
+% \destaque: a afirmação do quadro, numa faixa trwash com fio trblue à esquerda
+\renewcommand{\destaque}[1]{%
+  \par\smallskip\noindent
+  \begin{tikzpicture}[baseline=(d.base)]
+    \node[fill=trwash, inner xsep=0.8em, inner ysep=0.38em, outer sep=0pt, anchor=north west,
+          text width=\dimexpr\linewidth-1.6em\relax, align=left,
+          font=\bfseries\color{trink}] (d) {#1};
+    \fill[trblue] (d.north west) rectangle ([xshift=3pt]d.south west);
+  \end{tikzpicture}\par}
+% \legenda: legenda discreta, mas em trgray para não sumir no projetor
+\renewcommand{\legenda}[1]{\par\smallskip{\footnotesize\color{trgray}#1}\par}
+
+\begin{document}
+\input{../amostra}
+\end{document}
