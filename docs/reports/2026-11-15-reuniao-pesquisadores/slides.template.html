@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRIDENT: slides</title>
+<title>Slides da reunião TRIDENT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,8 @@
   --s4: #eda100;
   --good: #0ca30c;
   --good-ink: #006300;
+  --good-wash: rgba(12, 163, 12, 0.13);
+  --bad-wash: rgba(208, 59, 59, 0.13);
   --bad: #d03b3b;
   --bad-ink: #b02a2a;
   --neutral: #c9c7bf;
@@ -181,7 +183,7 @@ body { background: #d9d8d2; font-size: 16px; }
 .slide .chart { overflow: visible; }
 .slide .chart svg { width: 100%; height: auto; max-height: 46cqh; margin-inline: auto; }
 .slide .panels { grid-template-columns: 1fr 1fr; gap: 2cqw; }
-.slide .src { font-size: 1.9cqh; }
+.slide .src { font-size: 2.15cqh; }
 .ladder { display: grid; gap: 1.3cqh; }
 .lrow { display: grid; grid-template-columns: 34% 1fr 9cqw; align-items: center; gap: 1.2cqw; font-size: 2.6cqh; }
 .lrow .ll { text-align: right; color: var(--ink-2); }
@@ -201,6 +203,14 @@ body { background: #d9d8d2; font-size: 16px; }
 .slide ol.points { margin: 0; padding-left: 1.3em; display: grid; gap: 1.2cqh; }
 .slide .tablewrap.ex td.gap { background: var(--model-wash); color: var(--model); font-weight: 600; text-align: right; }
 .slide .tall .chart svg { max-height: 60cqh; }
+.vg-title { font-size: 2.3cqh; font-weight: 600; color: var(--ink-2); margin-bottom: 0.8cqh; }
+table.vgrid { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 2.35cqh; }
+table.vgrid th { font-size: 2.2cqh; font-weight: 500; color: var(--ink-2); text-align: left; padding: 0.25cqh 0.6cqw; white-space: nowrap; }
+table.vgrid thead th { text-align: right; }
+table.vgrid td { font-family: var(--font-data); text-align: right; padding: 0.3cqh 0.6cqw; border-radius: 3px; color: var(--ink-2); background: var(--seq-0); }
+table.vgrid td.v-better { background: var(--good-wash); color: var(--good-ink); font-weight: 600; }
+table.vgrid td.v-worse { background: var(--bad-wash); color: var(--bad-ink); font-weight: 600; }
+table.vgrid td.empty { background: transparent; }
 .cols.tbl { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
 .cols.tbl .tablewrap table { font-size: 2.2cqh; }
 .cols.tbl .tablewrap td, .cols.tbl .tablewrap th { padding: 0.7cqh 0.8cqw; white-space: nowrap; }
@@ -234,10 +244,9 @@ aside.notes { display: none; }
 <div class="deck" id="deck">
 
 <section class="slide title" data-sec="Abertura">
-  <div class="eyebrow">TRIDENT · reunião com pesquisadores</div>
   <h1>TRIDENT sob dados faltantes: insuficiente para classificar, competitivo para imputar</h1>
   <p class="lede">O TRIDENT é um Transformer tabular, proposto na UFMG, que representa cada célula faltante por um token aprendido e pré-treina reconstruindo células escondidas. Perguntamos se esse desenho ajuda a classificar e a imputar quando faltam dados.</p>
-  <div class="prov"><span>Gerado em <b>__BUILT__</b></span><span>Código <b class="mono">feat/imputation-task</b></span><span>Experimentos <b>E19–E180</b></span></div>
+  <div class="prov"><span>Experimentos <b>E19–E180</b></span></div>
   <aside class="notes"><p>Cerca de 30 segundos. O TRIDENT foi proposto por Rigueira et al. (BRACIS 2025), aqui na UFMG; partimos do código publicado e o estendemos. A pergunta é dupla: o token aprendido para a falta e o pré-treino de reconstrução ajudam a classificar? E ajudam a imputar?</p></aside>
 </section>
 
@@ -289,10 +298,10 @@ aside.notes { display: none; }
   <p>Congelamos o encoder e treinamos só o classificador por cima, para ver o que o pré-treino deixa; depois liberamos o encoder (E132).</p>
   <figure>
     <div class="ladder"><div class="lrow "><span class="ll">encoder aleatório, congelado</span><span class="lb"><span class="lbar" style="width:0.6%"></span></span><span class="lv">0 (base)</span></div><div class="lrow pre"><span class="ll">encoder pré-treinado, congelado</span><span class="lb"><span class="lbar" style="width:8.6%"></span></span><span class="lv">+0,009</span></div><div class="lrow"><span class="ll">aleatório + ajuste fino completo</span><span class="lb"><span class="lbar" style="width:96.3%"></span></span><span class="lv">+0,103</span></div><div class="lrow pre"><span class="ll">pré-treinado + ajuste fino completo</span><span class="lb"><span class="lbar" style="width:100.0%"></span></span><span class="lv">+0,107</span></div></div>
-    <figcaption>Macro-F1 em relação ao encoder aleatório congelado; cinza, encoder aleatório; azul, pré-treinado. Oito arquivos: quatro tabelas a 60% de falta, sob MNAR.</figcaption>
+    <figcaption>Macro-F1 em relação ao encoder aleatório congelado; cinza, encoder aleatório; azul, pré-treinado. Quatro arquivos: biodeg, kc2, vehicle e spambase a 60% de falta, sob MNAR.</figcaption>
   </figure>
-  <p class="note claim">O pré-treino deixa algo útil, cerca de um ponto. O ajuste fino aprende dez vezes mais e chega ao mesmo lugar de qualquer início. Taxa menor no encoder, encoder congelado no início, menos épocas e outros agendamentos da taxa não preservaram o pré-treino (E133–E135).</p>
-  <aside class="notes"><p>Cerca de 1 minuto. Os números: FP − FR = +0,0092 [+0,0013; +0,0171]; o ajuste fino acrescenta +0,0979 ao encoder pré-treinado e +0,1031 ao aleatório; a última barra é a soma das duas primeiras diferenças. Nos arquivos MCAR, o pré-treino congelado deixa +0,016. As curvas de perda mostram o ajuste fino com mínimo de validação entre as épocas 13 e 24, igual nos dois inícios. Pergunta natural a seguir: e se houver poucos rótulos para o ajuste fino aprender?</p></aside>
+  <p class="note claim">O pré-treino deixa algo útil, ao menos cerca de um ponto. O ajuste fino aprende dez vezes mais e chega ao mesmo lugar de qualquer início. Taxa menor no encoder, encoder congelado no início, menos épocas e outros agendamentos da taxa não preservaram o pré-treino (E133–E135).</p>
+  <aside class="notes"><p>Cerca de 1 minuto. Os números: FP − FR = +0,0092 [+0,0013; +0,0171]; o ajuste fino acrescenta +0,0979 ao encoder pré-treinado e +0,1031 ao aleatório; a última barra é a soma das duas primeiras diferenças. O um ponto é um piso: as cabeças congeladas ainda melhoravam ao fim das 150 épocas. Nos quatro irmãos MCAR desses arquivos, o pré-treino congelado deixa +0,016. As curvas de perda mostram o ajuste fino com mínimo de validação entre as épocas 13 e 24, igual nos dois inícios. Pergunta natural a seguir: e se houver poucos rótulos para o ajuste fino aprender?</p></aside>
 </section>
 
 <section class="slide" data-sec="2 · Classificação">
@@ -301,13 +310,13 @@ aside.notes { display: none; }
   <p>Se o ajuste fino apaga o pré-treino porque há rótulos de sobra, tirar rótulos do ajuste fino deveria trazê-lo de volta. O pré-treino continua vendo todas as linhas, sem rótulo.</p>
   <figure>
     <div class="ladder"><div class="lrow pre"><span class="ll">10% dos rótulos</span><span class="lb"><span class="lbar" style="width:100.0%"></span></span><span class="lv">+0,029</span></div><div class="lrow pre"><span class="ll">25%</span><span class="lb"><span class="lbar" style="width:75.2%"></span></span><span class="lv">+0,022</span></div><div class="lrow pre"><span class="ll">50%</span><span class="lb"><span class="lbar" style="width:54.1%"></span></span><span class="lv">+0,016</span></div><div class="lrow "><span class="ll">todos os rótulos</span><span class="lb"><span class="lbar" style="width:13.8%"></span></span><span class="lv">+0,004</span></div></div>
-    <figcaption>Com menos sem pré-treino, em macro-F1, por fração de rótulos no ajuste fino; mesmos oito arquivos (E140).</figcaption>
+    <figcaption>Com menos sem pré-treino, em macro-F1, por fração de rótulos no ajuste fino. De 10% a 50%, os quatro arquivos MNAR e seus irmãos MCAR (E140, E138); com todos os rótulos, só os quatro MNAR (E131).</figcaption>
   </figure>
   <ul class="points sm">
     <li>Nas 21 variantes, com um quarto dos rótulos: +0,010, 8 variantes melhores e nenhuma pior; com a correção de Nadeau–Bengio, o intervalo cruza o zero (E141).</li>
     <li>É um contraste contra o mesmo modelo sem pré-treino; não medimos esse regime contra outros modelos.</li>
   </ul>
-  <aside class="notes"><p>Cerca de 1 minuto. A curva junta três estudos com sementes diferentes: 10% e 50% do E140, 25% do E138 e o ponto com todos os rótulos do E131; descritivamente, o ganho cresce com a escassez e se fecha a 80% de falta. A correção de Nadeau–Bengio alarga o intervalo para levar em conta que as dobras compartilham dados de treino. Perder rótulos custa caro: com um quarto deles, o próprio TRIDENT pré-treinado perde cerca de 0,094 de macro-F1 (E136).</p></aside>
+  <aside class="notes"><p>Cerca de 1 minuto. A curva junta três estudos: 10% e 50% do E140 e 25% do E138, nas mesmas sementes e com a validação também reduzida; o ponto com todos os rótulos vem do E131, em outras sementes e com toda a validação escolhendo a época; descritivamente, o ganho cresce com a escassez e se fecha a 80% de falta. A correção de Nadeau–Bengio alarga o intervalo para levar em conta que as dobras compartilham dados de treino. Perder rótulos custa caro: com um quarto deles, o próprio TRIDENT pré-treinado perde cerca de 0,094 de macro-F1 (E136).</p></aside>
 </section>
 
 <section class="slide" data-sec="2 · Classificação">
@@ -398,7 +407,7 @@ aside.notes { display: none; }
       </ul>
     </div>
   </div>
-  <aside class="notes"><p>Cerca de 1 minuto. missForest imputa com florestas aleatórias, coluna a coluna, em rodadas; condexp usa a esperança condicional gaussiana dados os observados da linha; SoftImpute completa a matriz supondo posto baixo; ICE são rodadas de regressões encadeadas, no espírito do MICE. HGB é o gradient boosting por histograma do scikit-learn. O conjunto forte, quando aparecer, é a união dos clássicos fortes com o TabPFN v2.</p><p>Por que ajustar a referência: a configuração do TRIDENT foi escolhida nessas variantes, e os imputadores clássicos eram executados com os padrões da biblioteca, de modo que a referência podia ser fraca demais. Demos a ela um orçamento declarado antes de qualquer resultado: kNN com k de 5, 10, 20 ou 50; HGB e LightGBM com 12 combinações de taxa de aprendizado, iterações e profundidade ou folhas; missForest com 4; a partir de 60% de falta, cada configuração também é lida puxada para a média do treino. A escolha é feita em cada dobra, pelas lacunas da validação, o mesmo sinal que K usa, e só a escolhida é avaliada no teste. O ajuste melhora a referência em 17 de 21 variantes, tipicamente 1 a 3%. Uma vitória da tese exige que K vença as duas versões da referência.</p><p>Em cada slide de resultado, digo qual leitura sustenta o número. A distância entre K e H cresce com a falta, sobretudo a 80%.</p></aside>
+  <aside class="notes"><p>Cerca de 1 minuto. missForest imputa com florestas aleatórias, coluna a coluna, em rodadas; condexp usa a esperança condicional gaussiana dados os observados da linha; SoftImpute completa a matriz supondo posto baixo; ICE são rodadas de regressões encadeadas, no espírito do MICE. HGB é o gradient boosting por histograma do scikit-learn. O conjunto forte, quando aparecer, é a união dos clássicos fortes com o TabPFN v2.</p><p>Por que ajustar a referência: a configuração do TRIDENT foi escolhida nessas variantes, e os imputadores clássicos eram executados com os padrões da biblioteca, de modo que a referência podia ser fraca demais. Demos a ela um orçamento declarado antes de qualquer resultado: kNN com k de 5, 10, 20 ou 50; HGB e LightGBM com 12 combinações de taxa de aprendizado, iterações e profundidade ou folhas. O missForest recebeu o mesmo tratamento, com 4 configurações, mas entra no conjunto forte, não na referência ajustada. A partir de 60% de falta, cada configuração também é lida puxada para a média do treino. A escolha é feita em cada dobra, pelas lacunas da validação, o mesmo sinal que K usa, e só a escolhida é avaliada no teste. O ajuste melhora a referência em 17 de 21 variantes, tipicamente 1 a 3%. Uma vitória da tese exige que K vença as duas versões da referência.</p><p>Em cada slide de resultado, digo qual leitura sustenta o número. A distância entre K e H cresce com a falta, sobretudo a 80%.</p></aside>
 </section>
 
 <section class="slide" data-sec="5 · Mecanismos">
@@ -460,7 +469,7 @@ aside.notes { display: none; }
       <tbody><tr><td>1</td><td class="num">62</td><td class="num">−1,34</td><td class="num">0,12</td><td class="num">3%</td><td class="num">4,1</td><td class="num">4,1</td></tr><tr><td>2</td><td class="num">70</td><td class="num">−0,99</td><td class="num">0,18</td><td class="num">5%</td><td class="num">3,2</td><td class="gap">—</td></tr><tr><td>3</td><td class="num">78</td><td class="num">−0,65</td><td class="num">0,27</td><td class="num">7%</td><td class="num">2,6</td><td class="num">2,6</td></tr><tr><td>4</td><td class="num">85</td><td class="num">−0,35</td><td class="num">0,37</td><td class="num">10%</td><td class="num">1,9</td><td class="num">1,9</td></tr><tr><td>5</td><td class="num">92</td><td class="num">−0,04</td><td class="num">0,48</td><td class="num">12%</td><td class="num">1,5</td><td class="num">1,5</td></tr><tr><td>6</td><td class="num">104</td><td class="num">+0,48</td><td class="num">0,67</td><td class="num">17%</td><td class="num">1,2</td><td class="num">1,2</td></tr><tr><td>7</td><td class="num">118</td><td class="num">+1,08</td><td class="num">0,83</td><td class="num">22%</td><td class="num">1,0</td><td class="gap">—</td></tr><tr><td>8</td><td class="num">135</td><td class="num">+1,81</td><td class="num">0,94</td><td class="num">24%</td><td class="num">0,9</td><td class="gap">—</td></tr></tbody></table>
     </div>
   </div>
-  <aside class="notes"><p>Cerca de 1,5 minuto. É o lactato que não é pedido quando a pressão, sempre registrada, está normal. Para caber num slide, o exemplo tem uma só motora com peso +1, de modo que s é a pressão padronizada; no gerador (generate_mar_family.py), s combina todas as motoras. O sorteio do exemplo, com a mesma lógica, escondeu os pacientes 2, 7 e 8. As motoras são sorteadas uma vez por tabela e são as mesmas a 20% e a 60%: em biodeg, 12 das 41 colunas; em credit-g, 6 das 20. Uma motora categórica entra como o indicador da sua moda. O sorteio ao acaso evita escolher motoras que favoreçam algum método, mas faz com que algumas colunas dependam de motoras pouco relacionadas a elas. Como a falta depende só de colunas observadas, o MAR fica do lado identificável: um modelo que lê a linha inteira pode, em princípio, corrigir o viés. Lemos o efeito do mecanismo como MAR menos o controle pareado.</p></aside>
+  <aside class="notes"><p>Cerca de 1,5 minuto. É o lactato que não é pedido quando a pressão, sempre registrada, está normal. Para caber num slide, o exemplo tem uma só motora com peso +1, de modo que s é a pressão padronizada; no gerador (generate_mar_family.py), s combina todas as motoras. O sorteio do exemplo, com a mesma lógica, escondeu os pacientes 2, 7 e 8. As motoras são sorteadas uma vez por tabela e são as mesmas a 20% e a 60%: em biodeg, 12 das 41 colunas; em credit-g, 6 das 20. Uma motora categórica entra como o indicador da sua moda. Como as motoras são sorteadas, e não escolhidas por correlação, algumas colunas podem depender de motoras pouco relacionadas a elas. Como a falta depende só de colunas observadas, o MAR fica do lado identificável: um modelo que lê a linha inteira pode, em princípio, corrigir o viés. Lemos o efeito do mecanismo como MAR menos o controle pareado.</p></aside>
 </section>
 
 <section class="slide" data-sec="6 · Imputação sob MCAR">
@@ -588,12 +597,12 @@ aside.notes { display: none; }
   <div class="eyebrow">8 · O híbrido com o TabPFN v2</div>
   <h2>Sob MCAR, a validação escolhe a mistura</h2>
   <p>Em 26 variantes MCAR, com as sementes do desenvolvimento, o híbrido nunca é pior que H e é pior que o TabPFN só em credit-g a 80%, por +0,0068 (E174).</p>
-  <figure class="tall grow">
+  <figure class="grow">
     <div class="legend" id="leg-hyb"></div>
-    <div class="panels"><div class="chart" id="fig-hyb-h"></div><div class="chart" id="fig-hyb-t"></div></div>
-    <figcaption>Híbrido menos H (esq.) e menos TabPFN v2 (dir.), IC 95% sobre quinze pares; negativo favorece o híbrido.</figcaption>
+    <div class="panels"><div id="fig-hyb-h"></div><div id="fig-hyb-t"></div></div>
+    <figcaption>Diferença de <code>impute_score</code> por tabela e taxa de falta: híbrido menos H (esq.) e menos TabPFN v2 (dir.); negativo favorece o híbrido. O veredito vem do IC 95% sobre quinze pares, mostrado ao passar o mouse. Células vazias: variantes fora do E174.</figcaption>
   </figure>
-  <aside class="notes"><p>Cerca de 1,5 minuto. Entre as variantes sintéticas, o híbrido vale só sob MCAR. É melhor que H em 19 e que o TabPFN em 16. Em sementes novas, não foi pior que H nem que o TabPFN em nenhuma de 17 variantes e foi melhor que H em 14 (E90, E91). Nas variantes difíceis, aquelas em que a média meio a meio não superava o TabPFN, o híbrido em geral alcança o TabPFN, mas raramente o supera. O híbrido precisa do TabPFN na hora de preencher; sob MAR e MNAR sintéticos a leitura foi mista (E93) e, no MNAR com inclinação 2,0, o híbrido perde para H em dois conjuntos de sementes (E170, E172). Sementes do desenvolvimento: 101/202/303.</p></aside>
+  <aside class="notes"><p>Cerca de 1,5 minuto. Entre as variantes sintéticas, o híbrido vale só sob MCAR. É melhor que H em 19 e que o TabPFN em 16. Em sementes novas, não foi pior que H nem que o TabPFN em nenhuma de 17 variantes e foi melhor que H em 14 (E90, E91). Em kc2, a menor tabela, os intervalos são largos: contra H a 20%, −0,0913 tem IC 95% de [−0,1880; +0,0054], e por isso fica sem diferença. Nas variantes difíceis, aquelas em que a média meio a meio não superava o TabPFN, o híbrido em geral alcança o TabPFN, mas raramente o supera. O híbrido precisa do TabPFN na hora de preencher; sob MAR e MNAR sintéticos a leitura foi mista (E93) e, no MNAR com inclinação 2,0, o híbrido perde para H em dois conjuntos de sementes (E170, E172). Sementes do desenvolvimento: 101/202/303.</p></aside>
 </section>
 
 <section class="slide" data-sec="9 · MIMIC-IV">
@@ -608,12 +617,12 @@ aside.notes { display: none; }
       </ul>
     </div>
     <div class="col">
-      <h3>Dois desenhos</h3>
+      <h3>Dois desenhos com verdade célula a célula</h3>
       <ul class="points sm">
         <li><b>Células medidas escondidas:</b> as lacunas naturais ficam como entrada, e pontuamos células medidas que escondemos.</li>
         <li><b>Padrões transplantados:</b> o padrão real de lacunas de um paciente é copiado para outro que tinha tudo medido.</li>
       </ul>
-      <p class="note">Nenhum dos dois pontua uma lacuna verdadeira: um lactato que não foi pedido não é igual a um que foi.</p>
+      <p class="note">Um terceiro desenho, o classificador de óbito (E150), julga o que se faz com as lacunas reais. Nenhum dos três pontua uma lacuna verdadeira: um lactato que não foi pedido não é igual a um que foi.</p>
     </div>
   </div>
   <aside class="notes"><p>Cerca de 1,5 minuto. A MIMIC-IV é uma base de prontuários desidentificados de um hospital de Boston, de acesso credenciado pelo PhysioNet. Até aqui, toda falta foi injetada por um mecanismo que nós escrevemos; aqui, não existe valor verdadeiro para a lacuna. O transplante mantém quais exames faltam juntos num paciente real, e conhecemos o valor de cada lacuna; mas os doadores são mais graves que a coorte, com mortalidade de 33,5% e 25,4%, contra 16,5%, e o transplante é, no máximo, MAR. Na mimic-wide, sob MCAR, TRIDENT e TabPFN empatam: o tamanho da tabela sozinho não explica a vantagem.</p></aside>
@@ -623,7 +632,7 @@ aside.notes { display: none; }
   <div class="eyebrow">9 · MIMIC-IV</div>
   <h2>Com padrões reais, o TRIDENT fica à frente da referência simples e, na mimic-wide, do TabPFN v2</h2>
   <ul class="points sm">
-    <li><b>Referência simples:</b> melhor por cerca de 1,5% do escore dela nas células medidas escondidas (E148) e por cerca de 5% e 3% com padrões transplantados, na leitura K.</li>
+    <li><b>Referência simples:</b> melhor por cerca de 1,5% do escore dela nas células medidas escondidas (E148) e, na leitura K, por cerca de 5% e 3% com padrões transplantados.</li>
     <li><b>mimic-wide</b>, a tabela com a primeira internação de todo paciente (65.366 linhas): melhor que o TabPFN v2 por cerca de 13% do escore dele nas células medidas escondidas e 6% com transplante; sob MCAR, a diferença fica abaixo da margem de 1% (E176).</li>
     <li>Preencher melhor não ajudou a prever óbito: numa regressão logística, só os indicadores de falta ajudaram, na tabela do SOFA (E150).</li>
   </ul>
@@ -647,7 +656,7 @@ aside.notes { display: none; }
     <li>Nas tabelas da coorte, o híbrido nunca fica pior que H. No SOFA com transplante, onde H fica atrás do TabPFN, ele é melhor que H e não se distingue do TabPFN.</li>
     <li>Na mimic-wide, o TabPFN fica tão atrás que a regra escolhe o próprio H: o híbrido não estraga nada, mas também não acrescenta.</li>
   </ul>
-  <aside class="notes"><p>Sementes: E173, 101/202/303 (repetido em 4545/5656/6767 com o mesmo resultado); E163, 42/7/13 (repetido no E166, em 4545/5656/6767); E178, 42/7/13. O ganho sobre H no cardio com células medidas é de 0,3% a 0,5% do escore de H. É preciso dizer uma exceção: com os padrões permutados entre as linhas, no SOFA, o híbrido fica pior que o TabPFN nos dois conjuntos de sementes (+0,0111 e +0,0149). Na mimic-wide, sob MCAR, há um pequeno ganho sobre H (−0,0024) e sobre o TabPFN (−0,0062). Por isso o híbrido foi adotado, no método, para as duas tabelas da coorte, e não para a mimic-wide.</p></aside>
+  <aside class="notes"><p>Sementes: E173, 101/202/303 (repetido em 4545/5656/6767 com o mesmo resultado); E163, 42/7/13 (repetido no E166, em 4545/5656/6767); E178, 42/7/13. O ganho sobre H no cardio com células medidas é de 0,3% a 0,5% do escore de H. É preciso dizer uma exceção: com os padrões permutados entre as linhas, no SOFA, o híbrido fica pior que o TabPFN nos dois conjuntos de sementes (+0,0111 e +0,0149). Na mimic-wide, sob MCAR, há um pequeno ganho sobre H (−0,0024) e sobre o TabPFN (−0,0062). O híbrido foi adotado, no método, para as duas tabelas da coorte, e não para a mimic-wide, onde não melhora H em nenhum dos dois desenhos principais (E178).</p></aside>
 </section>
 
 <section class="slide" data-sec="10 · Conclusões">
@@ -763,6 +772,7 @@ aside.notes { display: none; }
   const callPt = (c) => ({ better: "melhor", worse: "pior", none: "sem diferença", equivalent: "equivalente", ahead: "TabPFN à frente" })[c.split(" ")[0]] || c;
   function intervals(id, rows, o) {
     const w = o.w || 760, lw = o.lw || 110, rh = o.rh || 30, m = { t: o.title ? 40 : 22, b: 44, r: 18 };
+    const fs = o.fs ? { style: `font-size:${o.fs}px` } : {};  // label size in viewBox units, for charts drawn narrower than their viewBox
     const h = m.t + rows.length * rh + m.b;
     const s = svg(id, w, h, o.label);
     if (!s) return;
@@ -772,16 +782,16 @@ aside.notes { display: none; }
     if (o.band) el("rect", { x: X(o.band[0]), y: m.t - 6, width: X(o.band[1]) - X(o.band[0]), height: rows.length * rh + 6, fill: "var(--seq-0)" }, s);
     o.ticks.forEach((t) => {
       el("line", { x1: X(t), x2: X(t), y1: m.t - 6, y2: m.t + rows.length * rh, stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, s);
-      el("text", { x: X(t), y: m.t + rows.length * rh + 16, "text-anchor": "middle", class: "t-data" }, s, (t > 0 ? "+" : t < 0 ? "−" : "") + comma(Math.abs(t), o.td || 2));
+      el("text", { x: X(t), y: m.t + rows.length * rh + 16, "text-anchor": "middle", class: "t-data", ...fs }, s, (t > 0 ? "+" : t < 0 ? "−" : "") + comma(Math.abs(t), o.td || 2));
     });
     (o.refs || []).forEach((r) => {
       el("line", { x1: X(r.v), x2: X(r.v), y1: m.t - 6, y2: m.t + rows.length * rh, stroke: "var(--ink-2)", "stroke-width": 1 }, s);
-      el("text", { x: X(r.v) + 4, y: m.t - 9, class: "t-muted" }, s, r.label);
+      el("text", { x: X(r.v) + 4, y: m.t - 9, class: "t-muted", ...fs }, s, r.label);
     });
-    if (o.axisLabel) el("text", { x: lw, y: h - 6, class: "t-muted" }, s, o.axisLabel);
+    if (o.axisLabel) el("text", { x: lw, y: h - 6, class: "t-muted", ...fs }, s, o.axisLabel);
     rows.forEach((r, i) => {
       const yc = m.t + i * rh + rh / 2;
-      el("text", { x: lw - 10, y: yc + 4, "text-anchor": "end", class: "t-ink" }, s, r.label);
+      el("text", { x: lw - 10, y: yc + 4, "text-anchor": "end", class: "t-ink", ...fs }, s, r.label);
       r.series.forEach((x, k) => {
         const off = r.series.length > 1 ? (k - (r.series.length - 1) / 2) * 9 : 0;
         const c = x.color || callColor(x.call);
@@ -833,38 +843,65 @@ aside.notes { display: none; }
     const Phi = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
     const sig = (x) => 1 / (1 + Math.exp(-x));
     const curves = [["MNAR, incl. 0,25", (z) => Phi(0.25 * z), "var(--ord-1)"], ["MNAR, incl. 0,5 (padrão)", (z) => Phi(0.5 * z), "var(--ord-2)"], ["MNAR, incl. 1,0", (z) => Phi(z), "var(--ord-3)"], ["MNAR, incl. 2,0", (z) => Phi(2 * z), "var(--ord-4)"], ["MAR (padrão)", (z) => sig(1.5 * z), "var(--s2)"]];
-    const w = 600, h = 240, m = { l: 56, r: 150, t: 14, b: 36 };
+    const w = 600, h = 240, m = { l: 56, r: 168, t: 14, b: 36 }, F = 12.5;  // F: label size; the chart is drawn at about its viewBox width
     const s = svg("fig-mech", w, h, "Peso de sorteio por valor padronizado");
     if (!s) return;
     const X = (z) => m.l + (z + 3) / 6 * (w - m.l - m.r), Y = (p) => m.t + (1 - p) * (h - m.t - m.b);
-    [0, 0.5, 1].forEach((p) => { el("line", { x1: m.l, x2: w - m.r, y1: Y(p), y2: Y(p), stroke: p === 0 ? "var(--axis)" : "var(--grid)" }, s); el("text", { x: m.l - 6, y: Y(p) + 4, "text-anchor": "end", class: "t-data" }, s, comma(p, 1)); });
-    [-3, -2, -1, 0, 1, 2, 3].forEach((z) => el("text", { x: X(z), y: h - m.b + 16, "text-anchor": "middle", class: "t-data" }, s, (z < 0 ? "−" : "") + Math.abs(z)));
-    el("text", { x: m.l, y: h - 2, class: "t-muted" }, s, "z: valor padronizado da célula (MNAR) · s: escore das colunas que decidem (MAR)");
+    [0, 0.5, 1].forEach((p) => { el("line", { x1: m.l, x2: w - m.r, y1: Y(p), y2: Y(p), stroke: p === 0 ? "var(--axis)" : "var(--grid)" }, s); el("text", { x: m.l - 6, y: Y(p) + 4, "text-anchor": "end", class: "t-data", style: `font-size:${F}px` }, s, comma(p, 1)); });
+    [-3, -2, -1, 0, 1, 2, 3].forEach((z) => el("text", { x: X(z), y: h - m.b + 16, "text-anchor": "middle", class: "t-data", style: `font-size:${F}px` }, s, (z < 0 ? "−" : "") + Math.abs(z)));
+    el("text", { x: m.l, y: h - 2, class: "t-muted", style: `font-size:${F}px` }, s, "z: valor padronizado da célula (MNAR) · s: escore das colunas que decidem (MAR)");
     const ends = [];
     curves.forEach(([lab, f, c]) => {
       const pts = []; for (let z = -3; z <= 3.0001; z += 0.1) pts.push(`${pts.length ? "L" : "M"}${X(z)},${Y(f(z))}`);
       el("path", { d: pts.join(" "), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round" }, s);
       ends.push([lab, Y(f(3))]);
     });
-    ends.sort((a, b) => a[1] - b[1]).reduce((prev, e) => { const y = Math.max(e[1], prev + 13); el("text", { x: w - m.r + 8, y: y + 4, class: "t-ink" }, s, e[0]); return y; }, -1e9);
+    ends.sort((a, b) => a[1] - b[1]).reduce((prev, e) => { const y = Math.max(e[1], prev + 15); el("text", { x: w - m.r + 8, y: y + 4, class: "t-ink", style: `font-size:${F}px` }, s, e[0]); return y; }, -1e9);
     legend("leg-mech", curves.map(([lab, , c]) => [c, lab]));
-    el("text", { x: 12, y: m.t + (h - m.t - m.b) / 2, class: "t-muted", transform: `rotate(-90 12 ${m.t + (h - m.t - m.b) / 2})`, "text-anchor": "middle" }, s, "chance de sumir");
+    el("text", { x: 12, y: m.t + (h - m.t - m.b) / 2, class: "t-muted", style: `font-size:${F}px`, transform: `rotate(-90 12 ${m.t + (h - m.t - m.b) / 2})`, "text-anchor": "middle" }, s, "chance de sumir");
   })();
 
   // ---------- 8 hybrid, E174 ----------
   (function () {
+    // One verdict grid per opponent: rows are tables, columns are missing rates. 26 rows of a forest plot
+    // did not fit a slide legibly; versions/slides-v6.html keeps that form.
     const t = T("e174_per_variant");
-    const lvl = (v) => parseInt((v.match(/_(\d+)nan/) || [0, 0])[1], 10);
-    const rows = t.rows.map((r) => ({ name: r[0].replace(/\s*\(trails\)/, "").replace(/_(\d+)nan$/, " $1%"), h: ci(r[col(t, "table_tabpfn − H")]), p: ci(r[col(t, "table_tabpfn − tabpfn")]) }))
-      .sort((a, b) => lvl(a.name) - lvl(b.name) || a.name.localeCompare(b.name));
-    const hollow = (c) => !/^(better|worse)/.test(c);
-    const count = (k) => { const c = { better: 0, none: 0, equivalent: 0, worse: 0 }; rows.forEach((r) => { c[r[k].call.split(" ")[0]]++; }); return c; };
-    const ch = count("h"), cp = count("p");
-    const title = (who, c) => `híbrido − ${who}: melhor ${c.better} · equiv. ${c.equivalent} · sem diferença ${c.none} · pior ${c.worse}`;
-    const opts = { lw: 130, rh: 22, w: 470, lo: -0.19, hi: 0.03, ticks: [-0.15, -0.1, -0.05, 0], axisLabel: "diferença de impute_score (negativo: híbrido melhor)" };
-    intervals("fig-hyb-h", rows.map((r) => ({ label: r.name, series: [{ ...r.h, hollow: hollow(r.h.call), name: "híbrido − H" }] })), { ...opts, title: title("H", ch), label: "E174: híbrido menos H por variante" });
-    intervals("fig-hyb-t", rows.map((r) => ({ label: r.name, series: [{ ...r.p, hollow: hollow(r.p.call), name: "híbrido − TabPFN v2" }] })), { ...opts, title: title("TabPFN", cp), label: "E174: híbrido menos TabPFN por variante" });
-    legend("leg-hyb", [["var(--good)", "melhor"], ["var(--neutral-ink)", "equivalente ou sem diferença", true], ["var(--bad)", "pior"]]);
+    const RATES = [20, 40, 60, 80];
+    const rows = t.rows.map((r) => {
+      const key = r[0].replace(/\s*\(trails\)/, ""), cut = key.lastIndexOf("_");
+      return { table: key.slice(0, cut), rate: parseInt(key.slice(cut + 1), 10), h: ci(r[col(t, "table_tabpfn − H")]), p: ci(r[col(t, "table_tabpfn − tabpfn")]) };
+    });
+    const tables = [...new Set(rows.map((r) => r.table))].sort();
+    const kind = (c) => c.split(" ")[0];
+    function grid(id, k, who) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const c = { better: 0, equivalent: 0, none: 0, worse: 0 };
+      rows.forEach((r) => { c[kind(r[k].call)]++; });
+      const h = document.createElement("div"); h.className = "vg-title";
+      h.textContent = `híbrido − ${who}: melhor ${c.better} · equivalente ${c.equivalent} · sem diferença ${c.none} · pior ${c.worse}`;
+      const table = document.createElement("table"); table.className = "vgrid";
+      table.setAttribute("aria-label", `E174: híbrido menos ${who}, por tabela e taxa de falta`);
+      const hr = table.createTHead().insertRow();
+      ["", ...RATES.map((r) => r + "%")].forEach((x) => { const th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+      const body = table.createTBody();
+      tables.forEach((name) => {
+        const tr = body.insertRow();
+        const th = document.createElement("th"); th.textContent = name; tr.appendChild(th);
+        RATES.forEach((rate) => {
+          const td = tr.insertCell(), r = rows.find((x) => x.table === name && x.rate === rate);
+          if (!r) { td.className = "empty"; return; }
+          const x = r[k];
+          td.textContent = fmt(x.d);
+          td.className = "v-" + kind(x.call);
+          hover(td, [["tv", `${fmt(x.d)} [${fmt(x.lo)}, ${fmt(x.hi)}]`], ["tl", `${name} ${rate}% · híbrido − ${who}`], ["tl", callPt(x.call)]]);
+        });
+      });
+      box.append(h, table);
+    }
+    grid("fig-hyb-h", "h", "H");
+    grid("fig-hyb-t", "p", "TabPFN v2");
+    legend("leg-hyb", [["var(--good)", "melhor"], ["var(--neutral)", "equivalente ou sem diferença"], ["var(--bad)", "pior"]]);
   })();
 
   // ---------- 6 tallies (stacked bars of verdicts), two charts ----------
@@ -912,7 +949,7 @@ aside.notes { display: none; }
     b.rows.forEach((r) => rows.push({ label: r[0].replace("mimic-cardio-donor_tmatch_20nan", "cardio · transplante").replace("mimic-sofa-donor_tmatch_20nan", "SOFA · transplante"), series: [{ ...ci(r[col(b, "decodificador − barra [IC 95%], Holm")]), color: "var(--s2)", name: "− referência simples (K)" }, { ...ci(r[col(b, "decodificador − TabPFN [IC 95%]")]), color: "var(--model)", hollow: true, name: "− TabPFN v2 (descritivo)" }] }));
     c.rows.forEach((r) => rows.push({ label: "mimic-wide · " + ({ "mimic-wide_natural": "células medidas", "mimic-wide-donor_tmatch_20nan": "transplante", "mimic-wide-donor_mcar_20nan": "MCAR (controle)" })[r[0].split(" ")[0]], series: [{ ...ci(r[col(c, "E176 decodificador − barra")]), color: "var(--s2)", name: "− referência simples" }, { ...ci(r[col(c, "E176 decodificador − TabPFN [IC 95%]")]), color: "var(--model)", name: "− TabPFN v2" }] }));
     legend("leg-mimic", [["var(--s2)", "TRIDENT − referência simples"], ["var(--model)", "TRIDENT − TabPFN v2"], ["var(--model)", "TRIDENT − TabPFN v2, descritivo", true]]);
-    intervals("fig-mimic", rows, { label: "MIMIC-IV: TRIDENT menos referência simples e TabPFN v2", lw: 240, lo: -0.11, hi: 0.04, ticks: [-0.1, -0.05, 0, 0.03], td: 2, axisLabel: "diferença de impute_score (negativo: TRIDENT melhor)" });
+    intervals("fig-mimic", rows, { label: "MIMIC-IV: TRIDENT menos referência simples e TabPFN v2", lw: 240, fs: 14.5, lo: -0.11, hi: 0.04, ticks: [-0.1, -0.05, 0, 0.03], td: 2, axisLabel: "diferença de impute_score (negativo: TRIDENT melhor)" });
   })();
 
 })();
