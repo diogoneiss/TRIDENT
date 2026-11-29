@@ -1155,7 +1155,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E191 pre-registered 2026-11-27 00:25 GMT-3** ([imputation-protocol/80](tickets/imputation-protocol/80-wide-table-nomao.md)):
   E190's design on `nomao` at 20 to 80nan, seeds 42/7/13 (12 runs, about 55 h), with the decoder's absolute error
   against missForest's as a secondary; gorgona8 one cell at a time, medusa1 one cell at a time until 2026-11-27
-  10:00 GMT-3. In progress.
+  10:00 GMT-3.
+  **Done 2026-11-29 00:57 GMT-3:** supported by the registered rule, better than the bar's best on 4 of 4 levels (−0.071, −0.090,
+  −0.006, −0.008), but not a clean repeat: at 60 and 80nan a near-constant column's scale collapses (`V81` to `V86`,
+  zero in 8 rows), every method has the same squared error, and the calls rest on the categorical columns; the
+  80nan interval ends at −0.000029. By absolute error missForest is ahead only at 20nan. Open, the user's call: a
+  declared rule for `nomao`'s near-constant columns under a new pre-registration, and TabPFN v2 on a capped table.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

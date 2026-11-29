@@ -227,7 +227,7 @@ fails when an entry has no row or a row no entry.
 | E188 | Is the calibration of the default output why the decoder's fill serves a downstream forest worse than the gaps left missing on `kr-vs-kp` and `credit-g`? | 2026-11-23 to 2026-11-24 | calibration ruled out as the main cause on the core | undoing the calibration on the same model changes the forest's macro-F1 by −0.0003 [−0.0047, +0.0041] on the core (loss 0.0229) and by +0.0006 [−0.0015, +0.0027] on the other 11 variants, where the fill does not lose; `credit-g` alone no robust read |
 | E189 | Does a forest lose on the decoder's fill to the gaps left missing because it cannot tell a filled cell from an observed one? | 2026-11-24 | no read on the primary | the control fails on the core pooled; on `kr-vs-kp` flag columns recover the whole loss to the gaps left missing (+0.0281 of 0.0269, for the decoder's fill and the mode alike); on `credit-g` flags cost the forest as much as the loss, cause open; not a recipe across 26 variants (better 5, worse 10) |
 | E190 | Where does the imputation default stand on a wide table (`gas-drift`, 128 columns, 13,895 rows) against the baselines the runs score? | 2026-11-25 – 2026-11-26 | supported | the default's output is better than the bar's best baseline on 4 of 4 levels of `gas-drift`, by more as the gaps grow (−0.024 at 20nan, −0.050, −0.081, −0.189 at 80nan; induced `impute_score`); against the logged strong tier no difference at 20nan, better from 40nan (thin at 40nan); by absolute error missForest is ahead at 20–60nan; TabPFN v2 not in it; one table, MCAR |
-| E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 | in progress | |
+| E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 – 2026-11-29 | supported by the rule; 60–80nan degenerate | the default's output is better than the bar's best baseline on 4 of 4 levels of `nomao` (−0.071 at 20nan, −0.090, −0.006, −0.008 at 80nan; induced `impute_score`); clean at 20 and 40nan, while at 60 and 80nan a near-constant column's scale collapses, every method has the same squared error, the calls rest on the categorical columns and the 80nan interval ends at −0.000029; E190's growth with the gaps did not repeat; by absolute error missForest is ahead only at 20nan; TabPFN v2 not in it; MCAR |
 
 ## Entries
 
@@ -5316,7 +5316,7 @@ fails when an entry has no row or a row no entry.
 
 ### E191 · Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? (pre-registered 2026-11-27 00:25 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-27 00:25 GMT-3 on the user's go of 2026-11-26 ("vamos no 1"). T68.
+- **Status:** done 2026-11-29 00:57 GMT-3 (supported by the registered rule; the 60 and 80nan readings are degenerate); pre-registered 2026-11-27 00:25 GMT-3 on the user's go of 2026-11-26 ("vamos no 1"). T68.
   Ticket [imputation-protocol/80](tickets/imputation-protocol/80-wide-table-nomao.md).
 - **Hypothesis:** E190's reading repeats on the second wide table: on `nomao` (89 numerical and 29 categorical
   features) the default decoder's fills are better than the bar's best baseline at every level of gaps.
@@ -5331,5 +5331,27 @@ fails when an entry has no row or a row no entry.
   20 to 60nan, untested; the same pattern is expected). Beside, the decoder against the logged strong tier. Prior
   look disclosed in the ticket: one cell at 40nan on seed 3131 (decoder 0.155, best baseline 0.241). TabPFN v2 not
   in the study. Read once, with all 12 runs done. No default change and no ADR either way.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once 2026-11-29 00:51 GMT-3, 12 `FINISHED` runs (10 on gorgona8, 2 on medusa1), none failed.
+  Decoder − bar's best, induced `impute_score`, 15 fold pairs: 20nan **−0.0708 [−0.1001, −0.0415]** (0.1182 against
+  0.1890), 40nan **−0.0903 [−0.1184, −0.0622]** (0.1576 against 0.2479), 60nan **−0.0061 [−0.0109, −0.0013]** (0.7339
+  against 0.7400), 80nan **−0.0076 [−0.015112, −0.000029]** (0.7796 against 0.7871); "better" on 4 of 4, every seed
+  agreeing, every fold below zero. At 60 and 80nan every imputer's mean `rmse_num_z` is the same to three figures
+  (41.40 to 41.46; 51.38 to 51.42). Post hoc cause: `V81` to `V86` are 0.0 in the same 8 rows and 1.0 or 0.999758
+  elsewhere; the run scales a column on the variant's observed cells, every zero of `V85` is hidden at 60nan (of
+  `V82` and `V86` at 80nan), the scale falls to 4.7e-05 and a hidden zero sits 21,000 standard deviations out for
+  every method, in 14 of 15 folds. There the difference (−0.0039 and −0.0041) is the categorical columns': split by
+  script, the numerical part is +0.00005 and +0.0001, the categorical part −0.0039 and −0.0042 (`acc_cat` 0.9845
+  against 0.9804 at 60nan, 0.9472 against 0.9429 at 80nan); the one clean fold reads −0.0372 and −0.0566. At 20 and 40nan
+  the folds without a scored cell beyond 20 standard deviations read −0.0231 and −0.0329, the others −0.1026 and
+  −0.1190. Secondary, decoder's `mae_num_z` minus missForest's: 20nan +0.0055 [+0.0047, +0.0063] (worse), 40nan
+  −0.0193, 60nan −0.0542, 80nan −0.0960 (better); the expectation held at 20nan only. Beside, against the logged
+  strong tier: better at every level (−0.0428, −0.1202, −0.0389, −0.0750). Wall time 4.12 to 4.96 h per cell on
+  gorgona8, 3.74 and 3.60 h on medusa1.
+- **Conclusion:** supported by the rule: the sign of E190 repeats on `nomao` at every level. It is not a clean
+  repeat. The 20 and 40nan leads are large but lean on eight rows; at 60 and 80nan the squared-error half of the
+  score carries no information, the calls rest on the categorical columns and one fold, and the 80nan interval
+  ends at −0.000029. E190's growth with the gaps did not repeat as scored. By absolute error missForest is ahead
+  only at 20nan. Nothing was fixed on the confirmation table; a rule for `nomao`'s near-constant columns is the
+  user's decision and a new study. TabPFN v2 not in it; MCAR, one seed set. No default change, no ADR.
+- **Sources:** [imputation-protocol/80](tickets/imputation-protocol/80-wide-table-nomao.md); `wide_table_run.py`,
+  `wide_table_report.py`.
