@@ -228,6 +228,7 @@ fails when an entry has no row or a row no entry.
 | E189 | Does a forest lose on the decoder's fill to the gaps left missing because it cannot tell a filled cell from an observed one? | 2026-11-24 | no read on the primary | the control fails on the core pooled; on `kr-vs-kp` flag columns recover the whole loss to the gaps left missing (+0.0281 of 0.0269, for the decoder's fill and the mode alike); on `credit-g` flags cost the forest as much as the loss, cause open; not a recipe across 26 variants (better 5, worse 10) |
 | E190 | Where does the imputation default stand on a wide table (`gas-drift`, 128 columns, 13,895 rows) against the baselines the runs score? | 2026-11-25 – 2026-11-26 | supported | the default's output is better than the bar's best baseline on 4 of 4 levels of `gas-drift`, by more as the gaps grow (−0.024 at 20nan, −0.050, −0.081, −0.189 at 80nan; induced `impute_score`); against the logged strong tier no difference at 20nan, better from 40nan (thin at 40nan); by absolute error missForest is ahead at 20–60nan; TabPFN v2 not in it; one table, MCAR |
 | E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 – 2026-11-29 | supported by the rule; 60–80nan degenerate | the default's output is better than the bar's best baseline on 4 of 4 levels of `nomao` (−0.071 at 20nan, −0.090, −0.006, −0.008 at 80nan; induced `impute_score`); clean at 20 and 40nan, while at 60 and 80nan a near-constant column's scale collapses, every method has the same squared error, the calls rest on the categorical columns and the 80nan interval ends at −0.000029; E190's growth with the gaps did not repeat; by absolute error missForest is ahead only at 20nan; TabPFN v2 not in it; MCAR |
+| E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | in progress | |
 
 ## Entries
 
@@ -5355,3 +5356,27 @@ fails when an entry has no row or a row no entry.
   user's decision and a new study. TabPFN v2 not in it; MCAR, one seed set. No default change, no ADR.
 - **Sources:** [imputation-protocol/80](tickets/imputation-protocol/80-wide-table-nomao.md); `wide_table_run.py`,
   `wide_table_report.py`.
+
+### E192 · Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? (pre-registered 2026-11-29 12:28 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-11-29 12:28 GMT-3 on the user's go of 2026-11-29 ("vamos no 1"). T69.
+  Ticket [imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md).
+- **Hypothesis:** none directional. E186 to E189 read the fill against the gaps left missing on MCAR variants only;
+  the question is whether that standing differs under MAR from the matched uniform control, table by table.
+  Expectation stated before the first cell: no "changes" call; `pendigits` equivalent, `credit-g` not settled.
+- **Scenarios:** the default (arm K) on `<table>_marf_<level>nan` and its control `<table>_marfctl_<level>nan` for
+  `credit-g`, `kr-vs-kp` and `pendigits` at 20, 40 and 60nan, seeds 3141/5926/8979, five folds: 54 runs, 8 to 9 h,
+  four queues on gorgona8. One deviation from the checkout's default: each `pendigits` control trains with its
+  `marf` sibling's promoted configuration (ADR 0018 and ADR 0037), so a pair differs in the gap pattern only.
+- **Measures and decision rule:** E189's downstream read (a forest fitted on each table's own rows, macro-F1 on the
+  test fold). Primary per table: [F1(K) − F1(missing)] under MAR minus the same under the control, pooled over the
+  three levels per (seed, fold), 15 replicates on the same test rows, by `report_common.verdict` with a margin of
+  0.01: "MAR lowers" or "raises" the fill's standing (plain 95% t interval excluding zero, every seed agreeing;
+  fragile if the corrected interval includes zero), "equivalent", or "not settled". No study-level verdict:
+  `credit-g` cannot reach equivalence by construction (expected half-width 0.015 to 0.022). Beside: each side's own
+  contrast, E189's flag contrasts and rule per mechanism, logistic regression, and the imputation side against the
+  bar. One gap draw per variant; the control is not E186's MCAR. Read once with all 54 cells computed. No default
+  change and no ADR either way.
+- **Results:** pending.
+- **Conclusion:** pending.
+

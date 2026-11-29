@@ -1161,6 +1161,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   zero in 8 rows), every method has the same squared error, and the calls rest on the categorical columns; the
   80nan interval ends at −0.000029. By absolute error missForest is ahead only at 20nan. Open, the user's call: a
   declared rule for `nomao`'s near-constant columns under a new pre-registration, and TabPFN v2 on a capped table.
+- **T69 · Does the fill's downstream standing against the gaps left missing change off MCAR?** (the user's go of
+  2026-11-29; first proposed 2026-11-24 after E189).
+  **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
+  the default on the MAR variants and their uniform controls of `credit-g`, `kr-vs-kp` and `pendigits` at 20 to
+  60nan, seeds 3141/5926/8979 (54 runs, 8 to 9 h on gorgona8); E189's forest read, primary per table the fill's
+  gain over the gaps under MAR minus under the control, margin 0.01, no study-level verdict. In progress.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
