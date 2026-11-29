@@ -228,7 +228,7 @@ fails when an entry has no row or a row no entry.
 | E189 | Does a forest lose on the decoder's fill to the gaps left missing because it cannot tell a filled cell from an observed one? | 2026-11-24 | no read on the primary | the control fails on the core pooled; on `kr-vs-kp` flag columns recover the whole loss to the gaps left missing (+0.0281 of 0.0269, for the decoder's fill and the mode alike); on `credit-g` flags cost the forest as much as the loss, cause open; not a recipe across 26 variants (better 5, worse 10) |
 | E190 | Where does the imputation default stand on a wide table (`gas-drift`, 128 columns, 13,895 rows) against the baselines the runs score? | 2026-11-25 – 2026-11-26 | supported | the default's output is better than the bar's best baseline on 4 of 4 levels of `gas-drift`, by more as the gaps grow (−0.024 at 20nan, −0.050, −0.081, −0.189 at 80nan; induced `impute_score`); against the logged strong tier no difference at 20nan, better from 40nan (thin at 40nan); by absolute error missForest is ahead at 20–60nan; TabPFN v2 not in it; one table, MCAR |
 | E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 – 2026-11-29 | supported by the rule; 60–80nan degenerate | the default's output is better than the bar's best baseline on 4 of 4 levels of `nomao` (−0.071 at 20nan, −0.090, −0.006, −0.008 at 80nan; induced `impute_score`); clean at 20 and 40nan, while at 60 and 80nan a near-constant column's scale collapses, every method has the same squared error, the calls rest on the categorical columns and the 80nan interval ends at −0.000029; E190's growth with the gaps did not repeat; by absolute error missForest is ahead only at 20nan; TabPFN v2 not in it; MCAR |
-| E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | in progress | |
+| E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18 |
 
 ## Entries
 
@@ -5359,7 +5359,7 @@ fails when an entry has no row or a row no entry.
 
 ### E192 · Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? (pre-registered 2026-11-29 12:28 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-29 12:28 GMT-3 on the user's go of 2026-11-29 ("vamos no 1"). T69.
+- **Status:** done 2026-11-29 20:58 GMT-3, read once 2026-11-29 20:55 GMT-3; pre-registered 2026-11-29 12:28 GMT-3 on the user's go of 2026-11-29 ("vamos no 1"). T69.
   Ticket [imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md).
 - **Hypothesis:** none directional. E186 to E189 read the fill against the gaps left missing on MCAR variants only;
   the question is whether that standing differs under MAR from the matched uniform control, table by table.
@@ -5377,6 +5377,25 @@ fails when an entry has no row or a row no entry.
   contrast, E189's flag contrasts and rule per mechanism, logistic regression, and the imputation side against the
   bar. One gap draw per variant; the control is not E186's MCAR. Read once with all 54 cells computed. No default
   change and no ADR either way.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once 2026-11-29 20:55 GMT-3, 54 `FINISHED` runs, none failed, gate 0 failures, every pair on the
+  same test folds. D, forest: `credit-g` **+0.0050 [−0.0142, +0.0243]** (corrected [−0.0391, +0.0492]; by seed
+  −0.0176, +0.0269, +0.0057), not settled; `kr-vs-kp` **−0.0068 [−0.0126, −0.0010]** (corrected [−0.0202, +0.0066];
+  by seed −0.0067, −0.0057, −0.0080), MAR lowers the fill's standing, fragile; `pendigits` **+0.0008 [−0.0005,
+  +0.0021]** (corrected [−0.0022, +0.0038]), equivalent within 0.01. F1(K) − F1(missing) under MAR and under the
+  control: `credit-g` +0.0153 and +0.0103, `kr-vs-kp` −0.0262 and −0.0194, `pendigits` +0.0088 and +0.0080. On
+  `kr-vs-kp` the printed levels, MAR against control: gaps left missing 0.8414 against 0.8312, mean/mode 0.8214
+  against 0.8105, K 0.8153 against 0.8118, truth 0.9920 on both; no single level settles (−0.0080, −0.0021,
+  −0.0103). Beside: logistic regression reads −0.0069 [−0.0094, −0.0043] on `pendigits` (corrected [−0.0128,
+  −0.0010]; the plain interval inside the margin; its "missing" is the mean fill with flags there) and −0.0065 (fragile) on
+  `kr-vs-kp`; what the flags add to the fill does not differ between MAR and control on `kr-vs-kp` and `pendigits`
+  (equivalent); the imputation side is better than the bar's best baseline on 18 of 18 variants.
+- **Conclusion:** three per-table calls and no study verdict. On `pendigits` the fill's lead over the gaps left
+  missing is the same under MAR as under the control. On `kr-vs-kp` the fill's loss to the gaps is larger under
+  MAR by 0.007, a difference below the margin, fragile under the corrected interval, settled at no single level,
+  and made of the table with gaps (and mean/mode) scoring higher under MAR while the fill rises less; with one
+  gap draw per variant it is a statement about these three draw pairs, not about MAR. `credit-g` gives no
+  evidence either way. The expectation of no "changes" call failed on `kr-vs-kp`. Deviation: the gate ran at the
+  end, not at the first pinned `pendigits` control (0 failures). No default change, no ADR.
+- **Sources:** [imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md);
+  `off_mcar_utility_run.py`, `off_mcar_utility.py`.
 

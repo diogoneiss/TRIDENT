@@ -1166,7 +1166,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
   the default on the MAR variants and their uniform controls of `credit-g`, `kr-vs-kp` and `pendigits` at 20 to
   60nan, seeds 3141/5926/8979 (54 runs, 8 to 9 h on gorgona8); E189's forest read, primary per table the fill's
-  gain over the gaps under MAR minus under the control, margin 0.01, no study-level verdict. In progress.
+  gain over the gaps under MAR minus under the control, margin 0.01, no study-level verdict.
+  **Done 2026-11-29 20:58 GMT-3:** `kr-vs-kp` MAR lowers the fill's standing (−0.0068 [−0.0126, −0.0010], below the margin, fragile:
+  the gaps left missing gain more under MAR than the fill does), `pendigits` equivalent (+0.0008), `credit-g` not
+  settled (+0.0050 [−0.0142, +0.0243]). One gap draw per variant. Open, the user's call: new gap draws on
+  `kr-vs-kp` to confirm.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
