@@ -1630,6 +1630,8 @@ fails when an entry has no row or a row no entry.
   - **Correction (2026-11-30 15:24 GMT-3):** the stated reason for the pick was too strong. `biodeg_60nan` was a screening
     variant of E37 and E38 tested the bigger encoder on `biodeg` as on all 21 development variants; `kc2` is the
     less used of the two. The pick rests on size and twin cells, and costs development the off-MCAR dial.
+  - **2026-11-30 18:17 GMT-3:** the rule and E44's splits are now ADR 0026 (`docs/adr/0026-the-confirmation-protocol-and-its-splits.md`),
+    written on the user's request.
 - **Sources:** `docs/tickets/imputation-protocol/04-confirmation.md` (Outcome);
   `scripts/experiments/confirmation_run.py`, `confirmation_report.py`, `run_confirmation_queue.sh`.
 

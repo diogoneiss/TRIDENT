@@ -1,7 +1,8 @@
 # ADR 0026: The confirmation protocol and its splits
 
-- **Status:** **accepted on 2026-11-30, 18:15 GMT-3** by the user: "escreva o 3", the third open call of that day's
-  amendment of [ticket 04](../tickets/imputation-protocol/04-confirmation.md), which was to write this ADR.
+- **Status:** **accepted on 2026-11-30, 18:15 GMT-3** by the user: "escreva o 3", the third of the open calls the agent had listed
+  that day, which was to write this ADR (an open item of the amendment of
+  [ticket 04](../tickets/imputation-protocol/04-confirmation.md)).
   - It records three decisions already taken, on the dates given below, and adds none.
   - A sentence marked *reading* is the agent's, not the user's.
 - **Builds on:**
@@ -12,10 +13,12 @@
   - ADRs 0013 to 0015 and 0019, the configuration E44 froze;
   - the wide tables' roles, recorded in `datasets/build_wide_tables.py`.
 - **It changes no code, no default and no recorded read.**
+- **Corrected on 2026-11-30 18:17 GMT-3, before the user read it:** decision 1 is scoped to E44 (it had been written as a rule
+  for every confirmation); the Context says which defaults the 21 variants decided and how ADR 0027 was reached.
 
 ## Context
 
-- **Development.** Every imputation default was chosen on 21 variants of nine tables
+- **Development.** The defaults E44 froze were chosen on 21 variants of nine tables
   (`DEVELOPMENT` in `scripts/experiments/thesis_table.py`), on seeds 42/7/13, 101/202/303 and 404/505/606:
   - `kr-vs-kp`, `spambase` and `credit-g` at 20, 40, 60 and 80nan;
   - `vehicle`, `biodeg` and `kc2` at 20 and 60nan;
@@ -31,6 +34,7 @@
     labels;
   - the validation rows are a stratified tenth of the table, taken from each fold's training part by the same
     seed;
+  - the scored cells are the gaps induced on a fold's rows at `EVAL_MASK_RATE` 0.2;
   - the variants of one table hold the same rows and labels in the same order, and differ in the gap mask
     only. Each level's mask is drawn on its own (`datasets/generate_splits.py`, seed 42 plus the level).
 - **So what crosses from one side to the other is selection, not weights.** No model passes between runs: each
@@ -38,14 +42,16 @@
   `biodeg_40nan` is scored on.
 - **The 15 variants are no longer unused.** By script from the store on 2026-11-30, imputation runs under 23
   other `experiment` tags read them after E44. Three decisions are verified to rest on them:
-  - ADR 0027 (the calibration at 40% missing and above) was decided from E44's own read;
+  - ADR 0027 (the calibration at 40% missing and above) was decided after E44's read, on E40, E43 and E44; E44
+    moved its threshold from 60 to 40%;
   - ADR 0036 (the large batch) was tested on `pendigits`, `letter` and `electricity` at 20 to 80nan;
   - ADR 0037 (the bigger encoder) was adopted on `pendigits` and `letter` at 40 and 60nan.
   - The other tags were not audited one by one.
 
 ## Decision
 
-1. **A confirmation is run under E44's protocol** (the design its ticket fixed before launch, 2026-10-17):
+1. **E44 was run under this protocol** (the design its ticket fixed before launch, 2026-10-17, as the plan
+   recommended in D11 to D14):
    - a configuration frozen before the first cell, named by its ADRs, each cell's resolved configuration
      printed;
    - seeds no run in the store has used;
@@ -53,6 +59,9 @@
    - the same splits as the development set (the plan's option A): `StratifiedKFold` with 5 folds, no
      grouped splits. A row whose complete feature vector also appears in its training fold is not removed;
      the twin and no-twin scores are read beside the primary.
+   - *Reading:* this is the model for a later confirmation, not a rule the user set for all of them. E191, the
+     confirmation on `nomao`, kept the frozen configuration, the rule before the first cell and the one read,
+     and ran seeds 42/7/13, new to that table but not to the store.
 2. **Among the wide tables, `gas-drift` is the development table and `nomao` the confirmation table** (the
    user, 2026-11-25): options are developed on `gas-drift` and confirmed on `nomao`; nothing is tuned or
    chosen on `nomao`.
