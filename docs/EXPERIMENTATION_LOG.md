@@ -228,8 +228,8 @@ fails when an entry has no row or a row no entry.
 | E189 | Does a forest lose on the decoder's fill to the gaps left missing because it cannot tell a filled cell from an observed one? | 2026-11-24 | no read on the primary | the control fails on the core pooled; on `kr-vs-kp` flag columns recover the whole loss to the gaps left missing (+0.0281 of 0.0269, for the decoder's fill and the mode alike); on `credit-g` flags cost the forest as much as the loss, cause open; not a recipe across 26 variants (better 5, worse 10) |
 | E190 | Where does the imputation default stand on a wide table (`gas-drift`, 128 columns, 13,895 rows) against the baselines the runs score? | 2026-11-25 – 2026-11-26 | supported | the default's output is better than the bar's best baseline on 4 of 4 levels of `gas-drift`, by more as the gaps grow (−0.024 at 20nan, −0.050, −0.081, −0.189 at 80nan; induced `impute_score`); against the logged strong tier no difference at 20nan, better from 40nan (thin at 40nan); by absolute error missForest is ahead at 20–60nan; TabPFN v2 not in it; one table, MCAR |
 | E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 – 2026-11-29 | supported by the rule; 60–80nan degenerate | the default's output is better than the bar's best baseline on 4 of 4 levels of `nomao` (−0.071 at 20nan, −0.090, −0.006, −0.008 at 80nan; induced `impute_score`); clean at 20 and 40nan, while at 60 and 80nan a near-constant column's scale collapses, every method has the same squared error, the calls rest on the categorical columns and the 80nan interval ends at −0.000029; E190's growth with the gaps did not repeat; by absolute error missForest is ahead only at 20nan; TabPFN v2 not in it; MCAR |
-| E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18 |
-| E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | in progress | |
+| E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18; **the `kr-vs-kp` call did not repeat on new draws (E193: +0.0071, opposite sign)** |
+| E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | contradicted (fragile): the sign reversed | on three new gap draws of `kr-vs-kp` and fresh seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads +0.0071 [+0.0035, +0.0108] (below the 0.01 margin; corrected interval includes 0; draw 2 carries it, +0.0151; draws 3 and 4 not settled and equivalent), against E192's −0.0068; K against mean/mode equivalent (+0.0034); the fill still loses to the gaps left missing on both sides (−0.0155, −0.0226); logistic regression equivalent (+0.0005); imputation side better than the bar on 13 of 18; whether E192's sign was its draw or its seeds is not separated |
 
 ## Entries
 
@@ -5399,10 +5399,12 @@ fails when an entry has no row or a row no entry.
   end, not at the first pinned `pendigits` control (0 failures). No default change, no ADR.
 - **Sources:** [imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md);
   `off_mcar_utility_run.py`, `off_mcar_utility.py`.
+- **Note of 2026-11-30 05:55 GMT-3:** the `kr-vs-kp` call did not repeat: on three new gap draws and fresh seeds E193 reads
+  +0.0071 [+0.0035, +0.0108] on the same contrast, the opposite sign, also fragile.
 
 ### E193 · Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? (pre-registered 2026-11-30 00:16 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-30 00:16 GMT-3 on the user's go of 2026-11-30 ("sim, lance"). T70.
+- **Status:** done 2026-11-30 05:55 GMT-3, read once 2026-11-30 05:52 GMT-3; pre-registered 2026-11-30 00:16 GMT-3 on the user's go of 2026-11-30 ("sim, lance"). T70.
   Ticket [imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md).
 - **Hypothesis:** E192's call on `kr-vs-kp` (D = −0.0068 [−0.0126, −0.0010], one gap draw per variant) repeats on
   new draws. Expectation stated before the first cell: D negative and smaller in size than E192's; no prediction
@@ -5419,5 +5421,22 @@ fails when an entry has no row or a row no entry.
   Expected half-width about 0.0034. Secondary: the same for F1(K) − F1(naive). The draws are fixed, so a
   confirmation is about these three draws; E192's draw is not pooled in. Read once with all 54 cells computed. No
   default change and no ADR either way.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once 2026-11-30 05:52 GMT-3, 54 `FINISHED` runs, none failed, both gates 0 failures, every pair on
+  the same test folds. D pooled over the nine pairs: **+0.0071 [+0.0035, +0.0108]** (corrected [−0.0013, +0.0156]; by
+  seed +0.0065, +0.0079, +0.0070): MAR raises the fill's standing, fragile, so "contradicted". By draw: +0.0151
+  [+0.0073, +0.0229] (raises, fragile), +0.0043 [−0.0032, +0.0118] (not settled), +0.0020 [−0.0025, +0.0065]
+  (equivalent). F1(K) − F1(missing) is −0.0155 under MAR and −0.0226 under the control. Secondary, F1(K) − F1(naive)
+  under MAR minus the control: +0.0034 [−0.0002, +0.0070], equivalent. Levels with the gaps left missing under MAR:
+  0.8272, 0.8232 and 0.9107 on draws 2, 3 and 4 (a draw also changes which 11 columns are fully observed). Beside:
+  logistic regression +0.0005 [−0.0030, +0.0041], equivalent; E189's rule reads "accounts for the loss" for the
+  flags on both sides (fragile under MAR); the imputation side is better than the bar's best baseline on 13 of 18
+  variants, the five uncalled all at 20nan.
+- **Conclusion:** E192's call on `kr-vs-kp` did not repeat: on three new draws and fresh seeds the difference has the
+  opposite sign, about the same size, below the margin, fragile, and carried by one draw. Both expectations
+  failed. This is not a null (no margin registered for one) and not a cause: E192's draw ran on other seeds, so
+  draw and seeds are not separated. What repeats, pooled over the three draws, is that the fill loses to the gaps left
+  missing on `kr-vs-kp` under MAR and under the control alike, and that the flag columns account for that loss
+  (under MAR by the plain intervals only: "no read" by the corrected ones). No default
+  change, no ADR.
+- **Sources:** [imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md);
+  `datasets/generate_mar_draws.py`, `off_mcar_draws_run.py`, `off_mcar_draws.py`.

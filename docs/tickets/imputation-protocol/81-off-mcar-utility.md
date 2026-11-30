@@ -94,6 +94,10 @@ MAR variants and their controls of `kr-vs-kp`, `credit-g` and `pendigits`, 54 ru
 
 ## Outcome (read once 2026-11-29 20:55 GMT-3; written 2026-11-29 20:58 GMT-3)
 
+**Note of 2026-11-30 05:55 GMT-3:** the `kr-vs-kp` call did not repeat. On three new gap draws and fresh seeds
+(E193, [ticket 82](82-off-mcar-draws.md)) the same contrast reads +0.0071 [+0.0035, +0.0108], the opposite sign,
+also fragile. The Outcome below is left as written.
+
 **Three per-table calls, no study verdict.** `kr-vs-kp`: MAR lowers the fill's standing, fragile. `pendigits`:
 equivalent within 0.01. `credit-g`: not settled. The expectation written before the first cell (no "changes" call)
 failed on `kr-vs-kp` and held on the other two.

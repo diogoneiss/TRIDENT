@@ -1169,13 +1169,16 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   gain over the gaps under MAR minus under the control, margin 0.01, no study-level verdict.
   **Done 2026-11-29 20:58 GMT-3:** `kr-vs-kp` MAR lowers the fill's standing (−0.0068 [−0.0126, −0.0010], below the margin, fragile:
   the gaps left missing gain more under MAR than the fill does), `pendigits` equivalent (+0.0008), `credit-g` not
-  settled (+0.0050 [−0.0142, +0.0243]). One gap draw per variant. Open, the user's call: new gap draws on
-  `kr-vs-kp` to confirm.
+  settled (+0.0050 [−0.0142, +0.0243]). One gap draw per variant. The new gap draws ran as T70 (E193): the `kr-vs-kp` call did not
+  repeat, the sign reversed.
 - **T70 · Does E192's `kr-vs-kp` call hold on new gap draws?** (the user's go of 2026-11-30).
   **E193 pre-registered 2026-11-30 00:16 GMT-3** ([imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md)):
   the default on three new draws of `kr-vs-kp`'s MAR variants and matched controls at 20 to 60nan, seeds
   1618/3398/8749 (54 runs, about 5 h on gorgona8); E192's read and rule pooled over the nine pairs, each draw's
-  mean below zero required for "confirmed". In progress.
+  mean below zero required for "confirmed".
+  **Done 2026-11-30 05:55 GMT-3:** contradicted, fragile: +0.0071 [+0.0035, +0.0108] on the new draws against E192's −0.0068; draw 2
+  carries it, draws 3 and 4 are not settled and equivalent. The fill still loses to the gaps left missing on both
+  sides. Open, the user's call: E192's draw on E193's seeds (18 cells) to separate the draw from the seeds.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
