@@ -1171,6 +1171,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   the gaps left missing gain more under MAR than the fill does), `pendigits` equivalent (+0.0008), `credit-g` not
   settled (+0.0050 [−0.0142, +0.0243]). One gap draw per variant. Open, the user's call: new gap draws on
   `kr-vs-kp` to confirm.
+- **T70 · Does E192's `kr-vs-kp` call hold on new gap draws?** (the user's go of 2026-11-30).
+  **E193 pre-registered 2026-11-30 00:16 GMT-3** ([imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md)):
+  the default on three new draws of `kr-vs-kp`'s MAR variants and matched controls at 20 to 60nan, seeds
+  1618/3398/8749 (54 runs, about 5 h on gorgona8); E192's read and rule pooled over the nine pairs, each draw's
+  mean below zero required for "confirmed". In progress.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

@@ -229,6 +229,7 @@ fails when an entry has no row or a row no entry.
 | E190 | Where does the imputation default stand on a wide table (`gas-drift`, 128 columns, 13,895 rows) against the baselines the runs score? | 2026-11-25 – 2026-11-26 | supported | the default's output is better than the bar's best baseline on 4 of 4 levels of `gas-drift`, by more as the gaps grow (−0.024 at 20nan, −0.050, −0.081, −0.189 at 80nan; induced `impute_score`); against the logged strong tier no difference at 20nan, better from 40nan (thin at 40nan); by absolute error missForest is ahead at 20–60nan; TabPFN v2 not in it; one table, MCAR |
 | E191 | Does the imputation default's standing on a wide table repeat on `nomao` (118 columns, 34,465 rows), the confirmation table? | 2026-11-27 – 2026-11-29 | supported by the rule; 60–80nan degenerate | the default's output is better than the bar's best baseline on 4 of 4 levels of `nomao` (−0.071 at 20nan, −0.090, −0.006, −0.008 at 80nan; induced `impute_score`); clean at 20 and 40nan, while at 60 and 80nan a near-constant column's scale collapses, every method has the same squared error, the calls rest on the categorical columns and the 80nan interval ends at −0.000029; E190's growth with the gaps did not repeat; by absolute error missForest is ahead only at 20nan; TabPFN v2 not in it; MCAR |
 | E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18 |
+| E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | in progress | |
 
 ## Entries
 
@@ -5399,3 +5400,24 @@ fails when an entry has no row or a row no entry.
 - **Sources:** [imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md);
   `off_mcar_utility_run.py`, `off_mcar_utility.py`.
 
+### E193 · Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? (pre-registered 2026-11-30 00:16 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-11-30 00:16 GMT-3 on the user's go of 2026-11-30 ("sim, lance"). T70.
+  Ticket [imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md).
+- **Hypothesis:** E192's call on `kr-vs-kp` (D = −0.0068 [−0.0126, −0.0010], one gap draw per variant) repeats on
+  new draws. Expectation stated before the first cell: D negative and smaller in size than E192's; no prediction
+  between "confirmed" and "equivalent".
+- **Scenarios:** the default (arm K) on three new draws (generator seeds 4061 to 4063: new driver columns, new gap
+  positions, new control) of `kr-vs-kp`'s MAR variants and matched controls at 20, 40 and 60nan, seeds
+  1618/3398/8749, five folds: 54 runs, about 5 h, four queues on gorgona8. Every cell trains with the
+  configuration E192 used at its level.
+- **Measures and decision rule:** E192's downstream read. Primary: D = [F1(K) − F1(missing)] under MAR minus the
+  same under the control, pooled over the nine pairs (draw and level) per (seed, fold), 15 replicates, by
+  `report_common.verdict` with a margin of 0.01 on the plain 95% t interval: "confirmed on these draws" (interval
+  below zero, every seed and every draw's mean below zero; fragile if the corrected interval includes zero),
+  "lowers on the pool, but not every draw's mean is below zero", "contradicted", "equivalent" or "not settled".
+  Expected half-width about 0.0034. Secondary: the same for F1(K) − F1(naive). The draws are fixed, so a
+  confirmation is about these three draws; E192's draw is not pooled in. Read once with all 54 cells computed. No
+  default change and no ADR either way.
+- **Results:** pending.
+- **Conclusion:** pending.
