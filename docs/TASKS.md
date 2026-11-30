@@ -1186,6 +1186,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-11-30 12:52 GMT-3:** not repeated, equivalent within 0.01 by the plain interval only: −0.0043 [−0.0089, +0.0004], E192's sign, one seed of
   three positive; the draw and the seeds stay unseparated. Beside and without a call, the draw minus E193's three
   on the same seeds and folds: −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero.
+- **T72 · Table roles: `biodeg` is a confirmation table, whole** (the user's decision of 2026-11-30: levels of one
+  table on both sides still leak). **Recorded 2026-11-30 15:21 GMT-3** as an amendment of
+  [imputation-protocol/04](tickets/imputation-protocol/04-confirmation.md): nothing is tuned, chosen or developed
+  on `biodeg`, every variant and both tasks, from this date; prospective only (its 20 and 60nan levels were
+  development variants). Recorded reads and the two script constants stand. **Open, the user's:** whether the
+  thesis's development table drops its rows, ADR 0026, and a never-run table.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

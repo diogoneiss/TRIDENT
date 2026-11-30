@@ -1623,6 +1623,10 @@ fails when an entry has no row or a row no entry.
   - the thesis's confirmation statement, as in the ticket;
   - electricity is a stated limit, with a bounded investigation later (T29);
   - T20 is revived: the calibration becomes the default at 40% missing and above (ADR 0027).
+- **Amended by the user's decision (2026-11-30 15:22 GMT-3):** `biodeg` is a confirmation table, whole. Levels of one table
+  on both sides still leak, so from this date nothing is tuned, chosen or developed on `biodeg`, every variant
+  and both tasks. Prospective only: its 20 and 60nan levels were development variants. The reads above stand
+  (the ticket's amendment).
 - **Sources:** `docs/tickets/imputation-protocol/04-confirmation.md` (Outcome);
   `scripts/experiments/confirmation_run.py`, `confirmation_report.py`, `run_confirmation_queue.sh`.
 
