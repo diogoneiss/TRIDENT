@@ -390,3 +390,7 @@ stand, on narrower ground.
   count, and switching is the user's call.
 - **Not checked:** past choices on `biodeg` were searched in the ADRs, `src/` and the store's tags, not in
   every ticket.
+
+**Note (2026-11-30 18:15 GMT-3).** On the user's request ("escreva o 3") this rule and the splits are now
+[ADR 0026](../../adr/0026-the-confirmation-protocol-and-its-splits.md). That open call is closed; the other
+two, and the switch to `kc2`, stay open.
