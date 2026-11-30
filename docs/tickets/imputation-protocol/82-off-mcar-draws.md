@@ -100,6 +100,11 @@ kr-vs-kp d4 (seed 4063) 60nan: drivers ['bkxbq', 'blxwp', 'bxqsq', 'hdchk', 'r2a
 
 ## Outcome (read once 2026-11-30 05:52 GMT-3; written 2026-11-30 05:55 GMT-3)
 
+**Note of 2026-11-30 12:52 GMT-3:** E192's draw was rerun on E193's seeds as E194 ([ticket 83](83-off-mcar-reseed.md)): D =
+−0.0043 [−0.0089, +0.0004], equivalent within 0.01, so the draw and the seeds stay unseparated. Beside and without
+a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the
+corrected interval ending at zero.
+
 **Contradicted by the registered rule, fragile: E192's call on `kr-vs-kp` did not repeat, and its sign reversed.**
 On the three new draws the fill's gain over the gaps left missing is higher under MAR than under the control, not
 lower. Both expectations written before the first cell failed: D is positive and about E192's size, and the

@@ -94,6 +94,11 @@ MAR variants and their controls of `kr-vs-kp`, `credit-g` and `pendigits`, 54 ru
 
 ## Outcome (read once 2026-11-29 20:55 GMT-3; written 2026-11-29 20:58 GMT-3)
 
+**Note of 2026-11-30 12:52 GMT-3:** E192's draw was rerun on E193's seeds as E194 ([ticket 83](83-off-mcar-reseed.md)): D =
+−0.0043 [−0.0089, +0.0004], equivalent within 0.01, so the draw and the seeds stay unseparated. Beside and without
+a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the
+corrected interval ending at zero.
+
 **Note of 2026-11-30 05:55 GMT-3:** the `kr-vs-kp` call did not repeat. On three new gap draws and fresh seeds
 (E193, [ticket 82](82-off-mcar-draws.md)) the same contrast reads +0.0071 [+0.0035, +0.0108], the opposite sign,
 also fragile. The Outcome below is left as written.
