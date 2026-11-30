@@ -369,3 +369,24 @@ missingness ainda cosntitui vazamento". Which table was left to the agent.
 - **Open, the user's:** whether the thesis's development table drops `biodeg`'s two rows; whether this rule
   and the splits become ADR 0026 (the number reserved for the confirmation protocol and never written);
   whether a never-run table joins the confirmation side.
+
+**Correction (2026-11-30 15:24 GMT-3), to "Why this one" above.** The filter was stated too strongly; the rule and the pick
+stand, on narrower ground.
+
+- **The encoder test does not separate `electricity` from the rest.** E38 (the bigger encoder by table size)
+  ran all 21 development variants, `biodeg`'s and `kc2`'s 20 and 60nan among them, and the default was kept
+  there. What sets `electricity` apart is the large batch, tested on its four levels, the confirmation ones
+  included (ADR 0036).
+- **Something was screened on `biodeg`.** `biodeg_60nan` was one of the five variants of E37 (the architecture
+  screening), whose result sent the bigger encoder on to E38.
+- **By past use `kc2` is the less used of the two.** By script from the store on this date: `biodeg` ran under
+  56 `experiment` tags and `kc2` under 51, every one of `kc2`'s also `biodeg`'s. The five only on
+  `biodeg`: E37's screening, three hybrid studies (the blend, the deployable rule and its confirmation) and the
+  MCAR redraws.
+- **The pick therefore rests on the other ground:** twice the rows and features, and almost no twin cells,
+  against a third on `kc2`.
+- **Its cost, not stated above:** `biodeg` carries the off-MCAR dial (the MNAR slopes and most of the 26
+  non-MCAR files), so development loses that table for mechanism studies. `kc2` is the alternative on either
+  count, and switching is the user's call.
+- **Not checked:** past choices on `biodeg` were searched in the ADRs, `src/` and the store's tags, not in
+  every ticket.
