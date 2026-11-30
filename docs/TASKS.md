@@ -1179,6 +1179,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-11-30 05:55 GMT-3:** contradicted, fragile: +0.0071 [+0.0035, +0.0108] on the new draws against E192's −0.0068; draw 2
   carries it, draws 3 and 4 are not settled and equivalent. The fill still loses to the gaps left missing on both
   sides. Open, the user's call: E192's draw on E193's seeds (18 cells) to separate the draw from the seeds.
+- **T71 · Does E192's `kr-vs-kp` call repeat on its own gap draw under E193's seeds?** (the user's go of 2026-11-30).
+  **E194 pre-registered 2026-11-30 10:43 GMT-3** ([imputation-protocol/83](tickets/imputation-protocol/83-off-mcar-reseed.md)):
+  the default on E192's six `kr-vs-kp` variants, seeds 1618/3398/8749 (18 runs, about 2 h on gorgona8); E192's
+  read and rule; beside, the draw against E193's three on the same seeds and folds.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
