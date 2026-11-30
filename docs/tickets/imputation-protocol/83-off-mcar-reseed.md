@@ -106,6 +106,12 @@ d49f16ddb789f827ce2bbf1f75fda20e9c086dbe  kr-vs-kp_marfctl_60nan.csv
 
 ## Outcome (read once 2026-11-30 12:49 GMT-3; written 2026-11-30 12:52 GMT-3)
 
+**Correction of 2026-11-30 12:55 GMT-3** (wording only; the result and every number of the read stand). As first written at
+12:52 GMT-3 this Outcome (a) stated the margin claim without saying it holds by the plain interval only, (b) said
+E192's call was "smaller than the margin", which by this ticket's definition it was not (its plain interval reached
+−0.0126), (c) said E193's flags reading held "on its three draws" where it was pooled over them, and (d) quoted
+E192's level differences subtracted by hand (+0.0102 for +0.0103). The four sentences below are corrected.
+
 **Not repeated by the registered rule: "equivalent within 0.01; the draw and the seeds stay unseparated".** On
 E192's draw under E193's seeds D reads −0.0043 [−0.0089, +0.0004]: E192's sign and about two thirds of its size,
 but the plain interval includes zero and one seed of three is positive.
@@ -121,7 +127,8 @@ D is [F1(K) − F1(missing)] under MAR minus the same under the control, forest,
 | beside, no call: the four draws, twelve pairs | +0.0043 [+0.0010, +0.0076] | [−0.0033, +0.0119] | +0.0034, +0.0065, +0.0030 | none registered |
 
 - **What the call says:** on this draw and these seeds, the effect of MAR on the fill's gain over the gaps left
-  missing is smaller than the 0.01 margin. E192's own call was smaller than the margin too.
+  missing is smaller than the 0.01 margin by the plain interval only: the corrected interval reaches −0.0150, past
+  the margin. E192's estimate was below the margin too; its plain interval was not (it reached −0.0126).
 - **Not a contradiction of E192.** The estimate has E192's sign, and each study's estimate lies inside the other's
   plain interval. The two lines stand side by side with no test: their folds differ.
 - **What this is not.**
@@ -140,8 +147,8 @@ D is [F1(K) − F1(missing)] under MAR minus the same under the control, forest,
   under the control, both by the corrected intervals too.
 - **What moved, from the levels** (MAR minus control, by script after the read, no interval): the gaps left
   missing +0.0093, mean/mode +0.0055, K's fill +0.0051, the truth +0.0000. The table with its gaps gains under MAR
-  and the two fills gain about half as much. On E192's seeds the same levels read +0.0102, +0.0109 and +0.0035
-  (from E192's printout): there mean/mode kept pace with the gaps and K's fill did not.
+  and the two fills gain about half as much. On E192's seeds the same levels read +0.0103, +0.0109 and +0.0035
+  (E192's cells, by script after the read): there mean/mode kept pace with the gaps and K's fill did not.
 - **Two beside lines carry a label that misreads them.** The reader prints the primary's labels on every contrast:
   - "F1(truth) − F1(missing)": −0.0093 [−0.0151, −0.0035], every seed near −0.009, fragile. The truth scores the
     same on both sides (0.9915), so this says the gaps left missing score 0.0093 higher under MAR than under the
@@ -150,7 +157,7 @@ D is [F1(K) − F1(missing)] under MAR minus the same under the control, forest,
     behind the gaps left missing under MAR.
 - **The flags, by E189's rule:** under MAR they account for part of the loss (share 0.75 [0.65, 0.84]), and the
   fill with flags stays below the gaps left missing (−0.0071, corrected [−0.0125, −0.0018]). Under the control
-  they account for the loss (share 1.06). E193 read "accounts for the loss" on both sides on its three draws.
+  they account for the loss (share 1.06). E193 read "accounts for the loss" on both sides, pooled over its three draws (under MAR by the plain intervals only).
 - **Per level, beside:** 20nan alone reads −0.0128 [−0.0190, −0.0066], "lowers", fragile; 40nan −0.0002 and 60nan
   +0.0002, not settled. One level of three is no call of the study's.
 - **Logistic regression, beside:** −0.0036 [−0.0086, +0.0013], equivalent.
@@ -171,7 +178,7 @@ D is [F1(K) − F1(missing)] under MAR minus the same under the control, forest,
   ran once, at 12:49 GMT-3, after the four queues had ended: both gates 0 failures, the tally's own checks passed
   (ledger order, pairs on the same test folds, folds equal to E193's, E192's and E193's recorded D reproduced).
 - After the read, by script: the store's run statuses, the paired line's corrected upper end (−0.000025) and the
-  level differences quoted above.
+  level differences quoted above, this study's and E192's.
 - No deviation from the registration.
 
 ### The read, unedited

@@ -1183,7 +1183,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E194 pre-registered 2026-11-30 10:43 GMT-3** ([imputation-protocol/83](tickets/imputation-protocol/83-off-mcar-reseed.md)):
   the default on E192's six `kr-vs-kp` variants, seeds 1618/3398/8749 (18 runs, about 2 h on gorgona8); E192's
   read and rule; beside, the draw against E193's three on the same seeds and folds.
-  **Done 2026-11-30 12:52 GMT-3:** not repeated, equivalent within 0.01: −0.0043 [−0.0089, +0.0004], E192's sign, one seed of
+  **Done 2026-11-30 12:52 GMT-3:** not repeated, equivalent within 0.01 by the plain interval only: −0.0043 [−0.0089, +0.0004], E192's sign, one seed of
   three positive; the draw and the seeds stay unseparated. Beside and without a call, the draw minus E193's three
   on the same seeds and folds: −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
