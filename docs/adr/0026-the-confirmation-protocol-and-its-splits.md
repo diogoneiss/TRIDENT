@@ -48,7 +48,7 @@
 1. **A confirmation is run under E44's protocol** (the design its ticket fixed before launch, 2026-10-17):
    - a configuration frozen before the first cell, named by its ADRs, each cell's resolved configuration
      printed;
-   - seeds no run in the store has used on those variants;
+   - seeds no run in the store has used;
    - the measure, the rule and its thresholds written before the first cell, and one read;
    - the same splits as the development set (the plan's option A): `StratifiedKFold` with 5 folds, no
      grouped splits. A row whose complete feature vector also appears in its training fold is not removed;
