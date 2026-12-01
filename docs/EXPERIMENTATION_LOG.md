@@ -5707,5 +5707,7 @@ fails when an entry has no row or a row no entry.
   otherwise. Beside, no call: the twelve tables of the draw listed with their counts, no pooled threshold; the
   columns' correlations (computed before the first cell; `churn` and `splice` sit at the low end); the twin split
   for `splice`. Read once, with the 72 runs and the tuned bar done. No default change and no ADR either way.
+- **Note (2026-12-01 17:10 GMT-3):** launched at 17:05 GMT-3 (gorgona8, six queues and five tuned-bar lanes) and 17:06 (medusa1's GPU 1, four queues, and six
+  tuned-bar lanes for seed 7025, after its checkout, variants and configuration hash were checked equal). Nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.

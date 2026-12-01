@@ -225,6 +225,16 @@ churn_80nan 4e9b95103659
 {"BATCH": 256, "DECODER_HEADS": "batched", "DECODE_CALIBRATION": "auto", "DECODE_CHECKPOINT": "induced", "DECODE_ENCODER_LR_SCALE": 1.0, "DECODE_FREEZE_EPOCHS": 0, "DECODE_GAP_TOKEN": "mask", "DECODE_MASK_WEIGHTING": "uniform", "DECODE_METRIC": "impute_score", "DECODE_PATIENCE": 0, "DECODE_SW_WEIGHT": 0.0, "DIM": 128, "DIM_FEED": 32, "DROPOUT": 0.2, "EMBEDDING_LOOKUP": "per_column", "ENCODER_FINAL_NORM": "none", "EPOCHS_DECODE": 450, "EPOCHS_PRE": 300, "EVAL_MASK_RATE": 0.2, "HEADS": 16, "HIDDEN_DIM": 16, "LAMBDA_NUM": 1.0, "LAYERS": 2, "LR_DECODE": 0.001, "LR_PRE": 0.00034, "LR_SCHEDULER": "cosine", "MIN_STEPS_PER_EPOCH": 0, "PRETRAIN_GAP_TOKEN": "null", "PRETRAIN_OBJECTIVE": "embedding_normalized", "PROB_MASCARA": 0.5, "TRAIN_ROWS": 0, "WEIGHT_DECAY_DECODE": 0.0019, "WEIGHT_DECAY_PRE": 0.005}
 ```
 
+## Note (2026-12-01 17:10 GMT-3): launch
+
+- Launched after the pre-registration commit (`5a2fb67`, pushed). **gorgona8:** six queues at 17:05 GMT-3 and five
+  tuned-bar lanes, one (variant, seed) a line, largest tables first.
+- **medusa1:** its checkout pulled to that commit, the 36 variant and split files compared equal by sha256,
+  `--check` printing the same hash on all 24 variants (`4e9b95103659`). Four queues on GPU 1 from 17:06 to 17:07
+  and six tuned-bar lanes for seed 7025 at 17:08. With four `texture` cells running, my processes hold 5.4 GB of
+  that card (1.35 GB each); nobody else is on it. `splice`'s peak is not measured yet.
+- No score has been read.
+
 ## Outcome
 
 Not read yet.
