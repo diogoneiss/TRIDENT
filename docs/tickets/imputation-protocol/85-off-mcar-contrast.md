@@ -73,6 +73,8 @@ unfinished cells. No score of this study has been read.
 
 ## Outcome (read once 2026-12-01 08:24 GMT-3; written 2026-12-01 08:26 GMT-3)
 
+**Correction of 2026-12-01 08:29 GMT-3** (wording only; the call and every number of the read stand). As first written at 08:26 GMT-3 this Outcome (a) said draw 4's rows of forest means are "higher throughout": they are higher only in the columns where gaps are present (`missing`, `naive`, `K` and their flagged versions); `truth` is 0.9905 on every draw and draw 4's `truth+ind` under MAR, 0.9692, is the lowest of the four. E193's printout shows the same level for draw 4 on its seeds (missing 0.9107 and 0.8980); still unexamined. (b) said the pre-read checks printed "exit codes only" at 02:34 and "counts and exit codes only" at 08:24 under "every output discarded": at both times the gate's two count lines, a count of variants and the exit codes were seen, and no score was printed. (c) left two lookups out of "after the read": a grep of tickets 81 to 83 for the `nan` lines and `kr-vs-kp`'s column count. (d) said the contrast's size "is smaller" than E194's: smaller by 0.0017, untested.
+
 **Not settled.** C = D(draw 1) − D(draws 2 to 4) = −0.0097 [−0.0183, −0.0011] over the 15 replicates, by seed
 −0.0137, +0.0024, −0.0178. The plain interval lies below zero, but one seed of three is positive, so the rule does
 not call "confirmed"; the interval is not within ±0.01, so it does not call "equivalent" either. The corrected

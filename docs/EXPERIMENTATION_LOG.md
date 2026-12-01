@@ -5565,6 +5565,7 @@ fails when an entry has no row or a row no entry.
   repeated by rule, draws 2 to 4 together keep E193's sign (fragile), and the four draws together are equivalent
   within 0.01. Not "the draws are the same" and not "draw 1 differs". The CPU cells were computed one at a time as
   runs finished; pre-read checks ran with every output discarded (ticket's run record). No default change, no ADR.
+- **Correction of 2026-12-01 08:29 GMT-3** (wording only): the pre-read checks printed no score, but the gate's count lines, a count of variants and exit codes were seen, so "every output discarded" overstates it; the contrast is smaller than E194's by 0.0017, untested. In the ticket, also: draw 4's forest means are higher only where gaps are present, not on `truth`.
 
 ### E197 · Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? (pre-registered 2026-11-30 22:37 GMT-3)
 
