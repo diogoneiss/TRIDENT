@@ -1,4 +1,5 @@
-"""E197's one read (docs/tickets/imputation-protocol/86-new-tables-confirmation.md).
+"""E197's one read (docs/tickets/imputation-protocol/86-new-tables-confirmation.md); with ``NEW_TABLES_PICK=1``,
+E198's (docs/tickets/imputation-protocol/87-new-tables-second-set.md), the same rule on the next tables.
 
     uv run --python 3.11 python -B scripts/experiments/new_tables_report.py              # the read; refuses a missing run or tuned-bar file
     uv run --python 3.11 python -B scripts/experiments/new_tables_report.py --selftest   # the calls on fabricated folds
@@ -124,12 +125,18 @@ def main() -> None:
             frame = fold_table(runs[0])
             frames.setdefault(variant, []).append(frame)
             tuned.setdefault(variant, []).append(tuned_bar(variant, seed, frame))
-    outcomes = {variant: block(variant, frames[variant], tuned[variant]) for variant in run.VARIANTS}
-    print(f"\nOVER {len(outcomes)} VARIANTS: {counts(outcomes.values())} -> {study(list(outcomes.values()))}")
+    summary({variant: block(variant, frames[variant], tuned[variant]) for variant in run.VARIANTS})
+    wall_times()
+
+
+def summary(outcomes: dict[str, str]) -> str:
+    """The study-level lines; returns the call."""
+    call = study(list(outcomes.values()))
+    print(f"\nOVER {len(outcomes)} VARIANTS: {counts(outcomes.values())} -> {call}")
     for table in run.TABLES:
         print(f"  {table}: {counts(o for v, o in outcomes.items() if v.startswith(table + '_'))}")
     print(f"  80nan: {counts(o for v, o in outcomes.items() if v.endswith('_80nan'))}")
-    wall_times()
+    return call
 
 
 def selftest() -> None:
@@ -138,6 +145,7 @@ def selftest() -> None:
     for wins, losses, expected in ((7, 1, "supported"), (7, 2, "mixed"), (6, 0, "mixed"), (12, 0, "supported"), (8, 4, "refuted"), (3, 0, "refuted"), (4, 3, "mixed")):
         assert study(["win"] * wins + ["loss"] * losses + ["neither"] * (12 - wins - losses)) == expected, (wins, losses)
     assert counts(["win", "loss", "win", "neither"]) == "win 2 / neither 1 / loss 1"
+    assert summary({variant: "win" if variant.endswith("_20nan") else "neither" for variant in run.VARIANTS}) == "refuted"  # the read's own lines
     rng = np.random.default_rng(0)
     theirs = [0.8 + rng.normal(0, 0.01, 5) for _ in range(3)]
     for shift, expected in ((-0.05, "better"), (0.05, "worse"), (0.0, "equivalent")):

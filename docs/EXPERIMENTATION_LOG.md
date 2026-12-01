@@ -234,6 +234,8 @@ fails when an entry has no row or a row no entry.
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 – 2026-12-01 | supported | the default's output is better than the untuned bar's best baseline on 4 of 4 levels of `biodeg` on seeds 1123/5813/2917 (−0.0480 at 20nan, −0.0771, −0.1025, −0.0506 at 80nan; induced `impute_score`, every seed agreeing); at 80nan the bar's best is the mean fill; beside, against missForest: better at 20 and 40nan, no difference at 60nan, worse at 80nan (+0.0230); the untuned bar and a table the defaults have seen, so a confirmation on fresh seeds only |
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 – 2026-12-01 | not settled | on fresh seeds and the same test folds, D of `kr-vs-kp`'s first gap draw minus D of its three later draws reads −0.0097 [−0.0183, −0.0011] (corrected [−0.0295, +0.0101]; one seed of three positive): neither confirmed nor equivalent within 0.01, so E194's printed contrast (−0.0114) stays a difference seen once; on these seeds draw 1's own D is not settled (−0.0051), draws 2 to 4 together read +0.0045 ("MAR raises", fragile) and the four draws together +0.0021, equivalent within 0.01; no default change, no ADR |
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
+| E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | in progress | |
+| E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | in progress | |
 
 ## Entries
 
@@ -5613,3 +5615,41 @@ fails when an entry has no row or a row no entry.
   losses as neither is post hoc, not a call. The ticket's Outcome said the decoder was the nearest to the mean
   fill at every level of that table; at 20nan ICE is nearer.
 
+### E198 · Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? (pre-registered 2026-12-01 13:00 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode! pode ocupar alguns gb da placa 1 da medusa1 tambem"). T76.
+  Ticket [imputation-protocol/87](tickets/imputation-protocol/87-new-tables-second-set.md).
+- **Hypothesis:** on `mfeat-zernike`, `segment` and `cmc`, which no run has seen, the default decoder's fills are
+  better than the bar's best baseline, tuned or not, on most variants. Expected before the first cell: 3 to 5 wins
+  and 1 to 3 losses of 12, so refuted or mixed, not supported.
+- **Scenarios:** the second table of each stratum in the order E197 fixed before any metadata was fetched (the
+  study itself was decided after E197's read; the tables' metadata is seen, no score on them exists). The default
+  (arm K) at 20, 40, 60 and 80nan, seeds 3362/5477/8126: 36 runs, seeds 3362 and 5477 on gorgona8 and seed 8126 on
+  medusa1's GPU 1 (ADR 0035's split by seed; the user's permission of the same day), with a fallback to gorgona8
+  on scheduling grounds only.
+- **Measures and decision rule:** E197's, unchanged. Per variant, the decoder's induced `impute_score` minus the
+  bar's best and minus the tuned bar's, 15 fold pairs each, by `report_common.verdict` with a 1% margin; a win is
+  "better" against both, a loss "worse" against either. Supported with 7 or more wins and at most 1 loss of 12;
+  refuted with 4 or more losses or 3 or fewer wins; mixed otherwise. Never pooled with E197, which stays refuted.
+  Beside, no call: the columns' pairwise correlations (computed before the first cell) and, for `segment` and
+  `cmc`, the twin and no-twin split. Read once, with the 36 runs and the tuned bar done. No default change and no
+  ADR either way.
+- **Results:** not read yet.
+- **Conclusion:** pending.
+
+### E199 · Does the default's standing on `biodeg` (E195) hold against the tuned bar? (pre-registered 2026-12-01 13:00 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode!"). T77.
+  Ticket [imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md).
+- **Hypothesis:** the default decoder's fills on `biodeg` are better than the tuned bar's at every level. Expected
+  before the tuned bar is computed: wins at 20 to 60nan and "neither" at 80nan, so mixed.
+- **Scenarios:** E195's twelve runs, unchanged (four levels, seeds 1123/5813/2917); the tuned bar (E42's
+  validation-only tuning, offline) computed for them on gorgona8's CPU. No training, no GPU. Prior looks: E195 read
+  the decoder against the untuned bar and missForest on these runs; E44 read `biodeg_80nan` as "neither" against
+  the tuned bar on other seeds.
+- **Measures and decision rule:** per variant, E44's outcome as in E197 (win: "better" against both the bar and the
+  tuned bar; loss: "worse" against either), which here turns on the tuned bar alone. Study-level, ticket 84's
+  counts: supported with a win on all four levels, refuted with a win on none, mixed otherwise. Read once. No
+  default change and no ADR; E195's Outcome is untouched.
+- **Results:** not read yet.
+- **Conclusion:** pending.

@@ -1,5 +1,6 @@
 """E197's cells: the imputation default on three OpenML tables never run, at 20 to 80nan
-(docs/tickets/imputation-protocol/86-new-tables-confirmation.md).
+(docs/tickets/imputation-protocol/86-new-tables-confirmation.md). With ``NEW_TABLES_PICK=1``, E198's: the same on
+the next table of each stratum, on its own seeds (docs/tickets/imputation-protocol/87-new-tables-second-set.md).
 
     uv run --python 3.11 python -B scripts/experiments/new_tables_run.py train K <variant> <seed>
     uv run --python 3.11 python -B scripts/experiments/new_tables_run.py --todo <queue> <queues>
@@ -7,7 +8,8 @@
     uv run --python 3.11 python -B scripts/experiments/new_tables_run.py --tuned     # "variant seed seed seed" lines for baseline_budget_run.py
 
 The tables are the first of each stratum in ``datasets/new_tables.json`` (``datasets/select_new_tables.py``), unless
-``PICKS`` records a substitution. Each cell is a default imputation run of the checkout, five folds, tracked in
+``PICKS`` records a substitution. ``NEW_TABLES_STATE`` moves the state directory (another machine's disk) and
+``QUEUE_SEEDS`` (comma-separated) limits ``--todo`` to those seeds, so two machines never train one cell. Each cell is a default imputation run of the checkout, five folds, tracked in
 MLflow, with no flag beside the defaults. A cell is done when its cross-validation summary is written, so
 relaunching resumes. Queues through ``c15_queue.sh`` with ``QUEUE_RUNNER`` and ``QUEUE_STATE``; the cells are dealt
 largest table first, each to the least-loaded queue. Run from the checkout root.
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from argparse import Namespace
 from pathlib import Path
@@ -26,16 +29,19 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-STATE = Path("/scratch2/diogoneiss/trident-2026-11-30-new-tables")
+PICK = int(os.environ.get("NEW_TABLES_PICK", "0"))  # 0: E197's tables; 1: E198's, the next of each stratum
+_DIRECTORY, EXPERIMENT, SEEDS = {
+    0: ("trident-2026-11-30-new-tables", "new-tables-2026-11-30", (6237, 5080, 9623)),
+    1: ("trident-2026-12-01-new-tables-2", "new-tables-2-2026-12-01", (3362, 5477, 8126)),
+}[PICK]  # each study's seeds: in no store parameter, document, script or state directory
+STATE = Path(os.environ.get("NEW_TABLES_STATE") or f"/scratch2/diogoneiss/{_DIRECTORY}")
 TUNED = STATE / "tuned_bar"
-EXPERIMENT = "new-tables-2026-11-30"
-PICKS: dict[str, int] = {}  # stratum -> position in its order; a substitution is recorded in the ticket
+PICKS: dict[str, int] = {s: PICK for s in "SMC"}  # stratum -> position in its order; a substitution is recorded in the ticket
 _RECORD = json.loads((ROOT / "datasets" / "new_tables.json").read_text())["strata"]
 ROWS: dict[str, int] = {_RECORD[s][PICKS.get(s, 0)]["name"]: int(_RECORD[s][PICKS.get(s, 0)]["rows"]) for s in "SMC"}
 TABLES: tuple[str, ...] = tuple(ROWS)
 LEVELS = (20, 40, 60, 80)
 VARIANTS: tuple[str, ...] = tuple(f"{table}_{level}nan" for table in TABLES for level in LEVELS)
-SEEDS = (6237, 5080, 9623)  # in no store parameter, document, script or state directory
 ARM = "K"
 
 
@@ -62,7 +68,9 @@ def train(variant: str, seed: int) -> None:
 
 def todo(which: int, queues: int) -> None:
     loads = [0] * queues
-    for rows, variant, seed in sorted(((ROWS[v.rsplit("_", 1)[0]], v, s) for v in VARIANTS for s in SEEDS), reverse=True):
+    seeds = tuple(int(s) for s in os.environ["QUEUE_SEEDS"].split(",")) if os.environ.get("QUEUE_SEEDS") else SEEDS
+    assert set(seeds) <= set(SEEDS), seeds
+    for rows, variant, seed in sorted(((ROWS[v.rsplit("_", 1)[0]], v, s) for v in VARIANTS for s in seeds), reverse=True):
         target = loads.index(min(loads))
         loads[target] += rows
         if target == which - 1 and not finished(variant, seed):

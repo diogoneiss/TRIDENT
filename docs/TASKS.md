@@ -1216,6 +1216,13 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   loses at all four levels to the mean fill, which no imputer beats there; `wall-robot-navigation` 1 win, 1 neither,
   2 losses; `tic-tac-toe` 1 win, 3 neither. The tuned bar moves three calls. Still refuted with the degenerate
   table's losses counted as neither. No default change, no ADR; the thesis sentence is the user's call.
+- **T76 · Does the default's standing hold on the next three tables never run?** (the user's go of 2026-12-01, "ok, rode!").
+  **E198 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/87](tickets/imputation-protocol/87-new-tables-second-set.md)):
+  `mfeat-zernike`, `segment` and `cmc`, the second of each stratum in E197's order, the default at 20 to 80nan,
+  seeds 3362/5477/8126 (36 runs; one seed on medusa1's GPU 1); E197's rule, never pooled with E197.
+- **T77 · Does the default's standing on `biodeg` hold against the tuned bar?** (the user's go of 2026-12-01, "ok, rode!").
+  **E199 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md)):
+  the tuned bar for E195's twelve runs, CPU only; ticket 84's counts on the outcome against both bars.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
