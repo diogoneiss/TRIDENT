@@ -1,6 +1,8 @@
 """E197's cells: the imputation default on three OpenML tables never run, at 20 to 80nan
 (docs/tickets/imputation-protocol/86-new-tables-confirmation.md). With ``NEW_TABLES_PICK=1``, E198's: the same on
 the next table of each stratum, on its own seeds (docs/tickets/imputation-protocol/87-new-tables-second-set.md).
+With ``NEW_TABLES_PICK=2``, E200's: the six tables left in the order
+(docs/tickets/imputation-protocol/89-new-tables-remaining.md).
 
     uv run --python 3.11 python -B scripts/experiments/new_tables_run.py train K <variant> <seed>
     uv run --python 3.11 python -B scripts/experiments/new_tables_run.py --todo <queue> <queues>
@@ -29,16 +31,18 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-PICK = int(os.environ.get("NEW_TABLES_PICK", "0"))  # 0: E197's tables; 1: E198's, the next of each stratum
+PICK = int(os.environ.get("NEW_TABLES_PICK") or "0")  # 0: E197's tables; 1: E198's, the next of each stratum; 2: E200's, the rest
 _DIRECTORY, EXPERIMENT, SEEDS = {
     0: ("trident-2026-11-30-new-tables", "new-tables-2026-11-30", (6237, 5080, 9623)),
     1: ("trident-2026-12-01-new-tables-2", "new-tables-2-2026-12-01", (3362, 5477, 8126)),
+    2: ("trident-2026-12-01-new-tables-3", "new-tables-3-2026-12-01", (6391, 4586, 7025)),
 }[PICK]  # each study's seeds: in no store parameter, document, script or state directory
 STATE = Path(os.environ.get("NEW_TABLES_STATE") or f"/scratch2/diogoneiss/{_DIRECTORY}")
 TUNED = STATE / "tuned_bar"
-PICKS: dict[str, int] = {s: PICK for s in "SMC"}  # stratum -> position in its order; a substitution is recorded in the ticket
 _RECORD = json.loads((ROOT / "datasets" / "new_tables.json").read_text())["strata"]
-ROWS: dict[str, int] = {_RECORD[s][PICKS.get(s, 0)]["name"]: int(_RECORD[s][PICKS.get(s, 0)]["rows"]) for s in "SMC"}
+# stratum -> positions in its order; a substitution is recorded in the ticket
+PICKS: dict[str, tuple[int, ...]] = {s: (PICK,) if PICK < 2 else tuple(range(2, len(_RECORD[s]))) for s in "SMC"}
+ROWS: dict[str, int] = {_RECORD[s][k]["name"]: int(_RECORD[s][k]["rows"]) for s in "SMC" for k in PICKS[s]}
 TABLES: tuple[str, ...] = tuple(ROWS)
 LEVELS = (20, 40, 60, 80)
 VARIANTS: tuple[str, ...] = tuple(f"{table}_{level}nan" for table in TABLES for level in LEVELS)

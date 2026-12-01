@@ -1228,6 +1228,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   the tuned bar for E195's twelve runs, CPU only; ticket 84's counts on the outcome against both bars.
   **Done 2026-12-01 14:29 GMT-3:** supported, a win on 4 of 4 levels: the decoder is better than the tuned bar at 20 to 80nan
   (−0.0438, −0.0764, −0.0858, −0.0206). A table the defaults have seen; E197 stays refuted. No default change.
+- **T78 · Does the default's standing hold on the six tables left in the draw?** (the user's go of 2026-12-01, "rode as tabelas restantes, medusa sim pode entrar").
+  **E200 pre-registered 2026-12-01 17:04 GMT-3** ([imputation-protocol/89](tickets/imputation-protocol/89-new-tables-remaining.md)):
+  `diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice` and `churn` at 20 to 80nan, seeds 6391/4586/7025
+  (72 runs; one seed on medusa1); E197's rule with thresholds scaled to 24 variants; decided after E197's and
+  E198's reads, never pooled; the last set the draw allows.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

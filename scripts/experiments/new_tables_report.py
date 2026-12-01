@@ -1,5 +1,7 @@
 """E197's one read (docs/tickets/imputation-protocol/86-new-tables-confirmation.md); with ``NEW_TABLES_PICK=1``,
-E198's (docs/tickets/imputation-protocol/87-new-tables-second-set.md), the same rule on the next tables.
+E198's (docs/tickets/imputation-protocol/87-new-tables-second-set.md), the same rule on the next tables; with
+``NEW_TABLES_PICK=2``, E200's (docs/tickets/imputation-protocol/89-new-tables-remaining.md), on the six tables left,
+E44's thresholds scaled to 24 variants.
 
     uv run --python 3.11 python -B scripts/experiments/new_tables_report.py              # the read; refuses a missing run or tuned-bar file
     uv run --python 3.11 python -B scripts/experiments/new_tables_report.py --selftest   # the calls on fabricated folds
@@ -8,8 +10,8 @@ Per variant: the default output's induced ``impute_score`` minus the bar's best 
 (``baseline_budget_run.py``'s file for the same variant and seed, checked to be on the run's folds by the mean
 fill's scores) and, beside, minus the logged strong tier's best; 15 fold pairs each, by ``report_common.verdict``
 with a margin of 1% of the opponent's mean. A win is "better" against both the bar and the tuned bar, a loss is
-"worse" against either. The study-level call counts wins and losses over the 12 variants. Run from the checkout
-root.
+"worse" against either. The study-level call counts wins and losses over the study's variants. Run from the
+checkout root.
 """
 
 from __future__ import annotations
@@ -45,12 +47,12 @@ def outcome(bar: str, tuned: str) -> str:
 
 
 def study(outcomes: list[str]) -> str:
-    """E44's thresholds (8, 2, 5 and 4 of 15) scaled to 12 variants."""
-    assert len(outcomes) == 12
+    """E44's thresholds (8, 2, 5 and 4 of 15) scaled to the study's variants: 12 (E197, E198) or 24 (E200)."""
+    enough, few, many, scarce = {12: (7, 1, 4, 3), 24: (13, 3, 8, 6)}[len(outcomes)]
     wins, losses = outcomes.count("win"), outcomes.count("loss")
-    if wins >= 7 and losses <= 1:
+    if wins >= enough and losses <= few:
         return "supported"
-    return "refuted" if losses >= 4 or wins <= 3 else "mixed"
+    return "refuted" if losses >= many or wins <= scarce else "mixed"
 
 
 def counts(outcomes: Iterable[str]) -> str:
@@ -145,6 +147,8 @@ def selftest() -> None:
     for wins, losses, expected in ((7, 1, "supported"), (7, 2, "mixed"), (6, 0, "mixed"), (12, 0, "supported"), (8, 4, "refuted"), (3, 0, "refuted"), (4, 3, "mixed")):
         assert study(["win"] * wins + ["loss"] * losses + ["neither"] * (12 - wins - losses)) == expected, (wins, losses)
     assert counts(["win", "loss", "win", "neither"]) == "win 2 / neither 1 / loss 1"
+    for wins, losses, expected in ((13, 3, "supported"), (13, 4, "mixed"), (12, 0, "mixed"), (24, 0, "supported"), (16, 8, "refuted"), (6, 0, "refuted"), (7, 7, "mixed")):
+        assert study(["win"] * wins + ["loss"] * losses + ["neither"] * (24 - wins - losses)) == expected, (wins, losses)
     assert summary({variant: "win" if variant.endswith("_20nan") else "neither" for variant in run.VARIANTS}) == "refuted"  # the read's own lines
     rng = np.random.default_rng(0)
     theirs = [0.8 + rng.normal(0, 0.01, 5) for _ in range(3)]

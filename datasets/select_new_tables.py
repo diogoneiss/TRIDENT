@@ -3,9 +3,11 @@ rule from OpenML's metadata alone, then built like every other table.
 
     uv run --python 3.11 python datasets/select_new_tables.py select          # metadata -> datasets/new_tables.json, prints the whole pool
     uv run --python 3.11 python datasets/select_new_tables.py build <dir>     # ARFFs into <dir> (md5 checked) -> datasets_raw, categorical_columns, variants
+    uv run --python 3.11 python datasets/select_new_tables.py build <dir> S=2 C=2   # only the named strata, each at that position of its order
 
 ``select`` reads no table, only the suite's list and each dataset's qualities. ``build`` removes no row and no
-column; it refuses a table with a missing value. Run from ``datasets/``'s parent or anywhere: paths are the file's.
+column the metadata counts (E200's ``splice`` loses the instance name OpenML marks to ignore and does not count as a
+feature); it refuses a table with a missing value. Run from ``datasets/``'s parent or anywhere: paths are the file's.
 """
 import hashlib
 import json
@@ -83,9 +85,9 @@ def select() -> None:
 
 
 def build(directory: Path, picks: dict[str, int]) -> None:
-    """``picks``: stratum -> position in its order (0 unless a substitution was recorded)."""
+    """``picks``: stratum -> position in its order; with none, the first of every stratum."""
     record = json.loads(RECORD.read_text())
-    for s in "SMC":
+    for s in picks or "SMC":
         p = record["strata"][s][picks.get(s, 0)]
         description = json.loads(_get(f"{API}/data/{p['did']}"))["data_set_description"]
         path = directory / f"{p['name']}.arff"
@@ -96,6 +98,11 @@ def build(directory: Path, picks: dict[str, int]) -> None:
         df = pd.DataFrame(data)
         target = description["default_target_attribute"]
         nominal = [n for n, t in zip(meta.names(), meta.types()) if t == "nominal"]
+        ignored = description.get("ignore_attribute") or []
+        if df.shape[1] > p["features"] + 1:  # a column OpenML marks to ignore and its feature count leaves out (splice's instance name)
+            ignored = [ignored] if isinstance(ignored, str) else list(ignored)
+            df, nominal = df.drop(columns=ignored), [n for n in nominal if n not in ignored]
+            print(f"{p['name']}: dropped {ignored}, outside the metadata's {p['features']} features")
         for column in nominal:
             df[column] = df[column].str.decode("utf-8")
         assert target in nominal and not df.isna().any().any() and not (df[nominal] == "?").any().any(), p["name"]
