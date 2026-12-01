@@ -231,7 +231,7 @@ fails when an entry has no row or a row no entry.
 | E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18; **the `kr-vs-kp` call did not repeat on new draws (E193: +0.0071, opposite sign)** |
 | E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | contradicted (fragile): the sign reversed | on three new gap draws of `kr-vs-kp` and fresh seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads +0.0071 [+0.0035, +0.0108] (below the 0.01 margin; corrected interval includes 0; draw 2 carries it, +0.0151; draws 3 and 4 not settled and equivalent), against E192's −0.0068; K against mean/mode equivalent (+0.0034); the fill still loses to the gaps left missing on both sides (−0.0155, −0.0226); logistic regression equivalent (+0.0005); imputation side better than the bar on 13 of 18; whether E192's sign was its draw or its seeds is not separated |
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
-| E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 | in progress | |
+| E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 – 2026-12-01 | supported | the default's output is better than the untuned bar's best baseline on 4 of 4 levels of `biodeg` on seeds 1123/5813/2917 (−0.0480 at 20nan, −0.0771, −0.1025, −0.0506 at 80nan; induced `impute_score`, every seed agreeing); at 80nan the bar's best is the mean fill; beside, against missForest: better at 20 and 40nan, no difference at 60nan, worse at 80nan (+0.0230); the untuned bar and a table the defaults have seen, so a confirmation on fresh seeds only |
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 | in progress | |
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 | in progress | |
 
@@ -5499,7 +5499,7 @@ fails when an entry has no row or a row no entry.
 
 ### E195 · Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? (pre-registered 2026-11-30 22:29 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-30 22:29 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T73.
+- **Status:** done 2026-12-01 00:38 GMT-3, supported; pre-registered 2026-11-30 22:29 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T73.
   Ticket [imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md).
 - **Hypothesis:** on `biodeg` the default decoder's fills are better than the bar's best baseline at every level of
   gaps. Expected before the first cell: better on all four, 80nan the closest.
@@ -5512,8 +5512,16 @@ fails when an entry has no row or a row no entry.
   decoder against the logged strong tier. The bar is the untuned one (E44's primary was the tuned bar); `biodeg` is
   a table the defaults have seen (ADR 0026), so this is a confirmation on fresh seeds only. Read once, with all 12
   runs done. No default change and no ADR either way.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read once on 2026-12-01 00:38 GMT-3, 12 runs, no failed cell. Decoder minus the bar's best, induced
+  `impute_score`, 15 fold pairs: `biodeg_20nan` −0.0480 [−0.0687, −0.0274], `_40nan` −0.0771 [−0.0984, −0.0557],
+  `_60nan` −0.1025 [−0.1163, −0.0887], `_80nan` −0.0506 [−0.0579, −0.0433]; "better" on all four, every seed
+  agreeing in sign. At 80nan the bar's best baseline is the mean fill (1.0000). Beside, against missForest:
+  −0.0322 better, −0.0303 better, −0.0077 [−0.0196, +0.0043] no difference, +0.0230 [+0.0147, +0.0312] worse.
+  The whole printout is in the ticket's Outcome.
+- **Conclusion:** supported: the default's standing against the untuned bar holds on `biodeg` on fresh seeds, at
+  every level. The expectation's second half failed: the closest level was 20nan, not 80nan. The limits stated
+  before the first cell stand (untuned bar; a table the defaults have seen; MCAR; twins unread), and 80nan's call
+  is against the mean fill alone. No default change and no ADR.
 
 ### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
 
@@ -5531,6 +5539,8 @@ fails when an entry has no row or a row no entry.
   interval beside. Secondary, no study-level call: each draw's D and the pooled ones. E193's and E194's cells are
   not pooled in. The queues may be stopped between cells to let E197 through, stated in advance; no score is read
   before all 72 are done. Read once. No default change and no ADR either way.
+- **Note (2026-12-01 00:41 GMT-3):** the queues were stopped by the STOP file after their first four cells (23:29 to 23:37
+  GMT-3 on 2026-11-30) and relaunched at 00:39 GMT-3 on 2026-12-01, as stated in advance; nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 
@@ -5551,6 +5561,11 @@ fails when an entry has no row or a row no entry.
   most 1 loss of 12; refuted with 4 or more losses or 3 or fewer wins; mixed otherwise. No row or column is removed;
   a degenerate level is reported and counted. Read once, with the 36 runs and the tuned bar done. No default change
   and no ADR either way.
+- **Note (2026-12-01 00:41 GMT-3):** the tuned bar's four lanes, launched at 22:40 GMT-3, had written nothing by 00:35 GMT-3 on
+  2026-12-01 (16 runnable threads per process, load average above 80 on 32 cores); they were killed with nothing
+  written or read and relaunched with `OMP_NUM_THREADS=4`, the same script and arguments. Cause inferred (the
+  script's cap covers LightGBM and missForest only), no stack taken; after it a seed takes 2 to 5 minutes. The
+  pass is not claimed identical to E42's own, whose thread environment was not recorded.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 

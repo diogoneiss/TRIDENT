@@ -64,6 +64,13 @@ about 7.5 h). I had recommended closing this thread instead.
 - `--check`: all 12 pairs train with one configuration each; every cell resolves to E192's configuration at its
   level.
 
+## Note (2026-12-01 00:41 GMT-3): the queues were stopped and relaunched, as stated in advance
+
+The four queues launched at 22:34 GMT-3 on 2026-11-30 were stopped by the STOP file after their first cells
+(the queues exited between 23:29 and 23:37 GMT-3, four cells done) and relaunched at 00:39 GMT-3 on 2026-12-01,
+when E195's cells had ended and the load allowed it, without waiting for E197's last cells. They resume at the
+unfinished cells. No score of this study has been read.
+
 ## Outcome
 
 Not read yet.

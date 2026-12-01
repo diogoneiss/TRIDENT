@@ -217,6 +217,25 @@ The resolved configuration:
 {"BATCH": 256, "DECODER_HEADS": "batched", "DECODE_CALIBRATION": "auto", "DECODE_CHECKPOINT": "induced", "DECODE_ENCODER_LR_SCALE": 1.0, "DECODE_FREEZE_EPOCHS": 0, "DECODE_GAP_TOKEN": "mask", "DECODE_MASK_WEIGHTING": "uniform", "DECODE_METRIC": "impute_score", "DECODE_PATIENCE": 0, "DECODE_SW_WEIGHT": 0.0, "DIM": 128, "DIM_FEED": 32, "DROPOUT": 0.2, "EMBEDDING_LOOKUP": "per_column", "ENCODER_FINAL_NORM": "none", "EPOCHS_DECODE": 450, "EPOCHS_PRE": 300, "EVAL_MASK_RATE": 0.2, "HEADS": 16, "HIDDEN_DIM": 16, "LAMBDA_NUM": 1.0, "LAYERS": 2, "LR_DECODE": 0.001, "LR_PRE": 0.00034, "LR_SCHEDULER": "cosine", "MIN_STEPS_PER_EPOCH": 0, "PRETRAIN_GAP_TOKEN": "null", "PRETRAIN_OBJECTIVE": "embedding_normalized", "PROB_MASCARA": 0.5, "TRAIN_ROWS": 0, "WEIGHT_DECAY_DECODE": 0.0019, "WEIGHT_DECAY_PRE": 0.005}
 ```
 
+## Note (2026-12-01 00:41 GMT-3): the tuned bar's lanes restarted with OpenMP capped at four threads
+
+- **What happened:** the four tuned-bar lanes launched at 22:40 GMT-3 on 2026-11-30 had written no file and no
+  `DONE` line by 00:35 GMT-3 on 2026-12-01, on the 540-row table whose seeds earlier passes of this size finished
+  in 4 to 17 minutes. Each process held 79 threads, 16 of them runnable, at about 440% CPU; the machine's load
+  average was above 80 on 32 cores, with up to 14 trainings beside them.
+- **What was done:** the four lanes were killed at 00:35 with nothing written (no CSV, no choices file) and nothing
+  read, and relaunched with `OMP_NUM_THREADS=4` in their environment: the same script, arguments, seeds and output
+  directory. The first attempt's empty logs are kept in `tuned_bar/logs_first_attempt/`.
+- **The cause is inferred, not observed:** `baseline_budget_run.py`'s `THREADS = 4` caps LightGBM and missForest
+  only, so scikit-learn's OpenMP code (HGB) took 16 threads per process, 64 across the lanes. No stack was taken.
+  After the relaunch the load average fell below 30 within three minutes and the first seed finished in 270 s
+  (`climate-model-simulation-crashes_40nan`, seed 6237), then 211 s, 142 s and 148 s for the next three.
+- **What it changes:** the thread count of the tuned bar's fits, nothing else. The pass is still E42's script,
+  unchanged; it is not claimed identical to E42's own pass, whose thread environment was never recorded. The
+  reader's check stands (the offline file's mean-fill columns must equal the run's).
+- **Scheduling:** E196's queues were relaunched at 00:39 GMT-3 (ticket 85), so E197's last cells share the GPU
+  with four of E196's.
+
 ## Outcome
 
 Not read yet.

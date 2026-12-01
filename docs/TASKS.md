@@ -1197,6 +1197,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   user's go of 2026-11-30, "Rode 1 2 e 3"). **E195 pre-registered 2026-11-30 22:29 GMT-3**
   ([imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md)): the default on its four MCAR
   levels, seeds 1123/5813/2917 (12 runs, about 1 h on gorgona8); E190's and E191's rule against the untuned bar.
+  **Done 2026-12-01 00:38 GMT-3:** supported, better than the bar's best on 4 of 4 levels (−0.0480, −0.0771, −0.1025,
+  −0.0506 from 20 to 80nan); at 80nan the bar's best is the mean fill; beside, worse than missForest at 80nan.
+  A confirmation on fresh seeds on a table the defaults have seen; no default change, no ADR.
 - **T74 · On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later
   draws?** (the user's go of 2026-11-30, "Rode 1 2 e 3"). **E196 pre-registered 2026-11-30 22:34 GMT-3**
   ([imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md)): the default on all four draws,
