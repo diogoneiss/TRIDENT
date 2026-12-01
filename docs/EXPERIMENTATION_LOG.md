@@ -5656,6 +5656,9 @@ fails when an entry has no row or a row no entry.
   The twin split for `segment` and `cmc` is owed as a dated addition. No default change, no ADR.
 - **Correction of 2026-12-01 16:07 GMT-3** (the ticket's run record only): one more time at which the tuned bar's duration lines were seen (14:26), and the
   "by seed" order (3362, 5477, 8126) checked after the Outcome was written, by recomputing seed 8126's mean on one variant.
+- **Addition (2026-12-01 16:10 GMT-3):** the twin split for `segment` and `cmc`, beside and without a call: 9.5% to 14.0% of the scored cells are in rows with a twin in the
+  training fold; the decoder minus the bar's best has the same sign on twin and other cells on 7 of 8 variants, the exception being `segment_20nan`
+  (LightGBM ahead by 0.0817 on twin cells, the decoder ahead by 0.0136 on the others). Means only; it changes no call.
 
 ### E199 · Does the default's standing on `biodeg` (E195) hold against the tuned bar? (pre-registered 2026-12-01 13:00 GMT-3)
 

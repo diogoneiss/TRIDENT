@@ -390,3 +390,51 @@ OVER 12 VARIANTS: win 7 / neither 5 / loss 0 -> supported
   80nan: win 2 / neither 1 / loss 0
 wall time per cell, minutes (from progress.log): K_segment_80nan_s3362 26, K_segment_60nan_s5477 26, K_segment_80nan_s5477 26, K_segment_40nan_s5477 26, K_segment_60nan_s3362 28, K_segment_40nan_s3362 28, K_segment_20nan_s3362 20, K_mfeat-zernike_80nan_s5477 28, K_mfeat-zernike_60nan_s5477 27, K_segment_20nan_s5477 19, K_mfeat-zernike_80nan_s3362 27, K_mfeat-zernike_60nan_s3362 27, K_cmc_80nan_s5477 12, K_cmc_80nan_s3362 12, K_mfeat-zernike_20nan_s5477 32, K_mfeat-zernike_40nan_s5477 31, K_mfeat-zernike_40nan_s3362 32, K_mfeat-zernike_20nan_s3362 31, K_cmc_60nan_s3362 19, K_cmc_60nan_s5477 17, K_cmc_20nan_s5477 14, K_cmc_40nan_s5477 14, K_cmc_40nan_s3362 15, K_cmc_20nan_s3362 13
 ```
+
+## Addition (2026-12-01 16:10 GMT-3): the twin split for `segment` and `cmc`, beside, no call
+
+Registered before the first cell and run after the primary's read: `metric_panel.py --baselines --cell_suffix _K`
+on the 24 runs of the two tables (CPU, 16:01 to 16:09 GMT-3, no failure), then one table by script
+(shape checked first with no value printed; read at 16:10 GMT-3, exit 0, pasted whole below).
+
+- **What it is:** `impute_score` on the scored cells of rows whose complete feature vector also appears in the
+  training fold (twin) and on the other cells, for the decoder's ledger fills and for each baseline family as
+  `metric_panel.py` refits it (untuned). Each subset is normalised by the mean fill on that subset. The "bar's
+  best there" is picked per subset by its mean, which favours the bar. Means over 15 folds, no interval, no call.
+- **Shares:** 9.5% to 10.6% of `cmc`'s scored cells and 13.8% to 14.0% of `segment`'s are in twin rows. These count
+  twins in the training fold; the build's 14.3% and 19.3% are rows with a twin anywhere in the table.
+- **The decoder minus the bar's best has the same sign on twin and other cells on 7 of 8 variants.** The exception
+  is `segment_20nan`: on twin cells LightGBM is ahead by 0.0817, on the other cells the decoder is ahead by 0.0136.
+  That variant is the table's one "neither" in the primary.
+- On `cmc_80nan` the decoder is behind the mean fill on both subsets (+0.0193 and +0.0040), as in the primary.
+- **It changes no call.** It does not say twins explain `segment_20nan`: one variant, means only, the subset's
+  opponent chosen after the fact.
+
+```
+impute_score on the scored cells of rows with a twin in the training fold (twin) and on the other cells (other); means over 3 seeds x 5 folds; 'model' is the decoder
+cmc_20nan: share of scored cells in twin rows 0.095
+  twin: model 0.7889, mean_mode 1.0000, knn5 1.1014, knn10 0.9442, hgb 0.8491, lgbm 0.8765, missforest 0.7911; decoder minus the bar's best there (hgb) -0.0602
+  other: model 0.9069, mean_mode 1.0000, knn5 1.0628, knn10 1.0097, hgb 0.9851, lgbm 0.9640, missforest 0.9602; decoder minus the bar's best there (lgbm) -0.0571
+cmc_40nan: share of scored cells in twin rows 0.099
+  twin: model 0.7535, mean_mode 1.0000, knn5 1.1410, knn10 0.9093, hgb 1.0842, lgbm 1.0583, missforest 0.9948; decoder minus the bar's best there (knn10) -0.1558
+  other: model 0.9324, mean_mode 1.0000, knn5 1.0760, knn10 1.0231, hgb 1.0121, lgbm 1.0162, missforest 1.0258; decoder minus the bar's best there (mean_mode) -0.0676
+cmc_60nan: share of scored cells in twin rows 0.105
+  twin: model 0.9104, mean_mode 1.0000, knn5 1.2140, knn10 1.0549, hgb 1.2223, lgbm 1.1826, missforest 1.2496; decoder minus the bar's best there (mean_mode) -0.0896
+  other: model 0.9750, mean_mode 1.0000, knn5 1.0942, knn10 1.0318, hgb 1.0647, lgbm 1.0577, missforest 1.0387; decoder minus the bar's best there (mean_mode) -0.0250
+cmc_80nan: share of scored cells in twin rows 0.106
+  twin: model 1.0193, mean_mode 1.0000, knn5 1.2582, knn10 1.1384, hgb 1.1033, lgbm 1.1252, missforest 1.2174; decoder minus the bar's best there (mean_mode) +0.0193
+  other: model 1.0040, mean_mode 1.0000, knn5 1.0682, knn10 1.0281, hgb 1.0504, lgbm 1.0387, missforest 1.0595; decoder minus the bar's best there (mean_mode) +0.0040
+segment_20nan: share of scored cells in twin rows 0.138
+  twin: model 0.5557, mean_mode 1.0000, knn5 0.5494, knn10 0.5945, hgb 0.4761, lgbm 0.4740, missforest 0.5146; decoder minus the bar's best there (lgbm) +0.0817
+  other: model 0.5589, mean_mode 1.0000, knn5 0.6138, knn10 0.6142, hgb 0.5753, lgbm 0.5724, missforest 0.5458; decoder minus the bar's best there (lgbm) -0.0136
+segment_40nan: share of scored cells in twin rows 0.138
+  twin: model 0.5539, mean_mode 1.0000, knn5 0.6948, knn10 0.6969, hgb 0.6198, lgbm 0.6198, missforest 0.5678; decoder minus the bar's best there (hgb) -0.0659
+  other: model 0.5425, mean_mode 1.0000, knn5 0.7229, knn10 0.6650, hgb 0.5915, lgbm 0.5874, missforest 0.5193; decoder minus the bar's best there (lgbm) -0.0449
+segment_60nan: share of scored cells in twin rows 0.139
+  twin: model 0.7120, mean_mode 1.0000, knn5 1.0075, knn10 0.9617, hgb 0.7257, lgbm 0.7290, missforest 0.7109; decoder minus the bar's best there (hgb) -0.0137
+  other: model 0.6440, mean_mode 1.0000, knn5 1.0454, knn10 0.9787, hgb 0.6951, lgbm 0.6974, missforest 0.6736; decoder minus the bar's best there (hgb) -0.0511
+segment_80nan: share of scored cells in twin rows 0.140
+  twin: model 0.8607, mean_mode 1.0000, knn5 1.0014, knn10 0.9794, hgb 0.8956, lgbm 0.8970, missforest 0.8969; decoder minus the bar's best there (hgb) -0.0349
+  other: model 0.8161, mean_mode 1.0000, knn5 1.0033, knn10 0.9681, hgb 0.8686, lgbm 0.8706, missforest 0.8489; decoder minus the bar's best there (hgb) -0.0525
+```
+
