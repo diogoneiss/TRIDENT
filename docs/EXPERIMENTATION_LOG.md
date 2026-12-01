@@ -232,7 +232,7 @@ fails when an entry has no row or a row no entry.
 | E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | contradicted (fragile): the sign reversed | on three new gap draws of `kr-vs-kp` and fresh seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads +0.0071 [+0.0035, +0.0108] (below the 0.01 margin; corrected interval includes 0; draw 2 carries it, +0.0151; draws 3 and 4 not settled and equivalent), against E192's −0.0068; K against mean/mode equivalent (+0.0034); the fill still loses to the gaps left missing on both sides (−0.0155, −0.0226); logistic regression equivalent (+0.0005); imputation side better than the bar on 13 of 18; whether E192's sign was its draw or its seeds is not separated |
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 – 2026-12-01 | supported | the default's output is better than the untuned bar's best baseline on 4 of 4 levels of `biodeg` on seeds 1123/5813/2917 (−0.0480 at 20nan, −0.0771, −0.1025, −0.0506 at 80nan; induced `impute_score`, every seed agreeing); at 80nan the bar's best is the mean fill; beside, against missForest: better at 20 and 40nan, no difference at 60nan, worse at 80nan (+0.0230); the untuned bar and a table the defaults have seen, so a confirmation on fresh seeds only |
-| E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 | in progress | |
+| E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 – 2026-12-01 | not settled | on fresh seeds and the same test folds, D of `kr-vs-kp`'s first gap draw minus D of its three later draws reads −0.0097 [−0.0183, −0.0011] (corrected [−0.0295, +0.0101]; one seed of three positive): neither confirmed nor equivalent within 0.01, so E194's printed contrast (−0.0114) stays a difference seen once; on these seeds draw 1's own D is not settled (−0.0051), draws 2 to 4 together read +0.0045 ("MAR raises", fragile) and the four draws together +0.0021, equivalent within 0.01; no default change, no ADR |
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
 
 ## Entries
@@ -5415,6 +5415,7 @@ fails when an entry has no row or a row no entry.
   `off_mcar_utility_run.py`, `off_mcar_utility.py`.
 - **Note of 2026-11-30 05:55 GMT-3:** the `kr-vs-kp` call did not repeat: on three new gap draws and fresh seeds E193 reads
   +0.0071 [+0.0035, +0.0108] on the same contrast, the opposite sign, also fragile.
+- **Note of 2026-12-01 08:26 GMT-3:** the contrast E194 printed beside its read (draw 1 minus draws 2 to 4) was tested by rule on fresh seeds as E196 ([ticket 85](tickets/imputation-protocol/85-off-mcar-contrast.md)): −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], one seed of three positive: not settled. On those seeds draw 1's own D reads −0.0051 [−0.0138, +0.0035] (not settled), draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile) and the four draws together +0.0021 [−0.0013, +0.0055] (equivalent within 0.01).
 
 ### E193 · Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? (pre-registered 2026-11-30 00:16 GMT-3)
 
@@ -5455,6 +5456,7 @@ fails when an entry has no row or a row no entry.
 - **Note of 2026-11-30 12:52 GMT-3:** E192's draw was rerun on E193's seeds as E194: D = −0.0043 [−0.0089, +0.0004], equivalent within 0.01, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero.
 - **Sources:** [imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md);
   `datasets/generate_mar_draws.py`, `off_mcar_draws_run.py`, `off_mcar_draws.py`.
+- **Note of 2026-12-01 08:26 GMT-3:** the contrast E194 printed beside its read (draw 1 minus draws 2 to 4) was tested by rule on fresh seeds as E196 ([ticket 85](tickets/imputation-protocol/85-off-mcar-contrast.md)): −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], one seed of three positive: not settled. On those seeds draw 1's own D reads −0.0051 [−0.0138, +0.0035] (not settled), draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile) and the four draws together +0.0021 [−0.0013, +0.0055] (equivalent within 0.01).
 
 ### E194 · Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? (pre-registered 2026-11-30 10:43 GMT-3)
 
@@ -5496,6 +5498,7 @@ fails when an entry has no row or a row no entry.
 - **Correction of 2026-11-30 12:55 GMT-3:** the Conclusion first stated the margin claim without "by the plain interval only"; added. The result and the numbers stand.
 - **Sources:** [imputation-protocol/83](tickets/imputation-protocol/83-off-mcar-reseed.md);
   `off_mcar_reseed_run.py`, `off_mcar_reseed.py`.
+- **Note of 2026-12-01 08:26 GMT-3:** the contrast E194 printed beside its read (draw 1 minus draws 2 to 4) was tested by rule on fresh seeds as E196 ([ticket 85](tickets/imputation-protocol/85-off-mcar-contrast.md)): −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], one seed of three positive: not settled. On those seeds draw 1's own D reads −0.0051 [−0.0138, +0.0035] (not settled), draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile) and the four draws together +0.0021 [−0.0013, +0.0055] (equivalent within 0.01).
 
 ### E195 · Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? (pre-registered 2026-11-30 22:29 GMT-3)
 
@@ -5531,7 +5534,7 @@ fails when an entry has no row or a row no entry.
 
 ### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-30 22:34 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T74.
+- **Status:** done 2026-12-01 08:26 GMT-3, not settled, read once 2026-12-01 08:24 GMT-3; pre-registered 2026-11-30 22:34 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T74.
   Ticket [imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md).
 - **Hypothesis:** D of draw 1 (E192's) is lower than D of draws 2 to 4 (E193's) on the same seeds and test folds,
   as E194 printed beside its read without a call (−0.0114). Expected before the first cell: the sign holds, the
@@ -5547,8 +5550,21 @@ fails when an entry has no row or a row no entry.
   before all 72 are done. Read once. No default change and no ADR either way.
 - **Note (2026-12-01 00:41 GMT-3):** the queues were stopped by the STOP file after their first four cells (23:29 to 23:37
   GMT-3 on 2026-11-30) and relaunched at 00:39 GMT-3 on 2026-12-01, as stated in advance; nothing read.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read once on 2026-12-01 08:24 GMT-3, 72 runs and 72 cells, no failed cell. Primary C = D(draw 1) −
+  D(draws 2 to 4) = −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], by seed −0.0137, +0.0024, −0.0178: not
+  settled. Secondary, no study-level call: draw 1 −0.0051 [−0.0138, +0.0035] (not settled); draw 2 +0.0081 [−0.0000,
+  +0.0163] (not settled); draw 3 +0.0000 [−0.0055, +0.0056] (equivalent within 0.01); draw 4 +0.0055 [+0.0004,
+  +0.0106] ("MAR raises", fragile); draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile); all
+  four +0.0021 [−0.0013, +0.0055] (equivalent within 0.01). Beside: draw 1 minus draw 4 −0.0106 [−0.0165, −0.0046],
+  every seed negative, fragile; minus draws 2 and 3 not settled; logistic regression −0.0031 [−0.0126, +0.0065], not
+  settled; the decoder better than the bar's best on 9 of 12 MAR variants and 9 of 12 controls, worse on none.
+- **Conclusion:** not settled: the plain interval lies below zero but one seed of three is positive, and the interval
+  is not within ±0.01, so the rule calls neither "confirmed" nor "equivalent". E194's printed contrast stays a
+  difference seen once, after the fact; side by side and without a test, this estimate has its sign and is slightly
+  smaller (−0.0097 against −0.0114). The expectation held as written. On these seeds E192's call on draw 1 is not
+  repeated by rule, draws 2 to 4 together keep E193's sign (fragile), and the four draws together are equivalent
+  within 0.01. Not "the draws are the same" and not "draw 1 differs". The CPU cells were computed one at a time as
+  runs finished; pre-read checks ran with every output discarded (ticket's run record). No default change, no ADR.
 
 ### E197 · Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? (pre-registered 2026-11-30 22:37 GMT-3)
 

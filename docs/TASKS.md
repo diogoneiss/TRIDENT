@@ -1204,6 +1204,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   draws?** (the user's go of 2026-11-30, "Rode 1 2 e 3"). **E196 pre-registered 2026-11-30 22:34 GMT-3**
   ([imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md)): the default on all four draws,
   seeds 4409/8243/4673 (72 runs, about 7.5 h on gorgona8); the contrast E194 printed without a call, now by rule.
+  **Done 2026-12-01 08:26 GMT-3:** not settled. Draw 1 minus draws 2 to 4 reads −0.0097 [−0.0183, −0.0011], corrected
+  [−0.0295, +0.0101], one seed of three positive: neither confirmed nor equivalent within 0.01. E194's printed
+  contrast stays a difference seen once. On these seeds the four draws together read +0.0021, equivalent within
+  0.01. No default change, no ADR.
 - **T75 · Does the default's standing hold on tables never run?** (the user's go of 2026-11-30, "Rode 1 2 e 3").
   **E197 pre-registered 2026-11-30 22:37 GMT-3** ([imputation-protocol/86](tickets/imputation-protocol/86-new-tables-confirmation.md)):
   three OpenML-CC18 tables by a rule fixed before any metadata was fetched, the default at 20 to 80nan, seeds

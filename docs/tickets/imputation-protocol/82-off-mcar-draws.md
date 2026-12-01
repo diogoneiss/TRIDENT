@@ -100,6 +100,8 @@ kr-vs-kp d4 (seed 4063) 60nan: drivers ['bkxbq', 'blxwp', 'bxqsq', 'hdchk', 'r2a
 
 ## Outcome (read once 2026-11-30 05:52 GMT-3; written 2026-11-30 05:55 GMT-3)
 
+**Note of 2026-12-01 08:26 GMT-3:** the contrast E194 printed beside its read (draw 1 minus draws 2 to 4) was tested by rule on fresh seeds as E196 ([ticket 85](85-off-mcar-contrast.md)): −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], one seed of three positive: not settled. On those seeds draw 1's own D reads −0.0051 [−0.0138, +0.0035] (not settled), draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile) and the four draws together +0.0021 [−0.0013, +0.0055] (equivalent within 0.01).
+
 **Note of 2026-11-30 12:52 GMT-3:** E192's draw was rerun on E193's seeds as E194 ([ticket 83](83-off-mcar-reseed.md)): D =
 −0.0043 [−0.0089, +0.0004], equivalent within 0.01, so the draw and the seeds stay unseparated. Beside and without
 a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the

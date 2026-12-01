@@ -106,6 +106,8 @@ d49f16ddb789f827ce2bbf1f75fda20e9c086dbe  kr-vs-kp_marfctl_60nan.csv
 
 ## Outcome (read once 2026-11-30 12:49 GMT-3; written 2026-11-30 12:52 GMT-3)
 
+**Note of 2026-12-01 08:26 GMT-3:** the contrast E194 printed beside its read (draw 1 minus draws 2 to 4) was tested by rule on fresh seeds as E196 ([ticket 85](85-off-mcar-contrast.md)): −0.0097 [−0.0183, −0.0011], corrected [−0.0295, +0.0101], one seed of three positive: not settled. On those seeds draw 1's own D reads −0.0051 [−0.0138, +0.0035] (not settled), draws 2 to 4 together +0.0045 [+0.0016, +0.0075] ("MAR raises", fragile) and the four draws together +0.0021 [−0.0013, +0.0055] (equivalent within 0.01).
+
 **Correction of 2026-11-30 12:55 GMT-3** (wording only; the result and every number of the read stand). As first written at
 12:52 GMT-3 this Outcome (a) stated the margin claim without saying it holds by the plain interval only, (b) said
 E192's call was "smaller than the margin", which by this ticket's definition it was not (its plain interval reached
