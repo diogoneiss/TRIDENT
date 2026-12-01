@@ -1197,6 +1197,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   user's go of 2026-11-30, "Rode 1 2 e 3"). **E195 pre-registered 2026-11-30 22:29 GMT-3**
   ([imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md)): the default on its four MCAR
   levels, seeds 1123/5813/2917 (12 runs, about 1 h on gorgona8); E190's and E191's rule against the untuned bar.
+- **T74 · On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later
+  draws?** (the user's go of 2026-11-30, "Rode 1 2 e 3"). **E196 pre-registered 2026-11-30 22:34 GMT-3**
+  ([imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md)): the default on all four draws,
+  seeds 4409/8243/4673 (72 runs, about 7.5 h on gorgona8); the contrast E194 printed without a call, now by rule.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

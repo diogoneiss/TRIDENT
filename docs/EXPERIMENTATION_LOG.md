@@ -232,6 +232,7 @@ fails when an entry has no row or a row no entry.
 | E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | contradicted (fragile): the sign reversed | on three new gap draws of `kr-vs-kp` and fresh seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads +0.0071 [+0.0035, +0.0108] (below the 0.01 margin; corrected interval includes 0; draw 2 carries it, +0.0151; draws 3 and 4 not settled and equivalent), against E192's −0.0068; K against mean/mode equivalent (+0.0034); the fill still loses to the gaps left missing on both sides (−0.0155, −0.0226); logistic regression equivalent (+0.0005); imputation side better than the bar on 13 of 18; whether E192's sign was its draw or its seeds is not separated |
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 | in progress | |
+| E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 | in progress | |
 
 ## Entries
 
@@ -5512,3 +5513,23 @@ fails when an entry has no row or a row no entry.
   runs done. No default change and no ADR either way.
 - **Results:** not read yet.
 - **Conclusion:** pending.
+
+### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-11-30 22:34 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T74.
+  Ticket [imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md).
+- **Hypothesis:** D of draw 1 (E192's) is lower than D of draws 2 to 4 (E193's) on the same seeds and test folds,
+  as E194 printed beside its read without a call (−0.0114). Expected before the first cell: the sign holds, the
+  size shrinks, and the rule does not call "confirmed".
+- **Scenarios:** the default (arm K) on the 24 variants (four gap draws of `kr-vs-kp`'s MAR variants and matched
+  controls at 20, 40 and 60nan), seeds 4409/8243/4673 (in no store parameter, document, script or state directory):
+  72 runs on gorgona8, four at a time, about 7.5 h. Each cell with E192's configuration at its level.
+- **Measures and decision rule:** E192's forest read; D = [F1(K) − F1(missing)] under MAR minus the same under the
+  control. Primary: C = D(draw 1) − D(draws 2 to 4), 15 replicates, by `report_common.verdict` with a margin of
+  0.01: confirmed (plain interval below zero, every seed negative), reversed, equivalent or not settled; corrected
+  interval beside. Secondary, no study-level call: each draw's D and the pooled ones. E193's and E194's cells are
+  not pooled in. The queues may be stopped between cells to let E197 through, stated in advance; no score is read
+  before all 72 are done. Read once. No default change and no ADR either way.
+- **Results:** not read yet.
+- **Conclusion:** pending.
+
