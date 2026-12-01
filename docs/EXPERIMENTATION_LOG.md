@@ -5714,5 +5714,6 @@ fails when an entry has no row or a row no entry.
   precedent, not ADR 0035). Scheduling only, nothing read; design, rule and read unchanged.
 - **Note (2026-12-01 17:45 GMT-3):** the user allowed medusa1's GPU 0 too ("sim, pode usar a 0"): seed 4586's queues go there, seed 7025's stay on GPU 1. Nothing read.
 - **Note (2026-12-01 18:19 GMT-3):** the hand-over happened at 18:15 GMT-3: gorgona8 keeps seed 6391 and three finished cells of seed 4586; medusa1's GPU 0 runs that seed's other 21. Nothing read.
+- **Note (2026-12-01 19:35 GMT-3):** medusa1's GPU 1 ended seed 7025's 24 runs at 19:19 GMT-3; gorgona8's queues were stopped at 19:27 and the twelve cells of seed 6391 it had not started (`splice_20nan`, `steel-plates-fault` 20 to 60nan, `wdbc` and `diabetes` at all levels) run on medusa1's GPU 1 from 19:29, one single-cell queue each. Seed 6391 is now split cell by cell (twelve runs a machine, tuned bar on gorgona8); a move by card, a step past the amendment's "when the other is done". Scheduling only, nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.

@@ -279,6 +279,34 @@ queues to stop. No score has been read.
   18:17. medusa1's GPU 1 keeps seed 7025's four queues (6.9 GB of the card at 18:19, `splice` cells among them).
 - No score has been read.
 
+## Note (2026-12-01 19:35 GMT-3): seed 6391's cells not yet started move to medusa1's GPU 1
+
+- **Why.** medusa1's GPU 1 ended seed 7025's 24 runs at 19:19 GMT-3 and stood idle; gorgona8 runs a cell two to
+  three times slower with six at a time (64 to 74 minutes for a `texture` or `splice` cell against about 28 and 33
+  on medusa1, four at a time). Scheduling only: no score has been read.
+- **What moved.** gorgona8's queues got their STOP file at 19:27 GMT-3. Seed 6391 there: eight cells finished by
+  19:31 (`texture` at all four levels, `splice` at 60 and 80nan, `churn` at 60 and 80nan), four running to their
+  end (`splice_40nan`, `churn_40nan`, `churn_20nan`, `steel-plates-fault_80nan`), and twelve never started:
+  `splice_20nan`, `steel-plates-fault` at 20, 40 and 60nan, and `wdbc` and `diabetes` at all four levels. Those
+  twelve started on medusa1's GPU 1 between 19:29 and 19:32 GMT-3, six at a time. gorgona8 starts no further cell.
+- **How no cell is trained twice.** Each of the twelve is its own queue (`--todo n 24` with `QUEUE_SEEDS=6391`
+  deals one cell to each of 24 queues), run one after another by `lane_6391.sh` in medusa1's state directory. The
+  queue numbers 12 and 14 to 24 were printed on both machines before the launch and named the same twelve cells;
+  gorgona8's four cells still running are queues 7, 8, 11 and 13, which medusa1 was not given.
+- **How far the amendment covers it.** Its fallback reads "a cell or tuned-bar file not started on the slower
+  machine when the other is done may move either way". medusa1's GPU 1 was done with its seed; its GPU 0 was
+  still on seed 4586 (14 of 24 run directories at 19:26, the three copied from gorgona8 among them) and its CPU
+  on five tuned-bar files. So the move is by card, not by machine: a step past the amendment's wording, on the
+  same ground (the user's "vc pode usar mais coisa na medusa, ela esta ociosa").
+- **What this replaces above.** "For every seed the runs and the tuned bar are on one machine" now holds for seed
+  7025 only: seed 6391 has twelve runs on each machine and its tuned bar on gorgona8, so for the twelve on
+  medusa1 the reader's mean-fill assert is across machines, as for seed 4586's three and for seed 8126 in E198.
+  Seed 6391 is split cell by cell, like seed 4586 (E191's precedent, not ADR 0035). Every comparison against the
+  bar stays within one run, and each run carries its `host` tag.
+- **Code.** medusa1's checkout is at 5a2fb67 and gorgona8's at 2e9f9ef; `git diff --stat 5a2fb67 2e9f9ef` over
+  `scripts`, `src`, `train.py`, `main.py` and `datasets` is empty (the commits between are this ticket's notes).
+- medusa1's GPU 1 held 5.9 GB with the six cells at 19:32.
+
 ## Outcome
 
 Not read yet.
