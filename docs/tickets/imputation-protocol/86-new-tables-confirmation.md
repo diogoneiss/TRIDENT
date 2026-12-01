@@ -80,9 +80,142 @@ By `datasets/select_new_tables.py`, committed with the selection's record. Nothi
 - **Read once,** by `scripts/experiments/new_tables_report.py`, committed with the selection's record before the
   first cell; it refuses a missing run or a missing tuned-bar file.
 
-## Selection record
+## Selection record (2026-11-30 22:40 GMT-3, before the first cell)
 
-Not run yet: no metadata of any candidate had been fetched when this was committed.
+`datasets/select_new_tables.py select`, run once, after the commit that fixed the rule (`461fb54`):
+
+- **Selected:** S `climate-model-simulation-crashes` (OpenML 40994; 540 rows, 20 numerical features, 2 classes),
+  M `wall-robot-navigation` (OpenML 1497; 5,456 rows, 24 numerical features, 4 classes), C `tic-tac-toe`
+  (OpenML 50; 958 rows, 9 categorical features, 2 classes). No substitution.
+- **The pool:** 72 datasets in the suite, 14 eligible. `vowel` and `ilpd` are eligible and fit no stratum (1 or 2
+  categorical features).
+- **Built** by `datasets/select_new_tables.py build`: OpenML's ARFF files (md5 checked against OpenML's), no row
+  and no column removed, variants by `generate_splits.py`'s functions and seeds. The raw tables, the categorical
+  list and `datasets/new_tables.json` are in the repository; the variants are rebuilt by the script and pinned by
+  the hashes below.
+- **Seen while building, nothing changed for it:** `climate-model-simulation-crashes` keeps its `Study` and `Run`
+  columns, which number the simulations; no table has a constant column or a missing value.
+- **Twins:** 0.0% of rows have a twin on each of the three tables, so the twin split is not read.
+- **Resolved configuration:** the 12 variants resolve to one configuration, the task's defaults (sha256 of the
+  sorted JSON starts `4e9b95103659`, the same as `biodeg`'s in E195's ticket).
+- **The reader** (`scripts/experiments/new_tables_report.py`) is committed here; `--selftest` passed (the variant
+  outcomes, the study thresholds and the three calls on fabricated folds). It was run on no cell.
+- **The tuned bar** runs on CPU beside the cells: `baseline_budget_run.py <state>/tuned_bar <variant> 6237 5080 9623`.
+
+The selection's printout, unedited:
+
+```
+     3 kr-vs-kp                                 rows   3196 features   36 categorical  36 classes   2 -> in the repository or of kc2's family
+     6 letter                                   rows  20000 features   16 categorical   0 classes  26 -> in the repository or of kc2's family
+    11 balance-scale                            rows    625 features    4 categorical   0 classes   3 -> features
+    12 mfeat-factors                            rows   2000 features  216 categorical   0 classes  10 -> features
+    14 mfeat-fourier                            rows   2000 features   76 categorical   0 classes  10 -> features
+    15 breast-w                                 rows    699 features    9 categorical   0 classes   2 -> missing values
+    16 mfeat-karhunen                           rows   2000 features   64 categorical   0 classes  10 -> features
+    18 mfeat-morphological                      rows   2000 features    6 categorical   0 classes  10 -> features
+    22 mfeat-zernike                            rows   2000 features   47 categorical   0 classes  10 -> eligible, stratum S
+    23 cmc                                      rows   1473 features    9 categorical   7 classes   3 -> eligible, stratum C
+    28 optdigits                                rows   5620 features   64 categorical   0 classes  10 -> features
+    29 credit-approval                          rows    690 features   15 categorical   9 classes   2 -> missing values
+    31 credit-g                                 rows   1000 features   20 categorical  13 classes   2 -> in the repository or of kc2's family
+    32 pendigits                                rows  10992 features   16 categorical   0 classes  10 -> in the repository or of kc2's family
+    37 diabetes                                 rows    768 features    8 categorical   0 classes   2 -> eligible, stratum S
+    38 sick                                     rows   3772 features   29 categorical  22 classes   2 -> missing values
+    44 spambase                                 rows   4601 features   57 categorical   0 classes   2 -> in the repository or of kc2's family
+    46 splice                                   rows   3190 features   60 categorical  60 classes   3 -> eligible, stratum C
+    50 tic-tac-toe                              rows    958 features    9 categorical   9 classes   2 -> eligible, stratum C
+    54 vehicle                                  rows    846 features   18 categorical   0 classes   4 -> in the repository or of kc2's family
+   151 electricity                              rows  45312 features    8 categorical   1 classes   2 -> in the repository or of kc2's family
+   182 satimage                                 rows   6430 features   36 categorical   0 classes   6 -> rows
+   188 eucalyptus                               rows    736 features   19 categorical   5 classes   5 -> missing values
+   300 isolet                                   rows   7797 features  617 categorical   0 classes  26 -> rows
+   307 vowel                                    rows    990 features   12 categorical   2 classes  11 -> eligible, stratum None
+   458 analcatdata_authorship                   rows    841 features   70 categorical   0 classes   4 -> features
+   469 analcatdata_dmft                         rows    797 features    4 categorical   4 classes   6 -> features
+   554 mnist_784                                rows  70000 features  784 categorical   0 classes  10 -> rows
+  1049 pc4                                      rows   1458 features   37 categorical   0 classes   2 -> in the repository or of kc2's family
+  1050 pc3                                      rows   1563 features   37 categorical   0 classes   2 -> in the repository or of kc2's family
+  1053 jm1                                      rows  10885 features   21 categorical   0 classes   2 -> in the repository or of kc2's family
+  1063 kc2                                      rows    522 features   21 categorical   0 classes   2 -> in the repository or of kc2's family
+  1067 kc1                                      rows   2109 features   21 categorical   0 classes   2 -> in the repository or of kc2's family
+  1068 pc1                                      rows   1109 features   21 categorical   0 classes   2 -> in the repository or of kc2's family
+  1461 bank-marketing                           rows  45211 features   16 categorical   9 classes   2 -> rows
+  1462 banknote-authentication                  rows   1372 features    4 categorical   0 classes   2 -> features
+  1464 blood-transfusion-service-center         rows    748 features    4 categorical   0 classes   2 -> features
+  1468 cnae-9                                   rows   1080 features  856 categorical   0 classes   9 -> features
+  1475 first-order-theorem-proving              rows   6118 features   51 categorical   0 classes   6 -> rows
+  1478 har                                      rows  10299 features  561 categorical   0 classes   6 -> rows
+  1480 ilpd                                     rows    583 features   10 categorical   1 classes   2 -> eligible, stratum None
+  1485 madelon                                  rows   2600 features  500 categorical   0 classes   2 -> features
+  1486 nomao                                    rows  34465 features  118 categorical  29 classes   2 -> in the repository or of kc2's family
+  1487 ozone-level-8hr                          rows   2534 features   72 categorical   0 classes   2 -> features
+  1489 phoneme                                  rows   5404 features    5 categorical   0 classes   2 -> features
+  1494 qsar-biodeg                              rows   1055 features   41 categorical   0 classes   2 -> in the repository or of kc2's family
+  1497 wall-robot-navigation                    rows   5456 features   24 categorical   0 classes   4 -> eligible, stratum M
+  1501 semeion                                  rows   1593 features  256 categorical   0 classes  10 -> features
+  1510 wdbc                                     rows    569 features   30 categorical   0 classes   2 -> eligible, stratum S
+  1590 adult                                    rows  48842 features   14 categorical   8 classes   2 -> missing values
+  4134 Bioresponse                              rows   3751 features 1776 categorical   0 classes   2 -> features
+  4534 PhishingWebsites                         rows  11055 features   30 categorical  30 classes   2 -> rows
+  4538 GesturePhaseSegmentationProcessed        rows   9873 features   32 categorical   0 classes   5 -> rows
+  6332 cylinder-bands                           rows    540 features   39 categorical  21 classes   2 -> missing values
+ 23381 dresses-sales                            rows    500 features   12 categorical  11 classes   2 -> missing values
+ 23517 numerai28.6                              rows  96320 features   21 categorical   0 classes   2 -> rows
+ 40499 texture                                  rows   5500 features   40 categorical   0 classes  11 -> eligible, stratum M
+ 40668 connect-4                                rows  67557 features   42 categorical  42 classes   3 -> rows
+ 40670 dna                                      rows   3186 features  180 categorical 180 classes   3 -> features
+ 40701 churn                                    rows   5000 features   20 categorical   4 classes   2 -> eligible, stratum C
+ 40923 Devnagari-Script                         rows  92000 features 1024 categorical   0 classes  46 -> rows
+ 40927 CIFAR_10                                 rows  60000 features 3072 categorical   0 classes  10 -> rows
+ 40966 MiceProtein                              rows   1080 features   81 categorical   4 classes   8 -> missing values
+ 40975 car                                      rows   1728 features    6 categorical   6 classes   4 -> features
+ 40978 Internet-Advertisements                  rows   3279 features 1558 categorical 1555 classes   2 -> features
+ 40979 mfeat-pixel                              rows   2000 features  240 categorical   0 classes  10 -> features
+ 40982 steel-plates-fault                       rows   1941 features   27 categorical   0 classes   7 -> eligible, stratum S
+ 40983 wilt                                     rows   4839 features    5 categorical   0 classes   2 -> features
+ 40984 segment                                  rows   2310 features   19 categorical   0 classes   7 -> eligible, stratum M
+ 40994 climate-model-simulation-crashes         rows    540 features   20 categorical   0 classes   2 -> eligible, stratum S
+ 40996 Fashion-MNIST                            rows  70000 features  784 categorical   0 classes  10 -> rows
+ 41027 jungle_chess_2pcs_raw_endgame_complete   rows  44819 features    6 categorical   0 classes   3 -> rows
+
+72 datasets in the suite, 14 eligible; the order (seed 20261130):
+vowel[None], wall-robot-navigation[M], tic-tac-toe[C], cmc[C], splice[C], climate-model-simulation-crashes[S], mfeat-zernike[S], diabetes[S], steel-plates-fault[S], segment[M], churn[C], ilpd[None], wdbc[S], texture[M]
+stratum S: climate-model-simulation-crashes, mfeat-zernike, diabetes, steel-plates-fault, wdbc (first is selected)
+stratum M: wall-robot-navigation, segment, texture (first is selected)
+stratum C: tic-tac-toe, cmc, splice, churn (first is selected)
+```
+
+The build's printout (the library's class-distribution log lines left out):
+
+```
+S climate-model-simulation-crashes (OpenML 40994): (540, 21), categorical 0, classes {1: 494, 0: 46}, rows with a twin 0.0%, constant columns []
+  sha256 5ebf3143b0ddb7ec  processed_datasets/climate-model-simulation-crashes/climate-model-simulation-crashes_00nan.csv
+  sha256 b7a89781923eb643  processed_datasets/climate-model-simulation-crashes/climate-model-simulation-crashes_20nan.csv
+  sha256 c713c4a59a608f3c  processed_datasets/climate-model-simulation-crashes/climate-model-simulation-crashes_40nan.csv
+  sha256 5b8124f2db0f97e1  processed_datasets/climate-model-simulation-crashes/climate-model-simulation-crashes_60nan.csv
+  sha256 70dd649c7b924479  processed_datasets/climate-model-simulation-crashes/climate-model-simulation-crashes_80nan.csv
+  sha256 01fab4207ede342b  datasets_raw/climate-model-simulation-crashes.csv
+M wall-robot-navigation (OpenML 1497): (5456, 25), categorical 0, classes {1: 2205, 2: 2097, 4: 826, 3: 328}, rows with a twin 0.0%, constant columns []
+  sha256 ee5bcb26eb653c27  processed_datasets/wall-robot-navigation/wall-robot-navigation_00nan.csv
+  sha256 35924291277aa879  processed_datasets/wall-robot-navigation/wall-robot-navigation_20nan.csv
+  sha256 7225c582e81d8d15  processed_datasets/wall-robot-navigation/wall-robot-navigation_40nan.csv
+  sha256 2d71b3c1b0e8df0b  processed_datasets/wall-robot-navigation/wall-robot-navigation_60nan.csv
+  sha256 5e657f9f2cba8f06  processed_datasets/wall-robot-navigation/wall-robot-navigation_80nan.csv
+  sha256 ee5bcb26eb653c27  datasets_raw/wall-robot-navigation.csv
+C tic-tac-toe (OpenML 50): (958, 10), categorical 9, classes {'positive': 626, 'negative': 332}, rows with a twin 0.0%, constant columns []
+  sha256 0b2ceb1c8cb0b062  processed_datasets/tic-tac-toe/tic-tac-toe_00nan.csv
+  sha256 dccc152d1181e4f1  processed_datasets/tic-tac-toe/tic-tac-toe_20nan.csv
+  sha256 208ddf6275ae4a5e  processed_datasets/tic-tac-toe/tic-tac-toe_40nan.csv
+  sha256 162113fa94d30958  processed_datasets/tic-tac-toe/tic-tac-toe_60nan.csv
+  sha256 fe340313db8864c7  processed_datasets/tic-tac-toe/tic-tac-toe_80nan.csv
+  sha256 0b2ceb1c8cb0b062  datasets_raw/tic-tac-toe.csv
+```
+
+The resolved configuration:
+
+```
+{"BATCH": 256, "DECODER_HEADS": "batched", "DECODE_CALIBRATION": "auto", "DECODE_CHECKPOINT": "induced", "DECODE_ENCODER_LR_SCALE": 1.0, "DECODE_FREEZE_EPOCHS": 0, "DECODE_GAP_TOKEN": "mask", "DECODE_MASK_WEIGHTING": "uniform", "DECODE_METRIC": "impute_score", "DECODE_PATIENCE": 0, "DECODE_SW_WEIGHT": 0.0, "DIM": 128, "DIM_FEED": 32, "DROPOUT": 0.2, "EMBEDDING_LOOKUP": "per_column", "ENCODER_FINAL_NORM": "none", "EPOCHS_DECODE": 450, "EPOCHS_PRE": 300, "EVAL_MASK_RATE": 0.2, "HEADS": 16, "HIDDEN_DIM": 16, "LAMBDA_NUM": 1.0, "LAYERS": 2, "LR_DECODE": 0.001, "LR_PRE": 0.00034, "LR_SCHEDULER": "cosine", "MIN_STEPS_PER_EPOCH": 0, "PRETRAIN_GAP_TOKEN": "null", "PRETRAIN_OBJECTIVE": "embedding_normalized", "PROB_MASCARA": 0.5, "TRAIN_ROWS": 0, "WEIGHT_DECAY_DECODE": 0.0019, "WEIGHT_DECAY_PRE": 0.005}
+```
 
 ## Outcome
 
