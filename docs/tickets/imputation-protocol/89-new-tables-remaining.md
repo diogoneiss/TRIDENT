@@ -307,6 +307,345 @@ queues to stop. No score has been read.
   `scripts`, `src`, `train.py`, `main.py` and `datasets` is empty (the commits between are this ticket's notes).
 - medusa1's GPU 1 held 5.9 GB with the six cells at 19:32.
 
-## Outcome
+## Outcome (read once 2026-12-01 20:41 GMT-3; written 2026-12-01 20:46 GMT-3)
 
-Not read yet.
+**Mixed: 16 wins, 3 neither and 5 losses of 24.** The wins pass the 13 that "supported" needs; the losses pass
+the 3 it allows and stay under the 8 that "refuted" needs.
+
+| table | win | neither | loss |
+|---|---|---|---|
+| `diabetes` | 1 | 2 | 1 |
+| `steel-plates-fault` | 4 | 0 | 0 |
+| `wdbc` | 4 | 0 | 0 |
+| `texture` | 4 | 0 | 0 |
+| `splice` | 0 | 0 | 4 |
+| `churn` | 3 | 1 | 0 |
+| 80nan, the six tables | 4 | 0 | 2 |
+
+**What it means, as written before the first cell:** no call for or against on these six tables; the per-table
+counts are the result. No pooled verdict over the twelve tables is given. E197 stays refuted and E198 stays
+supported at its threshold; this study overturns neither and breaks no tie.
+
+**The expectation, against the result:** I expected 8 to 13 wins and 1 to 5 losses, most likely "mixed". The call
+is the expected one; the wins (16) are above the range and the losses (5) at its upper end. Per table: `texture`
+(4 wins; 3 or 4 expected), `diabetes` (1; 0 to 2) and `splice` (0; 0 or 1) are inside; `wdbc` and
+`steel-plates-fault` (4 each; 2 or 3 expected) are above; `churn` was wrong on both parts (3 wins and no loss; 0 or
+1 wins and 1 to 3 losses expected).
+
+### Per table
+
+Differences are the decoder's induced `impute_score` minus the opponent's, lower is better. In every "by seed"
+triple the order is seeds 6391, 4586, 7025 (recomputed for `diabetes_20nan` against the tuned bar after the read).
+
+- **`steel-plates-fault`, `wdbc`, `texture`: four wins each.** Better than both bars at every level, every seed
+  agreeing in sign. Against the tuned bar: `steel-plates-fault` −0.0118, −0.0428, −0.0409, −0.0148 (20 to 80nan);
+  `wdbc` −0.0513, −0.0795, −0.0995, −0.0758; `texture` −0.0228, −0.0519, −0.0935, −0.1560.
+- **`churn`: three wins and one neither.** Better than both bars at 40, 60 and 80nan (−0.0072, −0.0093, −0.0116
+  against the tuned bar). At 20nan better than the untuned bar (−0.0371) and equivalent to the tuned bar (+0.0004,
+  the seeds disagreeing in sign).
+- **`diabetes`: one win, two neither, one loss.** Better than the untuned bar at 20, 40 and 60nan (−0.0413,
+  −0.0633, −0.0292). Against the tuned bar: "none" at 20nan (+0.0136, the seeds disagreeing in sign), better at
+  40nan (−0.0124), equivalent at 60nan (+0.0031), worse at 80nan (+0.0125). At 80nan the untuned bar's best by run
+  is kNN-10 or the mean fill and the decoder reads "none" against it (+0.0056).
+- **`splice`: four losses.** Worse than both bars at 20, 40 and 80nan (+0.0320, +0.0103, +0.0083 against the tuned
+  bar; +0.0297, +0.0096, +0.0072 against the untuned bar), every seed agreeing. At 60nan equivalent to the untuned
+  bar (+0.0022) and worse than the tuned bar (+0.0054): a loss by the tuned bar alone. At 80nan the untuned bar's
+  best is the mean fill (1.0000) and the decoder reads 1.0072. The table is all categorical, so its score is the
+  categorical part only.
+- **The tuned bar moved five calls:** three from win to neither (`diabetes_20nan`, `diabetes_60nan`,
+  `churn_20nan`) and two from neither to loss (`diabetes_80nan`, `splice_60nan`). Against the untuned bar alone the
+  counts would be 19 wins, 2 neither and 3 losses; that is not the rule and gets no call. The tuned bar's mean is
+  below the untuned bar's on 20 of 24 variants, equal to four decimals on one (`texture_40nan`) and above on three
+  (`steel-plates-fault_40nan`, `wdbc_20nan`, `wdbc_80nan`).
+- **`splice` and the call.** Its four losses alone pass the limit of three. The table is in the study by the
+  departure recorded above (`Instance_name` dropped); the alternative, dropping the table and reading 20 variants,
+  was not taken, no rule for 20 variants was registered, and none is computed here.
+
+### Beside, no call
+
+- **The strong tier the runs log** (24 variants): better on 10, "none" on 6, equivalent on 2, worse on 6. By
+  table: `steel-plates-fault` better at 20 to 60nan, "none" at 80nan; `texture` "none" at 20nan, better at 40 to
+  80nan; `churn` equivalent at 20 and 80nan, better at 40 and 60nan; `diabetes` "none" at 20, 40 and 80nan, worse
+  at 60nan (+0.0162, against `condexp`); `wdbc` better at 20nan, worse at 40nan (+0.0160, against ICE), "none" at
+  60nan, worse at 80nan (+0.0420, against missForest); `splice` worse at 20, 40 and 80nan (+0.0366, +0.0287,
+  +0.0072), better at 60nan (−0.0057).
+- **Column dependence** (the table recorded before the first cell): it does not order these tables. `churn` has
+  the lowest median (0.011), three wins and no loss; `splice` (0.016) has four losses; they differ in other ways
+  too (`splice` is all categorical and has twins). Nothing is called and no cause is claimed.
+- **Machines.** Seed 7025, the third value of every triple, ran whole on medusa1. Seeds 6391 and 4586 are split
+  cell by cell (the lists are in the run record), so within those triples seed and machine are not separable
+  either. For 15 runs the tuned bar was computed on the other machine (seed 6391's twelve on medusa1, seed 4586's
+  three on gorgona8); the mean-fill assert passed on all 72 cells.
+- **Wall times:** the printed line covers the 15 cells of gorgona8's `progress.log` only (36 to 90 minutes a cell,
+  six at a time). medusa1's 57, from its own log and not part of the printout: 7 to 38 minutes a cell (`texture`
+  27 to 28, `splice` 31 to 38, `churn` 21 to 23, `steel-plates-fault` 14 to 30, `diabetes` 7 to 25, `wdbc` 8 to 27).
+
+### What this does not say
+
+- Not that the default generalises, and not that it fails to: a mixed call on six tables, beside a refuted set
+  and a set supported at its threshold. No count over the twelve tables is a call.
+- Nothing about why `splice` is lost. One all-categorical table of 60 columns; `tic-tac-toe` (E197) is the only
+  other all-categorical table of the draw.
+- The three "neither" are not equivalence claims beyond the lines that print "equivalent".
+- MCAR only; one seed set; no TabPFN and no offline strong-tier arm; a benchmark suite's tables.
+- The twin split for `splice` and the twelve-table listing are not here yet (dated additions below).
+- No default change, no ADR. A thesis sentence is the user's call.
+
+### Deviations and disclosures, in one place
+
+- Decided after E197's and E198's reads (disclosed before the first cell).
+- `splice` without `Instance_name`: a departure from "no row and no column is removed", decided before any score.
+  The user was told at launch and again in my 20:29 update, and had not objected when the read ran. That update
+  gave "about 20:55" for the read; it ran at 20:41, as soon as the last two tuned-bar files landed.
+- The 17:15 amendment (seed 4586's tuned bar and unstarted cells to medusa1) and the 17:45 note (medusa1's GPU 0),
+  both on the user's words.
+- The 19:35 move of seed 6391's twelve unstarted cells to medusa1's GPU 1: by card, a step past the amendment's
+  "when the other is done", without a consultation of the reviewer before it.
+- Seeds 6391 and 4586 split cell by cell (E191's precedent, not ADR 0035); 15 runs with the tuned bar on the other
+  machine.
+- All of these are scheduling or were fixed before any score. No score was read before the one read.
+
+### Run record
+
+- **Runs:** 72 of 72, none failed. gorgona8: 15 (seed 6391's `texture` and `churn` at all four levels, `splice` at 40, 60 and
+  80nan and `steel-plates-fault_80nan`; seed 4586's `texture` at 40, 60 and 80nan), first start 17:05, last end 20:05 GMT-3.
+  medusa1: 57 (seed 7025's 24 on GPU 1; seed 4586's other 21 on GPU 0; seed 6391's other 12 on GPU 1), first start
+  17:06, last end 20:21. The store holds 72 finished parent runs under `experiment = new-tables-3-2026-12-01`: 15
+  with `host = gorgona8` (12 of seed 6391, 3 of seed 4586) and 57 with `host = medusa` (24, 21 and 12), queried
+  after the read.
+- **The tuned bar:** 72 files, no failure, `OMP_NUM_THREADS=4`. gorgona8's CPU: seed 6391's 24, lanes ended
+  20:40:56 GMT-3 (seconds a file: `diabetes` 70 to 178, `wdbc` 250 to 713, `steel-plates-fault` 554 to 1,602,
+  `churn` 768 to 1,408, `texture` 2,089 to 3,065, `splice` 6,203 to 9,434). medusa1's CPU: seeds 7025 and 4586,
+  48 files, lanes ended 19:35:13 and 19:47:50 (`diabetes` 56 to 153, `wdbc` 195 to 747, `steel-plates-fault` 397
+  to 882, `churn` 671 to 929, `texture` 1,269 to 2,116, `splice` 4,158 to 7,539). Only the `DONE` lines of its
+  logs were read (durations).
+- **Before the read, no score printed:** at 20:26 GMT-3 medusa1's run directories and tuned-bar files were copied
+  into gorgona8's state directory with nothing of gorgona8's overwritten; 1,176 files compared by sha256, and
+  medusa1's list hashed again after the copy with the same digest; no process of mine was left on medusa1. Cells
+  logged done: 15 on gorgona8 and 57 on medusa1, none on both, 0 `FAILED` lines. At 20:26 on 66 cells and at 20:41
+  on all 72: the tuned-bar files' shape, one finished run a cell, the mean-fill assert, a count of non-finite
+  values in the score columns (none), and `block()`, `summary()` and `wall_times()` on the real frames with
+  fabricated tuned arrays, their output discarded. The reader's self-test passed. Counts and exit codes were seen.
+  The reviewer was consulted before the read and before this Outcome.
+- **The read:** 20:41:39 GMT-3, exit 0, nothing on stderr, the output opened once. It is below, whole.
+- **After the read:** the tuned bar's moved calls, the strong tier's counts, the machine of each run, the wall
+  times and the store query, by script over the printout and the two logs; one recomputation
+  (`diabetes_20nan`, decoder minus tuned bar by seed) to fix the triples' order. The full unit suite passed at
+  20:45 GMT-3 (545 passed), the first whole run since this study's code change.
+- **Owed, dated additions:** the twin split for `splice` (`metric_panel.py --baselines --cell_suffix _K`,
+  launched on CPU at 20:45 GMT-3) and the twelve-table listing; both descriptive, no call.
+
+### The read, unedited
+
+```
+diabetes_20nan: decoder 0.8885 over 15 folds
+  decoder - bar, best by run ['hgb', 'knn10'] (0.9298): -0.0413 [-0.0622, -0.0203], by seed -0.0585, -0.0461, -0.0192 -> better
+  decoder - tuned bar (0.8749): +0.0136 [-0.0027, +0.0298], by seed -0.0059, +0.0224, +0.0242 -> none
+  decoder - strong tier (beside), best by run ['missforest'] (0.8828): +0.0057 [-0.0116, +0.0229], by seed -0.0058, +0.0129, +0.0099 -> none
+  mean impute_score: missforest 0.8828, ice 0.8883, decoder 0.8885, condexp 0.8905, knn10 0.9313, hgb 0.9348, lgbm 0.9391, knn5 0.9702, mean_mode 1.0000, softimpute 1.0373
+  mean rmse_num_z: missforest 0.8867, ice 0.8919, decoder 0.8920, condexp 0.8943, knn10 0.9354, hgb 0.9387, lgbm 0.9429, knn5 0.9747, mean_mode 1.0050, softimpute 1.0421
+  mean mae_num_z: missforest 0.6477, decoder 0.6504, ice 0.6604, condexp 0.6661, knn10 0.6940, lgbm 0.6941, hgb 0.6943, knn5 0.7241, softimpute 0.7738, mean_mode 0.7773
+  -> neither
+diabetes_40nan: decoder 0.9315 over 15 folds
+  decoder - bar, best by run ['knn10'] (0.9948): -0.0633 [-0.0750, -0.0517], by seed -0.0575, -0.0676, -0.0649 -> better
+  decoder - tuned bar (0.9439): -0.0124 [-0.0173, -0.0075], by seed -0.0104, -0.0112, -0.0156 -> better
+  decoder - strong tier (beside), best by run ['condexp'] (0.9376): -0.0062 [-0.0144, +0.0020], by seed -0.0009, -0.0057, -0.0119 -> none
+  mean impute_score: decoder 0.9315, condexp 0.9376, missforest 0.9469, knn10 0.9948, mean_mode 1.0000, hgb 1.0123, lgbm 1.0148, knn5 1.0471, ice 1.0835, softimpute 1.1595
+  mean rmse_num_z: decoder 0.9456, condexp 0.9519, missforest 0.9611, knn10 1.0100, mean_mode 1.0154, hgb 1.0270, lgbm 1.0295, knn5 1.0627, ice 1.0993, softimpute 1.1765
+  mean mae_num_z: decoder 0.6949, missforest 0.6978, condexp 0.7037, knn10 0.7520, hgb 0.7601, lgbm 0.7637, mean_mode 0.7794, knn5 0.7901, ice 0.7973, softimpute 0.8592
+  -> win
+diabetes_60nan: decoder 0.9679 over 15 folds
+  decoder - bar, best by run ['knn10'] (0.9971): -0.0292 [-0.0384, -0.0200], by seed -0.0290, -0.0300, -0.0287 -> better
+  decoder - tuned bar (0.9648): +0.0031 [-0.0027, +0.0088], by seed +0.0022, +0.0033, +0.0038 -> equivalent
+  decoder - strong tier (beside), best by run ['condexp'] (0.9518): +0.0162 [+0.0079, +0.0244], by seed +0.0141, +0.0146, +0.0197 -> worse
+  mean impute_score: condexp 0.9518, decoder 0.9679, knn10 0.9971, mean_mode 1.0000, missforest 1.0216, ice 1.0245, hgb 1.0323, lgbm 1.0329, knn5 1.0463, softimpute 1.0643
+  mean rmse_num_z: condexp 0.9848, decoder 1.0015, knn10 1.0314, mean_mode 1.0347, missforest 1.0567, ice 1.0603, hgb 1.0677, lgbm 1.0683, knn5 1.0821, softimpute 1.1014
+  mean mae_num_z: condexp 0.7353, decoder 0.7413, knn10 0.7760, missforest 0.7832, ice 0.7906, mean_mode 0.7912, hgb 0.7959, lgbm 0.7967, softimpute 0.8097, knn5 0.8165
+  -> neither
+diabetes_80nan: decoder 1.0042 over 15 folds
+  decoder - bar, best by run ['knn10', 'mean_mode'] (0.9987): +0.0056 [-0.0004, +0.0115], by seed +0.0115, +0.0048, +0.0004 -> none
+  decoder - tuned bar (0.9917): +0.0125 [+0.0070, +0.0180], by seed +0.0167, +0.0135, +0.0074 -> worse
+  decoder - strong tier (beside), best by run ['condexp'] (1.0001): +0.0042 [-0.0044, +0.0127], by seed +0.0170, +0.0017, -0.0062 -> none
+  mean impute_score: knn10 0.9994, mean_mode 1.0000, condexp 1.0001, decoder 1.0042, lgbm 1.0311, hgb 1.0314, knn5 1.0318, ice 1.0455, softimpute 1.0536, missforest 1.0726
+  mean rmse_num_z: knn10 1.0259, condexp 1.0266, mean_mode 1.0266, decoder 1.0307, lgbm 1.0584, hgb 1.0587, knn5 1.0590, ice 1.0731, softimpute 1.0814, missforest 1.1011
+  mean mae_num_z: condexp 0.7707, knn10 0.7754, decoder 0.7832, mean_mode 0.7842, hgb 0.7962, lgbm 0.7975, knn5 0.7979, ice 0.8044, softimpute 0.8087, missforest 0.8186
+  -> loss
+steel-plates-fault_20nan: decoder 0.4565 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.4684): -0.0119 [-0.0209, -0.0030], by seed -0.0114, -0.0114, -0.0129 -> better
+  decoder - tuned bar (0.4683): -0.0118 [-0.0200, -0.0037], by seed -0.0112, -0.0115, -0.0128 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.5010): -0.0446 [-0.0556, -0.0336], by seed -0.0460, -0.0447, -0.0430 -> better
+  mean impute_score: decoder 0.4565, lgbm 0.4684, hgb 0.4691, missforest 0.5010, ice 0.5644, knn5 0.5966, knn10 0.6000, condexp 0.6116, softimpute 0.6774, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.5408, lgbm 0.5527, hgb 0.5533, missforest 0.5863, ice 0.6484, knn5 0.6877, knn10 0.6914, condexp 0.6953, softimpute 0.7630, mean_mode 1.1039
+  mean mae_num_z: hgb 0.1765, lgbm 0.1767, decoder 0.1809, missforest 0.1886, ice 0.2639, knn5 0.2950, knn10 0.3071, condexp 0.3281, softimpute 0.3660, mean_mode 0.7808
+  -> win
+steel-plates-fault_40nan: decoder 0.5546 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.5973): -0.0427 [-0.0549, -0.0306], by seed -0.0435, -0.0420, -0.0427 -> better
+  decoder - tuned bar (0.5974): -0.0428 [-0.0556, -0.0300], by seed -0.0419, -0.0453, -0.0412 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.6121): -0.0575 [-0.0714, -0.0437], by seed -0.0601, -0.0582, -0.0543 -> better
+  mean impute_score: decoder 0.5546, lgbm 0.5973, hgb 0.5989, missforest 0.6121, condexp 0.6622, ice 0.6723, knn10 0.6974, knn5 0.7133, softimpute 0.7921, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.8484, lgbm 0.8923, hgb 0.8940, missforest 0.9082, condexp 0.9549, ice 0.9656, knn10 1.0005, knn5 1.0158, softimpute 1.0856, mean_mode 1.3095
+  mean mae_num_z: decoder 0.2522, missforest 0.2660, lgbm 0.2813, hgb 0.2822, ice 0.3725, condexp 0.3845, knn10 0.3957, knn5 0.3991, softimpute 0.4374, mean_mode 0.7828
+  -> win
+steel-plates-fault_60nan: decoder 0.6636 over 15 folds
+  decoder - bar, best by run ['hgb'] (0.7107): -0.0471 [-0.0585, -0.0358], by seed -0.0454, -0.0440, -0.0520 -> better
+  decoder - tuned bar (0.7045): -0.0409 [-0.0504, -0.0313], by seed -0.0396, -0.0401, -0.0430 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.7034): -0.0397 [-0.0507, -0.0288], by seed -0.0378, -0.0366, -0.0448 -> better
+  mean impute_score: decoder 0.6636, missforest 0.7034, hgb 0.7107, lgbm 0.7114, condexp 0.7293, ice 0.7736, knn10 0.8543, softimpute 0.8821, knn5 0.9126, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.8913, missforest 0.9322, hgb 0.9404, lgbm 0.9411, condexp 0.9533, ice 0.9998, knn10 1.0907, softimpute 1.1079, knn5 1.1497, mean_mode 1.2406
+  mean mae_num_z: missforest 0.3615, decoder 0.3619, hgb 0.4129, lgbm 0.4145, condexp 0.4687, ice 0.5069, softimpute 0.5368, knn10 0.5825, knn5 0.6258, mean_mode 0.7862
+  -> win
+steel-plates-fault_80nan: decoder 0.8442 over 15 folds
+  decoder - bar, best by run ['hgb'] (0.8903): -0.0461 [-0.0541, -0.0382], by seed -0.0469, -0.0423, -0.0492 -> better
+  decoder - tuned bar (0.8590): -0.0148 [-0.0208, -0.0088], by seed -0.0172, -0.0086, -0.0186 -> better
+  decoder - strong tier (beside), best by run ['condexp'] (0.8352): +0.0089 [-0.0024, +0.0203], by seed +0.0066, +0.0149, +0.0053 -> none
+  mean impute_score: condexp 0.8352, decoder 0.8442, missforest 0.8807, hgb 0.8903, lgbm 0.8912, softimpute 0.9191, knn10 0.9316, ice 0.9556, knn5 0.9792, mean_mode 1.0000
+  mean rmse_num_z: condexp 0.8129, decoder 0.8226, missforest 0.8577, hgb 0.8668, lgbm 0.8677, softimpute 0.8941, knn10 0.9071, ice 0.9300, knn5 0.9530, mean_mode 0.9732
+  mean mae_num_z: missforest 0.5398, decoder 0.5665, condexp 0.5769, hgb 0.5989, lgbm 0.6001, softimpute 0.6201, knn10 0.6473, knn5 0.6707, ice 0.6969, mean_mode 0.7484
+  -> win
+wdbc_20nan: decoder 0.4629 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.5130): -0.0501 [-0.0619, -0.0383], by seed -0.0427, -0.0611, -0.0464 -> better
+  decoder - tuned bar (0.5142): -0.0513 [-0.0629, -0.0397], by seed -0.0493, -0.0601, -0.0444 -> better
+  decoder - strong tier (beside), best by run ['ice', 'softimpute'] (0.4892): -0.0262 [-0.0458, -0.0067], by seed -0.0121, -0.0324, -0.0342 -> better
+  mean impute_score: decoder 0.4629, ice 0.4903, softimpute 0.4961, condexp 0.4999, lgbm 0.5130, missforest 0.5132, hgb 0.5157, knn5 0.6122, knn10 0.6217, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.4826, ice 0.5122, softimpute 0.5174, condexp 0.5220, lgbm 0.5359, missforest 0.5371, hgb 0.5385, knn5 0.6386, knn10 0.6488, mean_mode 1.0393
+  mean mae_num_z: ice 0.2582, decoder 0.2716, missforest 0.2868, lgbm 0.2988, hgb 0.3000, softimpute 0.3024, condexp 0.3098, knn5 0.3771, knn10 0.3795, mean_mode 0.7548
+  -> win
+wdbc_40nan: decoder 0.5234 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.6093): -0.0860 [-0.0956, -0.0764], by seed -0.0866, -0.0851, -0.0861 -> better
+  decoder - tuned bar (0.6029): -0.0795 [-0.0913, -0.0678], by seed -0.0823, -0.0766, -0.0798 -> better
+  decoder - strong tier (beside), best by run ['ice'] (0.5073): +0.0160 [+0.0036, +0.0285], by seed +0.0141, +0.0180, +0.0159 -> worse
+  mean impute_score: ice 0.5073, decoder 0.5234, missforest 0.5487, softimpute 0.5795, lgbm 0.6095, hgb 0.6100, knn10 0.6726, knn5 0.6786, condexp 0.7298, mean_mode 1.0000
+  mean rmse_num_z: ice 0.5116, decoder 0.5271, missforest 0.5530, softimpute 0.5827, lgbm 0.6141, hgb 0.6146, knn10 0.6782, knn5 0.6839, condexp 0.7337, mean_mode 1.0066
+  mean mae_num_z: ice 0.3101, decoder 0.3168, missforest 0.3215, softimpute 0.3516, hgb 0.3767, lgbm 0.3770, knn10 0.4142, knn5 0.4189, condexp 0.4801, mean_mode 0.7465
+  -> win
+wdbc_60nan: decoder 0.6310 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.7359): -0.1050 [-0.1123, -0.0976], by seed -0.1045, -0.1024, -0.1080 -> better
+  decoder - tuned bar (0.7305): -0.0995 [-0.1079, -0.0912], by seed -0.0985, -0.0955, -0.1045 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.6187): +0.0123 [-0.0013, +0.0258], by seed +0.0141, +0.0118, +0.0109 -> none
+  mean impute_score: missforest 0.6187, decoder 0.6310, ice 0.6808, condexp 0.7171, hgb 0.7360, lgbm 0.7376, softimpute 0.7572, knn10 0.7947, knn5 0.8357, mean_mode 1.0000
+  mean rmse_num_z: missforest 0.6369, decoder 0.6492, ice 0.7000, condexp 0.7370, hgb 0.7578, lgbm 0.7595, softimpute 0.7789, knn10 0.8186, knn5 0.8606, mean_mode 1.0290
+  mean mae_num_z: missforest 0.3928, decoder 0.4098, ice 0.4583, softimpute 0.5005, condexp 0.5036, hgb 0.5073, lgbm 0.5090, knn10 0.5299, knn5 0.5665, mean_mode 0.7599
+  -> win
+wdbc_80nan: decoder 0.8195 over 15 folds
+  decoder - bar, best by run ['knn10'] (0.8937): -0.0742 [-0.0894, -0.0591], by seed -0.0842, -0.0630, -0.0755 -> better
+  decoder - tuned bar (0.8952): -0.0758 [-0.0913, -0.0602], by seed -0.0886, -0.0616, -0.0772 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.7775): +0.0420 [+0.0288, +0.0552], by seed +0.0334, +0.0521, +0.0406 -> worse
+  mean impute_score: missforest 0.7775, condexp 0.7943, decoder 0.8195, knn10 0.8937, ice 0.9132, softimpute 0.9239, knn5 0.9261, hgb 0.9727, lgbm 0.9787, mean_mode 1.0000
+  mean rmse_num_z: missforest 0.8032, condexp 0.8208, decoder 0.8470, knn10 0.9240, ice 0.9439, softimpute 0.9541, knn5 0.9573, hgb 1.0048, lgbm 1.0110, mean_mode 1.0336
+  mean mae_num_z: missforest 0.5263, condexp 0.5695, decoder 0.5756, knn10 0.6283, knn5 0.6574, softimpute 0.6618, ice 0.6674, hgb 0.7292, lgbm 0.7352, mean_mode 0.7601
+  -> win
+texture_20nan: decoder 0.1087 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.1366): -0.0279 [-0.0291, -0.0266], by seed -0.0284, -0.0274, -0.0278 -> better
+  decoder - tuned bar (0.1315): -0.0228 [-0.0241, -0.0214], by seed -0.0233, -0.0221, -0.0228 -> better
+  decoder - strong tier (beside), best by run ['ice'] (0.1108): -0.0021 [-0.0049, +0.0007], by seed -0.0009, +0.0006, -0.0060 -> none
+  mean impute_score: decoder 0.1087, ice 0.1108, missforest 0.1203, lgbm 0.1366, hgb 0.1384, knn5 0.1526, condexp 0.1595, knn10 0.1601, softimpute 0.2689, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1088, ice 0.1109, missforest 0.1204, lgbm 0.1367, hgb 0.1385, knn5 0.1527, condexp 0.1596, knn10 0.1603, softimpute 0.2689, mean_mode 1.0009
+  mean mae_num_z: ice 0.0711, decoder 0.0759, missforest 0.0771, lgbm 0.0895, hgb 0.0898, knn5 0.1083, knn10 0.1129, condexp 0.1160, softimpute 0.1999, mean_mode 0.7918
+  -> win
+texture_40nan: decoder 0.1289 over 15 folds
+  decoder - bar, best by run ['knn5'] (0.1808): -0.0519 [-0.0543, -0.0495], by seed -0.0518, -0.0515, -0.0523 -> better
+  decoder - tuned bar (0.1808): -0.0519 [-0.0543, -0.0495], by seed -0.0518, -0.0515, -0.0523 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.1482): -0.0193 [-0.0217, -0.0169], by seed -0.0197, -0.0185, -0.0197 -> better
+  mean impute_score: decoder 0.1289, missforest 0.1482, ice 0.1768, knn5 0.1808, knn10 0.1859, lgbm 0.1874, hgb 0.1892, condexp 0.2063, softimpute 0.2649, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1294, missforest 0.1488, ice 0.1774, knn5 0.1815, knn10 0.1867, lgbm 0.1882, hgb 0.1900, condexp 0.2071, softimpute 0.2659, mean_mode 1.0039
+  mean mae_num_z: decoder 0.0895, missforest 0.0935, ice 0.1115, lgbm 0.1244, hgb 0.1249, knn5 0.1253, knn10 0.1283, condexp 0.1536, softimpute 0.1959, mean_mode 0.7941
+  -> win
+texture_60nan: decoder 0.1703 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.2684): -0.0980 [-0.1017, -0.0944], by seed -0.0992, -0.0969, -0.0981 -> better
+  decoder - tuned bar (0.2638): -0.0935 [-0.0969, -0.0900], by seed -0.0948, -0.0926, -0.0931 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.2331): -0.0628 [-0.0661, -0.0595], by seed -0.0634, -0.0620, -0.0630 -> better
+  mean impute_score: decoder 0.1703, missforest 0.2331, lgbm 0.2684, hgb 0.2697, ice 0.2802, condexp 0.2822, softimpute 0.2859, knn10 0.3446, knn5 0.3893, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1685, missforest 0.2307, lgbm 0.2656, hgb 0.2669, ice 0.2773, condexp 0.2792, softimpute 0.2828, knn10 0.3410, knn5 0.3853, mean_mode 0.9896
+  mean mae_num_z: decoder 0.1171, missforest 0.1400, lgbm 0.1826, hgb 0.1832, ice 0.1863, softimpute 0.2069, condexp 0.2100, knn10 0.2269, knn5 0.2569, mean_mode 0.7860
+  -> win
+texture_80nan: decoder 0.2977 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.4566): -0.1590 [-0.1627, -0.1553], by seed -0.1598, -0.1582, -0.1590 -> better
+  decoder - tuned bar (0.4537): -0.1560 [-0.1599, -0.1522], by seed -0.1574, -0.1545, -0.1562 -> better
+  decoder - strong tier (beside), best by run ['condexp'] (0.4073): -0.1096 [-0.1127, -0.1066], by seed -0.1103, -0.1093, -0.1093 -> better
+  mean impute_score: decoder 0.2977, condexp 0.4073, hgb 0.4567, lgbm 0.4570, missforest 0.4611, softimpute 0.4951, knn10 0.5961, knn5 0.6448, ice 0.8201, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.2950, condexp 0.4036, hgb 0.4526, lgbm 0.4529, missforest 0.4569, softimpute 0.4906, knn10 0.5908, knn5 0.6390, ice 0.8131, mean_mode 0.9911
+  mean mae_num_z: decoder 0.2058, missforest 0.2970, condexp 0.2993, hgb 0.3207, lgbm 0.3208, softimpute 0.3458, knn10 0.4292, knn5 0.4663, ice 0.6093, mean_mode 0.7855
+  -> win
+splice_20nan: decoder 0.8806 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.8508): +0.0297 [+0.0256, +0.0339], by seed +0.0342, +0.0265, +0.0285 -> worse
+  decoder - tuned bar (0.8486): +0.0320 [+0.0269, +0.0372], by seed +0.0321, +0.0302, +0.0338 -> worse
+  decoder - strong tier (beside), best by run ['missforest'] (0.8440): +0.0366 [+0.0311, +0.0420], by seed +0.0408, +0.0372, +0.0317 -> worse
+  mean impute_score: missforest 0.8440, lgbm 0.8508, hgb 0.8576, decoder 0.8806, knn5 0.9170, knn10 0.9236, ice 0.9266, mean_mode 1.0000, condexp 1.0000, softimpute 1.0000
+  mean acc_cat: mean_mode 0.2982, condexp 0.2982, softimpute 0.2982, ice 0.3497, knn10 0.3519, knn5 0.3565, decoder 0.3820, hgb 0.3982, lgbm 0.4029, missforest 0.4077
+  mean macro_f1_cat: mean_mode 0.1132, condexp 0.1132, softimpute 0.1132, knn10 0.3199, knn5 0.3298, ice 0.3318, decoder 0.3553, hgb 0.3562, missforest 0.3701, lgbm 0.3769
+  -> loss
+splice_40nan: decoder 0.9292 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.9196): +0.0096 [+0.0070, +0.0121], by seed +0.0098, +0.0112, +0.0077 -> worse
+  decoder - tuned bar (0.9189): +0.0103 [+0.0072, +0.0134], by seed +0.0090, +0.0123, +0.0096 -> worse
+  decoder - strong tier (beside), best by run ['missforest'] (0.9005): +0.0287 [+0.0231, +0.0342], by seed +0.0300, +0.0306, +0.0253 -> worse
+  mean impute_score: missforest 0.9005, lgbm 0.9199, hgb 0.9207, decoder 0.9292, knn5 0.9375, knn10 0.9400, ice 0.9777, mean_mode 1.0000, condexp 1.0000, softimpute 1.0000
+  mean acc_cat: mean_mode 0.2983, condexp 0.2983, softimpute 0.2983, ice 0.3139, knn10 0.3403, knn5 0.3422, decoder 0.3480, hgb 0.3539, lgbm 0.3545, missforest 0.3681
+  mean macro_f1_cat: mean_mode 0.1123, condexp 0.1123, softimpute 0.1123, ice 0.2961, decoder 0.3033, knn10 0.3054, knn5 0.3129, hgb 0.3187, lgbm 0.3250, missforest 0.3253
+  -> loss
+splice_60nan: decoder 0.9708 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.9687): +0.0022 [-0.0012, +0.0056], by seed +0.0020, +0.0007, +0.0038 -> equivalent
+  decoder - tuned bar (0.9654): +0.0054 [+0.0032, +0.0076], by seed +0.0050, +0.0059, +0.0052 -> worse
+  decoder - strong tier (beside), best by run ['missforest'] (0.9765): -0.0057 [-0.0084, -0.0030], by seed -0.0085, -0.0026, -0.0061 -> better
+  mean impute_score: lgbm 0.9687, decoder 0.9708, hgb 0.9710, knn5 0.9758, knn10 0.9765, missforest 0.9765, mean_mode 1.0000, condexp 1.0000, softimpute 1.0000, ice 1.0024
+  mean acc_cat: ice 0.2943, mean_mode 0.2960, softimpute 0.2960, condexp 0.2960, missforest 0.3125, knn10 0.3125, knn5 0.3130, hgb 0.3164, decoder 0.3165, lgbm 0.3181
+  mean macro_f1_cat: mean_mode 0.1112, condexp 0.1112, softimpute 0.1112, missforest 0.2543, decoder 0.2601, ice 0.2755, knn10 0.2764, hgb 0.2833, knn5 0.2834, lgbm 0.2880
+  -> loss
+splice_80nan: decoder 1.0072 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0072 [+0.0052, +0.0092], by seed +0.0062, +0.0067, +0.0088 -> worse
+  decoder - tuned bar (0.9989): +0.0083 [+0.0055, +0.0112], by seed +0.0068, +0.0095, +0.0088 -> worse
+  decoder - strong tier (beside), best by run ['condexp'] (1.0000): +0.0072 [+0.0052, +0.0092], by seed +0.0062, +0.0067, +0.0088 -> worse
+  mean impute_score: mean_mode 1.0000, condexp 1.0000, softimpute 1.0000, decoder 1.0072, missforest 1.0082, lgbm 1.0135, hgb 1.0149, knn10 1.0240, ice 1.0246, knn5 1.0338
+  mean acc_cat: knn5 0.2723, ice 0.2788, knn10 0.2792, hgb 0.2856, lgbm 0.2866, missforest 0.2903, decoder 0.2910, mean_mode 0.2961, condexp 0.2961, softimpute 0.2961
+  mean macro_f1_cat: mean_mode 0.1100, condexp 0.1100, softimpute 0.1100, decoder 0.1718, missforest 0.2107, lgbm 0.2206, knn10 0.2425, knn5 0.2425, ice 0.2531, hgb 0.2565
+  -> loss
+churn_20nan: decoder 0.7704 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.8075): -0.0371 [-0.0416, -0.0326], by seed -0.0360, -0.0349, -0.0403 -> better
+  decoder - tuned bar (0.7700): +0.0004 [-0.0024, +0.0031], by seed -0.0015, +0.0035, -0.0008 -> equivalent
+  decoder - strong tier (beside), best by run ['ice'] (0.7675): +0.0029 [-0.0001, +0.0058], by seed +0.0031, +0.0046, +0.0010 -> equivalent
+  mean impute_score: ice 0.7675, decoder 0.7704, missforest 0.8029, lgbm 0.8077, hgb 0.8091, condexp 0.8206, knn10 0.9280, knn5 0.9701, mean_mode 1.0000, softimpute 1.1056
+  mean rmse_num_z: ice 0.7416, decoder 0.7419, hgb 0.7700, lgbm 0.7704, condexp 0.7741, missforest 0.7755, knn10 0.9037, knn5 0.9487, mean_mode 0.9979, softimpute 1.1297
+  mean mae_num_z: ice 0.4436, decoder 0.4692, lgbm 0.4817, hgb 0.4818, missforest 0.4947, condexp 0.5175, softimpute 0.6850, knn10 0.6856, knn5 0.7157, mean_mode 0.8013
+  mean acc_cat: knn5 0.5984, knn10 0.6099, mean_mode 0.6166, condexp 0.6166, softimpute 0.6166, hgb 0.6323, lgbm 0.6357, missforest 0.6528, decoder 0.6633, ice 0.6684
+  mean macro_f1_cat: mean_mode 0.2955, condexp 0.2955, softimpute 0.2955, knn10 0.4160, ice 0.4178, knn5 0.4226, decoder 0.4245, missforest 0.4350, lgbm 0.4460, hgb 0.4472
+  -> neither
+churn_40nan: decoder 0.8376 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.8888): -0.0512 [-0.0542, -0.0482], by seed -0.0521, -0.0512, -0.0504 -> better
+  decoder - tuned bar (0.8448): -0.0072 [-0.0097, -0.0047], by seed -0.0074, -0.0072, -0.0070 -> better
+  decoder - strong tier (beside), best by run ['condexp', 'ice'] (0.8717): -0.0341 [-0.0387, -0.0296], by seed -0.0361, -0.0360, -0.0303 -> better
+  mean impute_score: decoder 0.8376, condexp 0.8730, ice 0.8784, lgbm 0.8904, hgb 0.8907, missforest 0.9150, softimpute 0.9959, mean_mode 1.0000, knn10 1.0036, knn5 1.0532
+  mean rmse_num_z: decoder 0.8285, condexp 0.8476, hgb 0.8714, lgbm 0.8717, ice 0.8742, missforest 0.9025, knn10 0.9983, softimpute 1.0024, mean_mode 1.0076, knn5 1.0525
+  mean mae_num_z: decoder 0.5687, ice 0.5696, hgb 0.5978, lgbm 0.5985, condexp 0.5998, missforest 0.6153, softimpute 0.6604, knn10 0.7778, mean_mode 0.8097, knn5 0.8200
+  mean acc_cat: knn5 0.5838, knn10 0.5960, mean_mode 0.6171, condexp 0.6171, softimpute 0.6171, hgb 0.6194, missforest 0.6203, lgbm 0.6205, ice 0.6471, decoder 0.6558
+  mean macro_f1_cat: mean_mode 0.2957, condexp 0.2957, softimpute 0.2957, knn10 0.3607, knn5 0.3752, decoder 0.4034, missforest 0.4075, ice 0.4120, lgbm 0.4278, hgb 0.4299
+  -> win
+churn_60nan: decoder 0.9015 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.9720): -0.0706 [-0.0730, -0.0682], by seed -0.0699, -0.0729, -0.0689 -> better
+  decoder - tuned bar (0.9108): -0.0093 [-0.0114, -0.0072], by seed -0.0090, -0.0086, -0.0102 -> better
+  decoder - strong tier (beside), best by run ['condexp'] (0.9219): -0.0205 [-0.0216, -0.0193], by seed -0.0194, -0.0210, -0.0210 -> better
+  mean impute_score: decoder 0.9015, condexp 0.9219, ice 0.9577, softimpute 0.9654, lgbm 0.9722, hgb 0.9735, mean_mode 1.0000, missforest 1.0129, knn10 1.0481, knn5 1.1019
+  mean rmse_num_z: decoder 0.8921, condexp 0.9019, ice 0.9500, lgbm 0.9507, hgb 0.9511, softimpute 0.9561, mean_mode 0.9994, missforest 1.0044, knn10 1.0373, knn5 1.0889
+  mean mae_num_z: decoder 0.6558, condexp 0.6695, ice 0.6786, softimpute 0.6854, lgbm 0.7006, hgb 0.7014, missforest 0.7223, mean_mode 0.8030, knn10 0.8224, knn5 0.8611
+  mean acc_cat: knn5 0.5678, knn10 0.5912, hgb 0.6018, lgbm 0.6038, missforest 0.6081, mean_mode 0.6247, condexp 0.6247, softimpute 0.6247, ice 0.6298, decoder 0.6484
+  mean macro_f1_cat: mean_mode 0.2964, condexp 0.2964, softimpute 0.2964, knn10 0.3393, knn5 0.3516, decoder 0.3775, missforest 0.3943, ice 0.3958, lgbm 0.4079, hgb 0.4097
+  -> win
+churn_80nan: decoder 0.9658 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): -0.0342 [-0.0368, -0.0316], by seed -0.0354, -0.0318, -0.0354 -> better
+  decoder - tuned bar (0.9774): -0.0116 [-0.0148, -0.0083], by seed -0.0146, -0.0076, -0.0126 -> better
+  decoder - strong tier (beside), best by run ['condexp'] (0.9682): -0.0024 [-0.0044, -0.0004], by seed -0.0037, +0.0003, -0.0038 -> equivalent
+  mean impute_score: decoder 0.9658, condexp 0.9682, softimpute 0.9929, mean_mode 1.0000, ice 1.0089, knn10 1.0534, lgbm 1.0599, hgb 1.0620, missforest 1.0839, knn5 1.1022
+  mean rmse_num_z: condexp 0.9622, decoder 0.9644, softimpute 0.9932, mean_mode 1.0020, ice 1.0066, knn10 1.0426, lgbm 1.0466, hgb 1.0484, knn5 1.0917, missforest 1.0966
+  mean mae_num_z: condexp 0.7494, decoder 0.7543, softimpute 0.7638, ice 0.7805, mean_mode 0.8057, lgbm 0.8127, hgb 0.8138, missforest 0.8267, knn10 0.8298, knn5 0.8662
+  mean acc_cat: knn5 0.5669, hgb 0.5774, lgbm 0.5786, knn10 0.5849, missforest 0.6085, ice 0.6145, condexp 0.6243, mean_mode 0.6243, softimpute 0.6243, decoder 0.6321
+  mean macro_f1_cat: mean_mode 0.2954, condexp 0.2954, softimpute 0.2954, knn10 0.3360, decoder 0.3444, knn5 0.3523, ice 0.3688, missforest 0.3705, lgbm 0.3850, hgb 0.3854
+  -> win
+
+OVER 24 VARIANTS: win 16 / neither 3 / loss 5 -> mixed
+  diabetes: win 1 / neither 2 / loss 1
+  steel-plates-fault: win 4 / neither 0 / loss 0
+  wdbc: win 4 / neither 0 / loss 0
+  texture: win 4 / neither 0 / loss 0
+  splice: win 0 / neither 0 / loss 4
+  churn: win 3 / neither 1 / loss 0
+  80nan: win 4 / neither 0 / loss 2
+wall time per cell, minutes (from progress.log): K_texture_80nan_s6391 69, K_texture_80nan_s4586 64, K_texture_60nan_s4586 69, K_texture_60nan_s6391 71, K_texture_40nan_s6391 71, K_texture_40nan_s4586 68, K_texture_20nan_s6391 73, K_splice_40nan_s6391 90, K_splice_80nan_s6391 66, K_churn_80nan_s6391 56, K_splice_60nan_s6391 74, K_churn_60nan_s6391 58, K_churn_40nan_s6391 52, K_churn_20nan_s6391 50, K_steel-plates-fault_80nan_s6391 36
+```

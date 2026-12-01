@@ -438,3 +438,4 @@ segment_80nan: share of scored cells in twin rows 0.140
   other: model 0.8161, mean_mode 1.0000, knn5 1.0033, knn10 0.9681, hgb 0.8686, lgbm 0.8706, missforest 0.8489; decoder minus the bar's best there (hgb) -0.0525
 ```
 
+**Pointer (2026-12-01 20:46 GMT-3):** the six tables left in this draw (`diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice`, `churn`) were read as E200 ([ticket 89](89-new-tables-remaining.md)): mixed, 16 wins, 3 neither and 5 losses of 24, `splice` losing at all four levels. The three studies are not pooled; this Outcome stands as written.

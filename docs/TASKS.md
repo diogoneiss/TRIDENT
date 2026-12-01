@@ -1233,6 +1233,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   `diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice` and `churn` at 20 to 80nan, seeds 6391/4586/7025
   (72 runs; one seed on medusa1); E197's rule with thresholds scaled to 24 variants; decided after E197's and
   E198's reads, never pooled; the last set the draw allows.
+  **Done 2026-12-01 20:41 GMT-3:** mixed, 16 wins, 3 neither and 5 losses of 24: `steel-plates-fault`, `wdbc` and `texture`
+  4 wins each, `churn` 3 wins, `diabetes` 1 win and 1 loss, `splice` 4 losses. More wins than "supported" needs, more losses
+  than it allows; no pooled verdict over the twelve tables. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

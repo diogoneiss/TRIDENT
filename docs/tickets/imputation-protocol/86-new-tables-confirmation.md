@@ -432,3 +432,5 @@ E196; the tuned bar in 1 h 53 min on four lanes after its relaunch (00:35 to 02:
   80nan); the rule calls them worse because the interval excludes zero and every seed agrees.
 
 **Pointer (2026-12-01 16:04 GMT-3):** the next table of each stratum in this ticket's order (`mfeat-zernike`, `segment`, `cmc`) was read as E198 ([ticket 87](87-new-tables-second-set.md)): supported, 7 wins, 5 neither and 0 losses of 12, exactly at the threshold. The two studies are not pooled; this Outcome stays refuted. Side by side, the evidence over six tables never run is mixed, one set each way.
+
+**Pointer (2026-12-01 20:46 GMT-3):** the six tables left in this draw (`diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice`, `churn`) were read as E200 ([ticket 89](89-new-tables-remaining.md)): mixed, 16 wins, 3 neither and 5 losses of 24, `splice` losing at all four levels. The three studies are not pooled; this Outcome stands as written.

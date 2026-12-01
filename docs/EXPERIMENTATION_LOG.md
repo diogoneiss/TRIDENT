@@ -236,7 +236,7 @@ fails when an entry has no row or a row no entry.
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
 | E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | supported | on the next three OpenML tables never run the default wins on 7 of 12 variants, is neither on 5 and loses on none, exactly at the threshold: `mfeat-zernike` 4 wins, `segment` 3 wins and 1 neither, `cmc` 4 neither (better than the untuned bar at 20 to 60nan, no difference against the tuned bar); the tuned bar moved three calls; not pooled with E197, which stays refuted, so the evidence over six never-run tables is mixed, one set each way; no default change, no ADR |
 | E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
-| E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | in progress | |
+| E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | mixed | on the six OpenML tables left in the draw the default wins on 16 of 24 variants, is neither on 3 and loses on 5 (a win is better than both the bar and the tuned bar): `steel-plates-fault`, `wdbc` and `texture` 4 wins each, `churn` 3 wins and 1 neither, `diabetes` 1 win, 2 neither and 1 loss, `splice` (all categorical) 0 wins and 4 losses; more wins than "supported" needs but more losses than it allows; the tuned bar moved five calls; never pooled with E197 (refuted) or E198 (supported at its threshold); no default change, no ADR |
 
 ## Entries
 
@@ -5689,7 +5689,7 @@ fails when an entry has no row or a row no entry.
 
 ### E200 · Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? (pre-registered 2026-12-01 17:04 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-01 17:04 GMT-3 on the user's go of 2026-12-01 ("rode as tabelas restantes, medusa sim pode entrar"). T78.
+- **Status:** done 2026-12-01 20:41 GMT-3, mixed; pre-registered 2026-12-01 17:04 GMT-3 on the user's go of 2026-12-01 ("rode as tabelas restantes, medusa sim pode entrar"). T78.
   Ticket [imputation-protocol/89](tickets/imputation-protocol/89-new-tables-remaining.md).
 - **Hypothesis:** on `diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice` and `churn`, which no run has
   seen, the default decoder's fills are better than the bar's best baseline, tuned or not, on most variants.
@@ -5715,5 +5715,20 @@ fails when an entry has no row or a row no entry.
 - **Note (2026-12-01 17:45 GMT-3):** the user allowed medusa1's GPU 0 too ("sim, pode usar a 0"): seed 4586's queues go there, seed 7025's stay on GPU 1. Nothing read.
 - **Note (2026-12-01 18:19 GMT-3):** the hand-over happened at 18:15 GMT-3: gorgona8 keeps seed 6391 and three finished cells of seed 4586; medusa1's GPU 0 runs that seed's other 21. Nothing read.
 - **Note (2026-12-01 19:35 GMT-3):** medusa1's GPU 1 ended seed 7025's 24 runs at 19:19 GMT-3; gorgona8's queues were stopped at 19:27 and the twelve cells of seed 6391 it had not started (`splice_20nan`, `steel-plates-fault` 20 to 60nan, `wdbc` and `diabetes` at all levels) run on medusa1's GPU 1 from 19:29, one single-cell queue each. Seed 6391 is now split cell by cell (twelve runs a machine, tuned bar on gorgona8); a move by card, a step past the amendment's "when the other is done". Scheduling only, nothing read.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read once on 2026-12-01 20:41 GMT-3, 72 runs and 72 tuned-bar files, no failed cell. Over 24 variants:
+  **16 wins, 3 neither, 5 losses**. `steel-plates-fault`, `wdbc` and `texture` 4 wins each (against the tuned bar
+  −0.0118 to −0.0428, −0.0513 to −0.0995 and −0.0228 to −0.1560); `churn` 3 wins and 1 neither (20nan: equivalent to
+  the tuned bar); `diabetes` 1 win, 2 neither, 1 loss (80nan, +0.0125 against the tuned bar); `splice` 0 wins and 4
+  losses (worse than both bars at 20, 40 and 80nan, +0.0320, +0.0103, +0.0083 against the tuned bar; at 60nan worse
+  than the tuned bar only, +0.0054). 80nan: 4 wins, 2 losses. The tuned bar moved five calls (three wins to
+  neither, two neither to loss). Beside, the strong tier: better on 10, none on 6, equivalent on 2, worse on 6.
+  15 runs on gorgona8 and 57 on medusa1; seeds 6391 and 4586 split cell by cell; the mean-fill assert passed on all
+  72 cells, 15 of them across machines.
+- **Conclusion:** mixed (written 2026-12-01 20:46 GMT-3): the wins pass the 13 "supported" needs, the losses pass the 3 it allows
+  and stay under the 8 "refuted" needs. As written before the first cell: no call for or against on these six
+  tables; the per-table counts are the result; no pooled verdict over the twelve tables. `splice`'s four losses
+  alone pass the limit, and the table is in the study by the recorded departure (`Instance_name` dropped). E197
+  stays refuted and E198 supported at its threshold. The expectation (8 to 13 wins, 1 to 5 losses, "mixed") got the
+  call, missed the wins and missed `churn` on both parts. No default change, no ADR; a thesis sentence is the
+  user's call. The `splice` twin split and the twelve-table listing are dated additions in the
+  [ticket](tickets/imputation-protocol/89-new-tables-remaining.md).
