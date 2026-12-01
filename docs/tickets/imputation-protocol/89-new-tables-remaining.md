@@ -270,6 +270,15 @@ amendment above said "still GPU 1 only"; that is replaced: seed 4586's four queu
 minutes in, six at a time) and medusa1's four had ended in about 28 minutes; the hand-over waits for gorgona8's
 queues to stop. No score has been read.
 
+## Note (2026-12-01 18:19 GMT-3): the hand-over happened
+
+- gorgona8's six queues stopped between 18:09 and 18:15 GMT-3, each after its `texture` cell (64 to 70 minutes a
+  cell, six at a time; medusa1's four took about 28). Its three finished cells of seed 4586 (`texture` at 40, 60
+  and 80nan) were copied to medusa1, whose list for that seed then held the other 21 and none of the three.
+- medusa1's GPU 0: four queues for seed 4586 from 18:15 to 18:17. gorgona8: six queues for seed 6391 only, from
+  18:17. medusa1's GPU 1 keeps seed 7025's four queues (6.9 GB of the card at 18:19, `splice` cells among them).
+- No score has been read.
+
 ## Outcome
 
 Not read yet.

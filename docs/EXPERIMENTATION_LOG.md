@@ -5713,5 +5713,6 @@ fails when an entry has no row or a row no entry.
   started on gorgona8 move to medusa1 (CPU and GPU 1, eight queues); three of its cells stay gorgona8's, so that seed is split cell by cell (E191's
   precedent, not ADR 0035). Scheduling only, nothing read; design, rule and read unchanged.
 - **Note (2026-12-01 17:45 GMT-3):** the user allowed medusa1's GPU 0 too ("sim, pode usar a 0"): seed 4586's queues go there, seed 7025's stay on GPU 1. Nothing read.
+- **Note (2026-12-01 18:19 GMT-3):** the hand-over happened at 18:15 GMT-3: gorgona8 keeps seed 6391 and three finished cells of seed 4586; medusa1's GPU 0 runs that seed's other 21. Nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
