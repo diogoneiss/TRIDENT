@@ -5732,3 +5732,4 @@ fails when an entry has no row or a row no entry.
   call, missed the wins and missed `churn` on both parts. No default change, no ADR; a thesis sentence is the
   user's call. The `splice` twin split and the twelve-table listing are dated additions in the
   [ticket](tickets/imputation-protocol/89-new-tables-remaining.md).
+- **Addition (2026-12-01 20:47 GMT-3):** the twelve tables of the draw listed by script from the three tickets' printouts, beside and without a call or a total: four tables win at every level (`mfeat-zernike`, `steel-plates-fault`, `wdbc`, `texture`), two lose at every level (`climate-model-simulation-crashes`, `splice`); by stratum, S (5 tables) 13 wins, 2 neither, 5 losses of 20; M (3) 8, 2, 2 of 12; C (4) 4, 8, 4 of 16.

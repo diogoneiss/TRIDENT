@@ -649,3 +649,41 @@ OVER 24 VARIANTS: win 16 / neither 3 / loss 5 -> mixed
   80nan: win 4 / neither 0 / loss 2
 wall time per cell, minutes (from progress.log): K_texture_80nan_s6391 69, K_texture_80nan_s4586 64, K_texture_60nan_s4586 69, K_texture_60nan_s6391 71, K_texture_40nan_s6391 71, K_texture_40nan_s4586 68, K_texture_20nan_s6391 73, K_splice_40nan_s6391 90, K_splice_80nan_s6391 66, K_churn_80nan_s6391 56, K_splice_60nan_s6391 74, K_churn_60nan_s6391 58, K_churn_40nan_s6391 52, K_churn_20nan_s6391 50, K_steel-plates-fault_80nan_s6391 36
 ```
+
+## Addition (2026-12-01 20:47 GMT-3): the twelve tables listed, beside, no call
+
+Registered before the first cell. Each table's outcomes over its four levels, parsed by script from the printouts
+recorded in tickets [86](86-new-tables-confirmation.md), [87](87-new-tables-second-set.md) and this one; no
+reader was rerun, and each ticket's parsed counts were asserted equal to its own `OVER ... VARIANTS` line. Tables
+in each stratum's draw order.
+
+| stratum | table | study | win | neither | loss | 20nan | 40nan | 60nan | 80nan |
+|---|---|---|---|---|---|---|---|---|---|
+| S | `climate-model-simulation-crashes` | E197 | 0 | 0 | 4 | loss | loss | loss | loss |
+| S | `mfeat-zernike` | E198 | 4 | 0 | 0 | win | win | win | win |
+| S | `diabetes` | E200 | 1 | 2 | 1 | neither | win | neither | loss |
+| S | `steel-plates-fault` | E200 | 4 | 0 | 0 | win | win | win | win |
+| S | `wdbc` | E200 | 4 | 0 | 0 | win | win | win | win |
+| M | `wall-robot-navigation` | E197 | 1 | 1 | 2 | loss | neither | win | loss |
+| M | `segment` | E198 | 3 | 1 | 0 | neither | win | win | win |
+| M | `texture` | E200 | 4 | 0 | 0 | win | win | win | win |
+| C | `tic-tac-toe` | E197 | 1 | 3 | 0 | win | neither | neither | neither |
+| C | `cmc` | E198 | 0 | 4 | 0 | neither | neither | neither | neither |
+| C | `splice` | E200 | 0 | 0 | 4 | loss | loss | loss | loss |
+| C | `churn` | E200 | 3 | 1 | 0 | neither | win | win | win |
+
+| stratum | tables | variants | win | neither | loss |
+|---|---|---|---|---|---|
+| S | 5 | 20 | 13 | 2 | 5 |
+| M | 3 | 12 | 8 | 2 | 2 |
+| C | 4 | 16 | 4 | 8 | 4 |
+
+- **A listing, not a result.** No threshold is applied to it, no total over the twelve tables is given, and no
+  call is made. The three sets were read at different times, the third decided after the first two were read; each
+  study's own call stands (E197 refuted, E198 supported at its threshold, E200 mixed).
+- **What the listing shows, counted from it:** four tables have a win at every level (`mfeat-zernike`,
+  `steel-plates-fault`, `wdbc`, `texture`) and two a loss at every level (`climate-model-simulation-crashes`,
+  `splice`). The strata hold different numbers of tables (5, 3 and 4), so their rows do not compare as rates
+  without that in view.
+- Strata are E197's: S and M are numerical tables by row count, C the tables with three or more categorical
+  features. Nothing is claimed about why a stratum reads as it does.
