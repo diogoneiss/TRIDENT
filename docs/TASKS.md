@@ -1220,6 +1220,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E198 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/87](tickets/imputation-protocol/87-new-tables-second-set.md)):
   `mfeat-zernike`, `segment` and `cmc`, the second of each stratum in E197's order, the default at 20 to 80nan,
   seeds 3362/5477/8126 (36 runs; one seed on medusa1's GPU 1); E197's rule, never pooled with E197.
+  **Done 2026-12-01 16:04 GMT-3:** supported, 7 wins, 5 neither and 0 losses of 12, exactly at the threshold. `mfeat-zernike`
+  4 wins, `segment` 3 wins and 1 neither, `cmc` 4 neither. E197 stays refuted: over six tables never run the
+  evidence is mixed, one set each way. The twin split for `segment` and `cmc` is owed. No default change.
 - **T77 · Does the default's standing on `biodeg` hold against the tuned bar?** (the user's go of 2026-12-01, "ok, rode!").
   **E199 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md)):
   the tuned bar for E195's twelve runs, CPU only; ticket 84's counts on the outcome against both bars.

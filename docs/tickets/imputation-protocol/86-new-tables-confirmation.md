@@ -430,3 +430,5 @@ E196; the tuned bar in 1 h 53 min on four lanes after its relaunch (00:35 to 02:
 - **The count of 2 wins, 8 neither and 2 losses is post hoc,** not a call of the study.
 - Also from the printout: three of this table's four "worse" intervals lie wholly inside the 1% margin (40, 60 and
   80nan); the rule calls them worse because the interval excludes zero and every seed agrees.
+
+**Pointer (2026-12-01 16:04 GMT-3):** the next table of each stratum in this ticket's order (`mfeat-zernike`, `segment`, `cmc`) was read as E198 ([ticket 87](87-new-tables-second-set.md)): supported, 7 wins, 5 neither and 0 losses of 12, exactly at the threshold. The two studies are not pooled; this Outcome stays refuted. Side by side, the evidence over six tables never run is mixed, one set each way.

@@ -234,7 +234,7 @@ fails when an entry has no row or a row no entry.
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 – 2026-12-01 | supported | the default's output is better than the untuned bar's best baseline on 4 of 4 levels of `biodeg` on seeds 1123/5813/2917 (−0.0480 at 20nan, −0.0771, −0.1025, −0.0506 at 80nan; induced `impute_score`, every seed agreeing); at 80nan the bar's best is the mean fill; beside, against missForest: better at 20 and 40nan, no difference at 60nan, worse at 80nan (+0.0230); the untuned bar and a table the defaults have seen, so a confirmation on fresh seeds only |
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 – 2026-12-01 | not settled | on fresh seeds and the same test folds, D of `kr-vs-kp`'s first gap draw minus D of its three later draws reads −0.0097 [−0.0183, −0.0011] (corrected [−0.0295, +0.0101]; one seed of three positive): neither confirmed nor equivalent within 0.01, so E194's printed contrast (−0.0114) stays a difference seen once; on these seeds draw 1's own D is not settled (−0.0051), draws 2 to 4 together read +0.0045 ("MAR raises", fragile) and the four draws together +0.0021, equivalent within 0.01; no default change, no ADR |
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
-| E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | in progress | |
+| E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | supported | on the next three OpenML tables never run the default wins on 7 of 12 variants, is neither on 5 and loses on none, exactly at the threshold: `mfeat-zernike` 4 wins, `segment` 3 wins and 1 neither, `cmc` 4 neither (better than the untuned bar at 20 to 60nan, no difference against the tuned bar); the tuned bar moved three calls; not pooled with E197, which stays refuted, so the evidence over six never-run tables is mixed, one set each way; no default change, no ADR |
 | E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
 
 ## Entries
@@ -5615,10 +5615,11 @@ fails when an entry has no row or a row no entry.
   that HGB, LightGBM and missForest do not beat the mean fill there either. The count with the degenerate table's
   losses as neither is post hoc, not a call. The ticket's Outcome said the decoder was the nearest to the mean
   fill at every level of that table; at 20nan ICE is nearer.
+- **Pointer (2026-12-01 16:04 GMT-3):** the next table of each stratum in this ticket's order (`mfeat-zernike`, `segment`, `cmc`) was read as E198 ([ticket 87](tickets/imputation-protocol/87-new-tables-second-set.md)): supported, 7 wins, 5 neither and 0 losses of 12, exactly at the threshold. The two studies are not pooled; this Outcome stays refuted. Side by side, the evidence over six tables never run is mixed, one set each way.
 
 ### E198 · Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? (pre-registered 2026-12-01 13:00 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode! pode ocupar alguns gb da placa 1 da medusa1 tambem"). T76.
+- **Status:** done 2026-12-01 16:04 GMT-3, supported, read once 2026-12-01 16:01 GMT-3; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode! pode ocupar alguns gb da placa 1 da medusa1 tambem"). T76.
   Ticket [imputation-protocol/87](tickets/imputation-protocol/87-new-tables-second-set.md).
 - **Hypothesis:** on `mfeat-zernike`, `segment` and `cmc`, which no run has seen, the default decoder's fills are
   better than the bar's best baseline, tuned or not, on most variants. Expected before the first cell: 3 to 5 wins
@@ -5641,8 +5642,18 @@ fails when an entry has no row or a row no entry.
 - **Note (2026-12-01 14:49 GMT-3):** the 36 runs are done with no failed cell (gorgona8's 24 by 14:44 GMT-3, medusa1's 12 by 14:48); the fallback did not
   apply. The cross-machine mean-fill check passed for seed 8126 and medusa1's run directories were copied by hash to
   gorgona8. The tuned bar is at 6 of 36 files; nothing read.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read once on 2026-12-01 16:01 GMT-3, 36 runs and 36 tuned-bar files, no failed cell. Over 12 variants:
+  win 7 / neither 5 / loss 0. `mfeat-zernike` 4 wins (−0.0416 to −0.0893 against the tuned bar); `segment` 3 wins and
+  1 neither (20nan: no difference against either bar); `cmc` 4 neither (better than the untuned bar at 20 to 60nan,
+  "none" against the tuned bar at −0.0089, −0.0101, −0.0145; at 80nan both bars are the mean fill and the decoder
+  reads 1.0050). 80nan: 2 wins, 1 neither. The tuned bar moved three calls, all on `cmc`. Beside: against the strong
+  tier, worse at 80nan on `mfeat-zernike` (+0.0185) and `cmc` (+0.0133), no difference on `segment`.
+- **Conclusion:** supported, exactly at the threshold of seven wins. As written before the first cell: on these three
+  tables the default beats both bars on most variants; with E197 refuted, the evidence over six tables never run is
+  mixed, one set each way, and it does not show that the default generalises. Not pooled with E197. The expectation
+  (3 to 5 wins, 1 to 3 losses) failed on both parts. `cmc`'s "neither" is not equivalence. The column-dependence
+  table does not order the three tables. Seed 8126 ran on medusa1, so seed and machine are not separable for it.
+  The twin split for `segment` and `cmc` is owed as a dated addition. No default change, no ADR.
 
 ### E199 · Does the default's standing on `biodeg` (E195) hold against the tuned bar? (pre-registered 2026-12-01 13:00 GMT-3)
 
