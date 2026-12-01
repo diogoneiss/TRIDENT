@@ -262,6 +262,14 @@ thresholds and read are unchanged.
 - An earlier note of mine said adding medusa1's CPU after the launch would be a deviation. It is one; the user's
   instruction is its reason.
 
+## Note (2026-12-01 17:45 GMT-3): medusa1's GPU 0 too
+
+I asked the user whether "mais coisa" included GPU 0; the answer, about 17:44 GMT-3: "sim, pode usar a 0". The
+amendment above said "still GPU 1 only"; that is replaced: seed 4586's four queues go to medusa1's GPU 0 and seed
+7025's four stay on GPU 1. Nothing else changes. At 17:45 gorgona8's six `texture` cells were still running (40
+minutes in, six at a time) and medusa1's four had ended in about 28 minutes; the hand-over waits for gorgona8's
+queues to stop. No score has been read.
+
 ## Outcome
 
 Not read yet.

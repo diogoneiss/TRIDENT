@@ -5712,5 +5712,6 @@ fails when an entry has no row or a row no entry.
 - **Amendment (2026-12-01 17:15 GMT-3):** on the user's instruction ("vc pode usar mais coisa na medusa, ela esta ociosa"), seed 4586's tuned bar and its cells not yet
   started on gorgona8 move to medusa1 (CPU and GPU 1, eight queues); three of its cells stay gorgona8's, so that seed is split cell by cell (E191's
   precedent, not ADR 0035). Scheduling only, nothing read; design, rule and read unchanged.
+- **Note (2026-12-01 17:45 GMT-3):** the user allowed medusa1's GPU 0 too ("sim, pode usar a 0"): seed 4586's queues go there, seed 7025's stay on GPU 1. Nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
