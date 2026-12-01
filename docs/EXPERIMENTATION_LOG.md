@@ -233,6 +233,7 @@ fails when an entry has no row or a row no entry.
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 | in progress | |
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 | in progress | |
+| E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 | in progress | |
 
 ## Entries
 
@@ -5530,6 +5531,26 @@ fails when an entry has no row or a row no entry.
   interval beside. Secondary, no study-level call: each draw's D and the pooled ones. E193's and E194's cells are
   not pooled in. The queues may be stopped between cells to let E197 through, stated in advance; no score is read
   before all 72 are done. Read once. No default change and no ADR either way.
+- **Results:** not read yet.
+- **Conclusion:** pending.
+
+### E197 · Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? (pre-registered 2026-11-30 22:37 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-11-30 22:37 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T75.
+  Ticket [imputation-protocol/86](tickets/imputation-protocol/86-new-tables-confirmation.md).
+- **Hypothesis:** on tables no run has seen, the default decoder's fills are better than the bar's best baseline,
+  tuned or not, on most variants. Expected before any table was known: wins on 7 or more of 12, the losses at 80nan.
+- **Scenarios:** three tables of OpenML-CC18 chosen by a rule fixed before any metadata was fetched (eligibility by
+  metadata only: no missing value, 500 to 6,000 rows, 8 to 60 features, not a table of the repository or a NASA
+  defect table; one small numerical, one medium numerical, one with 3 or more categorical features; a seeded
+  order; substitution only for a table that cannot be built or trained, never after a score). The default (arm K)
+  at 20, 40, 60 and 80nan, seeds 6237/5080/9623: 36 runs on gorgona8.
+- **Measures and decision rule:** E44's. Per variant, the decoder's induced `impute_score` minus the bar's best and
+  minus the tuned bar's (E42's tuning on these folds, offline), 15 fold pairs each, by `report_common.verdict` with a
+  1% margin; a win is "better" against both, a loss "worse" against either. Supported with 7 or more wins and at
+  most 1 loss of 12; refuted with 4 or more losses or 3 or fewer wins; mixed otherwise. No row or column is removed;
+  a degenerate level is reported and counted. Read once, with the 36 runs and the tuned bar done. No default change
+  and no ADR either way.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 
