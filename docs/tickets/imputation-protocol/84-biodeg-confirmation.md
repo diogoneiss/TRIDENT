@@ -145,3 +145,5 @@ confirmation on fresh seeds only; MCAR only, one seed set, no TabPFN; the twin s
 
 **Pointer (2026-12-01 02:33 GMT-3):** E197 (ticket 86, three tables never run) read refuted, and its tuned bar moved three calls
 of twelve. This Outcome's call stands as stated: against the untuned bar, on a table the defaults have seen.
+
+**Pointer (2026-12-01 14:29 GMT-3):** the tuned bar was computed for these twelve runs as E199 ([ticket 88](88-biodeg-tuned-bar.md)): the decoder is better than it at all four levels (−0.0438, −0.0764, −0.0858, −0.0206), so by E44's reading against both bars the four are wins. This Outcome's call and limits stand as written; the limit "the untuned bar" is what E199 addresses.

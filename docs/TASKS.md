@@ -1223,6 +1223,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
 - **T77 · Does the default's standing on `biodeg` hold against the tuned bar?** (the user's go of 2026-12-01, "ok, rode!").
   **E199 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md)):
   the tuned bar for E195's twelve runs, CPU only; ticket 84's counts on the outcome against both bars.
+  **Done 2026-12-01 14:29 GMT-3:** supported, a win on 4 of 4 levels: the decoder is better than the tuned bar at 20 to 80nan
+  (−0.0438, −0.0764, −0.0858, −0.0206). A table the defaults have seen; E197 stays refuted. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

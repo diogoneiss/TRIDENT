@@ -235,7 +235,7 @@ fails when an entry has no row or a row no entry.
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 – 2026-12-01 | not settled | on fresh seeds and the same test folds, D of `kr-vs-kp`'s first gap draw minus D of its three later draws reads −0.0097 [−0.0183, −0.0011] (corrected [−0.0295, +0.0101]; one seed of three positive): neither confirmed nor equivalent within 0.01, so E194's printed contrast (−0.0114) stays a difference seen once; on these seeds draw 1's own D is not settled (−0.0051), draws 2 to 4 together read +0.0045 ("MAR raises", fragile) and the four draws together +0.0021, equivalent within 0.01; no default change, no ADR |
 | E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
 | E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | in progress | |
-| E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | in progress | |
+| E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
 
 ## Entries
 
@@ -5533,6 +5533,7 @@ fails when an entry has no row or a row no entry.
   Outcome also said the store query preceded the read; it followed it.
 - **Pointer (2026-12-01 02:33 GMT-3):** E197 (three tables never run) read refuted, and its tuned bar moved three calls of twelve.
   This entry's call stands as stated, against the untuned bar on a table the defaults have seen.
+- **Pointer (2026-12-01 14:29 GMT-3):** the tuned bar was computed for these twelve runs as E199 ([ticket 88](tickets/imputation-protocol/88-biodeg-tuned-bar.md)): the decoder is better than it at all four levels (−0.0438, −0.0764, −0.0858, −0.0206), so by E44's reading against both bars the four are wins. This Outcome's call and limits stand as written; the limit "the untuned bar" is what E199 addresses.
 
 ### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
 
@@ -5642,7 +5643,7 @@ fails when an entry has no row or a row no entry.
 
 ### E199 · Does the default's standing on `biodeg` (E195) hold against the tuned bar? (pre-registered 2026-12-01 13:00 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode!"). T77.
+- **Status:** done 2026-12-01 14:29 GMT-3, supported, read once 2026-12-01 14:28 GMT-3; pre-registered 2026-12-01 13:00 GMT-3 on the user's go of 2026-12-01 ("ok, rode!"). T77.
   Ticket [imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md).
 - **Hypothesis:** the default decoder's fills on `biodeg` are better than the tuned bar's at every level. Expected
   before the tuned bar is computed: wins at 20 to 60nan and "neither" at 80nan, so mixed.
@@ -5654,5 +5655,13 @@ fails when an entry has no row or a row no entry.
   tuned bar; loss: "worse" against either), which here turns on the tuned bar alone. Study-level, ticket 84's
   counts: supported with a win on all four levels, refuted with a win on none, mixed otherwise. Read once. No
   default change and no ADR; E195's Outcome is untouched.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read once on 2026-12-01 14:28 GMT-3, twelve tuned-bar files, no failure. Decoder minus the tuned bar:
+  −0.0438 [−0.0658, −0.0218] at 20nan, −0.0764 [−0.0971, −0.0558] at 40nan, −0.0858 [−0.0979, −0.0737] at 60nan and
+  −0.0206 [−0.0274, −0.0137] at 80nan, "better" on all four; the calls against the untuned bar reproduce E195's
+  exactly. Over 4 variants: win 4 / neither 0 / loss 0. The tuned bar's mean is below the untuned bar's at every
+  level (0.6373, 0.7459, 0.8420, 0.9700 against 0.6416, 0.7466, 0.8586, 1.0000).
+- **Conclusion:** supported: on `biodeg`, on E195's seeds, the default is better than both the bar and the tuned bar
+  at all four levels. The expectation failed at 80nan, where I expected "neither". Side by side and untested, E44
+  read `biodeg_80nan` as "neither" against the tuned bar on other seeds. Limits: a table the defaults have seen
+  (ADR 0026), the decoder's scores seen before the rule was written, MCAR, one seed set, missForest ahead at
+  80nan. E197, on tables never run, stays refuted. No default change, no ADR.
