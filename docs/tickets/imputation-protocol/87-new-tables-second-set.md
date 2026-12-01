@@ -199,6 +199,8 @@ cmc_80nan 4e9b95103659
 
 ## Outcome (read once 2026-12-01 16:01 GMT-3; written 2026-12-01 16:04 GMT-3)
 
+**Correction of 2026-12-01 16:07 GMT-3** (the run record only; the call and every number of the read stand). As first written at 16:04 GMT-3 this Outcome (a) listed the times the tuned bar's `DONE` lines were seen as 15:06, 15:26 and after the read: one was also seen at 14:26. (b) said the third "by seed" value is seed 8126 without having checked it. Checked after: `report_common.verdict` keeps the order it is given, the runner's (3362, 5477, 8126), and seed 8126's own mean for `segment_20nan` against the bar, recomputed from its run, is +0.0247, the printed third value.
+
 **Supported: 7 wins, 5 neither and 0 losses of 12.** The call sits exactly on the threshold: seven wins were
 needed, and one fewer reads "mixed".
 

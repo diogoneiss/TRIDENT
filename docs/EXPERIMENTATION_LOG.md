@@ -5654,6 +5654,8 @@ fails when an entry has no row or a row no entry.
   (3 to 5 wins, 1 to 3 losses) failed on both parts. `cmc`'s "neither" is not equivalence. The column-dependence
   table does not order the three tables. Seed 8126 ran on medusa1, so seed and machine are not separable for it.
   The twin split for `segment` and `cmc` is owed as a dated addition. No default change, no ADR.
+- **Correction of 2026-12-01 16:07 GMT-3** (the ticket's run record only): one more time at which the tuned bar's duration lines were seen (14:26), and the
+  "by seed" order (3362, 5477, 8126) checked after the Outcome was written, by recomputing seed 8126's mean on one variant.
 
 ### E199 · Does the default's standing on `biodeg` (E195) hold against the tuned bar? (pre-registered 2026-12-01 13:00 GMT-3)
 
