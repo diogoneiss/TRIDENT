@@ -5665,3 +5665,4 @@ fails when an entry has no row or a row no entry.
   read `biodeg_80nan` as "neither" against the tuned bar on other seeds. Limits: a table the defaults have seen
   (ADR 0026), the decoder's scores seen before the rule was written, MCAR, one seed set, missForest ahead at
   80nan. E197, on tables never run, stays refuted. No default change, no ADR.
+- **Correction of 2026-12-01 14:33 GMT-3** (wording only, in the ticket): the side-by-side line on E44's `biodeg_80nan` no longer says its defaults differed, which was not checked; E44's ticket prints decoder 0.9712 and tuned bar 0.9687 there, against 0.9494 and 0.9700 here, on other seeds and untested.

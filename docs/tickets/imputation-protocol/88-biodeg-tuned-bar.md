@@ -52,6 +52,8 @@ about 1 h).
 
 ## Outcome (read once 2026-12-01 14:28 GMT-3; written 2026-12-01 14:29 GMT-3)
 
+**Correction of 2026-12-01 14:33 GMT-3** (wording only; the call and every number of the read stand). As first written at 14:29 GMT-3 this Outcome (a) said E44 read `biodeg_80nan` "with the defaults of its date": whether the defaults differ between the two studies was not checked. What E44's ticket ([04](04-confirmation.md)) prints for that variant is decoder 0.9712, bar 1.0000, tuned bar 0.9687, +0.0025 against the tuned bar; here they are 0.9494, 1.0000 and 0.9700. Side by side, on other seeds and untested, the tuned bar is about where it was and the decoder's score is lower. (b) left out of the run record a check made at 13:01 GMT-3, before the tuned bar was computed: the twelve runs were loaded and each has five folds, a count only.
+
 **Supported: a win on 4 of 4 levels.** The decoder is "better" than the tuned bar at every level, every seed
 agreeing, and E195's calls against the untuned bar reproduce exactly:
 
