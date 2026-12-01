@@ -5709,5 +5709,8 @@ fails when an entry has no row or a row no entry.
   for `splice`. Read once, with the 72 runs and the tuned bar done. No default change and no ADR either way.
 - **Note (2026-12-01 17:10 GMT-3):** launched at 17:05 GMT-3 (gorgona8, six queues and five tuned-bar lanes) and 17:06 (medusa1's GPU 1, four queues, and six
   tuned-bar lanes for seed 7025, after its checkout, variants and configuration hash were checked equal). Nothing read.
+- **Amendment (2026-12-01 17:15 GMT-3):** on the user's instruction ("vc pode usar mais coisa na medusa, ela esta ociosa"), seed 4586's tuned bar and its cells not yet
+  started on gorgona8 move to medusa1 (CPU and GPU 1, eight queues); three of its cells stay gorgona8's, so that seed is split cell by cell (E191's
+  precedent, not ADR 0035). Scheduling only, nothing read; design, rule and read unchanged.
 - **Results:** not read yet.
 - **Conclusion:** pending.

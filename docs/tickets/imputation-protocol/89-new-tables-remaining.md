@@ -235,6 +235,33 @@ churn_80nan 4e9b95103659
   that card (1.35 GB each); nobody else is on it. `splice`'s peak is not measured yet.
 - No score has been read.
 
+## Amendment (2026-12-01 17:15 GMT-3): more of the work moves to medusa1, on the user's instruction
+
+The user, 2026-12-01 about 17:11 GMT-3, after the launch: "vc pode usar mais coisa na medusa, ela esta ociosa". No
+score has been read; every move below is on scheduling grounds, to finish sooner. Tables, variants, seeds, rule,
+thresholds and read are unchanged.
+
+- **Seed 4586's tuned bar moves to medusa1's CPU.** gorgona8's lanes are stopped (nothing finished yet) and
+  relaunched with seed 6391 only; medusa1 runs seeds 7025 and 4586.
+- **Seed 4586's cells not yet started on gorgona8 move to medusa1's GPU 1.** gorgona8's queues were given their
+  STOP file at 17:12 GMT-3 and exit as their running cells end (three of them are seed 4586's: `texture` at 40,
+  60 and 80nan). Those finished run directories are copied to medusa1 so its queues skip them; gorgona8 is
+  relaunched with seed 6391 only and medusa1 gets four more queues for seed 4586.
+- **What this replaces in "Machines" above:**
+  - gorgona8 holding seeds 6391 and 4586: it now holds seed 6391 and three cells of seed 4586;
+  - "for every seed the runs and the tuned bar are on one machine": true for seeds 6391 and 7025; for seed 4586
+    the tuned bar is on medusa1 and three of its 24 runs are on gorgona8, so for those three the reader's
+    mean-fill assert is across machines, as it was for seed 8126 in E198;
+  - the split by seed (ADR 0035): seed 4586 is now split cell by cell, which that ADR does not cover; E191
+    (`nomao`) is the precedent, also on the user's instruction. Every comparison against the bar stays within one
+    run, and each run carries its `host` tag;
+  - four queues and about 16 GB on medusa1's GPU 1: eight queues, about 11 GB at `texture`'s 1.35 GB a cell
+    (`splice` unmeasured). Still GPU 1 only: the user named no card;
+  - the fallback's direction: a cell or tuned-bar file not started on the slower machine when the other is done
+    may move either way, from the start, on scheduling grounds only.
+- An earlier note of mine said adding medusa1's CPU after the launch would be a deviation. It is one; the user's
+  instruction is its reason.
+
 ## Outcome
 
 Not read yet.
