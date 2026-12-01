@@ -419,3 +419,14 @@ call.
 
 **Cost:** 36 cells in 3 h 33 min of wall time (22:40 to 02:13 GMT-3) on six queues, sharing the GPU with E195 and
 E196; the tuned bar in 1 h 53 min on four lanes after its relaunch (00:35 to 02:28 GMT-3).
+
+**Correction (2026-12-01 02:36 GMT-3), three sentences of this Outcome; the call does not change:**
+
+- **"The decoder is the nearest to it" holds at 40, 60 and 80nan only.** At 20nan ICE is nearer the mean fill
+  (1.0005 against the decoder's 1.0120), and the beside line calls the decoder worse than it.
+- **"The columns carry almost nothing about each other" overstates a linear measure.** The check is Pearson
+  correlation, which sees linear dependence only. What the printout adds: HGB, LightGBM and missForest, which can
+  fit non-linear dependence, do not beat the mean fill at any level either.
+- **The count of 2 wins, 8 neither and 2 losses is post hoc,** not a call of the study.
+- Also from the printout: three of this table's four "worse" intervals lie wholly inside the 1% margin (40, 60 and
+  80nan); the rule calls them worse because the interval excludes zero and every seed agrees.

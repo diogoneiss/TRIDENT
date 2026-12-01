@@ -5591,4 +5591,8 @@ fails when an entry has no row or a row no entry.
   and with them counted as neither the rule still reads refuted. The tuned bar moves three calls. The expectation
   (7 or more wins, the losses at 80nan) failed on both halves. Three tables, MCAR, one seed set. No default change
   and no ADR; a thesis sentence is the user's call.
+- **Correction (2026-12-01 02:36 GMT-3):** "features nearly uncorrelated" is a linear measure (Pearson), post hoc; the printout adds
+  that HGB, LightGBM and missForest do not beat the mean fill there either. The count with the degenerate table's
+  losses as neither is post hoc, not a call. The ticket's Outcome said the decoder was the nearest to the mean
+  fill at every level of that table; at 20nan ICE is nearer.
 
