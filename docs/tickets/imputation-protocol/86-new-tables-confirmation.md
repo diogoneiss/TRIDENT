@@ -236,6 +236,22 @@ The resolved configuration:
 - **Scheduling:** E196's queues were relaunched at 00:39 GMT-3 (ticket 85), so E197's last cells share the GPU
   with four of E196's.
 
+## Note (2026-12-01 02:30 GMT-3): the first read attempt crashed in its summary line; the reader's count is fixed before the read
+
+- **Before the read, no score shown:** 36 runs with five fold ledgers each, 36 tuned-bar files and 36 choices
+  files, no failed cell and no traceback in the lanes' logs; the reader's fold-alignment check passed alone on all
+  36 (variant, seed) pairs (first on one pair at 01:21 GMT-3); every run's `hyperparameters.json` differs from the
+  pre-registered default in `DECODE_CALIBRATION` only (`auto` resolved to `none` at 20nan and `gaps` above, ADR
+  0027); no source file changed since c44db31.
+- **The attempt (02:29 GMT-3):** the reader exited 1. Its standard output was deleted unopened. Its error stream
+  was read: `KeyError: 'loss'` in `report_common.tally`, which counts verdict labels and was given the outcomes
+  (win, neither, loss) on the study's summary line. The self-test had not run that line.
+- **What leaked:** the traceback names the label, so it is known before the read that at least one variant's
+  outcome is a loss. Nothing else of the scores was seen.
+- **The fix:** a local `counts` for the three outcome labels on the summary's three lines, added to the self-test;
+  the summary's lines and `wall_times` were then run on fabricated outcomes. `outcome`, `study`, `against`,
+  `tuned_bar` and `block` are untouched: the rule is the one committed in c44db31.
+
 ## Outcome
 
 Not read yet.

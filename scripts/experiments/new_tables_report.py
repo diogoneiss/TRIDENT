@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Iterable
 from datetime import datetime
 from pathlib import Path
 
@@ -49,6 +50,12 @@ def study(outcomes: list[str]) -> str:
     if wins >= 7 and losses <= 1:
         return "supported"
     return "refuted" if losses >= 4 or wins <= 3 else "mixed"
+
+
+def counts(outcomes: Iterable[str]) -> str:
+    """The outcomes' tally: ``report_common.tally`` counts verdict labels, not these."""
+    listed = list(outcomes)
+    return " / ".join(f"{name} {listed.count(name)}" for name in ("win", "neither", "loss"))
 
 
 def against(own: Folds, theirs: Folds, name: str) -> str:
@@ -118,10 +125,10 @@ def main() -> None:
             frames.setdefault(variant, []).append(frame)
             tuned.setdefault(variant, []).append(tuned_bar(variant, seed, frame))
     outcomes = {variant: block(variant, frames[variant], tuned[variant]) for variant in run.VARIANTS}
-    print(f"\nOVER {len(outcomes)} VARIANTS: {report_common.tally(outcomes.values())} -> {study(list(outcomes.values()))}")
+    print(f"\nOVER {len(outcomes)} VARIANTS: {counts(outcomes.values())} -> {study(list(outcomes.values()))}")
     for table in run.TABLES:
-        print(f"  {table}: {report_common.tally(o for v, o in outcomes.items() if v.startswith(table + '_'))}")
-    print(f"  80nan: {report_common.tally(o for v, o in outcomes.items() if v.endswith('_80nan'))}")
+        print(f"  {table}: {counts(o for v, o in outcomes.items() if v.startswith(table + '_'))}")
+    print(f"  80nan: {counts(o for v, o in outcomes.items() if v.endswith('_80nan'))}")
     wall_times()
 
 
@@ -130,6 +137,7 @@ def selftest() -> None:
         == ["win", "neither", "loss", "loss", "neither"]
     for wins, losses, expected in ((7, 1, "supported"), (7, 2, "mixed"), (6, 0, "mixed"), (12, 0, "supported"), (8, 4, "refuted"), (3, 0, "refuted"), (4, 3, "mixed")):
         assert study(["win"] * wins + ["loss"] * losses + ["neither"] * (12 - wins - losses)) == expected, (wins, losses)
+    assert counts(["win", "loss", "win", "neither"]) == "win 2 / neither 1 / loss 1"
     rng = np.random.default_rng(0)
     theirs = [0.8 + rng.normal(0, 0.01, 5) for _ in range(3)]
     for shift, expected in ((-0.05, "better"), (0.05, "worse"), (0.0, "equivalent")):

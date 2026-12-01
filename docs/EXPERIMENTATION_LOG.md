@@ -5570,6 +5570,10 @@ fails when an entry has no row or a row no entry.
   written or read and relaunched with `OMP_NUM_THREADS=4`, the same script and arguments. Cause inferred (the
   script's cap covers LightGBM and missForest only), no stack taken; after it a seed takes 2 to 5 minutes. The
   pass is not claimed identical to E42's own, whose thread environment was not recorded.
+- **Note (2026-12-01 02:30 GMT-3):** the first read attempt (02:29 GMT-3) crashed on the summary line (`report_common.tally`
+  given the outcome labels); its output was deleted unopened and the traceback read, which shows that at least one
+  variant is a loss. The reader's count was fixed and self-tested before the read; the rule's functions are
+  untouched.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 
