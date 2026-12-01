@@ -1193,6 +1193,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   development variants). Recorded reads and the two script constants stand. **Open, the user's:** whether the
   thesis's development table drops its rows, the switch to `kc2`, and a never-run table.
   **2026-11-30 18:15 GMT-3:** the rule and the splits written as [ADR 0026](adr/0026-the-confirmation-protocol-and-its-splits.md), on the user's request.
+- **T73 · Does the default's standing against the bar hold on `biodeg`, the confirmation table, on fresh seeds?** (the
+  user's go of 2026-11-30, "Rode 1 2 e 3"). **E195 pre-registered 2026-11-30 22:29 GMT-3**
+  ([imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md)): the default on its four MCAR
+  levels, seeds 1123/5813/2917 (12 runs, about 1 h on gorgona8); E190's and E191's rule against the untuned bar.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

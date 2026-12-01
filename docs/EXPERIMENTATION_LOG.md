@@ -231,6 +231,7 @@ fails when an entry has no row or a row no entry.
 | E192 | Does the downstream standing of the default's fill against the gaps left missing change when the gaps depend on other columns (MAR) instead of falling uniformly? | 2026-11-29 | `kr-vs-kp` MAR lowers (fragile); `pendigits` equivalent; `credit-g` not settled | [F1(K) − F1(missing)] under MAR minus under the matched control, forest: `kr-vs-kp` −0.0068 [−0.0126, −0.0010] (below the 0.01 margin; corrected interval includes 0; the gaps left missing gain +0.010 under MAR and K's fill +0.004), `pendigits` +0.0008 [−0.0005, +0.0021], `credit-g` +0.0050 [−0.0142, +0.0243]; no study verdict; one gap draw per variant; beside, logistic regression calls −0.0069 on `pendigits` (plain interval inside the margin); imputation side better than the bar on 18 of 18; **the `kr-vs-kp` call did not repeat on new draws (E193: +0.0071, opposite sign)** |
 | E193 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) hold on new gap draws? | 2026-11-30 | contradicted (fragile): the sign reversed | on three new gap draws of `kr-vs-kp` and fresh seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads +0.0071 [+0.0035, +0.0108] (below the 0.01 margin; corrected interval includes 0; draw 2 carries it, +0.0151; draws 3 and 4 not settled and equivalent), against E192's −0.0068; K against mean/mode equivalent (+0.0034); the fill still loses to the gaps left missing on both sides (−0.0155, −0.0226); logistic regression equivalent (+0.0005); imputation side better than the bar on 13 of 18; whether E192's sign was its draw or its seeds is not separated |
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
+| E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 | in progress | |
 
 ## Entries
 
@@ -5493,3 +5494,21 @@ fails when an entry has no row or a row no entry.
 - **Correction of 2026-11-30 12:55 GMT-3:** the Conclusion first stated the margin claim without "by the plain interval only"; added. The result and the numbers stand.
 - **Sources:** [imputation-protocol/83](tickets/imputation-protocol/83-off-mcar-reseed.md);
   `off_mcar_reseed_run.py`, `off_mcar_reseed.py`.
+
+### E195 · Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? (pre-registered 2026-11-30 22:29 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-11-30 22:29 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T73.
+  Ticket [imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md).
+- **Hypothesis:** on `biodeg` the default decoder's fills are better than the bar's best baseline at every level of
+  gaps. Expected before the first cell: better on all four, 80nan the closest.
+- **Scenarios:** the default (arm K, no other flag) on `biodeg_20nan`, `_40nan`, `_60nan`, `_80nan` (MCAR), seeds
+  1123/5813/2917 (in no store parameter, document, script or state directory), five folds: 12 runs on gorgona8,
+  four at a time, about 1 h.
+- **Measures and decision rule:** E190's and E191's. Per variant, the default output's induced `impute_score` minus
+  the bar's best baseline's on the same cells, 15 fold pairs, by `report_common.verdict` with a 1% equivalence
+  margin; supported with "better" on all four variants, refuted with "better" on none, mixed otherwise. Beside, the
+  decoder against the logged strong tier. The bar is the untuned one (E44's primary was the tuned bar); `biodeg` is
+  a table the defaults have seen (ADR 0026), so this is a confirmation on fresh seeds only. Read once, with all 12
+  runs done. No default change and no ADR either way.
+- **Results:** not read yet.
+- **Conclusion:** pending.
