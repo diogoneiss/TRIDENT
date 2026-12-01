@@ -5634,6 +5634,9 @@ fails when an entry has no row or a row no entry.
   Beside, no call: the columns' pairwise correlations (computed before the first cell) and, for `segment` and
   `cmc`, the twin and no-twin split. Read once, with the 36 runs and the tuned bar done. No default change and no
   ADR either way.
+- **Note (2026-12-01 13:36 GMT-3):** launched at 13:03 GMT-3 (gorgona8, six queues) and 13:04 (medusa1's GPU 1, after its checkout, variants and
+  configuration hash were checked equal); medusa1's queue was stopped after its second cell and relaunched as two
+  queues at 13:33, as the ticket allows (0.8 GB a cell). Nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 

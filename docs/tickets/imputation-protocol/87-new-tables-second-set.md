@@ -174,6 +174,17 @@ cmc_80nan 4e9b95103659
 {"BATCH": 256, "DECODER_HEADS": "batched", "DECODE_CALIBRATION": "auto", "DECODE_CHECKPOINT": "induced", "DECODE_ENCODER_LR_SCALE": 1.0, "DECODE_FREEZE_EPOCHS": 0, "DECODE_GAP_TOKEN": "mask", "DECODE_MASK_WEIGHTING": "uniform", "DECODE_METRIC": "impute_score", "DECODE_PATIENCE": 0, "DECODE_SW_WEIGHT": 0.0, "DIM": 128, "DIM_FEED": 32, "DROPOUT": 0.2, "EMBEDDING_LOOKUP": "per_column", "ENCODER_FINAL_NORM": "none", "EPOCHS_DECODE": 450, "EPOCHS_PRE": 300, "EVAL_MASK_RATE": 0.2, "HEADS": 16, "HIDDEN_DIM": 16, "LAMBDA_NUM": 1.0, "LAYERS": 2, "LR_DECODE": 0.001, "LR_PRE": 0.00034, "LR_SCHEDULER": "cosine", "MIN_STEPS_PER_EPOCH": 0, "PRETRAIN_GAP_TOKEN": "null", "PRETRAIN_OBJECTIVE": "embedding_normalized", "PROB_MASCARA": 0.5, "TRAIN_ROWS": 0, "WEIGHT_DECAY_DECODE": 0.0019, "WEIGHT_DECAY_PRE": 0.005}
 ```
 
+## Note (2026-12-01 13:36 GMT-3): launch, and medusa1's second queue
+
+- Launched after the pre-registration commit (`afee44f`, pushed): gorgona8's six queues at 13:03 GMT-3; the tuned
+  bar's lanes at 13:04 (E199's first, this study's after); medusa1's queue at 13:04, after its checkout was pulled
+  to that commit, the 18 variant and split files compared equal by sha256 and `--check` printed the same hash
+  (`4e9b95103659`).
+- medusa1's first cell (`segment_80nan`, seed 8126) took 18 minutes and held 0.8 GB of GPU 1. As stated above, the
+  single queue was stopped by its STOP file after its second cell (13:33) and relaunched as two queues
+  (13:33 and 13:34), about 1.6 GB together. Another user's job holds 27 GB of that card since about 13:30.
+- No score has been read.
+
 ## Outcome
 
 Not read yet.
