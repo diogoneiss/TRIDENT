@@ -185,6 +185,18 @@ cmc_80nan 4e9b95103659
   (13:33 and 13:34), about 1.6 GB together. Another user's job holds 27 GB of that card since about 13:30.
 - No score has been read.
 
+## Note (2026-12-01 14:49 GMT-3): the 36 runs are done; no fallback was needed
+
+- **gorgona8:** 24 of 24 cells, none failed, the last ended at 14:44:36 GMT-3. **medusa1:** 12 of 12 cells on GPU
+  1, none failed, the last ended at 14:48:20. medusa1's last two cells started at 14:37:46 and 14:38:19, before
+  gorgona8's last cell ended, so the fallback did not apply and no cell changed machine.
+- **The cross-machine check passed (14:48 GMT-3, no score printed):** for `mfeat-zernike_80nan` seed 8126, the
+  tuned bar's mean fill scores (gorgona8's CPU) equal the medusa1 run's within 1e-6. The same assert had passed
+  within gorgona8 on seed 3362 at 14:28.
+- **medusa1's twelve run directories were copied into gorgona8's state directory after that** (14:49): 216 files,
+  their sha256 list identical on both sides. The 36 cells each have one finished run.
+- The tuned bar has 6 of 36 files; the read waits for it. No score has been read.
+
 ## Outcome
 
 Not read yet.

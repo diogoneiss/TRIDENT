@@ -5638,6 +5638,9 @@ fails when an entry has no row or a row no entry.
 - **Note (2026-12-01 13:36 GMT-3):** launched at 13:03 GMT-3 (gorgona8, six queues) and 13:04 (medusa1's GPU 1, after its checkout, variants and
   configuration hash were checked equal); medusa1's queue was stopped after its second cell and relaunched as two
   queues at 13:33, as the ticket allows (0.8 GB a cell). Nothing read.
+- **Note (2026-12-01 14:49 GMT-3):** the 36 runs are done with no failed cell (gorgona8's 24 by 14:44 GMT-3, medusa1's 12 by 14:48); the fallback did not
+  apply. The cross-machine mean-fill check passed for seed 8126 and medusa1's run directories were copied by hash to
+  gorgona8. The tuned bar is at 6 of 36 files; nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 
