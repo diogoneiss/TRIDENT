@@ -5519,9 +5519,13 @@ fails when an entry has no row or a row no entry.
   −0.0322 better, −0.0303 better, −0.0077 [−0.0196, +0.0043] no difference, +0.0230 [+0.0147, +0.0312] worse.
   The whole printout is in the ticket's Outcome.
 - **Conclusion:** supported: the default's standing against the untuned bar holds on `biodeg` on fresh seeds, at
-  every level. The expectation's second half failed: the closest level was 20nan, not 80nan. The limits stated
+  every level. The limits stated
   before the first cell stand (untuned bar; a table the defaults have seen; MCAR; twins unread), and 80nan's call
   is against the mean fill alone. No default change and no ADR.
+- **Correction (2026-12-01 00:44 GMT-3):** the conclusion first said the expectation's second half had failed (20nan the
+  closest level). The two levels are not separated in absolute terms, and relative to the bar's mean 80nan is the
+  closest (−7.5%, −10.3%, −11.9%, −5.1% from 20 to 80nan): the expectation is not contradicted. The ticket's
+  Outcome also said the store query preceded the read; it followed it.
 
 ### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
 

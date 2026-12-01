@@ -130,3 +130,16 @@ confirmation on fresh seeds only; MCAR only, one seed set, no TabPFN; the twin s
 14 trainings sharing the GPU and the machine's CPU oversubscribed (ticket 86's note of 2026-12-01).
 
 **What follows:** no default change and no ADR.
+
+**Correction (2026-12-01 00:44 GMT-3), two sentences of this Outcome; the call does not change:**
+
+- **The store query was run after the read, not before it.** Before the read: the 12 `cv_summary.json`, the fold
+  ledgers, the `hyperparameters.json` comparison and the source diff. After the read, showing no score: the 12
+  finished parent runs, their seeds, host and commits. Also after the read: a 40nan run's `hyperparameters.json`
+  differs from the pre-registered JSON in `DECODE_CALIBRATION` only (`auto` resolved to `gaps`), and
+  `git diff --name-status 1d05f6c c44db31 -- scripts datasets` lists added files only.
+- **"The closest difference was at 20nan, not 80nan" is overstated.** In absolute terms the two are not separated
+  (−0.0480 [−0.0687, −0.0274] and −0.0506 [−0.0579, −0.0433]). Relative to the bar's mean, the scale the margin
+  uses, 80nan is the closest, as expected (by script from the printout: −7.5%, −10.3%, −11.9% and −5.1% from 20
+  to 80nan). The expectation is not contradicted.
+
