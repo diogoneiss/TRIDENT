@@ -143,3 +143,5 @@ confirmation on fresh seeds only; MCAR only, one seed set, no TabPFN; the twin s
   uses, 80nan is the closest, as expected (by script from the printout: −7.5%, −10.3%, −11.9% and −5.1% from 20
   to 80nan). The expectation is not contradicted.
 
+**Pointer (2026-12-01 02:33 GMT-3):** E197 (ticket 86, three tables never run) read refuted, and its tuned bar moved three calls
+of twelve. This Outcome's call stands as stated: against the untuned bar, on a table the defaults have seen.

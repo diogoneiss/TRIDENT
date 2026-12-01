@@ -252,6 +252,170 @@ The resolved configuration:
   the summary's lines and `wall_times` were then run on fabricated outcomes. `outcome`, `study`, `against`,
   `tuned_bar` and `block` are untouched: the rule is the one committed in c44db31.
 
-## Outcome
+## Outcome (read 2026-12-01 02:30 GMT-3, written 2026-12-01 02:33 GMT-3): refuted
 
-Not read yet.
+Read once the 36 runs and the 36 tuned-bar files were done (runs 02:13 GMT-3, tuned bar 02:28 GMT-3, no failed
+cell). This is the second attempt: the first crashed on the summary line and its output was deleted unopened (the
+note of 02:29 above). The reader exited 0 with nothing on its error stream; its printout is below, unedited and
+whole.
+
+```
+climate-model-simulation-crashes_20nan: decoder 1.0120 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0120 [+0.0020, +0.0220], by seed +0.0088, +0.0236, +0.0036 -> worse
+  decoder - tuned bar (1.0000): +0.0120 [+0.0020, +0.0220], by seed +0.0088, +0.0236, +0.0036 -> worse
+  decoder - strong tier (beside), best by run ['ice'] (1.0005): +0.0115 [+0.0016, +0.0213], by seed +0.0083, +0.0232, +0.0029 -> worse
+  mean impute_score: mean_mode 1.0000, ice 1.0005, decoder 1.0120, condexp 1.0400, missforest 1.0416, knn10 1.0628, knn5 1.1080, lgbm 1.1124, hgb 1.1147, softimpute 1.5277
+  mean rmse_num_z: mean_mode 0.9923, ice 0.9929, decoder 1.0043, condexp 1.0320, missforest 1.0334, knn10 1.0546, knn5 1.0997, lgbm 1.1037, hgb 1.1059, softimpute 1.5160
+  mean mae_num_z: mean_mode 0.8547, ice 0.8548, decoder 0.8627, condexp 0.8837, missforest 0.8857, knn10 0.8967, knn5 0.9268, lgbm 0.9330, hgb 0.9385, softimpute 1.2412
+  -> loss
+climate-model-simulation-crashes_40nan: decoder 1.0051 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0051 [+0.0019, +0.0082], by seed +0.0051, +0.0045, +0.0055 -> worse
+  decoder - tuned bar (1.0000): +0.0051 [+0.0019, +0.0082], by seed +0.0051, +0.0045, +0.0055 -> worse
+  decoder - strong tier (beside), best by run ['ice'] (1.0065): -0.0015 [-0.0072, +0.0043], by seed +0.0004, -0.0010, -0.0038 -> equivalent
+  mean impute_score: mean_mode 1.0000, decoder 1.0051, ice 1.0065, condexp 1.0476, knn10 1.0552, missforest 1.0730, knn5 1.1069, lgbm 1.1184, hgb 1.1184, softimpute 1.3351
+  mean rmse_num_z: mean_mode 0.9858, decoder 0.9908, ice 0.9922, condexp 1.0327, knn10 1.0402, missforest 1.0577, knn5 1.0911, lgbm 1.1024, hgb 1.1025, softimpute 1.3158
+  mean mae_num_z: mean_mode 0.8504, decoder 0.8544, ice 0.8550, condexp 0.8844, knn10 0.8868, missforest 0.8992, knn5 0.9175, hgb 0.9282, lgbm 0.9287, softimpute 1.0785
+  -> loss
+climate-model-simulation-crashes_60nan: decoder 1.0042 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0042 [+0.0021, +0.0064], by seed +0.0048, +0.0017, +0.0061 -> worse
+  decoder - tuned bar (1.0000): +0.0042 [+0.0021, +0.0064], by seed +0.0048, +0.0017, +0.0061 -> worse
+  decoder - strong tier (beside), best by run ['ice'] (1.0180): -0.0138 [-0.0194, -0.0081], by seed -0.0143, -0.0132, -0.0138 -> better
+  mean impute_score: mean_mode 1.0000, decoder 1.0042, ice 1.0180, knn10 1.0456, condexp 1.0815, knn5 1.0981, missforest 1.1366, hgb 1.1420, lgbm 1.1423, softimpute 1.2354
+  mean rmse_num_z: mean_mode 0.9984, decoder 1.0026, ice 1.0163, knn10 1.0439, condexp 1.0797, knn5 1.0963, missforest 1.1347, hgb 1.1401, lgbm 1.1403, softimpute 1.2333
+  mean mae_num_z: mean_mode 0.8628, decoder 0.8654, ice 0.8733, knn10 0.8916, condexp 0.9143, knn5 0.9259, missforest 0.9511, hgb 0.9528, lgbm 0.9532, softimpute 1.0151
+  -> loss
+climate-model-simulation-crashes_80nan: decoder 1.0028 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0028 [+0.0010, +0.0045], by seed +0.0040, +0.0009, +0.0034 -> worse
+  decoder - tuned bar (1.0000): +0.0028 [+0.0010, +0.0045], by seed +0.0040, +0.0009, +0.0034 -> worse
+  decoder - strong tier (beside), best by run ['ice'] (1.0756): -0.0728 [-0.0883, -0.0574], by seed -0.0599, -0.0740, -0.0845 -> better
+  mean impute_score: mean_mode 1.0000, decoder 1.0028, knn10 1.0437, ice 1.0756, knn5 1.0942, condexp 1.1086, lgbm 1.1148, hgb 1.1180, softimpute 1.1646, missforest 1.1993
+  mean rmse_num_z: mean_mode 1.0020, decoder 1.0048, knn10 1.0458, ice 1.0777, knn5 1.0963, condexp 1.1108, lgbm 1.1170, hgb 1.1202, softimpute 1.1669, missforest 1.2016
+  mean mae_num_z: mean_mode 0.8642, decoder 0.8663, knn10 0.8923, ice 0.9106, knn5 0.9247, condexp 0.9312, lgbm 0.9362, hgb 0.9392, softimpute 0.9694, missforest 0.9949
+  -> loss
+wall-robot-navigation_20nan: decoder 0.6174 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.6072): +0.0102 [+0.0056, +0.0148], by seed +0.0090, +0.0063, +0.0154 -> worse
+  decoder - tuned bar (0.5988): +0.0186 [+0.0147, +0.0226], by seed +0.0204, +0.0152, +0.0204 -> worse
+  decoder - strong tier (beside), best by run ['missforest'] (0.5968): +0.0206 [+0.0158, +0.0253], by seed +0.0235, +0.0155, +0.0227 -> worse
+  mean impute_score: missforest 0.5968, lgbm 0.6075, hgb 0.6090, decoder 0.6174, knn5 0.6588, knn10 0.6678, condexp 0.8146, ice 0.8192, mean_mode 1.0000, softimpute 1.0402
+  mean rmse_num_z: missforest 0.5934, lgbm 0.6040, hgb 0.6055, decoder 0.6139, knn5 0.6550, knn10 0.6640, condexp 0.8100, ice 0.8145, mean_mode 0.9944, softimpute 1.0342
+  mean mae_num_z: missforest 0.3189, decoder 0.3274, knn5 0.3324, lgbm 0.3369, hgb 0.3375, knn10 0.3662, condexp 0.5501, ice 0.5515, mean_mode 0.7446, softimpute 0.7526
+  -> loss
+wall-robot-navigation_40nan: decoder 0.6618 over 15 folds
+  decoder - bar, best by run ['knn5'] (0.6636): -0.0019 [-0.0077, +0.0039], by seed -0.0052, -0.0006, +0.0002 -> none
+  decoder - tuned bar (0.6652): -0.0034 [-0.0091, +0.0022], by seed -0.0052, -0.0027, -0.0024 -> none
+  decoder - strong tier (beside), best by run ['missforest'] (0.6851): -0.0233 [-0.0286, -0.0180], by seed -0.0244, -0.0215, -0.0241 -> better
+  mean impute_score: decoder 0.6618, knn5 0.6636, knn10 0.6722, hgb 0.6805, lgbm 0.6809, missforest 0.6851, condexp 0.8416, ice 0.9225, mean_mode 1.0000, softimpute 1.1331
+  mean rmse_num_z: decoder 0.6600, knn5 0.6618, knn10 0.6703, hgb 0.6786, lgbm 0.6790, missforest 0.6832, condexp 0.8393, ice 0.9199, mean_mode 0.9972, softimpute 1.1299
+  mean mae_num_z: knn5 0.3564, decoder 0.3772, knn10 0.3910, missforest 0.3985, lgbm 0.4149, hgb 0.4152, condexp 0.5782, ice 0.6431, mean_mode 0.7473, softimpute 0.8172
+  -> neither
+wall-robot-navigation_60nan: decoder 0.7614 over 15 folds
+  decoder - bar, best by run ['lgbm'] (0.7808): -0.0194 [-0.0228, -0.0160], by seed -0.0238, -0.0180, -0.0164 -> better
+  decoder - tuned bar (0.7763): -0.0150 [-0.0183, -0.0116], by seed -0.0183, -0.0143, -0.0124 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.8436): -0.0822 [-0.0928, -0.0716], by seed -0.0914, -0.0786, -0.0767 -> better
+  mean impute_score: decoder 0.7614, lgbm 0.7808, hgb 0.7819, knn10 0.8195, missforest 0.8436, condexp 0.8783, knn5 0.8799, ice 0.9207, softimpute 0.9973, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.7619, lgbm 0.7813, hgb 0.7824, knn10 0.8201, missforest 0.8441, condexp 0.8789, knn5 0.8806, ice 0.9213, softimpute 0.9980, mean_mode 1.0007
+  mean mae_num_z: decoder 0.4675, lgbm 0.5142, hgb 0.5151, missforest 0.5260, knn10 0.5559, knn5 0.5924, condexp 0.6158, ice 0.6483, softimpute 0.7188, mean_mode 0.7463
+  -> win
+wall-robot-navigation_80nan: decoder 0.9135 over 15 folds
+  decoder - bar, best by run ['hgb'] (0.9278): -0.0144 [-0.0163, -0.0124], by seed -0.0133, -0.0132, -0.0166 -> better
+  decoder - tuned bar (0.8981): +0.0154 [+0.0131, +0.0177], by seed +0.0173, +0.0147, +0.0141 -> worse
+  decoder - strong tier (beside), best by run ['condexp'] (0.9383): -0.0248 [-0.0268, -0.0228], by seed -0.0230, -0.0258, -0.0257 -> better
+  mean impute_score: decoder 0.9135, hgb 0.9278, lgbm 0.9297, condexp 0.9383, knn10 0.9388, knn5 0.9829, ice 0.9901, softimpute 0.9905, mean_mode 1.0000, missforest 1.0127
+  mean rmse_num_z: decoder 0.9186, hgb 0.9331, lgbm 0.9349, condexp 0.9436, knn10 0.9441, knn5 0.9885, ice 0.9957, softimpute 0.9961, mean_mode 1.0057, missforest 1.0184
+  mean mae_num_z: decoder 0.6459, hgb 0.6577, lgbm 0.6600, knn10 0.6683, missforest 0.6768, condexp 0.6774, knn5 0.6949, softimpute 0.7268, ice 0.7320, mean_mode 0.7482
+  -> loss
+tic-tac-toe_20nan: decoder 0.7214 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.8403): -0.1189 [-0.1424, -0.0953], by seed -0.1118, -0.1084, -0.1365 -> better
+  decoder - tuned bar (0.7842): -0.0627 [-0.0920, -0.0335], by seed -0.0910, -0.0427, -0.0545 -> better
+  decoder - strong tier (beside), best by run ['ice'] (0.7668): -0.0454 [-0.0712, -0.0195], by seed -0.0545, -0.0317, -0.0499 -> better
+  mean impute_score: decoder 0.7214, ice 0.7668, lgbm 0.8513, hgb 0.8573, knn10 0.9539, missforest 0.9578, condexp 1.0000, mean_mode 1.0000, softimpute 1.0000, knn5 1.0593
+  mean acc_cat: knn5 0.3746, mean_mode 0.4080, condexp 0.4080, softimpute 0.4080, missforest 0.4340, knn10 0.4364, hgb 0.4934, lgbm 0.4970, ice 0.5463, decoder 0.5736
+  mean macro_f1_cat: mean_mode 0.1916, condexp 0.1916, softimpute 0.1916, knn5 0.3511, missforest 0.3724, knn10 0.3862, hgb 0.4406, lgbm 0.4435, decoder 0.4636, ice 0.4689
+  -> win
+tic-tac-toe_40nan: decoder 0.8780 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.9434): -0.0654 [-0.0867, -0.0441], by seed -0.0903, -0.0426, -0.0633 -> better
+  decoder - tuned bar (0.8886): -0.0107 [-0.0370, +0.0157], by seed -0.0473, +0.0003, +0.0150 -> none
+  decoder - strong tier (beside), best by run ['ice'] (0.9344): -0.0565 [-0.0786, -0.0343], by seed -0.0844, -0.0637, -0.0214 -> better
+  mean impute_score: decoder 0.8780, ice 0.9344, lgbm 0.9480, hgb 0.9540, condexp 1.0000, mean_mode 1.0000, softimpute 1.0000, missforest 1.0092, knn10 1.0115, knn5 1.0771
+  mean acc_cat: knn5 0.3724, knn10 0.4105, missforest 0.4119, mean_mode 0.4169, condexp 0.4169, softimpute 0.4169, hgb 0.4439, lgbm 0.4474, ice 0.4554, decoder 0.4883
+  mean macro_f1_cat: mean_mode 0.1953, condexp 0.1953, softimpute 0.1953, missforest 0.3409, knn5 0.3521, knn10 0.3626, decoder 0.3743, hgb 0.3978, ice 0.3985, lgbm 0.3986
+  -> neither
+tic-tac-toe_60nan: decoder 0.9670 over 15 folds
+  decoder - bar, best by run ['lgbm', 'mean_mode'] (0.9958): -0.0288 [-0.0455, -0.0121], by seed -0.0409, -0.0240, -0.0216 -> better
+  decoder - tuned bar (0.9645): +0.0025 [-0.0077, +0.0127], by seed -0.0026, +0.0065, +0.0037 -> none
+  decoder - strong tier (beside), best by run ['condexp'] (1.0000): -0.0330 [-0.0525, -0.0135], by seed -0.0533, -0.0240, -0.0216 -> better
+  mean impute_score: decoder 0.9670, mean_mode 1.0000, condexp 1.0000, softimpute 1.0000, lgbm 1.0098, ice 1.0250, hgb 1.0320, missforest 1.0330, knn10 1.0365, knn5 1.0913
+  mean acc_cat: knn5 0.3625, knn10 0.3945, missforest 0.3963, hgb 0.3970, ice 0.4012, lgbm 0.4102, condexp 0.4152, mean_mode 0.4152, softimpute 0.4152, decoder 0.4349
+  mean macro_f1_cat: mean_mode 0.1946, condexp 0.1946, softimpute 0.1946, missforest 0.3043, decoder 0.3262, ice 0.3422, knn5 0.3431, knn10 0.3498, hgb 0.3551, lgbm 0.3638
+  -> neither
+tic-tac-toe_80nan: decoder 1.0111 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): +0.0111 [-0.0021, +0.0243], by seed +0.0124, +0.0112, +0.0098 -> none
+  decoder - tuned bar (1.0000): +0.0111 [-0.0021, +0.0243], by seed +0.0124, +0.0112, +0.0098 -> none
+  decoder - strong tier (beside), best by run ['condexp'] (1.0000): +0.0111 [-0.0021, +0.0243], by seed +0.0124, +0.0112, +0.0098 -> none
+  mean impute_score: mean_mode 1.0000, condexp 1.0000, softimpute 1.0000, decoder 1.0111, lgbm 1.0183, missforest 1.0388, knn10 1.0398, ice 1.0518, hgb 1.0664, knn5 1.0760
+  mean acc_cat: knn5 0.3667, hgb 0.3724, ice 0.3808, knn10 0.3879, missforest 0.3884, lgbm 0.4006, decoder 0.4047, mean_mode 0.4112, condexp 0.4112, softimpute 0.4112
+  mean macro_f1_cat: mean_mode 0.1935, condexp 0.1935, softimpute 0.1935, decoder 0.2586, missforest 0.2614, lgbm 0.2824, ice 0.2935, knn10 0.3271, hgb 0.3290, knn5 0.3316
+  -> neither
+
+OVER 12 VARIANTS: win 2 / neither 4 / loss 6 -> refuted
+  climate-model-simulation-crashes: win 0 / neither 0 / loss 4
+  wall-robot-navigation: win 1 / neither 1 / loss 2
+  tic-tac-toe: win 1 / neither 3 / loss 0
+  80nan: win 0 / neither 1 / loss 2
+wall time per cell, minutes (from progress.log): K_wall-robot-navigation_80nan_s6237 66, K_wall-robot-navigation_60nan_s5080 72, K_wall-robot-navigation_60nan_s6237 67, K_wall-robot-navigation_80nan_s9623 68, K_wall-robot-navigation_80nan_s5080 67, K_wall-robot-navigation_60nan_s9623 72, K_wall-robot-navigation_40nan_s6237 53, K_wall-robot-navigation_20nan_s6237 52, K_wall-robot-navigation_40nan_s5080 51, K_wall-robot-navigation_40nan_s9623 50, K_wall-robot-navigation_20nan_s5080 50, K_wall-robot-navigation_20nan_s9623 50, K_tic-tac-toe_60nan_s6237 25, K_tic-tac-toe_80nan_s5080 25, K_tic-tac-toe_80nan_s9623 25, K_tic-tac-toe_80nan_s6237 25, K_tic-tac-toe_60nan_s9623 22, K_tic-tac-toe_60nan_s5080 22, K_tic-tac-toe_20nan_s6237 27, K_tic-tac-toe_40nan_s6237 26, K_tic-tac-toe_20nan_s9623 24, K_tic-tac-toe_40nan_s9623 27, K_tic-tac-toe_40nan_s5080 24, K_tic-tac-toe_20nan_s5080 26, K_climate-model-simulation-crashes_60nan_s9623 27, K_climate-model-simulation-crashes_80nan_s5080 26, K_climate-model-simulation-crashes_80nan_s6237 26, K_climate-model-simulation-crashes_60nan_s5080 26, K_climate-model-simulation-crashes_60nan_s6237 25, K_climate-model-simulation-crashes_80nan_s9623 25, K_climate-model-simulation-crashes_40nan_s5080 16, K_climate-model-simulation-crashes_20nan_s9623 15, K_climate-model-simulation-crashes_40nan_s6237 16, K_climate-model-simulation-crashes_20nan_s5080 17, K_climate-model-simulation-crashes_40nan_s9623 16, K_climate-model-simulation-crashes_20nan_s6237 17
+```
+
+**The call: refuted.** Of 12 variants, 2 wins, 4 neither and 6 losses. Both arms of the rule fire (4 or more
+losses; 3 or fewer wins). On tables no run had seen, the default's standing against the bar, tuned or not, does not
+hold.
+
+**Per variant, by script from the printout** (differences in induced `impute_score`, plain 95% interval; the
+opponent's mean after the comma):
+
+| Variant | Decoder | Decoder − bar (best by run) | Call | Decoder − tuned bar | Call | Outcome |
+|---|---|---|---|---|---|---|
+| `climate-model-simulation-crashes_20nan` | 1.0120 | +0.0120 [+0.0020, +0.0220], mean_mode 1.0000 | worse | +0.0120 [+0.0020, +0.0220], 1.0000 | worse | loss |
+| `climate-model-simulation-crashes_40nan` | 1.0051 | +0.0051 [+0.0019, +0.0082], mean_mode 1.0000 | worse | +0.0051 [+0.0019, +0.0082], 1.0000 | worse | loss |
+| `climate-model-simulation-crashes_60nan` | 1.0042 | +0.0042 [+0.0021, +0.0064], mean_mode 1.0000 | worse | +0.0042 [+0.0021, +0.0064], 1.0000 | worse | loss |
+| `climate-model-simulation-crashes_80nan` | 1.0028 | +0.0028 [+0.0010, +0.0045], mean_mode 1.0000 | worse | +0.0028 [+0.0010, +0.0045], 1.0000 | worse | loss |
+| `wall-robot-navigation_20nan` | 0.6174 | +0.0102 [+0.0056, +0.0148], hgb, lgbm 0.6072 | worse | +0.0186 [+0.0147, +0.0226], 0.5988 | worse | loss |
+| `wall-robot-navigation_40nan` | 0.6618 | -0.0019 [-0.0077, +0.0039], knn5 0.6636 | none | -0.0034 [-0.0091, +0.0022], 0.6652 | none | neither |
+| `wall-robot-navigation_60nan` | 0.7614 | -0.0194 [-0.0228, -0.0160], lgbm 0.7808 | better | -0.0150 [-0.0183, -0.0116], 0.7763 | better | win |
+| `wall-robot-navigation_80nan` | 0.9135 | -0.0144 [-0.0163, -0.0124], hgb 0.9278 | better | +0.0154 [+0.0131, +0.0177], 0.8981 | worse | loss |
+| `tic-tac-toe_20nan` | 0.7214 | -0.1189 [-0.1424, -0.0953], hgb, lgbm 0.8403 | better | -0.0627 [-0.0920, -0.0335], 0.7842 | better | win |
+| `tic-tac-toe_40nan` | 0.8780 | -0.0654 [-0.0867, -0.0441], hgb, lgbm 0.9434 | better | -0.0107 [-0.0370, +0.0157], 0.8886 | none | neither |
+| `tic-tac-toe_60nan` | 0.9670 | -0.0288 [-0.0455, -0.0121], lgbm, mean_mode 0.9958 | better | +0.0025 [-0.0077, +0.0127], 0.9645 | none | neither |
+| `tic-tac-toe_80nan` | 1.0111 | +0.0111 [-0.0021, +0.0243], mean_mode 1.0000 | none | +0.0111 [-0.0021, +0.0243], 1.0000 | none | neither |
+
+**What the read shows:**
+
+- **`climate-model-simulation-crashes`: four losses, all to the mean fill.** At every level the bar's best
+  baseline and the tuned bar are the mean fill (1.0000): no imputer beats it, and the decoder is the nearest to it
+  (+1.2%, +0.5%, +0.4%, +0.3% of the bar from 20 to 80nan). The ticket said before the first cell that a
+  degenerate level is reported and counted, so they count. Post hoc and beside (by script on the complete table):
+  the largest absolute pairwise correlation among its 20 features is 0.106 and the median 0.007, so the columns
+  carry almost nothing about each other; the table was built from OpenML's file with no row or column removed
+  (the selection record's hashes).
+- **`wall-robot-navigation`: one win, one neither, two losses.** At 20nan the decoder is worse than both bars
+  (HGB and LightGBM; +1.7% and +3.1%). At 80nan it is better than the untuned bar and worse than the tuned one.
+- **`tic-tac-toe`: one win, three neither, no loss.** Better than the untuned bar at 20, 40 and 60nan; against the
+  tuned bar only at 20nan.
+- **The tuned bar moves three calls:** `wall-robot-navigation_80nan` from better to worse, `tic-tac-toe_40nan` and
+  `_60nan` from better to none. Against the untuned bar alone the calls read 5 better, 2 no difference, 5 worse.
+- **The call does not hinge on the degenerate table:** with its four losses counted as neither, the rule on 2 wins,
+  8 neither and 2 losses still reads refuted (3 or fewer wins). No call is made on any subset.
+- **Beside, the strong tier the runs log:** printed per variant above, no study-level call.
+
+**Against the expectation** (wins on 7 or more of 12, the losses at 80nan): it failed on both halves. Two wins;
+the six losses are at 20nan (2), 40nan (1), 60nan (1) and 80nan (2).
+
+**What this cannot say** (as stated before the first cell): three tables, MCAR only, one seed set, no TabPFN. It
+does not say why `wall-robot-navigation` at 20nan is lost: nothing was examined there. No table was substituted
+and nothing was tuned on these tables.
+
+**What follows:** no default change and no ADR. E195's "supported" on `biodeg` was against the untuned bar only,
+its stated limit; this read shows the tuned bar moving three calls of twelve. A thesis sentence is the user's
+call.
+
+**Cost:** 36 cells in 3 h 33 min of wall time (22:40 to 02:13 GMT-3) on six queues, sharing the GPU with E195 and
+E196; the tuned bar in 1 h 53 min on four lanes after its relaunch (00:35 to 02:28 GMT-3).

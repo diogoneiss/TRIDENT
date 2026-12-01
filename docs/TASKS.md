@@ -1208,6 +1208,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E197 pre-registered 2026-11-30 22:37 GMT-3** ([imputation-protocol/86](tickets/imputation-protocol/86-new-tables-confirmation.md)):
   three OpenML-CC18 tables by a rule fixed before any metadata was fetched, the default at 20 to 80nan, seeds
   6237/5080/9623 (36 runs); E44's reading against the bar and the tuned bar.
+  **Done 2026-12-01 02:30 GMT-3:** refuted, 2 wins, 4 neither and 6 losses of 12. `climate-model-simulation-crashes`
+  loses at all four levels to the mean fill, which no imputer beats there; `wall-robot-navigation` 1 win, 1 neither,
+  2 losses; `tic-tac-toe` 1 win, 3 neither. The tuned bar moves three calls. Still refuted with the degenerate
+  table's losses counted as neither. No default change, no ADR; the thesis sentence is the user's call.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

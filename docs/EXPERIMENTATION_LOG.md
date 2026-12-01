@@ -233,7 +233,7 @@ fails when an entry has no row or a row no entry.
 | E194 | Does E192's call on `kr-vs-kp` (MAR lowers the downstream standing of the default's fill against the gaps left missing) repeat on its own gap draw under E193's seeds? | 2026-11-30 | not repeated: equivalent within 0.01 | on E192's own gap draw of `kr-vs-kp` under E193's seeds, [F1(K) − F1(missing)] under MAR minus under the matched control reads −0.0043 [−0.0089, +0.0004] (corrected [−0.0150, +0.0065]; one seed of three positive): E192's sign, inside the 0.01 margin by the plain interval only, so the draw and the seeds stay unseparated; beside and without a call, the draw minus E193's three draws on the same seeds and folds reads −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero; no default change, no ADR |
 | E195 | Does the default's standing against the bar hold on `biodeg`, the confirmation table (ADR 0026), on fresh seeds? | 2026-11-30 – 2026-12-01 | supported | the default's output is better than the untuned bar's best baseline on 4 of 4 levels of `biodeg` on seeds 1123/5813/2917 (−0.0480 at 20nan, −0.0771, −0.1025, −0.0506 at 80nan; induced `impute_score`, every seed agreeing); at 80nan the bar's best is the mean fill; beside, against missForest: better at 20 and 40nan, no difference at 60nan, worse at 80nan (+0.0230); the untuned bar and a table the defaults have seen, so a confirmation on fresh seeds only |
 | E196 | On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? | 2026-11-30 | in progress | |
-| E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 | in progress | |
+| E197 | Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? | 2026-11-30 – 2026-12-01 | refuted | on three OpenML-CC18 tables chosen by a rule fixed before any metadata was fetched, the default wins on 2 of 12 variants, loses on 6 and is neither on 4 (a win is better than both the bar and the tuned bar): `climate-model-simulation-crashes` 0 wins and 4 losses, every one to the mean fill, which no imputer beats there (its features are nearly uncorrelated, largest pairwise correlation 0.106, post hoc); `wall-robot-navigation` 1 win, 1 neither, 2 losses (20nan to both bars, 80nan to the tuned bar); `tic-tac-toe` 1 win, 3 neither; the tuned bar moves three calls; still refuted with the degenerate table's losses counted as neither |
 
 ## Entries
 
@@ -5526,6 +5526,8 @@ fails when an entry has no row or a row no entry.
   closest level). The two levels are not separated in absolute terms, and relative to the bar's mean 80nan is the
   closest (−7.5%, −10.3%, −11.9%, −5.1% from 20 to 80nan): the expectation is not contradicted. The ticket's
   Outcome also said the store query preceded the read; it followed it.
+- **Pointer (2026-12-01 02:33 GMT-3):** E197 (three tables never run) read refuted, and its tuned bar moved three calls of twelve.
+  This entry's call stands as stated, against the untuned bar on a table the defaults have seen.
 
 ### E196 · On fresh seeds, is MAR's effect on the downstream standing of the default's fill lower on `kr-vs-kp`'s first gap draw than on its three later draws? (pre-registered 2026-11-30 22:34 GMT-3)
 
@@ -5550,7 +5552,7 @@ fails when an entry has no row or a row no entry.
 
 ### E197 · Does the imputation default's standing against the bar, tuned or not, hold on three OpenML tables never run? (pre-registered 2026-11-30 22:37 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-11-30 22:37 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T75.
+- **Status:** done 2026-12-01 02:30 GMT-3, refuted; pre-registered 2026-11-30 22:37 GMT-3 on the user's go of 2026-11-30 ("Rode 1 2 e 3"). T75.
   Ticket [imputation-protocol/86](tickets/imputation-protocol/86-new-tables-confirmation.md).
 - **Hypothesis:** on tables no run has seen, the default decoder's fills are better than the bar's best baseline,
   tuned or not, on most variants. Expected before any table was known: wins on 7 or more of 12, the losses at 80nan.
@@ -5574,6 +5576,19 @@ fails when an entry has no row or a row no entry.
   given the outcome labels); its output was deleted unopened and the traceback read, which shows that at least one
   variant is a loss. The reader's count was fixed and self-tested before the read; the rule's functions are
   untouched.
-- **Results:** not read yet.
-- **Conclusion:** pending.
+- **Results:** read on 2026-12-01 02:30 GMT-3 (second attempt, the first crashed before any output was opened), 36
+  runs and 36 tuned-bar files, no failed cell. Over 12 variants: win 2 / neither 4 / loss 6.
+  `climate-model-simulation-crashes`: 0 / 0 / 4, the decoder worse than the mean fill by +0.0120, +0.0051, +0.0042
+  and +0.0028 from 20 to 80nan, the mean fill being the bar and the tuned bar at every level.
+  `wall-robot-navigation`: 1 / 1 / 2 (20nan +0.0102 against the bar and +0.0186 against the tuned bar, worse; 40nan
+  none; 60nan −0.0194 and −0.0150, better; 80nan −0.0144 better against the bar, +0.0154 worse against the tuned
+  bar). `tic-tac-toe`: 1 / 3 / 0 (20nan −0.1189 and −0.0627, better; 40 and 60nan better against the bar, none
+  against the tuned bar; 80nan none). 80nan subset: 0 / 1 / 2. The whole printout and the per-variant table are in
+  the ticket's Outcome.
+- **Conclusion:** refuted: on tables no run had seen, the default's standing against the bar, tuned or not, does
+  not hold (6 losses and 2 wins of 12; both arms of the rule fire). Four losses are on a table where no imputer
+  beats the mean fill (its features nearly uncorrelated, post hoc); they count, as stated before the first cell,
+  and with them counted as neither the rule still reads refuted. The tuned bar moves three calls. The expectation
+  (7 or more wins, the losses at 80nan) failed on both halves. Three tables, MCAR, one seed set. No default change
+  and no ADR; a thesis sentence is the user's call.
 
