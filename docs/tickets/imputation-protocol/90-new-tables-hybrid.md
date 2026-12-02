@@ -319,6 +319,19 @@ for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/list_lane.sh "$FILE" "$l" 
 - **Checked after the launch, by counts only:** four queues logged 4 units each and two lanes 8 units each (16);
   no FAILED line; the 48 units of seed 7311 are 48 distinct lines over the lists in use and gorgona8's started set.
 
+## Note (2026-12-02 00:24 GMT-3): gorgona8's eight kept units started
+
+- gorgona8's six old queues logged their last cell done between 00:14 and 00:22 and each exited on `STOP` (six
+  "STOP file" lines, no `c15_queue.sh` process left, 12 cells done, no FAILED line). `STOP` was removed after that
+  and `tic-tac-toe` and `diabetes` at the four levels started at 00:23 by `list_launch.sh 0 list_g8_kept.txt 4 0`:
+  four training queues, no new lane, since gorgona8's two lanes from the launch already hold these units.
+- Those two lanes also hold the 28 units now on medusa1 and will wait on them; they are stopped with `STOP_CELLS`
+  once gorgona8's 20 units have their offline cells, before medusa1's directories are copied over.
+- gorgona8's first offline unit (`texture_40nan`) finished at 00:08 after 62 minutes. The tally's path on real
+  files (both sides per fold, H equal to the run's headline, the bar's best) was run without printing a score on
+  the units finished so far, 2 on medusa1 at 22:55 and 1 on gorgona8 at 00:09: it passed on both machines.
+- No score has been read.
+
 ## Outcome
 
 Not read yet.
