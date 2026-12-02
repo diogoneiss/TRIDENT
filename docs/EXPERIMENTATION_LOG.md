@@ -5735,6 +5735,7 @@ fails when an entry has no row or a row no entry.
   [ticket](tickets/imputation-protocol/89-new-tables-remaining.md).
 - **Addition (2026-12-01 20:47 GMT-3):** the twelve tables of the draw listed by script from the three tickets' printouts, beside and without a call or a total: four tables win at every level (`mfeat-zernike`, `steel-plates-fault`, `wdbc`, `texture`), two lose at every level (`climate-model-simulation-crashes`, `splice`); by stratum, S (5 tables) 13 wins, 2 neither, 5 losses of 20; M (3) 8, 2, 2 of 12; C (4) 4, 8, 4 of 16.
 - **Addition (2026-12-01 21:40 GMT-3):** the twin split for `splice`, beside and without a call: 7.8% to 8.0% of the scored cells are in rows with a twin in the training fold; the decoder is behind the bar's best on both subsets at all four levels, by +0.2769, +0.1983, +0.1950, +0.0248 on twin cells and +0.0116, +0.0036, +0.0001, +0.0060 on the others (means, the opponent picked per subset). It changes no call and does not show that twins explain the losses.
+- **Correction (2026-12-01 21:44 GMT-3):** the run record only: the pre-read `summary()` on fabricated arrays ran at 20:41 on all 72 cells, not at 20:26 on 66; gorgona8's cells ran six at a time until 19:31 and four or fewer after. The call and the read's numbers stand.
 
 ### E201 · Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? (pre-registered 2026-12-01 21:36 GMT-3)
 

@@ -23,6 +23,8 @@ The user's go, 2026-12-01: "vamos fazer o 1 e 2" to my proposal, then, after I c
   where I expect a wrong pick. Beside: TabPFN ahead of H on most numerical tables; on
   `climate-model-simulation-crashes` nothing ahead of the mean fill, the hybrid included.
 
+**Correction of 2026-12-01 21:44 GMT-3** (to the paragraph above, after the launch, no score read). "On each of three seed sets" claims more than I checked. E174's log entry gives, for the 26 MCAR development variants: at seeds 101/202/303, worse than H on none and worse than TabPFN on one; at 42/7/13, worse than either on none. It names 4545/5656/6767 as an earlier seed set without giving those counts on the 26, and I did not re-derive them. The rule and its limits are E174's as registered and do not depend on this sentence.
+
 ## What this study is and is not (disclosures)
 
 - **The primary is not the question I pitched.** I proposed it to the user as "does the recommendation hold where

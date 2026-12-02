@@ -309,6 +309,8 @@ queues to stop. No score has been read.
 
 ## Outcome (read once 2026-12-01 20:41 GMT-3; written 2026-12-01 20:46 GMT-3)
 
+**Correction of 2026-12-01 21:44 GMT-3** (the run record and one beside line; the call and every number of the read stand). As first written this Outcome (a) said that at 20:26, on 66 cells, `block()`, `summary()` and `wall_times()` ran on fabricated tuned arrays: `summary()` ran only at 20:41, on all 72 cells, because the partial check skips it below 24 variants; (b) described gorgona8's cells as "six at a time": six ran together until 19:31 GMT-3 and four or fewer after, when two queues had stopped.
+
 **Mixed: 16 wins, 3 neither and 5 losses of 24.** The wins pass the 13 that "supported" needs; the losses pass
 the 3 it allows and stay under the 8 that "refuted" needs.
 
