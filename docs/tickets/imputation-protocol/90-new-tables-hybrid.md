@@ -297,6 +297,28 @@ for k in $(seq 0 $((Q - 1))); do setsid nohup bash $S/list_queue.sh "$FILE" "$k"
 for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/list_lane.sh "$FILE" "$l" "$L" > "$S/cells_list_g${G}_$l.out" 2>&1 < /dev/null & done
 ```
 
+## Note (2026-12-01 23:55 GMT-3): sixteen more of seed 7311's unstarted units moved to medusa1
+
+- **Why:** twenty minutes after the note above, the counts showed gorgona8's offline step as its bottleneck, which
+  that note's split had not weighed. Its first two offline units (`texture` at 20 and 40nan, started 23:03 and
+  23:05) were still running at 23:53, after 50 minutes beside six trainings; the same units took 23 minutes on
+  medusa1, where an offline unit of `wall-robot-navigation` or `churn` takes 4 to 10 minutes. gorgona8 still
+  owes the offline step of its twelve largest units. Same fallback item, scheduling only; no score read.
+- **What moved:** of the 24 units the note above left on gorgona8, none of which had started (`STOP` was still in
+  place and the six old queues were still on their cell), sixteen moved to medusa1: `segment`, `wdbc`, `cmc` and
+  `climate-model-simulation-crashes` at the four levels. GPU 0 has their 20nan and 60nan units, GPU 1 their 40nan
+  and 80nan units; two training queues and one offline lane a card, started at 23:54:37 by
+  `list_launch.sh <card> list_m1b_card<card>.txt 2 1`.
+- **Seed 7311 now:** gorgona8 has 20 units (`texture`, `splice`, `wall-robot-navigation`, started before any move,
+  and `tic-tac-toe` and `diabetes`, to start from `list_g8_kept.txt` once the old queues exit; `list_g8.txt` of
+  the note above is not used). medusa1 has 28 units, 14 a card. Each unit is still whole on one machine.
+- **Two things a reader of the files should know.** The new queues log under the same labels as the first move's
+  (`list-g0-0` and so on); their "units from" line names the list. The new lane's own output file has the name of
+  the first move's lane 0 on that card (`cells_list_g<card>_0.out`) and truncated it; that file holds only the
+  lane's own messages, each unit's output is in `logs/cells_<variant>_s<seed>.log`.
+- **Checked after the launch, by counts only:** four queues logged 4 units each and two lanes 8 units each (16);
+  no FAILED line; the 48 units of seed 7311 are 48 distinct lines over the lists in use and gorgona8's started set.
+
 ## Outcome
 
 Not read yet.
