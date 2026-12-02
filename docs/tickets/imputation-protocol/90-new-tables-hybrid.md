@@ -550,6 +550,28 @@ is not partial.
   commit 2aae251, 05:32:53 to 05:37:23, exit code 0, stderr empty, 585 lines of stdout, below unedited.
 - **Owed, outside the study's numbers:** the mirror copies of two finished runs (note of 04:55).
 
+### Corrections and additions after the Outcome (2026-12-02 06:02 GMT-3; the call and every number of the read stand)
+
+- **A phrase withdrawn.** Under "Secondary, no call" I wrote "As in E169 to E172, no case to replace
+  `table_tabpfn`". That is a judgement in a section that makes none: the phrase is withdrawn and the counts stay
+  (cross-fit pick − `table_tabpfn`: better on 4, equivalent on 27, "none" on 13, worse on 4).
+- **Two sentences checked by script after the commit, both hold.** TabPFN and the hybrid read higher than the bar
+  on the same seven variants (`climate-model-simulation-crashes` at the four levels, `splice` at 20, 40 and 60nan).
+  The "by seed" order is 7311, 8039, 7969: `splice_20nan`'s triple for `table_tabpfn` − TabPFN recomputed from
+  `cells-mf` in that order is +0.0135, +0.0051, +0.0037, the printout's.
+- **The missing mirror copies are more than two, and the repair was not applied.** The note of 04:55 named two
+  finished runs without their mirror, found by one error string in the logs. Counted in the store instead
+  (finished source parents that no mirror points to): **ten of this study's 144 runs** lack a mirror
+  (`diabetes_60nan`, `diabetes_80nan`, `wdbc_80nan`, `tic-tac-toe_20nan`, `climate-model-simulation-crashes_60nan`,
+  `mfeat-zernike_80nan` and `wdbc_60nan` of seed 7311; `cmc_60nan`, `wdbc_80nan` and
+  `climate-model-simulation-crashes_20nan` of seed 7969), and ten runs of three November studies do too
+  (`classcond-score-2026-11-17` 8, `mimic-wide-steps-2026-11-14` 1, `sliced-checkpoint-2026-11-18` 1). A dry run
+  of `scripts/mirror_runs.py` on `TRIDENT/cmc` and `TRIDENT/diabetes` alone would create 3 and 6 mirror runs and
+  refresh 69 and 66; a dry run over the whole imputation task did not finish in nine minutes. Since the set is
+  not the two runs I had named, I applied nothing: the repair is the user's call. No reader of this study uses
+  the mirrors; a query across experiments that does not filter `tags.is_mirror = false` and counts mirrors would
+  miss these runs.
+
 ### The printout, unedited
 
 ```text
