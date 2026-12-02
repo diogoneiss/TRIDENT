@@ -1236,6 +1236,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-12-01 20:41 GMT-3:** mixed, 16 wins, 3 neither and 5 losses of 24: `steel-plates-fault`, `wdbc` and `texture`
   4 wins each, `churn` 3 wins, `diabetes` 1 win and 1 loss, `splice` 4 losses. More wins than "supported" needs, more losses
   than it allows; no pooled verdict over the twelve tables. No default change.
+- **T79 · Does ADR 0031's deployable hybrid hold on the twelve tables of the draw?** (the user's go of 2026-12-01, "vamos fazer o 1 e 2", then "Doze tabelas, duas máquinas" to the corrected cost).
+  **E201 pre-registered 2026-12-01 21:36 GMT-3** ([imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md)):
+  144 runs of H on the twelve never-run tables at 20 to 80nan, seeds 7311/8039/7969, TabPFN and missForest refit
+  offline; E174's rule scaled to 48 variants; gorgona8 and both cards of medusa1. The primary is the hybrid against
+  its own sides; the bar is beside, no call.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

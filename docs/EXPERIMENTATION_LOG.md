@@ -237,6 +237,7 @@ fails when an entry has no row or a row no entry.
 | E198 | Does the imputation default's standing against the bar, tuned or not, hold on the next three OpenML tables never run? | 2026-12-01 | supported | on the next three OpenML tables never run the default wins on 7 of 12 variants, is neither on 5 and loses on none, exactly at the threshold: `mfeat-zernike` 4 wins, `segment` 3 wins and 1 neither, `cmc` 4 neither (better than the untuned bar at 20 to 60nan, no difference against the tuned bar); the tuned bar moved three calls; not pooled with E197, which stays refuted, so the evidence over six never-run tables is mixed, one set each way; no default change, no ADR |
 | E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
 | E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | mixed | on the six OpenML tables left in the draw the default wins on 16 of 24 variants, is neither on 3 and loses on 5 (a win is better than both the bar and the tuned bar): `steel-plates-fault`, `wdbc` and `texture` 4 wins each, `churn` 3 wins and 1 neither, `diabetes` 1 win, 2 neither and 1 loss, `splice` (all categorical) 0 wins and 4 losses; more wins than "supported" needs but more losses than it allows; the tuned bar moved five calls; never pooled with E197 (refuted) or E198 (supported at its threshold); no default change, no ADR |
+| E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 | in progress | |
 
 ## Entries
 
@@ -5733,3 +5734,22 @@ fails when an entry has no row or a row no entry.
   user's call. The `splice` twin split and the twelve-table listing are dated additions in the
   [ticket](tickets/imputation-protocol/89-new-tables-remaining.md).
 - **Addition (2026-12-01 20:47 GMT-3):** the twelve tables of the draw listed by script from the three tickets' printouts, beside and without a call or a total: four tables win at every level (`mfeat-zernike`, `steel-plates-fault`, `wdbc`, `texture`), two lose at every level (`climate-model-simulation-crashes`, `splice`); by stratum, S (5 tables) 13 wins, 2 neither, 5 losses of 20; M (3) 8, 2, 2 of 12; C (4) 4, 8, 4 of 16.
+
+### E201 · Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? (pre-registered 2026-12-01 21:36 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-01 21:36 GMT-3 on the user's go of 2026-12-01 ("vamos fazer o 1 e 2", then "Doze tabelas, duas máquinas" to the corrected cost). T79.
+- **Hypothesis:** on the twelve tables of E197's draw, `table_tabpfn` (ADR 0031 decision 6) is worse than H on no
+  variant and worse than TabPFN on at most two of 48.
+- **Scenarios:** 12 tables × 20/40/60/80nan (MCAR, the variants E197, E198 and E200 built) × seeds 7311/8039/7969,
+  144 runs of H (`deployable_hybrid.train`, tag `new-tables-hybrid-2026-12-01`); TabPFN v2 and missForest refit
+  offline per unit; seed 7311 on gorgona8, 8039 and 7969 on medusa1's two cards, each unit whole on one machine.
+- **Measures and decision rule:** induced `impute_score`, fold-pair verdict, margin 1% of the opponent's mean.
+  E174's rule scaled by 48/26: supported with none worse than H and at most 2 worse than TabPFN; refuted with 4 or
+  more worse than H or 6 or more worse than TabPFN; mixed otherwise. Secondary and beside without a call (the
+  missForest side, the cross-fit pick, each of H, TabPFN and the hybrid against the untuned bar). Read once with
+  all 144 units in. Disclosed: the primary is the hybrid against its own sides, not against the bar; the cost in my
+  first proposal was wrong and was corrected before the go; K's scores on these tables are seen, TabPFN's are not;
+  never pooled with E197, E198 or E200.
+- **Results:** not read yet.
+- **Conclusion:** pending.
+- **Sources:** [imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md); `new_tables_hybrid.py`.

@@ -1,0 +1,173 @@
+# Does ADR 0031's deployable hybrid hold on the twelve tables of the draw? (E201, T79; pre-registered 2026-12-01 21:36 GMT-3)
+
+## Why
+
+The imputation default alone was read on the twelve OpenML tables of E197's draw, tables nothing was developed
+on, in three studies: E197 ([ticket 86](86-new-tables-confirmation.md)) refuted, E198
+([ticket 87](87-new-tables-second-set.md)) supported at its threshold, E200
+([ticket 89](89-new-tables-remaining.md)) mixed. ADR 0031's decision 6, the deployable hybrid of the decoder's H
+readout with TabPFN v2 (`table_tabpfn`: one numerical weight and one categorical pick a table, chosen on hidden
+observed validation cells, no complete table), has only been read on the tables the method was developed on and on
+MIMIC-IV: on the 26 MCAR development variants, worse than H on none and worse than TabPFN on at most one, on each
+of three seed sets (E174's log entry).
+This study reads that rule on the twelve tables.
+
+The user's go, 2026-12-01: "vamos fazer o 1 e 2" to my proposal, then, after I corrected its cost, the answer
+"Doze tabelas, duas máquinas (Recomendado)" to my question of about 21:15 GMT-3.
+
+- **Hypothesis:** on the twelve tables, `table_tabpfn` is worse than H on no variant and worse than TabPFN on at
+  most two of 48.
+- **Expectation, written before the first cell:** "supported" a little more likely than "mixed" (about 55, 35 and
+  10 for refuted). Worse than H on 0 to 2 variants and worse than TabPFN on 1 to 4. The small tables
+  (`diabetes`, `wdbc`, `climate-model-simulation-crashes`, `tic-tac-toe`) have few validation cells, so that is
+  where I expect a wrong pick. Beside: TabPFN ahead of H on most numerical tables; on
+  `climate-model-simulation-crashes` nothing ahead of the mean fill, the hybrid included.
+
+## What this study is and is not (disclosures)
+
+- **The primary is not the question I pitched.** I proposed it to the user as "does the recommendation hold where
+  the default alone does not". The registered primary is E174's rule: is the hybrid never worse than either of
+  its sides. "Supported" would **not** mean the hybrid beats the mean fill on `climate-model-simulation-crashes`
+  or the bar on `splice`. The hybrid against the bar is read beside, without a call and without win or loss
+  words, and against the untuned bar only: tuned-bar files exist for other seeds and folds.
+- **My first proposal got the cost wrong.** I told the user the 144 runs already existed and the study would
+  take 4 to 8 hours. They do not serve: the hybrid needs the H arm (`--decode_checkpoint loss
+  --decode_calibration none`) with its selection cells written during training, so 144 new runs are trained. I
+  told the user before anything ran (12 to 15 hours on both machines, from E174's measured durations), and the go
+  above is to the corrected cost.
+- **What is already seen on these 48 variants:** the default's scores (K) on other seeds, with the bar, the tuned
+  bar and the strong tier the runs log, missForest among them (tickets 86, 87 and 89). H's score sits in those
+  runs' fold files (`loss_checkpoint`) and was never printed or read. TabPFN has never run on these tables.
+- **Not pooled** with E197, E198 or E200, which stand as read. **No change to ADR 0031's scope follows** from
+  this study by itself; that is the user's decision.
+- **One table carries four variants** and can decide the call alone, as `splice` did in E200: two variants worse
+  than TabPFN are allowed, and one table worse at three levels reads "mixed".
+- **medusa1:** the dialog answer is the permission, both cards, for this study only.
+
+## Design and rule (fixed before the first cell)
+
+- **Tables and variants:** the twelve tables of `datasets/new_tables.json`
+  (`climate-model-simulation-crashes`, `mfeat-zernike`, `diabetes`, `steel-plates-fault`, `wdbc`,
+  `wall-robot-navigation`, `segment`, `texture`, `tic-tac-toe`, `cmc`, `splice`, `churn`), each at 20, 40, 60 and
+  80nan, the variants E197, E198 and E200 built (MCAR): 48 variants. `splice` is E200's table, without
+  `Instance_name`. Confirmation tables (ADR 0026): nothing is tuned or chosen on them.
+- **Seeds:** 7311, 8039, 7969: the first three of
+  `numpy.random.default_rng(202612012130).integers(1000, 10000, 12)` that appear in no file of the repository
+  outside `datasets/datasets_raw/` and in no parameter or seed tag of the live store (7878, 5049, 6038, 7797 and
+  7319 were passed over; by script on this date). No state directory names them.
+- **Runs:** arm `H`, `deployable_hybrid.train` unchanged (`--decode_checkpoint loss --decode_calibration none`,
+  otherwise the imputation defaults; five folds; MLflow tag `experiment = new-tables-hybrid-2026-12-01`): 144
+  runs. The 48 variants resolve to one configuration from defaults (hash `960d39b627d0`, printout below).
+- **Offline, per unit (variant, seed):** `hybrid_selection_rules.cells` (TabPFN v2 refit on each training fold;
+  H's ledger asserted equal to the run's score) then `missforest_hybrid.add_missforest` (missForest refit,
+  asserted equal to the run's logged score), unchanged.
+- **Readout:** induced `impute_score` on the test folds' induced cells, lower is better; each pair's difference
+  over 15 fold pairs by `report_common.verdict` with a margin of 1% of the opponent's mean, as E174.
+- **Primary (E174's rule, its limits scaled to 48 variants):** `table_tabpfn` minus H and `table_tabpfn` minus
+  TabPFN per variant. E174 on 26 variants: supported with none worse than H and at most 1 worse than TabPFN;
+  refuted with 2 or more worse than H or 3 or more worse than TabPFN. Scaled by 48/26 and rounded to the nearest
+  count, as E200 scaled E44's: 1 → 1.85 → 2; 2 → 3.69 → 4; 3 → 5.54 → 6. "None worse than H" is not scaled.
+  - **supported:** worse than H on none and worse than TabPFN on at most 2;
+  - **refuted:** worse than H on 4 or more, or worse than TabPFN on 6 or more;
+  - **mixed:** otherwise.
+- **What each call would mean, written now:**
+  - **supported:** decision 6's hybrid is, on tables nothing was developed on, not worse than the better of its
+    two sides by this rule. It says nothing about the bar.
+  - **refuted:** the rule that held on the development tables does not hold on new ones; decision 6's claim
+    would be scoped to the tables it was read on.
+  - **mixed:** no call; the per-table counts are the result.
+- **Secondary, no call:** `table_missforest` minus H; `crossfit` minus `table_tabpfn`; H minus TabPFN (which side
+  leads where).
+- **Beside, no call, no win or loss words:** H, TabPFN and `table_tabpfn` each minus the untuned bar's best
+  baseline as the same runs score it (best by run, as in tickets 86 to 89). Counts are printed for all 48, per
+  earlier study's tables (E197's, E198's, E200's), per table and for the 80nan subset.
+- **What it cannot say:** twelve tables; MCAR only; one seed set; the untuned bar only; the hybrid is an offline,
+  opt-in output and TabPFN's fills depend on its version (v2, pinned). K's standing on these tables is not
+  re-read: these runs are H.
+- **A crashed unit** is fixed and rerun from the start, and noted here. The runner moves what a dead run left
+  aside before a rerun (in E174 a second run directory made the offline step refuse the unit, and runs that died
+  on their last store call were skipped as done: the runner now skips only a run that reached its summary).
+- **A table the offline step cannot run** (a crash, not a score) is dropped with a dated note, and the limits
+  are recomputed by the same arithmetic on the variants left (44 variants: 2, 3 and 5).
+- **What follows:** no default change and no ADR either way without the user. A thesis sentence is the user's.
+- **Read once,** with the 144 units done (one finished run, TabPFN and missForest cells each), by
+  `uv run --python 3.11 python -B scripts/experiments/new_tables_hybrid.py --tally` on gorgona8, which refuses a
+  partial set. Before it, with no score printed: medusa1's units copied into gorgona8's state directory and
+  compared by hash; the shape of every unit's files; non-finite counts; the tally's code on fabricated values
+  (`--selftest`).
+- **No-score hazard:** an H cell's log carries its score on the `CELL_DONE` line, and a failed assert of the
+  offline step prints one. These logs are counted with `grep -c`, never printed.
+
+## Machines (fixed before the first cell)
+
+- **The unit is one (variant, seed):** its run and both refits stay on one machine (ADR 0035: pairs on one
+  machine). State directory `/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid` on both machines.
+- **gorgona8** (the store's leader): seed 7311, six training queues, two offline lanes.
+- **medusa1** (follower; its runs log through the leader): seed 8039 on GPU 0 and seed 7969 on GPU 1, six
+  training queues and three offline lanes a card. An offline unit starts 15 minutes after its run is logged done,
+  because the follower's store copy lags the leader by up to 10.
+- **Before medusa1's first cell:** its checkout is pulled to this commit; the variants of E197's three tables,
+  absent there, are copied from gorgona8 and all twelve tables' variant files compared by sha256; `--check` must
+  print the same configuration hash.
+- **Fallback, registered once, on scheduling grounds only and with a dated note each time:**
+  - a unit not started on one card or machine may move to another;
+  - if medusa1's GPU 0 drops (it did in November), its seed's unstarted and unfinished units move to GPU 1 or to
+    gorgona8 and rerun from the start;
+  - if medusa1 becomes unreachable, its unfinished units rerun from the start on gorgona8; its finished units
+    are used once it answers and they are copied by hash;
+  - the number of queues or lanes on a card may change by STOP and relaunch, to fit memory.
+  - No score is read to decide any of this.
+- **Cost:** 12 to 15 hours is an estimate from E174's durations, not a promise; TabPFN on `texture` and `splice`
+  is unmeasured.
+
+## Before the first cell (by script)
+
+- `new_tables_hybrid.py --selftest`: passed (the limits' arithmetic for 26, 44 and 48 variants, the three
+  readings, the summary on fabricated folds). mypy on the new script: no issues.
+- A synthetic check that `fit_tabpfn_imputers` fills a zero-variance numerical column (as `segment` has) with its
+  constant and finite values: passed.
+- No categorical column of the four tables that have any holds more than 10 levels (TabPFN v2's class limit):
+  `tic-tac-toe` 3, `cmc` 4, `splice` 6, `churn` 10.
+- `new_tables_hybrid.py --check`: the 48 variants print `960d39b627d0 defaults`, and the configuration:
+
+```
+{"BATCH": 256, "DECODER_HEADS": "batched", "DECODE_CALIBRATION": "none", "DECODE_CHECKPOINT": "loss", "DECODE_ENCODER_LR_SCALE": 1.0, "DECODE_FREEZE_EPOCHS": 0, "DECODE_GAP_TOKEN": "mask", "DECODE_MASK_WEIGHTING": "uniform", "DECODE_METRIC": "impute_score", "DECODE_PATIENCE": 0, "DECODE_SW_WEIGHT": 0.0, "DIM": 128, "DIM_FEED": 32, "DROPOUT": 0.2, "EMBEDDING_LOOKUP": "per_column", "ENCODER_FINAL_NORM": "none", "EPOCHS_DECODE": 450, "EPOCHS_PRE": 300, "EVAL_MASK_RATE": 0.2, "HEADS": 16, "HIDDEN_DIM": 16, "LAMBDA_NUM": 1.0, "LAYERS": 2, "LR_DECODE": 0.001, "LR_PRE": 0.00034, "LR_SCHEDULER": "cosine", "MIN_STEPS_PER_EPOCH": 0, "PRETRAIN_GAP_TOKEN": "null", "PRETRAIN_OBJECTIVE": "embedding_normalized", "PROB_MASCARA": 0.5, "TRAIN_ROWS": 0, "WEIGHT_DECAY_DECODE": 0.0019, "WEIGHT_DECAY_PRE": 0.005}
+```
+
+- The offline lane, as launched (kept in each state directory, never edited while running):
+
+```bash
+#!/usr/bin/env bash
+# E201 offline cells (ticket imputation-protocol/90): lane L of N over the units of QUEUE_SEEDS (TabPFN refit, then missForest).
+# A unit starts 15 minutes after its run is logged done (a follower's store copy lags the leader by up to 10) and only if that
+# is the last line about its training. Written before it runs; never edited while running. Stop between units: touch $S/STOP_CELLS.
+L=$1; N=$2
+S=/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid; P=$S/progress.log; R=scripts/experiments/new_tables_hybrid.py
+export TZ=America/Sao_Paulo OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+cd /scratch/diogoneiss/TRIDENT || exit 1
+mkdir -p $S/logs
+mapfile -t all < <(uv run --python 3.11 python -B $R --units)
+[ ${#all[@]} -gt 0 ] || { echo "$(date "+%F %T %z") cells lane $L of $N ($QUEUE_SEEDS): no units, lane not started" >> $P; exit 1; }
+items=(); k=0
+for u in "${all[@]}"; do [ $((k % N)) -eq "$L" ] && items+=("$u"); k=$((k+1)); done
+echo "$(date "+%F %T %z") cells lane $L of $N ($QUEUE_SEEDS): ${#items[@]} units" >> $P
+while [ ${#items[@]} -gt 0 ]; do
+  rest=()
+  for item in "${items[@]}"; do read -r v s <<< "$item"
+    [ -f $S/STOP_CELLS ] && continue
+    [ -f $S/cells-mf/${v}_s$s/selection_fold_5.csv ] && continue
+    line=$(grep -E "cell (done|FAILED|start) H_${v}_s$s$" $P 2>/dev/null | tail -1)
+    if [[ "$line" == *"cell done"* ]] && [ $(( $(date +%s) - $(date -d "$(echo "$line" | cut -d' ' -f1-3)" +%s) )) -ge 900 ]; then
+      echo "$(date "+%F %T %z") cells start $v s$s" >> $P
+      uv run --python 3.11 --extra tabpfn python -B $R cells "$v" "$s" >> $S/logs/cells_${v}_s$s.log 2>&1 \
+        && echo "$(date "+%F %T %z") cells done $v s$s" >> $P || echo "$(date "+%F %T %z") cells FAILED $v s$s" >> $P
+    else rest+=("$item"); fi
+  done
+  items=("${rest[@]}"); [ ${#items[@]} -gt 0 ] && sleep 120
+done
+echo "$(date "+%F %T %z") cells lane $L of $N ($QUEUE_SEEDS) complete" >> $P
+```
+
+## Outcome
+
+Not read yet.
