@@ -687,3 +687,40 @@ in each stratum's draw order.
   without that in view.
 - Strata are E197's: S and M are numerical tables by row count, C the tables with three or more categorical
   features. Nothing is claimed about why a stratum reads as it does.
+
+## Addition (2026-12-01 21:40 GMT-3): the twin split for `splice`, beside, no call
+
+Registered before the first cell and run after the primary's read: `metric_panel.py --baselines --cell_suffix _K`
+on the table's 12 runs (CPU, 20:45 to 21:35 GMT-3, no failure), then one table by script (shape checked first with
+no value printed; read at 21:39 GMT-3, exit 0, pasted whole below).
+
+- **What it is:** as in E198's addition. `impute_score` on the scored cells of rows whose complete feature vector
+  also appears in the training fold (twin) and on the other cells, for the decoder's ledger fills and for each
+  baseline family as `metric_panel.py` refits it (untuned). Each subset is normalised by the mean fill on that
+  subset. The "bar's best there" is picked per subset by its mean, which favours the bar. Means over 15 folds, no
+  interval, no call.
+- **Shares:** 7.8% to 8.0% of the scored cells are in twin rows (twins in the training fold; the build's 9.7% is
+  rows with a twin anywhere in the table).
+- **The decoder is behind the bar's best on both subsets at all four levels,** the same sign as the primary. The
+  gap is much larger on twin cells (+0.2769, +0.1983, +0.1950, +0.0248 from 20 to 80nan) than on the other cells
+  (+0.0116, +0.0036, +0.0001, +0.0060).
+- On twin cells at 20 and 40nan missForest (0.1364, 0.4565), outside the bar, is far ahead of every other
+  imputer; the decoder (0.6352, 0.8048) is behind kNN, HGB and LightGBM there too.
+- **It changes no call.** It does not say twins explain `splice`'s four losses: the decoder is behind on the other
+  cells as well, these are means with the subset's opponent chosen after the fact, and no margin is applied.
+
+```
+impute_score on the scored cells of rows with a twin in the training fold (twin) and on the other cells (other); means over 3 seeds x 5 folds; 'model' is the decoder
+splice_20nan: share of scored cells in twin rows 0.080
+  twin: model 0.6352, mean_mode 1.0000, knn5 0.4881, knn10 0.6043, hgb 0.3583, lgbm 0.3757, missforest 0.1364; decoder minus the bar's best there (hgb) +0.2769
+  other: model 0.9005, mean_mode 1.0000, knn5 0.9508, knn10 0.9496, hgb 0.8977, lgbm 0.8889, missforest 0.9010; decoder minus the bar's best there (lgbm) +0.0116
+splice_40nan: share of scored cells in twin rows 0.078
+  twin: model 0.8048, mean_mode 1.0000, knn5 0.6065, knn10 0.6947, hgb 0.6989, lgbm 0.7187, missforest 0.4565; decoder minus the bar's best there (knn5) +0.1983
+  other: model 0.9389, mean_mode 1.0000, knn5 0.9627, knn10 0.9589, hgb 0.9377, lgbm 0.9353, missforest 0.9345; decoder minus the bar's best there (lgbm) +0.0036
+splice_60nan: share of scored cells in twin rows 0.078
+  twin: model 0.9389, mean_mode 1.0000, knn5 0.7439, knn10 0.8102, hgb 0.9153, lgbm 0.9104, missforest 0.9198; decoder minus the bar's best there (knn5) +0.1950
+  other: model 0.9734, mean_mode 1.0000, knn5 0.9936, knn10 0.9888, hgb 0.9753, lgbm 0.9732, missforest 0.9809; decoder minus the bar's best there (lgbm) +0.0001
+splice_80nan: share of scored cells in twin rows 0.079
+  twin: model 1.0248, mean_mode 1.0000, knn5 1.0744, knn10 1.0480, hgb 1.0444, lgbm 1.0365, missforest 1.0250; decoder minus the bar's best there (mean_mode) +0.0248
+  other: model 1.0060, mean_mode 1.0000, knn5 1.0308, knn10 1.0222, hgb 1.0126, lgbm 1.0118, missforest 1.0068; decoder minus the bar's best there (mean_mode) +0.0060
+```

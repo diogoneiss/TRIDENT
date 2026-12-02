@@ -168,6 +168,31 @@ done
 echo "$(date "+%F %T %z") cells lane $L of $N ($QUEUE_SEEDS) complete" >> $P
 ```
 
+## Note (2026-12-01 21:40 GMT-3): launch
+
+- **Before medusa1's first cell:** its checkout pulled to ae45201; the variants of
+  `climate-model-simulation-crashes`, `wall-robot-navigation` and `tic-tac-toe` copied from gorgona8; the 60
+  variant files of the twelve tables compared by sha256, identical; `--check` there printed `960d39b627d0 defaults`
+  for the 48 variants; `--selftest` passed there; the lane script's hash equal on both machines.
+- **Launched at 21:39 GMT-3** by `launch.sh` (below) in each state directory: gorgona8 `0 7311 6 2` (six training
+  queues, two offline lanes); medusa1 GPU 0 `8039 6 3` and GPU 1 `7969 6 3`, from a login shell. The first cell of
+  each (`texture_20nan`) started at 21:39.
+- `scripts/leadership.py status` hung on gorgona8 for two minutes just before and was stopped; the store's server
+  answered its health check (HTTP 200) and `sync/role.json` reads leader. Not investigated further.
+- No score has been read.
+
+```bash
+#!/usr/bin/env bash
+# E201 launcher (ticket imputation-protocol/90): launch.sh <CUDA_VISIBLE_DEVICES> <seed> <queues> <lanes>. On medusa1 from a
+# login shell (MLFLOW_TRACKING_URI). Training queues start 20 s apart; the offline lanes wait for finished runs by themselves.
+G=$1; SEED=$2; Q=$3; L=$4
+S=/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid
+cd /scratch/diogoneiss/TRIDENT || exit 1
+export CUDA_VISIBLE_DEVICES=$G QUEUE_SEEDS=$SEED QUEUE_STATE=$S QUEUE_RUNNER=scripts/experiments/new_tables_hybrid.py
+for n in $(seq 1 "$Q"); do setsid nohup bash scripts/experiments/c15_queue.sh "$n" "$Q" > /dev/null 2>&1 < /dev/null & sleep 20; done
+for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/cells_lane.sh "$l" "$L" > "$S/cells_${SEED}_$l.out" 2>&1 < /dev/null & done
+```
+
 ## Outcome
 
 Not read yet.

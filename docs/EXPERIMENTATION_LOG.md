@@ -5734,6 +5734,7 @@ fails when an entry has no row or a row no entry.
   user's call. The `splice` twin split and the twelve-table listing are dated additions in the
   [ticket](tickets/imputation-protocol/89-new-tables-remaining.md).
 - **Addition (2026-12-01 20:47 GMT-3):** the twelve tables of the draw listed by script from the three tickets' printouts, beside and without a call or a total: four tables win at every level (`mfeat-zernike`, `steel-plates-fault`, `wdbc`, `texture`), two lose at every level (`climate-model-simulation-crashes`, `splice`); by stratum, S (5 tables) 13 wins, 2 neither, 5 losses of 20; M (3) 8, 2, 2 of 12; C (4) 4, 8, 4 of 16.
+- **Addition (2026-12-01 21:40 GMT-3):** the twin split for `splice`, beside and without a call: 7.8% to 8.0% of the scored cells are in rows with a twin in the training fold; the decoder is behind the bar's best on both subsets at all four levels, by +0.2769, +0.1983, +0.1950, +0.0248 on twin cells and +0.0116, +0.0036, +0.0001, +0.0060 on the others (means, the opponent picked per subset). It changes no call and does not show that twins explain the losses.
 
 ### E201 · Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? (pre-registered 2026-12-01 21:36 GMT-3)
 
@@ -5750,6 +5751,7 @@ fails when an entry has no row or a row no entry.
   all 144 units in. Disclosed: the primary is the hybrid against its own sides, not against the bar; the cost in my
   first proposal was wrong and was corrected before the go; K's scores on these tables are seen, TabPFN's are not;
   never pooled with E197, E198 or E200.
+- **Note (2026-12-01 21:40 GMT-3):** launched at 21:39 GMT-3 at commit ae45201: gorgona8, seed 7311, six queues and two offline lanes; medusa1, seed 8039 on GPU 0 and seed 7969 on GPU 1, six queues and three lanes a card, after its checkout was pulled, E197's three tables' variants copied and the 60 variant files compared by sha256, and `--check` printed the same hash there. Nothing read.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 - **Sources:** [imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md); `new_tables_hybrid.py`.
