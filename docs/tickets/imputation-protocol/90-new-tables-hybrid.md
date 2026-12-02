@@ -332,6 +332,30 @@ for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/list_lane.sh "$FILE" "$l" 
   the units finished so far, 2 on medusa1 at 22:55 and 1 on gorgona8 at 00:09: it passed on both machines.
 - No score has been read.
 
+## Note (2026-12-02 04:55 GMT-3): one training failed on the store's server and was rerun from the start
+
+- **State at 04:53:** 143 of the 144 units had their run and their offline cells; the last of them finished at
+  02:30 (medusa1) and 02:15 (gorgona8). One training had failed and nothing was running. I saw it only at 04:53:
+  the session's hourly checks of 01:53 to 03:53 did not run, so the failure sat for almost four hours.
+- **The failure:** `cmc_60nan`, seed 7311, on medusa1's GPU 0 (one of the units moved at 23:54), logged
+  `cell FAILED` at 01:02:03, three minutes after its start. Its log ends in
+  `mlflow.exceptions.RestException: BAD_REQUEST: QueuePool limit of size 5 overflow 10 reached, connection timed
+  out, timeout 30.00`: the store's server on gorgona8 ran out of database connections while some forty trainings
+  logged through it at once. It is a failure of the logging service, not of the model, and no score is involved.
+  In the store the run is `FAILED`; the readers take only `FINISHED` runs (143 of them, counted by script).
+- **The same error, without a failure, in two finished runs:** the logs of `cmc_60nan` seed 7969 (medusa1) and
+  `diabetes_60nan` seed 7311 (gorgona8) each carry one line "Run ... was not mirrored (scripts/mirror_runs.py
+  repairs it)" with that error. Both runs finished and both have their offline cells. What is missing is their
+  mirror copy in the store (ADR 0006), which no reader of this study uses (it reads the runs' files). Repairing
+  the mirrors is owed and is not part of this study's numbers.
+- **The rerun:** started at 04:54:22 on medusa1's GPU 0, alone, by `list_launch.sh 0 list_m1c_card0.txt 1 0` (a
+  list of that one unit). The runner moved what the dead run left (its results directory and three selection
+  files) to `aside/` before training, as registered. The lane that held the unit is still alive and picks it up
+  15 minutes after its "cell done".
+- **Also:** `STOP_CELLS` placed on gorgona8 at 04:54 to end its two lanes, whose 20 units are done and which were
+  waiting on the 28 units that are on medusa1.
+- No score has been read.
+
 ## Outcome
 
 Not read yet.
