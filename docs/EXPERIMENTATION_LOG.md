@@ -5753,6 +5753,7 @@ fails when an entry has no row or a row no entry.
   first proposal was wrong and was corrected before the go; K's scores on these tables are seen, TabPFN's are not;
   never pooled with E197, E198 or E200.
 - **Note (2026-12-01 21:40 GMT-3):** launched at 21:39 GMT-3 at commit ae45201: gorgona8, seed 7311, six queues and two offline lanes; medusa1, seed 8039 on GPU 0 and seed 7969 on GPU 1, six queues and three lanes a card, after its checkout was pulled, E197's three tables' variants copied and the 60 variant files compared by sha256, and `--check` printed the same hash there. Nothing read.
+- **Note (2026-12-01 23:37 GMT-3):** by the registered fallback, on the user's question whether the work could be divided better (gorgona8 runs a cell at about half medusa1's pace), seed 7311's units that had not started were rebalanced. Twelve moved to medusa1 (`churn`, `mfeat-zernike`, `steel-plates-fault`; 20 and 60nan on GPU 0, 40 and 80nan on GPU 1, started 23:36); the twelve already started (`texture`, `splice`, `wall-robot-navigation`) and the other 24 stay on gorgona8. Each unit is still whole on one machine; seed 7311 is now split across machines by table. No score read. Scripts and lists in the ticket.
 - **Results:** not read yet.
 - **Conclusion:** pending.
 - **Sources:** [imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md); `new_tables_hybrid.py`.

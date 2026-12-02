@@ -195,6 +195,108 @@ for n in $(seq 1 "$Q"); do setsid nohup bash scripts/experiments/c15_queue.sh "$
 for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/cells_lane.sh "$l" "$L" > "$S/cells_${SEED}_$l.out" 2>&1 < /dev/null & done
 ```
 
+## Note (2026-12-01 23:37 GMT-3): seed 7311's unstarted units rebalanced, twelve moved to medusa1
+
+- **Why:** the user asked at about 23:30 whether the work could be divided better. gorgona8 runs a cell at about
+  half medusa1's pace (H on `texture`: 69 minutes against 35), and at 23:31 it had 6 of its 48 runs finished and no
+  offline unit, while medusa1 had 18 of 48 runs on each card and 6 and 7 offline units. This is the first item of
+  the fallback registered under Machines (a unit not started may move, on scheduling grounds, with a dated note).
+  No score was read to decide it; none has been read at all.
+- **What stays where.** `STOP` was placed in gorgona8's state directory at 23:31:49. Twelve units of seed 7311 had
+  started there by then and stay on gorgona8: `texture`, `splice` and `wall-robot-navigation` at the four levels
+  (6 runs finished, 6 running; the six old queues finish the cell they are on and exit). Of the 36 units never
+  started:
+  - **12 moved to medusa1:** `churn`, `mfeat-zernike` and `steel-plates-fault` at the four levels (71% of the 36
+    by rows × features). GPU 0 has their 20nan and 60nan units, GPU 1 their 40nan and 80nan units; two training
+    queues and two offline lanes a card, started at 23:36:02 by `list_launch.sh <card> list_m1_card<card>.txt 2 2`
+    from a login shell.
+  - **24 stay on gorgona8:** `segment`, `wdbc`, `cmc`, `climate-model-simulation-crashes`, `tic-tac-toe` and
+    `diabetes` at the four levels. They start from `list_g8.txt` by the same list-based queue once the six old
+    queues have exited and `STOP` is removed: the old queues hold the whole list in memory, so `STOP` stays until
+    none of them is alive. Its two offline lanes already cover these units.
+- **What it changes and what it does not.** Each unit is still whole on one machine (its run of H and both
+  refits), so every pair of the rule is within one machine. Seed 7311 is now on two machines, split by table; the
+  Outcome will give the machine of each unit. The split is mine, by rows × features and by which units had not
+  started. Queues and lanes on medusa1 for its own seeds are untouched.
+- **How:** three scripts in the state directory, below. They are `c15_queue.sh`'s loop and `cells_lane.sh` with
+  the units read from a file instead of `--todo` and `--units`: same runner, same progress lines, same stop files.
+- **Checked after the launch, by counts only:** the four queues logged 3 units each and the four lanes 3 units
+  each (12); no FAILED line; no unit of the three lists is in gorgona8's started set (48 distinct units over the
+  three lists and that set).
+
+`list_queue.sh`:
+
+```bash
+#!/usr/bin/env bash
+# E201, the units rebalanced between gorgona8 and medusa1 (ticket imputation-protocol/90, note of 2026-12-01 about the move): training queue K
+# of N over the units listed in FILE ("variant seed" a line). It is c15_queue.sh's loop with the list read from a file instead of
+# --todo: same runner, same progress lines, same STOP file. A unit that already has a finished run is skipped.
+FILE=$1; K=$2; N=$3
+S=/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid; P=$S/progress.log; Q="list-g${CUDA_VISIBLE_DEVICES}-$K"
+export TZ=America/Sao_Paulo OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+cd /scratch/diogoneiss/TRIDENT || exit 1
+mkdir -p $S/logs
+mapfile -t items < <(awk -v k="$K" -v n="$N" 'NF == 2 && (NR - 1) % n == k' "$FILE")
+echo "$(date '+%F %T %z') queue $Q: ${#items[@]} units from $(basename "$FILE")" >> $P
+for item in "${items[@]}"; do read -r v s <<< "$item"
+  [ -f "$S/STOP" ] && { echo "$(date '+%F %T %z') queue $Q: STOP file" >> $P; exit 0; }
+  compgen -G "$S/results/${v}_s$s/$v/*/metrics/cv_summary.json" > /dev/null && continue
+  c=H_${v}_s$s
+  echo "$(date '+%F %T %z') queue $Q: cell start $c" >> $P
+  if uv run --python 3.11 python -B scripts/experiments/new_tables_hybrid.py train H "$v" "$s" < /dev/null > $S/logs/$c.log 2>&1 && grep -q CELL_DONE $S/logs/$c.log; then
+    echo "$(date '+%F %T %z') queue $Q: cell done $c" >> $P
+  else
+    echo "$(date '+%F %T %z') queue $Q: cell FAILED $c" >> $P
+  fi
+done
+echo "$(date '+%F %T %z') queue $Q: queue complete" >> $P
+```
+
+`list_lane.sh`:
+
+```bash
+#!/usr/bin/env bash
+# E201, the units rebalanced between gorgona8 and medusa1 (ticket imputation-protocol/90): offline lane L of N over the units listed in FILE.
+# It is cells_lane.sh with the units read from a file instead of --units; same waiting rule, same lines, same STOP_CELLS file.
+FILE=$1; L=$2; N=$3
+S=/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid; P=$S/progress.log; R=scripts/experiments/new_tables_hybrid.py
+W="list-g${CUDA_VISIBLE_DEVICES} lane $L of $N ($(basename "$FILE"))"
+export TZ=America/Sao_Paulo OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+cd /scratch/diogoneiss/TRIDENT || exit 1
+mkdir -p $S/logs
+mapfile -t items < <(awk -v k="$L" -v n="$N" 'NF == 2 && (NR - 1) % n == k' "$FILE")
+[ ${#items[@]} -gt 0 ] || { echo "$(date "+%F %T %z") cells $W: no units, lane not started" >> $P; exit 1; }
+echo "$(date "+%F %T %z") cells $W: ${#items[@]} units" >> $P
+while [ ${#items[@]} -gt 0 ]; do
+  rest=()
+  for item in "${items[@]}"; do read -r v s <<< "$item"
+    [ -f $S/STOP_CELLS ] && continue
+    [ -f $S/cells-mf/${v}_s$s/selection_fold_5.csv ] && continue
+    line=$(grep -E "cell (done|FAILED|start) H_${v}_s$s$" $P 2>/dev/null | tail -1)
+    if [[ "$line" == *"cell done"* ]] && [ $(( $(date +%s) - $(date -d "$(echo "$line" | cut -d' ' -f1-3)" +%s) )) -ge 900 ]; then
+      echo "$(date "+%F %T %z") cells start $v s$s" >> $P
+      uv run --python 3.11 --extra tabpfn python -B $R cells "$v" "$s" >> $S/logs/cells_${v}_s$s.log 2>&1 \
+        && echo "$(date "+%F %T %z") cells done $v s$s" >> $P || echo "$(date "+%F %T %z") cells FAILED $v s$s" >> $P
+    else rest+=("$item"); fi
+  done
+  items=("${rest[@]}"); [ ${#items[@]} -gt 0 ] && sleep 120
+done
+echo "$(date "+%F %T %z") cells $W complete" >> $P
+```
+
+`list_launch.sh`:
+
+```bash
+#!/usr/bin/env bash
+# E201, the rebalanced units: list_launch.sh <CUDA_VISIBLE_DEVICES> <list file> <queues> <lanes> (on medusa1 from a login shell).
+G=$1; FILE=$2; Q=$3; L=$4
+S=/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid
+cd /scratch/diogoneiss/TRIDENT || exit 1
+export CUDA_VISIBLE_DEVICES=$G QUEUE_SEEDS=7311 QUEUE_STATE=$S QUEUE_RUNNER=scripts/experiments/new_tables_hybrid.py
+for k in $(seq 0 $((Q - 1))); do setsid nohup bash $S/list_queue.sh "$FILE" "$k" "$Q" > /dev/null 2>&1 < /dev/null & sleep 20; done
+for l in $(seq 0 $((L - 1))); do setsid nohup bash $S/list_lane.sh "$FILE" "$l" "$L" > "$S/cells_list_g${G}_$l.out" 2>&1 < /dev/null & done
+```
+
 ## Outcome
 
 Not read yet.
