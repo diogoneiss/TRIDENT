@@ -5778,5 +5778,7 @@ fails when an entry has no row or a row no entry.
   2 or more levels and lower at none, trails if lower at 2 or more. Holds if it leads both, refuted if it trails
   either, mixed otherwise (no call). Beside: macro-F1 from the same probabilities, minority-class average precision on
   binary tables. Checks before the read: same test rows across arms, argmax reproduces each logged F1.
+- **Note 2026-12-04 19:51 GMT-3:** the baseline lanes started on gorgona8 at 19:49 GMT-3; the TRIDENT lanes wait for gorgona8
+  to log to the leader (the reconcile after the outage is the user's).
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.

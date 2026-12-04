@@ -83,3 +83,10 @@ below wrote to a scratch directory and printed no score.
 - MLP on `kc2_40nan`, seed 6047, ten folds: ten files written; the argmax reproduces each fold's F1.
 - TRIDENT on `kc2_40nan`, seed 6047, ten folds, MLflow off: ten files written; each fold's test rows are
   identical to the baseline's; the argmax reproduces the logged F1.
+
+## Notes
+
+- **2026-12-04 19:51 GMT-3, launch.** The two baseline lanes started on gorgona8 at 19:49 GMT-3 (`lane.sh`, disjoint lists
+  `list_b1.txt` and `list_b2.txt`, 27 units each, SAINT and MLP mixed). The TRIDENT lanes wait for gorgona8 to log
+  to the leader: the reconcile's dry run on medusa1 (2026-12-04 19:14 GMT-3) found 0 new and 0 missing runs, and its
+  89 "changed" runs are stale `RUNNING` rows identical on both sides; applying it is the user's.
