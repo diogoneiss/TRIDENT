@@ -5781,6 +5781,8 @@ fails when an entry has no row or a row no entry.
   binary tables. Checks before the read: same test rows across arms, argmax reproduces each logged F1.
 - **Note 2026-12-04 19:51 GMT-3:** the baseline lanes started on gorgona8 at 19:49 GMT-3; the TRIDENT lanes wait for gorgona8
   to log to the leader (the reconcile after the outage is the user's).
+- **Note 2026-12-04 20:35 GMT-3:** the copied E98 configurations resolve to the same 16 hyperparameters E111 logged (checked on
+  four variants, no score).
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.
 

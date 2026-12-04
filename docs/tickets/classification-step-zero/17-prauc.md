@@ -90,3 +90,8 @@ below wrote to a scratch directory and printed no score.
   `list_b1.txt` and `list_b2.txt`, 27 units each, SAINT and MLP mixed). The TRIDENT lanes wait for gorgona8 to log
   to the leader: the reconcile's dry run on medusa1 (2026-12-04 19:14 GMT-3) found 0 new and 0 missing runs, and its
   89 "changed" runs are stale `RUNNING` rows identical on both sides; applying it is the user's.
+- **2026-12-04 20:35 GMT-3, configuration check before the first TRIDENT cell (no score).** For `letter_40nan`,
+  `pendigits_60nan`, `electricity_40nan` and `kc2_80nan`, the 16 hyperparameters an E202 run resolves and logs
+  equal those logged by E111's run of the same variant in the read-only store. The only differences are run-level
+  params (seed, dataset name, folds, task, config source). So the copied E98 configurations resolve as they did
+  in E111, and no default moved under them. Leadership is unchanged: medusa1 leads at epoch 4 and gorgona8 is deposed.
