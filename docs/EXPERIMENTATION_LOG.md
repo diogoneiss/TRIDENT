@@ -238,6 +238,7 @@ fails when an entry has no row or a row no entry.
 | E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
 | E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | mixed | on the six OpenML tables left in the draw the default wins on 16 of 24 variants, is neither on 3 and loses on 5 (a win is better than both the bar and the tuned bar): `steel-plates-fault`, `wdbc` and `texture` 4 wins each, `churn` 3 wins and 1 neither, `diabetes` 1 win, 2 neither and 1 loss, `splice` (all categorical) 0 wins and 4 losses; more wins than "supported" needs but more losses than it allows; the tuned bar moved five calls; never pooled with E197 (refuted) or E198 (supported at its threshold); no default change, no ADR |
 | E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 to 2026-12-02 | mixed | on the twelve OpenML tables of E197's draw (48 variants, 144 runs of H with TabPFN and missForest refit offline) `table_tabpfn` is worse than H on none and worse than TabPFN on 3 (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows and under the 6 "refuted" needs; against H better on 42, against TabPFN better on 15, equivalent on 14, none on 16. No call; decision 6 neither confirmed nor scoped down. Never pooled with E197, E198 or E200 |
+| E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 | in progress | |
 
 ## Entries
 
@@ -5762,3 +5763,20 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** **mixed** by the registered rule: one variant more than the 2 that "supported" allows against TabPFN, under the 6 that "refuted" needs, and none worse than H. As written before the first cell, no call; the per-table counts are the result. ADR 0031 decision 6 is neither confirmed nor scoped down; no default change, no ADR. Never pooled with E197, E198 or E200. Deviations, all scheduling under the registered fallback and each with a dated note: seed 7311 ended split by table between gorgona8 (20 units) and medusa1 (28), each unit whole on one machine; one unit rerun from the start after the store's server refused connections; the hourly checks missed that failure for almost four hours.
 - **Addition (2026-12-02 06:02 GMT-3):** counted in the store, ten of the 144 runs lack their mirror copy (ADR 0006), not the two named in the note of 04:55, and ten runs of three November studies do too; the repair with `scripts/mirror_runs.py` was not applied and is the user's call. No reader of this study uses the mirrors. One phrase of the ticket's secondary section was withdrawn (a judgement about the cross-fit pick in a no-call section); no number changes.
 - **Sources:** [imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md); `new_tables_hybrid.py`.
+
+### E202 · Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC? (pre-registered 2026-12-04 19:49 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** the question is whether E99's and E111's reading, TRIDENT ahead of MLP and SAINT at 40–80nan by
+  macro-F1, survives a threshold-free metric. All three models train on the same balanced class weights.
+- **Scenarios:** the 27 variants at 40–80nan, fresh seeds 6047/9461/2738, ten folds; TRIDENT with E98's
+  configurations and the new `--export_test_probabilities` (81 runs, tag `experiment=step-zero-prauc-2026-12-04`);
+  MLP and SAINT with E99's configurations and recipe on the same folds (54 units). Nothing tuned on PR AUC.
+  gorgona8 only.
+- **Measures and decision rule:** PR AUC, the macro one-vs-rest average precision over the classes in the test fold.
+  Per level and baseline, TRIDENT − baseline over 270 fold pairs, the project's rule; TRIDENT leads if higher at
+  2 or more levels and lower at none, trails if lower at 2 or more. Holds if it leads both, refuted if it trails
+  either, mixed otherwise (no call). Beside: macro-F1 from the same probabilities, minority-class average precision on
+  binary tables. Checks before the read: same test rows across arms, argmax reproduces each logged F1.
+- **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
+  `scripts/experiments/prauc_classification.py`.

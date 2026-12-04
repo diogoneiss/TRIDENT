@@ -239,6 +239,7 @@ def resolve_training_request(args: argparse.Namespace) -> TrainingRequest:
         score_checkpoints=getattr(args, "score_checkpoints", False),
         score_remask=getattr(args, "score_remask", False),
         export_gap_fills=getattr(args, "export_gap_fills", False),
+        export_test_probabilities=getattr(args, "export_test_probabilities", False),
         # Programmatic only (set by opt.py), like ``hyperparams_override``.
         score_search_objective=getattr(args, "score_search_objective", False),
         config_source=config_source,
@@ -270,6 +271,8 @@ def validate_parsed_args(args: argparse.Namespace) -> argparse.Namespace:
     for flag in ("score_induced_checkpoint", "score_calibrated", "score_masked_calibration", "score_checkpoints", "score_remask", "export_gap_fills"):
         if getattr(args, flag, False) and getattr(args, "task", DEFAULT_TASK) != "imputation":
             raise SystemExit(f"error: --{flag} requires --task imputation")
+    if getattr(args, "export_test_probabilities", False) and getattr(args, "task", DEFAULT_TASK) != "classification":
+        raise SystemExit("error: --export_test_probabilities requires --task classification")
 
     # One fold is not cross-validation: build_folds derives the validation ratio as
     # 0.1 / (1 - 1/cv_folds), which divides by zero at 1 (backlog B2). Omitting the flag
@@ -683,6 +686,15 @@ def build_training_parser() -> argparse.ArgumentParser:
             "Also score the test split at the epoch every other decode checkpoint criterion "
             "would keep (loss, induced, masked), on the same trajectory, as "
             "impute/*/<criterion>_checkpoint/*. A diagnostic (E43). Requires --task imputation."
+        ),
+    )
+    parser.add_argument(
+        "--export_test_probabilities",
+        action="store_true",
+        help=(
+            "Each fold also writes its kept model's test rows, labels and class probabilities "
+            "(test_probabilities_fold_<k>.npz in the metrics directory), so a threshold-free metric "
+            "such as PR AUC needs no retraining. Trains nothing differently. Requires --task classification."
         ),
     )
     parser.add_argument(

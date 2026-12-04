@@ -4,6 +4,7 @@ import dataclasses
 import time
 from typing import Mapping
 
+import numpy as np
 import pandas as pd
 import torch
 
@@ -252,6 +253,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                         request.hyperparameters,
                         device,
                         fold_tracker,
+                        export_test_probabilities=request.export_test_probabilities,
                     )
                 finetuning_seconds = time.perf_counter() - finetuning_started
                 # Both stages end with host-side ``.item()`` reads, so GPU work
@@ -307,6 +309,9 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                 if isinstance(finetuning, FinetuningOutcome) and finetuning.readout is not None:
                     artifacts.metrics_dir.mkdir(parents=True, exist_ok=True)
                     torch.save(finetuning.readout, artifacts.metrics_dir / f"c15_readout_fold_{ordinal}.pt")
+                if isinstance(finetuning, FinetuningOutcome) and finetuning.test_probabilities is not None:
+                    artifacts.metrics_dir.mkdir(parents=True, exist_ok=True)
+                    np.savez(artifacts.metrics_dir / f"test_probabilities_fold_{ordinal}.npz", **finetuning.test_probabilities)
                 if request.save_model:
                     suffix = f"_fold_{ordinal}" if request.cv_folds is not None else ""
                     model_path = artifacts.save_model(f"final_model{suffix}.pt", finetuning.model)

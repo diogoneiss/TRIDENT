@@ -1244,6 +1244,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-12-02 05:37 GMT-3:** mixed. `table_tabpfn` is worse than H on none of 48 variants and worse than TabPFN on 3
   (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows; no call, no default change, no ADR.
   Seed 7311 ended split by table between the two machines under the registered fallback; one unit rerun from the start.
+- **T80 · Does TRIDENT's classification lead over MLP and SAINT survive PR AUC?** (the user, 2026-12-02: "Queria estudar
+  colocar pr auc além de f1 pros testes de classificação com imputação, comparando com os baselines com ela invés de macro f1";
+  2026-12-04: "continue!"). **E202 pre-registered 2026-12-04 19:49 GMT-3**
+  ([classification-step-zero/17](tickets/classification-step-zero/17-prauc.md)): 27 variants at 40–80nan, fresh seeds
+  6047/9461/2738, TRIDENT with E98's configurations against MLP and SAINT with E99's, E99's rule on PR AUC; gorgona8 only.
+  The downstream-utility studies (E186/E187) rescored by PR AUC are a separate ticket, on the CPU.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

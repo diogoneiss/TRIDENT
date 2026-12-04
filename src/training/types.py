@@ -672,6 +672,8 @@ class FinetuningOutcome:
     validation_losses: Sequence[float]
     # C15's readouts (per-row probabilities, the kept state); None unless C15_ARM is on.
     readout: dict[str, Any] | None = None
+    # ``--export_test_probabilities``: the kept model's test rows, labels and class probabilities.
+    test_probabilities: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -736,6 +738,9 @@ class TrainingRequest:
     # for every gap of the table, training rows included, with the fold's partition. For a table
     # whose gaps have no truth, where a later reader judges the fills. Scores nothing.
     export_gap_fills: bool = False
+    # ``--export_test_probabilities``: each classification fold also writes its kept model's
+    # per-row test probabilities, so a threshold-free metric needs no retraining. Trains nothing differently.
+    export_test_probabilities: bool = False
     # Programmatic only, set by a hyper-parameter search (ADR 0005): score the validation
     # split too, so the search ranks trials on it and never on the test split. No flag
     # reaches it, so an ordinary run never carries a validation score.

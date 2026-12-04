@@ -134,8 +134,9 @@ def _folds(dataset: Any, seed: int) -> list[list[pd.DataFrame]]:
 
 
 def _fit(model: str, params: dict[str, Any], frames: list[pd.DataFrame], label: str, categorical: list[str],
-         seed: int) -> dict[str, float]:
-    """Fit on the training frame, stop on the validation frame; validation and test metrics."""
+         seed: int, probabilities: bool = False) -> dict[str, Any]:
+    """Fit on the training frame, stop on the validation frame; validation and test metrics, and with
+    ``probabilities`` the test labels and class probabilities (E202, classification-step-zero/17)."""
     import torch
     from pytorch_widedeep import Trainer
     from pytorch_widedeep.callbacks import EarlyStopping
@@ -177,9 +178,13 @@ def _fit(model: str, params: dict[str, Any], frames: list[pd.DataFrame], label: 
     seconds = time.perf_counter() - clock
     val = build_fold_result(1, "", y[1], np.asarray(trainer.predict(X_tab=x[1], batch_size=BATCH[model]))).metrics
     test = build_fold_result(1, "", y[2], np.asarray(trainer.predict(X_tab=x[2], batch_size=BATCH[model]))).metrics
-    return {"val_f1_macro": float(val["f1_macro"]), "f1_macro": float(test["f1_macro"]),
-            "f1_micro": float(test["f1_micro"]), "accuracy": float(test["accuracy"]),
-            "kept_epoch": int(stopper.best_epoch) + 1, "seconds": round(seconds, 3)}
+    out: dict[str, Any] = {"val_f1_macro": float(val["f1_macro"]), "f1_macro": float(test["f1_macro"]),
+                           "f1_micro": float(test["f1_micro"]), "accuracy": float(test["accuracy"]),
+                           "kept_epoch": int(stopper.best_epoch) + 1, "seconds": round(seconds, 3)}
+    if probabilities:
+        out["test_labels"] = y[2]
+        out["test_probabilities"] = np.asarray(trainer.predict_proba(X_tab=x[2], batch_size=BATCH[model]))
+    return out
 
 
 def _scores(model: str, params: dict[str, Any], folds: list[list[pd.DataFrame]], dataset: Any, seed: int) -> list[dict[str, float]]:

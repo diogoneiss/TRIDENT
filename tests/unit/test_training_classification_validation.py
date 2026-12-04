@@ -52,3 +52,35 @@ def test_the_classification_search_objective_is_refused_for_imputation() -> None
     with pytest.raises(SystemExit):
         parse_args(["--dataset_name", "vehicle_40nan", "--task", "imputation", "--classification_search_objective", "validation"])
     assert parse_args(["--dataset_name", "vehicle_40nan", "--classification_search_objective", "validation"]).classification_search_objective == "validation"
+
+
+def test_exported_test_probabilities_reproduce_the_folds_macro_f1(tmp_path) -> None:
+    """``--export_test_probabilities`` writes each fold's test rows, labels and class
+    probabilities; their argmax is the prediction the fold was scored with, so a later
+    threshold-free metric reads the same model."""
+    from sklearn.metrics import f1_score
+
+    request = TrainingRequest(
+        dataset=DatasetSpec.from_name("vehicle_00nan", "class"),
+        hyperparameters=Hyperparameters.from_mapping(
+            {"DIM": 16, "HIDDEN_DIM": 8, "HEADS": 4, "LAYERS": 1, "DIM_FEED": 16, "EPOCHS_PRE": 1, "BATCH": 64, "EPOCH_FINE": 2}
+        ),
+        runtime=RuntimeOptions(output_dir=tmp_path / "results", metrics_dir=tmp_path / "metrics", tracking_enabled=False),
+        seed=42,
+        cv_folds=2,
+        plot_losses=False,
+        save_model=False,
+        export_test_probabilities=True,
+    )
+
+    result = runner.run_training(request)
+
+    files = sorted((tmp_path / "metrics").rglob("test_probabilities_fold_*.npz"))
+    assert len(files) == len(result.fold_results) == 2
+    for path, fold in zip(files, result.fold_results):
+        saved = np.load(path)
+        probabilities = saved["test_probabilities"]
+        assert probabilities.shape == (len(saved["test_indices"]), 4)
+        assert np.allclose(probabilities.sum(axis=1), 1.0, atol=1e-5)
+        f1 = f1_score(saved["test_labels"], probabilities.argmax(axis=1), average="macro")
+        assert abs(f1 - float(fold.metrics["f1_macro"])) < 1e-12

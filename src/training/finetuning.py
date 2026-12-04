@@ -96,6 +96,7 @@ def train_and_evaluate_classifier(
     hyperparameters: Hyperparameters,
     device: torch.device,
     tracker: TrainingTracker,
+    export_test_probabilities: bool = False,
 ) -> FinetuningOutcome:
     """Fine-tune and evaluate the classifier using the legacy optimization loop."""
     train_frame = dataset.frame.iloc[fold.train_indices].reset_index(drop=True)
@@ -274,6 +275,13 @@ def train_and_evaluate_classifier(
             "labelled_rows": int(len(train_labels)),
             "validation_rows": int(len(validation_labels)),
         }
+    exported = None
+    if export_test_probabilities:
+        exported = {
+            "test_indices": np.asarray(fold.test_indices),
+            "test_labels": test_labels.cpu().numpy(),
+            "test_probabilities": torch.softmax(test_logits, dim=1).cpu().numpy(),
+        }
     result = build_fold_result(
         fold="single_split",
         dataset_name=dataset.frame.attrs.get("dataset_name", ""),
@@ -297,4 +305,5 @@ def train_and_evaluate_classifier(
         train_losses=train_losses,
         validation_losses=validation_losses,
         readout=readout,
+        test_probabilities=exported,
     )
