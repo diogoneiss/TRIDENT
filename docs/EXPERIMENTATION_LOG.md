@@ -239,6 +239,7 @@ fails when an entry has no row or a row no entry.
 | E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | mixed | on the six OpenML tables left in the draw the default wins on 16 of 24 variants, is neither on 3 and loses on 5 (a win is better than both the bar and the tuned bar): `steel-plates-fault`, `wdbc` and `texture` 4 wins each, `churn` 3 wins and 1 neither, `diabetes` 1 win, 2 neither and 1 loss, `splice` (all categorical) 0 wins and 4 losses; more wins than "supported" needs but more losses than it allows; the tuned bar moved five calls; never pooled with E197 (refuted) or E198 (supported at its threshold); no default change, no ADR |
 | E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 to 2026-12-02 | mixed | on the twelve OpenML tables of E197's draw (48 variants, 144 runs of H with TabPFN and missForest refit offline) `table_tabpfn` is worse than H on none and worse than TabPFN on 3 (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows and under the 6 "refuted" needs; against H better on 42, against TabPFN better on 15, equivalent on 14, none on 16. No call; decision 6 neither confirmed nor scoped down. Never pooled with E197, E198 or E200 |
 | E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 | in progress | |
+| E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | in progress | |
 
 ## Entries
 
@@ -5782,3 +5783,19 @@ fails when an entry has no row or a row no entry.
   to log to the leader (the reconcile after the outage is the user's).
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.
+
+### E203 · Does E147's downstream reading of TRIDENT's fill against the strong imputers change under PR AUC? (pre-registered 2026-12-04 20:34 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** a question. E147 read the fills by a downstream classifier's macro-F1, a thresholded measure, and
+  found TRIDENT's arm A behind the best strong imputer under MCAR, MAR and MNAR. Does the comparison read the same by
+  PR AUC?
+- **Scenarios:** E147's 22 variants (12 MCAR, 6 MAR, 4 MNAR), seeds 42/7/13, five folds; TRIDENT arms A and B from
+  the existing ledgers, the mean/mode fill, missForest, condexp, SoftImpute and ICE refitted as in E147 (TabPFN left
+  out, CPU only); E146's logistic regression and MLP. 198 units on gorgona8's CPU.
+- **Measures and decision rule:** PR AUC as in E202, mean of the two learners. Primary: per mechanism and strong
+  imputer, TRIDENT A − imputer with the project's rule (12 calls). Per mechanism TRIDENT leads the strong tier if
+  higher than 2 or more of the 4 and lower than none, trails it if lower than 2 or more and higher than none, neither
+  otherwise. Macro-F1 beside, from the same fits; only a reversal between the measures carries a registered meaning.
+- **Sources:** [imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md);
+  `scripts/experiments/imputer_prauc.py`, `scripts/experiments/imputer_utility.py`.

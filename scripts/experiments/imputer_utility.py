@@ -22,12 +22,13 @@ import os
 import sys
 import warnings
 from collections.abc import Callable, Sequence
+from typing import Any
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.metrics import f1_score
+from sklearn.metrics import average_precision_score, f1_score  # type: ignore[attr-defined]
 
 ROOT = Path.cwd()
 if not (ROOT / "train.py").exists():
@@ -50,6 +51,14 @@ GROUPS = ("trident", "adr0007", "lgbm", "missforest", "linear", "tabpfn")
 LEARNERS = ("logistic", "mlp")
 SCORES = ("impute_score", "dist_score", "wd_num_z", "tv_cat", "dispersion")
 STRONG = ("missforest", "condexp", "softimpute", "ice", "tabpfn")  # ADR 0021's strong tier and ADR 0028's TabPFN
+
+
+def _pr_auc(model: Any, frame: pd.DataFrame, labels: pd.Series) -> float:
+    """E203 (imputation-protocol/91): macro one-vs-rest average precision over the classes present in the test fold,
+    E202's definition; a class the learner never saw in training scores zero on every row."""
+    proba, classes, y = model.predict_proba(frame), list(model.classes_), labels.to_numpy()
+    return float(np.mean([average_precision_score(y == c, proba[:, classes.index(c)] if c in classes else np.zeros(len(y)))
+                          for c in np.unique(y)]))
 
 
 def _fitter(group: str) -> Callable[[pd.DataFrame, Sequence[str], Sequence[str]], list[BaselineImputer]]:
@@ -123,11 +132,14 @@ def run(state: Path, variant: str, seed: int, group: str) -> None:
             complete = e146._learner(learner, seed, categorical, numerical).fit(tables["truth"].iloc[outside], labels.iloc[outside])
             for name in methods:
                 f1[name][f"f1_complete_{learner}"] = float(f1_score(labels.iloc[test_index], complete.predict(tables[name].iloc[test_index]), average="macro"))
+                f1[name][f"prauc_complete_{learner}"] = _pr_auc(complete, tables[name].iloc[test_index], labels.iloc[test_index])
                 if name == "truth":
                     f1[name][f"f1_own_{learner}"] = f1[name][f"f1_complete_{learner}"]
+                    f1[name][f"prauc_own_{learner}"] = f1[name][f"prauc_complete_{learner}"]
                     continue
                 own = e146._learner(learner, seed, categorical, numerical).fit(tables[name].iloc[outside], labels.iloc[outside])
                 f1[name][f"f1_own_{learner}"] = float(f1_score(labels.iloc[test_index], own.predict(tables[name].iloc[test_index]), average="macro"))
+                f1[name][f"prauc_own_{learner}"] = _pr_auc(own, tables[name].iloc[test_index], labels.iloc[test_index])
         for name in methods:
             scores = scored.get((ordinal, name), {"impute_score": 0.0, "dist_score": 0.0})  # the truth scores zero by definition
             out.append({"variant": variant, "seed": seed, "fold": ordinal, "group": group, "method": name,
