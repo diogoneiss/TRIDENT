@@ -1266,6 +1266,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E205 pre-registered 2026-12-05 11:58 GMT-3** ([imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md)):
   TabPFN as imputer, the strong imputer E203 left out, against TRIDENT A by downstream PR AUC per mechanism; both
   groups on medusa1.
+  **E205 done 2026-12-05 12:42 GMT-3:** TRIDENT A lower than TabPFN by downstream PR AUC under MCAR and MAR, no verdict under MNAR;
+  E203's lead covers its four imputers only.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

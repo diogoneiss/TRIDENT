@@ -241,7 +241,7 @@ fails when an entry has no row or a row no entry.
 | E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 – 2026-12-05 | holds | TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6/6) |
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
 | E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | in progress | |
-| E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | in progress | |
+| E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 
 ## Entries
 
@@ -5848,7 +5848,7 @@ fails when an entry has no row or a row no entry.
 
 ### E205 · By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? (pre-registered 2026-12-05 11:58 GMT-3)
 
-- **Status:** in progress
+- **Status:** done 2026-12-05 12:42 GMT-3. TRIDENT A lower than TabPFN by downstream PR AUC under MCAR and MAR; no verdict under MNAR.
 - **Hypothesis:** a question. E203 found TRIDENT's fill ahead of four strong imputers by downstream PR AUC but left
   out TabPFN, E147's fifth.
 - **Scenarios:** E203's 22 variants, seeds 42/7/13, five folds, E146's two learners; groups `tabpfn` (GPU) and
@@ -5862,5 +5862,10 @@ fails when an entry has no row or a row no entry.
   deviation: primary protocol largest difference 0.03, signed mean +0.0001 to +0.0002 per mechanism; the own-rows MLP
   up to 0.20), consistent with the machine. Correction before the read: "as E147 found by macro-F1" withdrawn from the
   ticket's Meaning (E147 made no such per-mechanism call).
+- **Results (read once 2026-12-05 12:42 GMT-3; copied from the ticket's printout):** TRIDENT A − TabPFN, PR AUC: MCAR −0.0078
+  [−0.0110, −0.0045] (180 pairs), MAR −0.0070 [−0.0102, −0.0038] (90), MNAR +0.0044 [−0.0016, +0.0104] (60). Beside:
+  macro-F1 lower under MCAR, no verdict under MAR and MNAR.
+- **Conclusion:** TabPFN's fill stays ahead of TRIDENT's by downstream PR AUC under MCAR and MAR, so E203's lead there
+  covers missForest, condexp, SoftImpute and ICE only; MNAR has no verdict. No default or ADR change.
 - **Sources:** [imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md);
   `scripts/experiments/imputer_prauc.py`.

@@ -271,3 +271,9 @@ truth       0.8789  0.8655  0.8672
   best strong baseline was picked per variant. What it supports is its Levels sentence: under MNAR missForest had the
   highest mean F1 among the fills (0.715; B 0.712, A 0.707, TabPFN 0.702).
 - Every call and number of the read stands.
+
+## Pointer
+
+- **2026-12-05 12:42 GMT-3:** E205 ([92](92-imputer-prauc-tabpfn.md)) added TabPFN, the strong imputer this study left out. By
+  downstream PR AUC TRIDENT A is lower than TabPFN under MCAR and MAR and has no verdict under MNAR, so this study's
+  lead covers the four imputers it names. This Outcome is unchanged.

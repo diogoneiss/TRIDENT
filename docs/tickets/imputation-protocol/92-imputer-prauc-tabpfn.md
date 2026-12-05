@@ -87,3 +87,52 @@ directories and printed no PR AUC.
   TabPFN; its levels put TabPFN's mean F1 above A's under MCAR (0.689 against 0.682) and MAR (0.743 against 0.741) and
   below it under MNAR (0.702 against 0.707). The words "as E147 found by macro-F1" are withdrawn; the rest of the
   sentence stands.
+
+## Outcome (written 2026-12-05 12:42 GMT-3)
+
+**Three calls, as registered.** By downstream PR AUC (complete protocol, mean of the two learners), TRIDENT's fill
+(arm A) is **lower than TabPFN's under MCAR** (−0.0078 [−0.0110, −0.0045], 180 pairs) and **under MAR** (−0.0070
+[−0.0102, −0.0038], 90 pairs), every seed's mean below zero, and has **no verdict under MNAR** (+0.0044 [−0.0016,
++0.0104], 60 pairs).
+
+What this does to E203's sentence, by the Meaning fixed before the read:
+- **MCAR and MAR:** TabPFN's fill stays ahead of TRIDENT's by downstream PR AUC, so E203's lead under these mechanisms
+  holds against missForest, condexp, SoftImpute and ICE only, and a sentence on it must name those four.
+- **MNAR:** no verdict; E203's sentence stands, limited to its four imputers (of which missForest was itself no verdict).
+- No default and no ADR changes.
+
+Beside, no call: by macro-F1 on the same fits TRIDENT is lower under MCAR and has no verdict under MAR and MNAR; with
+the learner fitted on each imputer's own rows, lower under MCAR and MAR and no verdict under MNAR. The levels table
+mixes two machines (TRIDENT A and TabPFN on medusa1, the other four on gorgona8) and is descriptive only.
+
+Scope: TabPFN's fill here is medusa1's, which differs fold by fold from E147's (Notes); the primary never mixes
+machines. Run record: 132 units, none failed, about 40 minutes. The read ran once at 12:42 GMT-3 (exit 0, stderr
+empty); the printout below is unedited (`/scratch2/diogoneiss/trident-2026-12-05-imputer-prauc-tabpfn/e205_read.txt`).
+
+```text
+
+## PR AUC (primary): TRIDENT A − TabPFN, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR: -0.0078 [-0.0110, -0.0045] seeds -0.0084, -0.0068, -0.0081 (180 pairs) -> TRIDENT lower
+- MAR: -0.0070 [-0.0102, -0.0038] seeds -0.0073, -0.0075, -0.0062 (90 pairs) -> TRIDENT lower
+- MNAR: +0.0044 [-0.0016, +0.0104] seeds +0.0018, -0.0003, +0.0116 (60 pairs) -> no verdict
+
+## macro-F1, the same fits (beside, no call): TRIDENT A − TabPFN, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR: -0.0071 [-0.0117, -0.0024] seeds -0.0107, -0.0052, -0.0052 (180 pairs) -> TRIDENT lower
+- MAR: -0.0028 [-0.0077, +0.0022] seeds -0.0032, -0.0022, -0.0029 (90 pairs) -> no verdict
+- MNAR: +0.0056 [-0.0023, +0.0136] seeds +0.0083, +0.0014, +0.0072 (60 pairs) -> no verdict
+
+## PR AUC, learner fitted on each imputer's own rows (beside, no call): TRIDENT A − TabPFN, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR: -0.0113 [-0.0150, -0.0076] seeds -0.0090, -0.0128, -0.0121 (180 pairs) -> TRIDENT lower
+- MAR: -0.0095 [-0.0132, -0.0058] seeds -0.0095, -0.0104, -0.0086 (90 pairs) -> TRIDENT lower
+- MNAR: -0.0047 [-0.0129, +0.0036] seeds -0.0066, -0.0140, +0.0065 (60 pairs) -> no verdict
+
+## Levels, mean PR AUC (complete) by mechanism (descriptive; TRIDENT A and TabPFN on medusa1, the other four on gorgona8)
+mechanism     MCAR     MAR    MNAR
+method                            
+condexp     0.7501  0.7686  0.7481
+ice         0.7382  0.7973  0.7543
+missforest  0.7517  0.8041  0.7895
+softimpute  0.7408  0.7780  0.7274
+tabpfn      0.7681  0.8180  0.7842
+trident_A   0.7603  0.8111  0.7886
+```
