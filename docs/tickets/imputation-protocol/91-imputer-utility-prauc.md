@@ -79,3 +79,38 @@ A unit that fails is rerun from the start, with a dated note. Nothing else chang
 - `kc2_60nan`, seed 42, groups `trident` (3.6 s) and `linear` (4.1 s): E147's F1 values reproduced exactly on all
   20 and 15 rows; the four PR AUC columns written.
 - `spambase_60nan`, seed 42, `missforest` (382 s): the largest difference from E147's F1 is 0.0 on all 5 rows.
+
+## Notes
+
+- **2026-12-04 21:27 GMT-3, run and checks before the read (no PR AUC seen).** All 198 units ran on gorgona8 from 20:34:48 to
+  21:24:51 GMT-3, and none failed. `--check`, unedited:
+
+  ```text
+  units 198/198
+  trident: 1318/1320 rows reproduce E147's four F1 values exactly; largest difference 1.69e-03
+  missforest: 328/330 rows reproduce E147's four F1 values exactly; largest difference 6.01e-03
+  linear: 940/990 rows reproduce E147's four F1 values exactly; largest difference 1.81e-01
+  imputers present: condexp, ice, missforest, naive, softimpute, trident_A, trident_B, truth
+  ```
+
+  2,586 of 2,640 rows reproduce E147's F1. The 54 that do not, by protocol:
+  - `complete`, the primary's: 42 rows, all ICE (`kr-vs-kp` at 40, 60 and 80nan, 15 rows each less three, and
+    `credit-g_40nan`), largest difference 0.036.
+  - `own`: 50 ICE rows, 2 missForest and 2 `trident_A` (`kr-vs-kp` 60 and 80nan), largest 0.181.
+
+  In 43 of the 54 the imputer's own `impute_score` differs too, so the ICE fill itself changed.
+  - `src/training/linear_baselines.py` and `imputation_baselines.py` have no commit since 2026-11-05.
+  - A rerun of `kr-vs-kp_40nan` seed 42 `linear` on gorgona8 gives tonight's ICE scores exactly, and condexp and
+    SoftImpute equal E147's.
+  - Ticket 53's amendment says E147's MCAR CPU imputers were fitted on medusa1. Every differing ICE row is an MCAR
+    variant.
+  - So the change is consistent with ICE's fit differing between the two machines. It is not verified there.
+
+  The primary's MCAR pairs against ICE therefore rest on fills that are not E147's for `kr-vs-kp` and
+  `credit-g_40nan`, and for those rows the macro-F1 beside is a new number. The design is unchanged: ICE stays in, and
+  no pair is dropped or reweighted.
+  - No NaN in `prauc_complete` or `f1_complete` for `trident_A` and the four imputers.
+  - **Sanity anchor, fixed now:** in the Levels table the truth should be highest and the mean/mode fill (`naive`)
+    lowest in each mechanism. If not, the read is not trusted.
+- **Correction (2026-12-04 21:27 GMT-3):** "E147's F1 values are reproduced exactly" in the Code line holds for the three smoke
+  units only. Across the study it is 2,586 of 2,640 rows, as above.

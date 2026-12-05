@@ -5799,5 +5799,10 @@ fails when an entry has no row or a row no entry.
   imputer, TRIDENT A − imputer with the project's rule (12 calls). Per mechanism TRIDENT leads the strong tier if
   higher than 2 or more of the 4 and lower than none, trails it if lower than 2 or more and higher than none, neither
   otherwise. Macro-F1 beside, from the same fits; only a reversal between the measures carries a registered meaning.
+- **Note 2026-12-04 21:27 GMT-3:** 198 units, none failed. 2,586 of 2,640 rows reproduce E147's F1. The primary's differing rows
+  are 42 ICE rows on MCAR `kr-vs-kp` and `credit-g_40nan`, whose ICE fill changed (consistent with E147 having fitted
+  them on medusa1; ICE reruns identically on gorgona8; no code change). The design is unchanged. Sanity anchor: the
+  truth highest and the mean/mode fill lowest in each mechanism.
+- **Correction 2026-12-04 21:27 GMT-3:** the "reproduced exactly" claim held for the smoke units only.
 - **Sources:** [imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md);
   `scripts/experiments/imputer_prauc.py`, `scripts/experiments/imputer_utility.py`.
