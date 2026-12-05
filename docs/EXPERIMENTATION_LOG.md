@@ -5857,5 +5857,10 @@ fails when an entry has no row or a row no entry.
   learners), the project's rule: three calls, no overall call. Beside: macro-F1, the own-rows protocol, levels of
   the five strong imputers (descriptive, two machines). Checks: counts; reproduction of E147's TabPFN F1 and E203's
   TRIDENT-group F1, reported as deviations, not stops.
+- **Note 2026-12-05 12:41 GMT-3:** 132 units on medusa1, 11:59 to 12:38 GMT-3, none failed. Checks (no PR AUC seen):
+  TRIDENT's group reproduces E203's F1 on 1,318 of 1,320 rows; TabPFN reproduces E147's on 28 of 330 (a registered
+  deviation: primary protocol largest difference 0.03, signed mean +0.0001 to +0.0002 per mechanism; the own-rows MLP
+  up to 0.20), consistent with the machine. Correction before the read: "as E147 found by macro-F1" withdrawn from the
+  ticket's Meaning (E147 made no such per-mechanism call).
 - **Sources:** [imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md);
   `scripts/experiments/imputer_prauc.py`.

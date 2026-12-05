@@ -65,3 +65,25 @@ directories and printed no PR AUC.
 - 2026-12-05 about 11:55 GMT-3, medusa1 (code at b95ab69): `kc2_60nan`, seed 42. `tabpfn` on card 1: 23 s; its F1
   values equal E147's on 2 of 5 rows (TabPFN's fill differs between machines, as E86 found for fits). `trident`: 2 s;
   its F1 values equal E203's (gorgona8) on 20 of 20 rows.
+
+## Notes
+
+- **2026-12-05 12:41 GMT-3, run and checks before the read (no PR AUC seen).** All 132 units ran on medusa1 from 11:59 to 12:38 GMT-3
+  (three lanes: TabPFN on cards 0 and 1, TRIDENT's group on the CPU), none failed: about 40 minutes against the 4 h
+  estimate. The CSVs were copied back to gorgona8. `--check-tabpfn` (exit 0):
+  - **TRIDENT's group:** 1,318 of 1,320 rows reproduce E203's (gorgona8) four F1 values exactly; largest difference 1.7e-03.
+  - **TabPFN: a deviation, as registered, not a stop.** 28 of 330 rows reproduce E147's four F1 values exactly. On the
+    primary protocol (`complete`) the largest difference is 0.03 and the mean absolute difference about 0.003; the
+    signed mean, medusa1 minus E147, is +0.0002 (MCAR, 180 folds), +0.0002 (MAR, 90), +0.0001 (MNAR, 60), so no shift.
+    The large differences are in the own-rows MLP (12 rows above 0.05, largest 0.20). The fills' `impute_score`
+    differs by at most 0.018. This is consistent with the machine (E147's TabPFN ran on gorgona8, whose smoke unit
+    reproduced it exactly; medusa1's reproduced 2 of 5 rows), not shown to be it.
+  - No NaN in the PR AUC columns of TRIDENT A's 330 rows or TabPFN's 330.
+
+## Corrections
+
+- **2026-12-05 12:41 GMT-3, before the read.** "Meaning" says that where TRIDENT is lower, "TabPFN stays ahead of TRIDENT's fill by PR
+  AUC as E147 found by macro-F1". E147 ([53](53-imputer-utility.md)) made no per-mechanism call of TRIDENT A against
+  TabPFN; its levels put TabPFN's mean F1 above A's under MCAR (0.689 against 0.682) and MAR (0.743 against 0.741) and
+  below it under MNAR (0.702 against 0.707). The words "as E147 found by macro-F1" are withdrawn; the rest of the
+  sentence stands.
