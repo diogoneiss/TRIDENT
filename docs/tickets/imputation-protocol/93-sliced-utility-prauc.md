@@ -70,6 +70,18 @@ This ticket was written and committed before the study's first cell. Two study c
   S − K +0.0035 [+0.0009, +0.0061]) and E187's 12 of 14 (K 10, missing 4; S − K +0.0018 [−0.0013, +0.0049]), as in
   tickets 75 and 76.
 
+## Notes
+
+- **2026-12-05 15:26 GMT-3, the check failed; all cells rerun (no PR AUC seen).** The 156 cells ran 14:50 to 15:24 GMT-3, all
+  exit 0, and the six `kc2` cells reproduced the studies' macro-F1 alone. `--check` then failed on 3 of 10,920 E186
+  rows, all logistic regression, `own`, the `missing` table of `pendigits_80nan` (seed 101 fold 2, seed 202 folds 3
+  and 5), by 0.0004 to 0.0005 of macro-F1; the forest's rows and all of E187's reproduced. Cause: the logistic fit
+  depends on the BLAS thread count (the lanes left it at the machine's 32). Refitting seed 101 fold 2 gives E186's
+  value exactly with one BLAS thread, three times, and other values with 4 or 32. Under the fallback every cell is
+  rerun from the start with `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` set to 1 (the forest
+  keeps its four `n_jobs`). The first run's files are kept unread under `superseded/`; the check and the read use the
+  rerun only.
+
 ## Fallback
 
 - A cell that fails is rerun from the start with a dated note.

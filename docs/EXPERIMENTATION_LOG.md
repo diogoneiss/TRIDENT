@@ -5894,5 +5894,8 @@ fails when an entry has no row or a row no entry.
   against E186's 14 macro-F1 calls with E187's rule per seed set; holds if both sets replicate, does not hold if either
   does not, partly otherwise. "Does not hold" reads "not confirmed", no margin. Beside: pooled S − K, K − missing,
   S − missing, levels, logistic, `complete`. Checks: macro-F1 equal to the studies' CSVs on every row; PR AUC finite.
+- **Note 2026-12-05 15:26 GMT-3:** `--check` failed on 3 of 10,920 E186 rows (logistic regression, `pendigits_80nan`, by
+  about 0.0005 macro-F1): the logistic fit depends on the BLAS thread count; one thread reproduces E186. All 156 cells
+  rerun from the start with one BLAS thread; the first run's files kept unread. No PR AUC seen.
 - **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
   `scripts/experiments/sliced_utility_prauc.py`.
