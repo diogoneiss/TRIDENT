@@ -6,7 +6,7 @@ from typing import Any, Sequence
 import numpy as np
 import torch
 import torch.optim as optim
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, log_loss, precision_score, recall_score  # type: ignore[attr-defined]
+from sklearn.metrics import accuracy_score, average_precision_score, confusion_matrix, f1_score, log_loss, precision_score, recall_score  # type: ignore[attr-defined]
 from sklearn.model_selection import train_test_split
 from sklearn.utils.class_weight import compute_class_weight
 from tqdm import tqdm
@@ -33,14 +33,25 @@ def _finetune_parameters(model: Any, hyperparameters: Hyperparameters) -> Any:
             {"params": encoder, "lr": base * hyperparameters.finetune_encoder_lr_scale}]
 
 
+def macro_average_precision(labels: np.ndarray, probabilities: np.ndarray) -> float:
+    """PR AUC: one-vs-rest average precision of each class present in ``labels``, averaged; a class
+    absent from the fold has no precision-recall curve and is left out (E202's definition). A diverged fold's
+    non-finite probabilities give NaN, as they give a low F1, rather than stopping the run."""
+    if not np.isfinite(probabilities).all():
+        return float("nan")
+    return float(np.mean([average_precision_score(labels == c, probabilities[:, c]) for c in np.unique(labels)]))
+
+
 def build_fold_result(
     fold: int | str,
     dataset_name: str,
     expected_labels: np.ndarray,
     predicted_labels: np.ndarray,
     dataset_label_classes: Sequence[object] | None = None,
+    probabilities: np.ndarray | None = None,
 ) -> FoldResult:
-    """Build the legacy per-fold classification metric set."""
+    """Build the legacy per-fold classification metric set; with ``probabilities`` (rows × encoded
+    classes) it adds ``pr_auc``, the threshold-free measure of E202."""
     metrics: dict[str, float | int | str] = {
         "accuracy": accuracy_score(expected_labels, predicted_labels),
         "f1_micro": f1_score(expected_labels, predicted_labels, average="micro"),
@@ -56,6 +67,8 @@ def build_fold_result(
         "recall_macro": recall_score(expected_labels, predicted_labels, average="macro", zero_division=0
         ),
     }
+    if probabilities is not None:
+        metrics["pr_auc"] = macro_average_precision(expected_labels, probabilities)
     labels = (
         dataset_label_classes
         if dataset_label_classes is not None
@@ -288,6 +301,7 @@ def train_and_evaluate_classifier(
         expected_labels=test_labels.cpu().numpy(),
         predicted_labels=test_predictions.cpu().numpy(),
         dataset_label_classes=dataset.label_classes,
+        probabilities=torch.softmax(test_logits, dim=1).cpu().numpy(),
     )
     tracker.log_metrics(
         {

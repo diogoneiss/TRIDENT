@@ -58,7 +58,7 @@ def test_exported_test_probabilities_reproduce_the_folds_macro_f1(tmp_path) -> N
     """``--export_test_probabilities`` writes each fold's test rows, labels and class
     probabilities; their argmax is the prediction the fold was scored with, so a later
     threshold-free metric reads the same model."""
-    from sklearn.metrics import f1_score
+    from sklearn.metrics import average_precision_score, f1_score
 
     request = TrainingRequest(
         dataset=DatasetSpec.from_name("vehicle_00nan", "class"),
@@ -84,3 +84,17 @@ def test_exported_test_probabilities_reproduce_the_folds_macro_f1(tmp_path) -> N
         assert np.allclose(probabilities.sum(axis=1), 1.0, atol=1e-5)
         f1 = f1_score(saved["test_labels"], probabilities.argmax(axis=1), average="macro")
         assert abs(f1 - float(fold.metrics["f1_macro"])) < 1e-12
+        # every fold logs PR AUC, computed from these same probabilities
+        labels = saved["test_labels"]
+        expected = np.mean([average_precision_score(labels == c, probabilities[:, c]) for c in np.unique(labels)])
+        assert abs(expected - float(fold.metrics["pr_auc"])) < 1e-6
+
+
+def test_macro_average_precision_leaves_an_absent_class_out() -> None:
+    from src.training.finetuning import macro_average_precision
+
+    assert macro_average_precision(np.array([0, 1, 1]), np.eye(3)[[0, 1, 1]]) == 1.0
+    # class 0: positives at ranks 1 and 3 -> AP (1 + 2/3) / 2; class 1: its one positive at rank 2 -> AP 1/2
+    scores = np.array([[0.9, 0.1], [0.8, 0.2], [0.1, 0.9]])
+    assert abs(macro_average_precision(np.array([0, 1, 0]), scores) - ((1 + 2 / 3) / 2 + 1 / 2) / 2) < 1e-12
+    assert np.isnan(macro_average_precision(np.array([0, 1, 0]), np.full((3, 2), np.nan)))

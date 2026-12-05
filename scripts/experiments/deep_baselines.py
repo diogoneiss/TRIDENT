@@ -177,13 +177,15 @@ def _fit(model: str, params: dict[str, Any], frames: list[pd.DataFrame], label: 
                 n_epochs=EPOCHS, batch_size=BATCH[model])
     seconds = time.perf_counter() - clock
     val = build_fold_result(1, "", y[1], np.asarray(trainer.predict(X_tab=x[1], batch_size=BATCH[model]))).metrics
-    test = build_fold_result(1, "", y[2], np.asarray(trainer.predict(X_tab=x[2], batch_size=BATCH[model]))).metrics
+    proba = np.asarray(trainer.predict_proba(X_tab=x[2], batch_size=BATCH[model]))
+    test = build_fold_result(1, "", y[2], np.asarray(trainer.predict(X_tab=x[2], batch_size=BATCH[model])), probabilities=proba).metrics
     out: dict[str, Any] = {"val_f1_macro": float(val["f1_macro"]), "f1_macro": float(test["f1_macro"]),
                            "f1_micro": float(test["f1_micro"]), "accuracy": float(test["accuracy"]),
+                           "pr_auc": float(test["pr_auc"]),
                            "kept_epoch": int(stopper.best_epoch) + 1, "seconds": round(seconds, 3)}
     if probabilities:
         out["test_labels"] = y[2]
-        out["test_probabilities"] = np.asarray(trainer.predict_proba(X_tab=x[2], batch_size=BATCH[model]))
+        out["test_probabilities"] = proba
     return out
 
 
