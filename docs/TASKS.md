@@ -1259,6 +1259,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E206 pre-registered 2026-12-05 14:49 GMT-3** ([imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md)):
   E186's and E187's downstream cells refitted and rescored by PR AUC; whether the by-table split (fill or leave the
   gaps for a forest) holds; gorgona8's CPUs.
+  **E206 done 2026-12-05 16:12 GMT-3, holds:** the by-table split repeats by PR AUC (14/14 and 13/14 of E186's calls, none
+  opposite); pooled K − missing has no verdict on either seed set. No default or ADR change.
 - **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
   user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,

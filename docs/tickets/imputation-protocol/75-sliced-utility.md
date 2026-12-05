@@ -274,3 +274,11 @@ Variants, F1(S) − F1(K): S 2, no difference 24, K 0
 Variants, F1(K) − F1(missing): K 9, no difference 12, missing 5
 Variants, F1(S) − F1(missing): S 12, no difference 10, missing 4
 ```
+
+## Note (2026-12-05 16:12 GMT-3): rescored by PR AUC in E206
+
+[93](93-sliced-utility-prauc.md) refitted E186's cells (macro-F1 reproduced on every row) and scored them by PR AUC:
+the by-table split of K − missing holds (14 and 13 of E186's 14 calls repeat, none opposite). Under PR AUC, K's fill is
+called better on 4 and 5 of the 7 variants at 80nan, so the observation that it is better on none at 80nan holds by
+macro-F1 only. This ticket's Outcome is unchanged.
+

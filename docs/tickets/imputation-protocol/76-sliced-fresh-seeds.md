@@ -412,3 +412,11 @@ S − K on sw_score, all variants: better 16 / no difference 10 / worse 0 (fold-
 S − K on dist_score, all variants: better 14 / no difference 11 / equivalent 1 / worse 0 (fold-pair t, seed agreement)
 S − K on impute_score, all variants: better 4 / no difference 14 / equivalent 3 / worse 5 (fold-pair t, seed agreement)
 ```
+
+## Note (2026-12-05 16:12 GMT-3): rescored by PR AUC in E206
+
+[93](93-sliced-utility-prauc.md) refitted E187's cells (macro-F1 reproduced on every row) and scored them by PR AUC:
+the by-table split of K − missing holds (14 and 13 of E186's 14 calls repeat, none opposite). Under PR AUC, K's fill is
+called better on 4 and 5 of the 7 variants at 80nan, so the observation that it is better on none at 80nan holds by
+macro-F1 only. This ticket's Outcome is unchanged.
+

@@ -11,7 +11,8 @@ seeds) on the same tables (``sliced_utility._tables``: each study's fold ledgers
 study logged, the PR AUC of the learner's class probabilities (``prauc_classification.pr_auc``, E202's: macro
 one-vs-rest average precision over the classes present in the test fold). The macro-F1 column must equal the study's
 saved CSV row for row: that check, run before any PR AUC is read, shows the fits are the studies' own.
-Run from the checkout root, on gorgona8 (both studies' ledgers and CSVs are there).
+Run from the checkout root, on gorgona8 (both studies' ledgers and CSVs are there). The logistic fit depends on the
+BLAS thread count: E186's rows reproduce with OMP/OPENBLAS/MKL_NUM_THREADS=1, E187's with them unset (ticket 93).
 """
 
 from __future__ import annotations

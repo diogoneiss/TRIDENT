@@ -242,7 +242,7 @@ fails when an entry has no row or a row no entry.
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
 | E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | holds | TabPFN higher than E98-tuned TRIDENT by PR AUC at 40, 60 and 80nan (+0.022 to +0.028), 8 tables |
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
-| E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | in progress | |
+| E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
 
 ## Entries
 
@@ -5884,7 +5884,7 @@ fails when an entry has no row or a row no entry.
 
 ### E206 · Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? (pre-registered 2026-12-05 14:49 GMT-3)
 
-- **Status:** in progress.
+- **Status:** done 2026-12-05 16:12 GMT-3. Holds.
 - **Hypothesis:** a question. E186 and E187 found by macro-F1 that TRIDENT's fill (K) helps a forest on the numerical
   tables and hurts on `kr-vs-kp` and `credit-g`, against leaving the gaps; does the split hold when the ranking is scored?
 - **Scenarios:** E186's and E187's cells refitted as they were (26 MCAR variants, seeds 101/202/303 and 1717/8484/9595,
@@ -5900,5 +5900,15 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-05 15:55 GMT-3:** with one BLAS thread E186 reproduces on every row and E187 differs on one (logistic,
   `pendigits_80nan`, 0.0004); E187 reproduced fully with the default threads, so its 78 cells are rerun that way. No
   PR AUC seen.
+- **Correction 2026-12-05 16:12 GMT-3:** "E186 one, E187 the default" reads "the setting that reproduces each study's rows"; the
+  studies' own thread settings were not checked.
+- **Results (read once 2026-12-05 16:09 GMT-3; copied from the ticket's printout):** PR AUC(K) − PR AUC(missing) per
+  variant, against E186's 14 calls: 14 of 14 repeat on E186's seeds, 13 of 14 on E187's (`credit-g_80nan` no
+  difference), none opposite. Pooled K − missing: +0.0012 [−0.0006, +0.0030] and +0.0021 [−0.0005, +0.0048], no
+  verdict. Beside: S − K +0.0028 (S) on E186's seeds, −0.0018 (K) on E187's, both fragile; naive below missing on both.
+  After the read, descriptive: K called better on 4 and 5 of 7 variants at 80nan by PR AUC, none by macro-F1.
+- **Conclusion:** whether to fill or leave the gaps for a forest depends on the table under PR AUC too, the same way;
+  pooled there is no verdict, so this is not "filling helps". No default or ADR change. The read used E186's
+  one-BLAS-thread files and E187's default-thread files, chosen by the macro-F1 check alone.
 - **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
   `scripts/experiments/sliced_utility_prauc.py`.
