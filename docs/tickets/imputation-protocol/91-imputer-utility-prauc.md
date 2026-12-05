@@ -114,3 +114,148 @@ A unit that fails is rerun from the start, with a dated note. Nothing else chang
     lowest in each mechanism. If not, the read is not trusted.
 - **Correction (2026-12-04 21:27 GMT-3):** "E147's F1 values are reproduced exactly" in the Code line holds for the three smoke
   units only. Across the study it is 2,586 of 2,640 rows, as above.
+
+## Outcome
+
+**Written 2026-12-04 21:29 GMT-3. Read once on 2026-12-04, 21:27:54 to 21:27:56 GMT-3, at commit 0837060. The exit code was 0,
+stderr was empty, and the printout has 63 lines.**
+
+**By the registered rule, TRIDENT's arm A leads the four strong imputers by downstream PR AUC under all three
+mechanisms.** The four are missForest, condexp, SoftImpute and ICE, each compared separately, without TabPFN.
+- **MCAR:** higher than 4 of 4.
+- **MAR:** higher than 4 of 4.
+- **MNAR:** higher than 3, with no verdict against missForest.
+
+These are three calls, one per mechanism. There is no pooled verdict.
+
+- **MNAR against missForest:** TRIDENT is not ahead on either measure. By PR AUC there is no verdict (−0.0009
+  [−0.0071, +0.0052]). By macro-F1 from the same fits it is lower (−0.0076 [−0.0147, −0.0004]).
+- **PR AUC against macro-F1:** no pair reverses. Two pairs move between a call and no verdict, both against
+  missForest:
+  - MCAR: no verdict by macro-F1, TRIDENT higher by PR AUC.
+  - MNAR: lower by macro-F1, no verdict by PR AUC.
+- **The sanity anchor holds:** the truth is highest and the mean/mode fill lowest in each mechanism. Pair counts
+  are 180, 90 and 60 on every line.
+
+| mechanism | imputer | PR AUC, TRIDENT A − imputer | call | macro-F1, same fits | call |
+|---|---|---|---|---|---|
+| MCAR | missforest | +0.0086 [+0.0050, +0.0122] | TRIDENT higher | +0.0006 [-0.0032, +0.0044] | no verdict |
+| MCAR | condexp | +0.0103 [+0.0065, +0.0141] | TRIDENT higher | +0.0203 [+0.0165, +0.0241] | TRIDENT higher |
+| MCAR | softimpute | +0.0195 [+0.0147, +0.0244] | TRIDENT higher | +0.0328 [+0.0276, +0.0380] | TRIDENT higher |
+| MCAR | ice | +0.0221 [+0.0183, +0.0259] | TRIDENT higher | +0.0158 [+0.0104, +0.0211] | TRIDENT higher |
+| MAR | missforest | +0.0069 [+0.0032, +0.0106] | TRIDENT higher | +0.0064 [+0.0010, +0.0119] | TRIDENT higher |
+| MAR | condexp | +0.0425 [+0.0275, +0.0574] | TRIDENT higher | +0.0555 [+0.0411, +0.0700] | TRIDENT higher |
+| MAR | softimpute | +0.0331 [+0.0225, +0.0437] | TRIDENT higher | +0.0477 [+0.0375, +0.0579] | TRIDENT higher |
+| MAR | ice | +0.0138 [+0.0096, +0.0179] | TRIDENT higher | +0.0187 [+0.0133, +0.0240] | TRIDENT higher |
+| MNAR | missforest | -0.0009 [-0.0071, +0.0052] | no verdict | -0.0076 [-0.0147, -0.0004] | TRIDENT lower |
+| MNAR | condexp | +0.0405 [+0.0319, +0.0491] | TRIDENT higher | +0.0499 [+0.0393, +0.0605] | TRIDENT higher |
+| MNAR | softimpute | +0.0612 [+0.0522, +0.0702] | TRIDENT higher | +0.0527 [+0.0436, +0.0618] | TRIDENT higher |
+| MNAR | ice | +0.0343 [+0.0286, +0.0401] | TRIDENT higher | +0.0359 [+0.0289, +0.0429] | TRIDENT higher |
+
+### What it means, as registered
+
+- **The threshold:** no pair reverses, so no sentence on downstream use against these four imputers has to change
+  its measure to survive the threshold. Against missForest, a sentence must name its measure under MCAR and MNAR,
+  since the call moves.
+- **No change:** no default and no ADR changes.
+
+### What it does not say
+
+- **E147 is not overturned.** E147's "A trails the best strong baseline" was against the best of five imputers per
+  variant, TabPFN included, picked on the folds it was compared on. Here each of four is compared separately,
+  without TabPFN. The macro-F1 column above is E147's own rows cut per imputer: identical on 2,586 of 2,640 rows,
+  with the ICE exception below. Under MNAR, E147's best imputer by F1 was missForest, the one pair here where
+  TRIDENT is not ahead.
+- **Not two confirmations.** PR AUC and macro-F1 come from the same fits and fills.
+- **No B against A.** The Levels table shows arm B, but no paired B − A was registered or computed, so it is read
+  for nothing.
+- **ICE under MCAR** rests partly on fills that are not E147's (`kr-vs-kp` at three levels and `credit-g_40nan`).
+  The MCAR call does not depend on that pair, since the other three are higher. The cause is consistent with the
+  fit differing between machines, and is not verified.
+- **Multiplicity:** the twelve calls carry no correction. E147 used Holm on its primaries.
+- **The `own` protocol** is beside. There, three pairs have no verdict (MCAR condexp, MAR missForest, MNAR missForest),
+  and no tier call was registered for it.
+- **Scope:** one seed set; MAR and MNAR at 60nan only; two small learners fitted on complete rows; fills transductive
+  on the features.
+
+### Deviations, in one place
+
+- **Reproduction:** 54 of 2,640 rows did not reproduce E147's F1. The 42 in the primary are ICE rows whose fill
+  changed. Noted before the read, with the design unchanged.
+- **A scratch rerun** of one ICE unit (`kr-vs-kp_40nan` seed 42 `linear`) was made between the run and the read,
+  to tell run-to-run variation from a change. It wrote outside the study's directory.
+- **What the pre-read diagnosis looked at:** F1 and `impute_score` differences only, no PR AUC.
+- **A correction:** "reproduced exactly" held for the smoke units only.
+
+### Run record
+
+198 units on gorgona8's CPU, five at a time, from 20:34:48 to 21:24:51 GMT-3, none failed. Outputs, the printout and
+this table are in `/scratch2/diogoneiss/trident-2026-12-04-imputer-prauc`.
+
+### The read, unedited (`imputer_prauc.py --tally`)
+
+```text
+
+## PR AUC (primary): TRIDENT A − baseline, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR − missforest: +0.0086 [+0.0050, +0.0122] seeds +0.0075, +0.0092, +0.0092 (180 pairs) -> TRIDENT higher
+- MCAR − condexp: +0.0103 [+0.0065, +0.0141] seeds +0.0109, +0.0111, +0.0088 (180 pairs) -> TRIDENT higher
+- MCAR − softimpute: +0.0195 [+0.0147, +0.0244] seeds +0.0182, +0.0195, +0.0209 (180 pairs) -> TRIDENT higher
+- MCAR − ice: +0.0221 [+0.0183, +0.0259] seeds +0.0190, +0.0219, +0.0254 (180 pairs) -> TRIDENT higher
+- MAR − missforest: +0.0069 [+0.0032, +0.0106] seeds +0.0077, +0.0069, +0.0062 (90 pairs) -> TRIDENT higher
+- MAR − condexp: +0.0425 [+0.0275, +0.0574] seeds +0.0431, +0.0416, +0.0427 (90 pairs) -> TRIDENT higher
+- MAR − softimpute: +0.0331 [+0.0225, +0.0437] seeds +0.0371, +0.0324, +0.0298 (90 pairs) -> TRIDENT higher
+- MAR − ice: +0.0138 [+0.0096, +0.0179] seeds +0.0134, +0.0126, +0.0153 (90 pairs) -> TRIDENT higher
+- MNAR − missforest: -0.0009 [-0.0071, +0.0052] seeds -0.0013, -0.0052, +0.0037 (60 pairs) -> no verdict
+- MNAR − condexp: +0.0405 [+0.0319, +0.0491] seeds +0.0356, +0.0409, +0.0450 (60 pairs) -> TRIDENT higher
+- MNAR − softimpute: +0.0612 [+0.0522, +0.0702] seeds +0.0593, +0.0597, +0.0646 (60 pairs) -> TRIDENT higher
+- MNAR − ice: +0.0343 [+0.0286, +0.0401] seeds +0.0312, +0.0365, +0.0353 (60 pairs) -> TRIDENT higher
+
+## macro-F1, the same fits (the reading compared against): TRIDENT A − baseline, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR − missforest: +0.0006 [-0.0032, +0.0044] seeds -0.0017, +0.0012, +0.0022 (180 pairs) -> no verdict
+- MCAR − condexp: +0.0203 [+0.0165, +0.0241] seeds +0.0177, +0.0208, +0.0225 (180 pairs) -> TRIDENT higher
+- MCAR − softimpute: +0.0328 [+0.0276, +0.0380] seeds +0.0301, +0.0331, +0.0351 (180 pairs) -> TRIDENT higher
+- MCAR − ice: +0.0158 [+0.0104, +0.0211] seeds +0.0151, +0.0157, +0.0164 (180 pairs) -> TRIDENT higher
+- MAR − missforest: +0.0064 [+0.0010, +0.0119] seeds +0.0072, +0.0092, +0.0029 (90 pairs) -> TRIDENT higher
+- MAR − condexp: +0.0555 [+0.0411, +0.0700] seeds +0.0589, +0.0568, +0.0509 (90 pairs) -> TRIDENT higher
+- MAR − softimpute: +0.0477 [+0.0375, +0.0579] seeds +0.0526, +0.0526, +0.0378 (90 pairs) -> TRIDENT higher
+- MAR − ice: +0.0187 [+0.0133, +0.0240] seeds +0.0238, +0.0181, +0.0140 (90 pairs) -> TRIDENT higher
+- MNAR − missforest: -0.0076 [-0.0147, -0.0004] seeds -0.0038, -0.0109, -0.0080 (60 pairs) -> TRIDENT lower
+- MNAR − condexp: +0.0499 [+0.0393, +0.0605] seeds +0.0610, +0.0439, +0.0448 (60 pairs) -> TRIDENT higher
+- MNAR − softimpute: +0.0527 [+0.0436, +0.0618] seeds +0.0562, +0.0489, +0.0529 (60 pairs) -> TRIDENT higher
+- MNAR − ice: +0.0359 [+0.0289, +0.0429] seeds +0.0385, +0.0318, +0.0373 (60 pairs) -> TRIDENT higher
+
+## PR AUC, learner fitted on each imputer's own rows (beside, no call): TRIDENT A − baseline, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- MCAR − missforest: +0.0111 [+0.0070, +0.0152] seeds +0.0123, +0.0100, +0.0110 (180 pairs) -> TRIDENT higher
+- MCAR − condexp: +0.0040 [-0.0004, +0.0083] seeds +0.0034, +0.0042, +0.0043 (180 pairs) -> no verdict
+- MCAR − softimpute: +0.0155 [+0.0101, +0.0208] seeds +0.0135, +0.0148, +0.0181 (180 pairs) -> TRIDENT higher
+- MCAR − ice: +0.0224 [+0.0185, +0.0263] seeds +0.0211, +0.0198, +0.0263 (180 pairs) -> TRIDENT higher
+- MAR − missforest: +0.0042 [-0.0008, +0.0091] seeds +0.0084, +0.0009, +0.0032 (90 pairs) -> no verdict
+- MAR − condexp: +0.0166 [+0.0076, +0.0257] seeds +0.0190, +0.0175, +0.0135 (90 pairs) -> TRIDENT higher
+- MAR − softimpute: +0.0182 [+0.0099, +0.0265] seeds +0.0196, +0.0171, +0.0179 (90 pairs) -> TRIDENT higher
+- MAR − ice: +0.0138 [+0.0087, +0.0188] seeds +0.0118, +0.0099, +0.0196 (90 pairs) -> TRIDENT higher
+- MNAR − missforest: +0.0020 [-0.0079, +0.0119] seeds +0.0017, -0.0066, +0.0110 (60 pairs) -> no verdict
+- MNAR − condexp: +0.0312 [+0.0220, +0.0404] seeds +0.0265, +0.0253, +0.0418 (60 pairs) -> TRIDENT higher
+- MNAR − softimpute: +0.0467 [+0.0366, +0.0568] seeds +0.0443, +0.0375, +0.0583 (60 pairs) -> TRIDENT higher
+- MNAR − ice: +0.0293 [+0.0199, +0.0387] seeds +0.0291, +0.0256, +0.0333 (60 pairs) -> TRIDENT higher
+
+## Call per mechanism (PR AUC, the four strong imputers)
+- MCAR: TRIDENT higher than 4, lower than 0, no verdict 0 -> leads the strong tier
+- MAR: TRIDENT higher than 4, lower than 0, no verdict 0 -> leads the strong tier
+- MNAR: TRIDENT higher than 3, lower than 0, no verdict 1 -> leads the strong tier
+
+## PR AUC against macro-F1, the same twelve pairs (description)
+- reversed (TRIDENT higher on one measure, lower on the other): none
+- a call on one measure, no verdict on the other: [('MCAR', 'missforest'), ('MNAR', 'missforest')]
+
+## Levels, mean PR AUC (complete) by mechanism and imputer (descriptive)
+mechanism     MCAR     MAR    MNAR
+method                            
+condexp     0.7501  0.7686  0.7481
+ice         0.7382  0.7973  0.7543
+missforest  0.7517  0.8041  0.7895
+naive       0.7293  0.7460  0.6749
+softimpute  0.7408  0.7780  0.7274
+trident_A   0.7603  0.8111  0.7886
+trident_B   0.7573  0.8098  0.7909
+truth       0.8789  0.8655  0.8672
+```

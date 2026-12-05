@@ -1255,6 +1255,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,
   missForest, condexp, SoftImpute and ICE refitted, TabPFN out; per mechanism, TRIDENT A against each strong imputer
   by PR AUC, macro-F1 beside; CPU only.
+  **Done 2026-12-04 21:29 GMT-3:** TRIDENT A leads the four strong imputers by downstream PR AUC under MCAR (4/4), MAR (4/4) and
+  MNAR (3/4; no verdict against missForest, which is ahead by macro-F1). No pair reverses between the measures; no
+  default or ADR change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
