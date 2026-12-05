@@ -240,6 +240,8 @@ fails when an entry has no row or a row no entry.
 | E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 to 2026-12-02 | mixed | on the twelve OpenML tables of E197's draw (48 variants, 144 runs of H with TabPFN and missForest refit offline) `table_tabpfn` is worse than H on none and worse than TabPFN on 3 (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows and under the 6 "refuted" needs; against H better on 42, against TabPFN better on 15, equivalent on 14, none on 16. No call; decision 6 neither confirmed nor scoped down. Never pooled with E197, E198 or E200 |
 | E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 – 2026-12-05 | holds | TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6/6) |
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
+| E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | in progress | |
+| E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | in progress | |
 
 ## Entries
 
@@ -5828,3 +5830,32 @@ fails when an entry has no row or a row no entry.
   carries that meaning, and none occurred. Under MNAR TRIDENT is not ahead of missForest on either measure.
 - **Sources:** [imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md);
   `scripts/experiments/imputer_prauc.py`, `scripts/experiments/imputer_utility.py`.
+
+### E204 · Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? (pre-registered 2026-12-05 11:58 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** a question. E83 and E92 found TabPFN v2 ahead of TRIDENT by macro-F1 at every level; does the lead
+  hold by PR AUC, against E202's tuned TRIDENT?
+- **Scenarios:** E202's variants without `letter` (24: 8 tables at 40/60/80nan), seeds 6047/9461/2738, ten folds;
+  TabPFN v2 untuned with E83's settings, plain (primary) and `balance_probabilities` (beside), one fit per fold; TRIDENT
+  read from E202's saved probabilities. 72 units on gorgona8 only (ADR 0035).
+- **Measures and decision rule:** PR AUC as in E202. Per level, TabPFN − TRIDENT over 240 pairs, the project's rule;
+  TabPFN leads if higher at 2 or more levels and lower at none, trails if lower at 2 or more; holds / reversed / mixed
+  (no call). Beside: macro-F1, the balanced arm, per table. Checks before the read: pairing with E202's files, finite
+  probabilities summing to one.
+- **Sources:** [classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md);
+  `scripts/experiments/prauc_tabpfn.py`.
+
+### E205 · By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? (pre-registered 2026-12-05 11:58 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** a question. E203 found TRIDENT's fill ahead of four strong imputers by downstream PR AUC but left
+  out TabPFN, E147's fifth.
+- **Scenarios:** E203's 22 variants, seeds 42/7/13, five folds, E146's two learners; groups `tabpfn` (GPU) and
+  `trident` (rerun), both on medusa1, 132 units.
+- **Measures and decision rule:** per mechanism, TRIDENT A − TabPFN by PR AUC (complete protocol, mean of the two
+  learners), the project's rule: three calls, no overall call. Beside: macro-F1, the own-rows protocol, levels of
+  the five strong imputers (descriptive, two machines). Checks: counts; reproduction of E147's TabPFN F1 and E203's
+  TRIDENT-group F1, reported as deviations, not stops.
+- **Sources:** [imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md);
+  `scripts/experiments/imputer_prauc.py`.

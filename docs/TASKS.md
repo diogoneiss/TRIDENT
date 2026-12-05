@@ -1252,6 +1252,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   The downstream-utility studies (E186/E187) rescored by PR AUC are a separate ticket, on the CPU.
   **Done 2026-12-05 09:31 GMT-3, holds:** TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6 of 6);
   by macro-F1 beside, no verdict against MLP at 80nan. No default or ADR change. Open: TabPFN on these folds (a later ticket).
+  **E204 pre-registered 2026-12-05 11:58 GMT-3** ([classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md)):
+  TabPFN v2 on E202's folds (8 tables, `letter` out) against E202's TRIDENT by PR AUC; gorgona8. PR AUC is now logged
+  by every classification run (`test/pr_auc`) and by the deep baselines.
 - **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
   user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,
@@ -1260,6 +1263,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-12-04 21:29 GMT-3:** TRIDENT A leads the four strong imputers by downstream PR AUC under MCAR (4/4), MAR (4/4) and
   MNAR (3/4; no verdict against missForest, which is ahead by macro-F1). No pair reverses between the measures; no
   default or ADR change.
+  **E205 pre-registered 2026-12-05 11:58 GMT-3** ([imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md)):
+  TabPFN as imputer, the strong imputer E203 left out, against TRIDENT A by downstream PR AUC per mechanism; both
+  groups on medusa1.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

@@ -1,0 +1,69 @@
+# Does TabPFN v2 still lead TRIDENT's classification when scored by PR AUC, on E202's folds? (E204; pre-registered 2026-12-05 11:58 GMT-3)
+
+This ticket was written and committed before the study's first cell. The one smoke cell below wrote to a scratch
+directory and printed no score.
+
+- **Why:** E83 ([03](03-tabpfn-classifier.md)) and E92 ([05](05-tabpfn-tenfold.md)) found TabPFN v2's classifier
+  ahead of TRIDENT by macro-F1 at every level, and E92 traced TRIDENT's few wins to its class-weighted loss against an
+  unbalanced TabPFN. E202 ([17](17-prauc.md)) left TabPFN out and offered it as this later ticket. Macro-F1 is
+  thresholded and PR AUC is not, so the question is whether TabPFN's lead also holds when the rows' ranking is scored.
+- **The user's go:** 2026-12-05, "vamos 1 2 e 3. voce pode rodar na medusa1 tb", to my proposal (1: PR AUC logged in
+  every classification run; 2: this study; 3: E205, TabPFN as imputer in E203).
+- **Code:** `scripts/experiments/prauc_tabpfn.py` (new). It fits TabPFN as E83's `tabpfn_classification.run_pair`
+  does and saves each fold's test rows, labels and class probabilities, plain and with `balance_probabilities`.
+
+## Design (fixed before the first cell)
+
+- **Variants:** E202's 27 minus `letter` (26 classes; v2 allows 10): 24 variants, 8 tables at 40, 60 and 80nan.
+  **Seeds and folds:** E202's (6047, 9461, 2738; ten folds, `build_folds(frame, 'class', 10, seed)`).
+- **TabPFN:** v2's checkpoints, 8 estimators, `random_state` 0, untuned, on the GPU. The context is the training
+  split, capped at 10,000 rows by a stratified fixed-seed subsample, and categorical features are vocabulary indices
+  (E83's settings). One fit per fold gives both arms: **plain** (the primary, as E83 fitted it) and **balanced**
+  (`balance_probabilities` on, beside). On a binary table balancing is a monotone map of each row's probability, so
+  it cannot change that table's PR AUC; it can on the multiclass ones.
+- **TRIDENT:** E202's saved probabilities, read as they are. Nothing of TRIDENT reruns.
+- **Units:** 72 (variant × seed), ten folds each. **Machine: gorgona8 only.** E202's TRIDENT ran there, and ADR 0035
+  keeps a comparison's pairs on one machine, so medusa1, though allowed, is not used.
+- **First cells alone, before the lanes:** `electricity_40nan` (the 10,000-row context and chunked prediction),
+  `kr-vs-kp_40nan` (categorical features) and `pendigits_40nan` (ten classes), seed 6047. For each: ten files, test
+  rows and labels equal to E202's, rows summing to one, and how many test rows' balanced probabilities differ from
+  plain (zero would mean the switch is not taking effect). No score. Then one lane; E205 runs after E204 on the same GPU.
+- **State:** `/scratch2/diogoneiss/trident-2026-12-05-prauc-tabpfn`.
+- **Cost (measured on the smoke cell, kc2: 13 s for ten folds):** under an hour for the 72 units, a guess for the
+  larger tables.
+
+## Measures and rule, fixed now (`prauc_tabpfn.py --tally`)
+
+- **PR AUC** as in E202: the macro one-vs-rest average precision over the classes present in the test fold.
+- **Primary:** per level, TabPFN (plain) − TRIDENT over 240 fold pairs (8 tables × 3 seeds × 10 folds), paired by seed
+  and fold, with the project's rule (`report_common.verdict`). TabPFN **leads** if higher at 2 or more of the 3
+  levels and lower at none; **trails** if lower at 2 or more.
+- **Call:** **holds** (E83's lead holds by PR AUC) if TabPFN leads; **reversed** if it trails; **mixed** otherwise,
+  which is no call.
+- **Beside, no call:** macro-F1 from the same probabilities; the balanced arm by PR AUC and by macro-F1; TabPFN −
+  TRIDENT per table.
+- **Checks before the read, no score (`--check`):** 72 units of ten files; on every fold TabPFN's test rows and labels
+  equal E202's TRIDENT files; every probability finite with rows summing to one. A failed check stops the read.
+- **Meaning, fixed now:** "holds" means TabPFN's lead over TRIDENT is not an artefact of where the threshold falls.
+  "Reversed" means TRIDENT ranks better on these folds and a thesis sentence on the lead must say macro-F1. No default
+  and no ADR changes either way; ADR 0032 already keeps TabPFN in a separate strong tier.
+
+## What it cannot say
+
+- **The TRIDENT arm differs from E83's and E92's.** E83 compared TabPFN with TRIDENT under the fork's defaults (E71's
+  arm A), E92 with E87's arm A. Here TRIDENT runs E98's tuned configurations (E202). So this is not a reproduction of
+  E83 by another measure; it is TabPFN against the tuned TRIDENT that E202 compared with MLP and SAINT.
+- `letter` is out, so the scope is 8 of E202's 9 tables.
+- Nothing was tuned for PR AUC on either side.
+- **Seen scores:** E202's TRIDENT PR AUC and macro-F1 are read (its Outcome), as are E83's and E92's TabPFN macro-F1.
+  TabPFN's PR AUC on these folds is not.
+- `biodeg` is a confirmation table for imputation (ADR 0026); nothing is tuned here, so nothing of it is spent.
+
+## Fallback
+
+- A unit that fails is rerun from the start with a dated note. An out-of-memory failure on the GPU is rerun alone.
+
+## Smoke run (2026-12-05 about 11:35 GMT-3, scratch directory, no score printed)
+
+- `kc2_40nan`, seed 6047, ten folds: 13 s; ten files; test rows and labels equal to E202's TRIDENT files; plain and
+  balanced rows sum to one.
