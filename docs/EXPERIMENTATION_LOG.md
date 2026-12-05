@@ -5811,5 +5811,7 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** by the rule, TRIDENT leads the strong tier (four imputers, each separately, without TabPFN) in all
   three mechanisms. Against missForest a sentence must name its measure. E147's best-of reading, which includes
   TabPFN, is not overturned. No default or ADR change.
+- **Correction 2026-12-04 21:31 GMT-3:** "against missForest a sentence must name its measure" is withdrawn. Only a reversal
+  carries that meaning, and none occurred. Under MNAR TRIDENT is not ahead of missForest on either measure.
 - **Sources:** [imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md);
   `scripts/experiments/imputer_prauc.py`, `scripts/experiments/imputer_utility.py`.

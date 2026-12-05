@@ -259,3 +259,15 @@ trident_A   0.7603  0.8111  0.7886
 trident_B   0.7573  0.8098  0.7909
 truth       0.8789  0.8655  0.8672
 ```
+
+## Corrections after the Outcome
+
+- **2026-12-04 21:31 GMT-3, a sentence withdrawn.** Under "What it means, as registered" the Outcome said that against missForest
+  "a sentence must name its measure under MCAR and MNAR, since the call moves". The registration gives that meaning
+  to a reversal only, and says a call against no verdict "is not a disagreement". No pair reverses, so the sentence
+  is withdrawn. What stands is the plain fact: under MNAR TRIDENT is not ahead of missForest on either measure (no
+  verdict by PR AUC, lower by macro-F1).
+- **2026-12-04 21:31 GMT-3, a citation narrowed.** "Under MNAR, E147's best imputer by F1 was missForest" overstates ticket 53. Its
+  best strong baseline was picked per variant. What it supports is its Levels sentence: under MNAR missForest had the
+  highest mean F1 among the fills (0.715; B 0.712, A 0.707, TabPFN 0.702).
+- Every call and number of the read stands.
