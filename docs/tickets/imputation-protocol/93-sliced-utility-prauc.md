@@ -81,6 +81,14 @@ This ticket was written and committed before the study's first cell. Two study c
   rerun from the start with `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` set to 1 (the forest
   keeps its four `n_jobs`). The first run's files are kept unread under `superseded/`; the check and the read use the
   rerun only.
+- **2026-12-05 15:55 GMT-3, the second check: E186 reproduces, E187 does not on one row; E187's cells rerun (no PR AUC seen).**
+  The rerun with one BLAS thread (15:26 to 15:54 GMT-3, all exit 0) reproduces all 10,920 E186 rows, and E187 on
+  7,799 of 7,800: logistic regression, `own`, `missing`, `pendigits_80nan` seed 9595 fold 4, by 0.0004. E187's cells
+  reproduced every row in the first run, with the machine's default BLAS threads (32), so the two studies ran their
+  logistic fits with different thread counts (E186 one, E187 the default). E187's 78 cells are rerun from the start
+  with the BLAS thread variables unset, as in the first run; its one-thread files are kept unread under
+  `superseded/e187-blas1/`. The read uses E186's one-thread files and E187's default-thread files, each the setting
+  that reproduces its study. The forest's rows reproduced in every run.
 
 ## Fallback
 

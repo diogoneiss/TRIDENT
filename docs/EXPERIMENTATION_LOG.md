@@ -5897,5 +5897,8 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-05 15:26 GMT-3:** `--check` failed on 3 of 10,920 E186 rows (logistic regression, `pendigits_80nan`, by
   about 0.0005 macro-F1): the logistic fit depends on the BLAS thread count; one thread reproduces E186. All 156 cells
   rerun from the start with one BLAS thread; the first run's files kept unread. No PR AUC seen.
+- **Note 2026-12-05 15:55 GMT-3:** with one BLAS thread E186 reproduces on every row and E187 differs on one (logistic,
+  `pendigits_80nan`, 0.0004); E187 reproduced fully with the default threads, so its 78 cells are rerun that way. No
+  PR AUC seen.
 - **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
   `scripts/experiments/sliced_utility_prauc.py`.
