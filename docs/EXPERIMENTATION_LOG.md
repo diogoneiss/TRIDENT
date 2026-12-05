@@ -240,7 +240,7 @@ fails when an entry has no row or a row no entry.
 | E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 to 2026-12-02 | mixed | on the twelve OpenML tables of E197's draw (48 variants, 144 runs of H with TabPFN and missForest refit offline) `table_tabpfn` is worse than H on none and worse than TabPFN on 3 (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows and under the 6 "refuted" needs; against H better on 42, against TabPFN better on 15, equivalent on 14, none on 16. No call; decision 6 neither confirmed nor scoped down. Never pooled with E197, E198 or E200 |
 | E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 – 2026-12-05 | holds | TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6/6) |
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
-| E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | in progress | |
+| E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | holds | TabPFN higher than E98-tuned TRIDENT by PR AUC at 40, 60 and 80nan (+0.022 to +0.028), 8 tables |
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 
 ## Entries
@@ -5833,7 +5833,7 @@ fails when an entry has no row or a row no entry.
 
 ### E204 · Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? (pre-registered 2026-12-05 11:58 GMT-3)
 
-- **Status:** in progress
+- **Status:** done 2026-12-05 12:45 GMT-3. Holds: TabPFN higher than TRIDENT by PR AUC at every level.
 - **Hypothesis:** a question. E83 and E92 found TabPFN v2 ahead of TRIDENT by macro-F1 at every level; does the lead
   hold by PR AUC, against E202's tuned TRIDENT?
 - **Scenarios:** E202's variants without `letter` (24: 8 tables at 40/60/80nan), seeds 6047/9461/2738, ten folds;
@@ -5843,6 +5843,11 @@ fails when an entry has no row or a row no entry.
   TabPFN leads if higher at 2 or more levels and lower at none, trails if lower at 2 or more; holds / reversed / mixed
   (no call). Beside: macro-F1, the balanced arm, per table. Checks before the read: pairing with E202's files, finite
   probabilities summing to one.
+- **Results (read once 2026-12-05 12:45 GMT-3; copied from the ticket's printout):** TabPFN − TRIDENT, PR AUC: +0.0224 [+0.0183,
+  +0.0264] at 40nan, +0.0267 [+0.0212, +0.0323] at 60nan, +0.0276 [+0.0220, +0.0333] at 80nan, 240 pairs each. Beside:
+  macro-F1 TabPFN higher at 40 and 60nan, no verdict at 80nan; the balanced arm's PR AUC within 0.0001 of plain.
+- **Conclusion:** holds. TabPFN's lead over TRIDENT survives a threshold-free metric, against E98-tuned TRIDENT (not
+  E83's arm), on 8 tables. No default or ADR change.
 - **Sources:** [classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md);
   `scripts/experiments/prauc_tabpfn.py`.
 

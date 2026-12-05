@@ -1255,6 +1255,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E204 pre-registered 2026-12-05 11:58 GMT-3** ([classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md)):
   TabPFN v2 on E202's folds (8 tables, `letter` out) against E202's TRIDENT by PR AUC; gorgona8. PR AUC is now logged
   by every classification run (`test/pr_auc`) and by the deep baselines.
+  **E204 done 2026-12-05 12:45 GMT-3, holds:** TabPFN higher than TRIDENT by PR AUC at every level (+0.022 to +0.028).
 - **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
   user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,

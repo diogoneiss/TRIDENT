@@ -75,3 +75,76 @@ directory and printed no score.
   probability is finite with rows summing to one; the balanced probabilities differ from the plain ones on every test
   row, so the switch takes effect; `electricity`'s context is capped at 10,000 rows. The other 69 units started at
   once on one lane (`list_main.txt`). E205 runs on medusa1 meanwhile.
+
+## Outcome (written 2026-12-05 12:45 GMT-3)
+
+**Holds.** By PR AUC, TabPFN v2 (plain, as fitted) is higher than TRIDENT at 40nan (+0.0224 [+0.0183, +0.0264]),
+60nan (+0.0267 [+0.0212, +0.0323]) and 80nan (+0.0276 [+0.0220, +0.0333]), 240 pairs each, every seed's mean on the
+same side. TabPFN's lead over TRIDENT is not an artefact of where the threshold falls, on these 8 tables, these seeds
+and gorgona8, with nothing tuned for PR AUC. **The TRIDENT arm is E98-tuned (E202's), not E83's or E92's**, so this
+reads TabPFN against the TRIDENT that leads MLP and SAINT. No default and no ADR changes; ADR 0032 already keeps
+TabPFN in a separate strong tier.
+
+Beside, no call:
+- Macro-F1 from the same fits: TabPFN higher at 40 and 60nan, no verdict at 80nan.
+- The balanced arm: PR AUC within 0.0001 of plain at every level (on the six binary tables balancing cannot change
+  PR AUC; any difference comes from `pendigits` and `vehicle`); by macro-F1 TabPFN higher at all three levels.
+- Per table, TabPFN's PR AUC is below TRIDENT's on `electricity_60nan`, `electricity_80nan` and
+  `pendigits_80nan`; descriptive only.
+
+Run record: 72 units on gorgona8, none failed; the first three alone 11:59 to 12:02 GMT-3, the other 69 on one lane
+until 12:43. Checks before the read: 72/72 units, pairing with E202's files, finite probabilities summing to one, on
+2,160 rows. The read ran once at 12:45 GMT-3 (exit 0, stderr empty); the printout below is unedited
+(`/scratch2/diogoneiss/trident-2026-12-05-prauc-tabpfn/e204_read.txt`).
+
+```text
+
+## PR AUC, TabPFN as fitted (primary): TabPFN − TRIDENT, paired by (variant, seed, fold)
+- 40nan: +0.0224 [+0.0183, +0.0264] seeds +0.0239, +0.0219, +0.0213 (240 pairs) -> TabPFN higher
+- 60nan: +0.0267 [+0.0212, +0.0323] seeds +0.0256, +0.0283, +0.0263 (240 pairs) -> TabPFN higher
+- 80nan: +0.0276 [+0.0220, +0.0333] seeds +0.0282, +0.0253, +0.0294 (240 pairs) -> TabPFN higher
+
+## macro-F1, the same fits (beside, no call): TabPFN − TRIDENT, paired by (variant, seed, fold)
+- 40nan: +0.0155 [+0.0083, +0.0227] seeds +0.0140, +0.0158, +0.0168 (240 pairs) -> TabPFN higher
+- 60nan: +0.0137 [+0.0048, +0.0226] seeds +0.0149, +0.0133, +0.0128 (240 pairs) -> TabPFN higher
+- 80nan: +0.0070 [-0.0007, +0.0147] seeds +0.0093, +0.0063, +0.0053 (240 pairs) -> no verdict
+
+## PR AUC, TabPFN with balance_probabilities (beside, no call): TabPFN − TRIDENT, paired by (variant, seed, fold)
+- 40nan: +0.0224 [+0.0183, +0.0264] seeds +0.0239, +0.0219, +0.0213 (240 pairs) -> TabPFN higher
+- 60nan: +0.0268 [+0.0212, +0.0323] seeds +0.0257, +0.0282, +0.0264 (240 pairs) -> TabPFN higher
+- 80nan: +0.0277 [+0.0220, +0.0334] seeds +0.0283, +0.0254, +0.0294 (240 pairs) -> TabPFN higher
+
+## macro-F1, TabPFN with balance_probabilities (beside, no call): TabPFN − TRIDENT, paired by (variant, seed, fold)
+- 40nan: +0.0231 [+0.0178, +0.0285] seeds +0.0208, +0.0240, +0.0245 (240 pairs) -> TabPFN higher
+- 60nan: +0.0286 [+0.0224, +0.0348] seeds +0.0298, +0.0265, +0.0294 (240 pairs) -> TabPFN higher
+- 80nan: +0.0352 [+0.0286, +0.0417] seeds +0.0329, +0.0352, +0.0375 (240 pairs) -> TabPFN higher
+
+## Call (PR AUC, E99's rule)
+- TabPFN leads TRIDENT -> E204: holds
+
+## Per table, PR AUC, TabPFN − TRIDENT, mean over seeds and folds (descriptive)
+- biodeg_40nan: +0.0437
+- biodeg_60nan: +0.0358
+- biodeg_80nan: +0.0468
+- credit-g_40nan: +0.0126
+- credit-g_60nan: +0.0083
+- credit-g_80nan: +0.0504
+- electricity_40nan: +0.0062
+- electricity_60nan: -0.0113
+- electricity_80nan: -0.0002
+- kc2_40nan: +0.0210
+- kc2_60nan: +0.0309
+- kc2_80nan: +0.0162
+- kr-vs-kp_40nan: +0.0085
+- kr-vs-kp_60nan: +0.0156
+- kr-vs-kp_80nan: +0.0179
+- pendigits_40nan: +0.0048
+- pendigits_60nan: +0.0083
+- pendigits_80nan: -0.0132
+- spambase_40nan: +0.0140
+- spambase_60nan: +0.0125
+- spambase_80nan: +0.0174
+- vehicle_40nan: +0.0682
+- vehicle_60nan: +0.1137
+- vehicle_80nan: +0.0858
+```

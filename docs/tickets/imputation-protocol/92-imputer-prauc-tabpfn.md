@@ -136,3 +136,11 @@ softimpute  0.7408  0.7780  0.7274
 tabpfn      0.7681  0.8180  0.7842
 trident_A   0.7603  0.8111  0.7886
 ```
+
+## Notes after the Outcome
+
+- **2026-12-05 12:45 GMT-3:** medusa1's and gorgona8's `.venv` hold the same `tabpfn` (9.2.0) and `torch` (2.11.0+cu128), so the
+  deviation against E147 comes from the hardware (RTX 5090 against RTX 3090 Ti), not the software. E147's ticket
+  ([53](53-imputer-utility.md)) assumed TabPFN's refit deterministic, so its machine would not matter; between these
+  two machines it does not reproduce fold by fold (28 of 330 rows), though without a shift on the primary protocol.
+  A study that compares TabPFN fills should keep them on one machine, as ADR 0035 asks of pairs.
