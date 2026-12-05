@@ -1161,3 +1161,18 @@ BESIDE, the untuned bar as the runs score it, no call (better / equivalent / non
     churn (4): better 4 / equivalent 0 / none 0 / worse 0
     80nan (12): better 9 / equivalent 1 / none 1 / worse 1
 ```
+
+## Store maintenance, 2026-12-05 (the user's words)
+
+- **11:06–11:15 GMT-3, the missing mirrors ("va no 1").** The ten E201 runs that finished without their mirror copy (MLflow
+  connection pool exhausted during the run), with their `best_fold`/`worst_fold` children and the other ten unmirrored
+  runs of `classcond-score-2026-11-17`, `mimic-wide-steps-2026-11-14` and `sliced-checkpoint-2026-11-18`: 60 mirrors
+  created in `TRIDENT/mirror/classification` and `imputation` by `src.training.mirroring.mirror_run_tree`, one call per
+  root tree (21 trees), not `mirror_runs.py --apply` (which would also rewrite the 20,160 existing mirrors). A second dry
+  run creates 0. One run stays unmirrored by design: an Optuna trial of 2026-09-28 (`pendigits`) whose parent is deleted.
+- **11:24 GMT-3, 82 ghost runs closed ("encerre esses runs, estao fantasmas certo?").** Every active run still
+  `RUNNING`: all parents, started 2026-10-29 to 2026-11-18 (46 `classcond-score-2026-11-17` on medusa1, 8+3
+  `cls-ema-2026-11-02`, 3 `cls-ema-v2-2026-11-02`, 8 `sliced-checkpoint-2026-11-18`, 3 each of `hybrid-mechanisms-2026-10-29`,
+  `hybrid-thesis-seeds-2026-11-10`, `mimic-hybrid-natural-2026-11-10`, `mimic-wide-steps-2026-11-14`, 2
+  `mimic-wide-hybrid-2026-11-13`), none with a logged metric, no training process on either machine. Set `FAILED` (so
+  no mirror, ADR 0006) with tag `closed_as_ghost`. Status counts of those studies' runs change accordingly; no read used them.

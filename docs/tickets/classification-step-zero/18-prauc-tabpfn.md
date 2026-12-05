@@ -148,3 +148,13 @@ until 12:43. Checks before the read: 72/72 units, pairing with E202's files, fin
 - vehicle_60nan: +0.1137
 - vehicle_80nan: +0.0858
 ```
+
+## Corrections
+
+- **2026-12-05 12:50 GMT-3, after the Outcome.** The design and the Outcome say that on a binary table balancing "cannot change" PR AUC.
+  Checked on the 540 binary folds: it changes it on 31, by at most 3.5e-07 (rounding). The words "cannot change" read
+  "changes by rounding only (at most 3.5e-07)". The call and the numbers stand.
+- **2026-12-05 12:50 GMT-3, front 1 in the deep baselines.** One MLP fold (`kc2_40nan`, seed 6047) refitted with the new code writes
+  `pr_auc`, equal to E202's `pr_auc` on its own probabilities. Its probabilities differ from E202's saved fold by up
+  to 0.19, as much as two refits today differ from each other (0.19; kept epoch 5 against 4): the widedeep baselines'
+  GPU training is not run-to-run deterministic, independently of this change. E202's read used the saved files only.

@@ -144,3 +144,6 @@ trident_A   0.7603  0.8111  0.7886
   ([53](53-imputer-utility.md)) assumed TabPFN's refit deterministic, so its machine would not matter; between these
   two machines it does not reproduce fold by fold (28 of 330 rows), though without a shift on the primary protocol.
   A study that compares TabPFN fills should keep them on one machine, as ADR 0035 asks of pairs.
+- **2026-12-05 12:50 GMT-3, correction of the note above.** "comes from the hardware" overstates what was shown. Both machines hold the
+  same `tabpfn`, `torch` and v2 checkpoint files (sha256 equal); so the deviation comes from the machine, not those
+  versions or files. Which part of the machine (GPU, driver, CPU-side preprocessing) is not shown.

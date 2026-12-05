@@ -5828,6 +5828,8 @@ fails when an entry has no row or a row no entry.
   TabPFN, is not overturned. No default or ADR change.
 - **Correction 2026-12-04 21:31 GMT-3:** "against missForest a sentence must name its measure" is withdrawn. Only a reversal
   carries that meaning, and none occurred. Under MNAR TRIDENT is not ahead of missForest on either measure.
+- **Pointer 2026-12-05 12:50 GMT-3:** E205 added TabPFN; by downstream PR AUC TRIDENT A is lower than it under MCAR and MAR, no verdict
+  under MNAR, so this lead covers the four imputers named here.
 - **Sources:** [imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md);
   `scripts/experiments/imputer_prauc.py`, `scripts/experiments/imputer_utility.py`.
 
@@ -5848,6 +5850,8 @@ fails when an entry has no row or a row no entry.
   macro-F1 TabPFN higher at 40 and 60nan, no verdict at 80nan; the balanced arm's PR AUC within 0.0001 of plain.
 - **Conclusion:** holds. TabPFN's lead over TRIDENT survives a threshold-free metric, against E98-tuned TRIDENT (not
   E83's arm), on 8 tables. No default or ADR change.
+- **Correction 2026-12-05 12:50 GMT-3:** balancing changes binary PR AUC by rounding only (31 of 540 folds, at most 3.5e-07), not "cannot". Front 1
+  checked in the deep baselines; their GPU training is not run-to-run deterministic, independently of it.
 - **Sources:** [classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md);
   `scripts/experiments/prauc_tabpfn.py`.
 
@@ -5872,5 +5876,7 @@ fails when an entry has no row or a row no entry.
   macro-F1 lower under MCAR, no verdict under MAR and MNAR.
 - **Conclusion:** TabPFN's fill stays ahead of TRIDENT's by downstream PR AUC under MCAR and MAR, so E203's lead there
   covers missForest, condexp, SoftImpute and ICE only; MNAR has no verdict. No default or ADR change.
+- **Note 2026-12-05 12:50 GMT-3:** same `tabpfn`, `torch` and checkpoint files on both machines; the deviation from E147 comes from the
+  machine, not those versions or files.
 - **Sources:** [imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md);
   `scripts/experiments/imputer_prauc.py`.
