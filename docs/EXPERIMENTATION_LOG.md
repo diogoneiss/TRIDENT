@@ -5783,6 +5783,9 @@ fails when an entry has no row or a row no entry.
   to log to the leader (the reconcile after the outage is the user's).
 - **Note 2026-12-04 20:35 GMT-3:** the copied E98 configurations resolve to the same 16 hyperparameters E111 logged (checked on
   four variants, no score).
+- **Note 2026-12-05 01:38 GMT-3:** the baselines ended at 22:17 on 2026-12-04, none failed. Leadership was restored to gorgona8 at
+  00:44 GMT-3 on 2026-12-05 (reconcile and switchover on the user's word). A first TRIDENT cell passed its checks without a score,
+  and the other 80 cells started at 01:38 on three lanes.
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.
 

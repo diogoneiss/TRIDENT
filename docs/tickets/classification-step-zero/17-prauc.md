@@ -95,3 +95,8 @@ below wrote to a scratch directory and printed no score.
   equal those logged by E111's run of the same variant in the read-only store. The only differences are run-level
   params (seed, dataset name, folds, task, config source). So the copied E98 configurations resolve as they did
   in E111, and no default moved under them. Leadership is unchanged: medusa1 leads at epoch 4 and gorgona8 is deposed.
+- **2026-12-05 01:38 GMT-3, the TRIDENT lanes started.**
+  - **Leadership:** restored at 2026-12-05 00:44 GMT-3, with gorgona8 the leader at epoch 5. On the user's word ("rode os comandos você!"), the reconcile ran on medusa1: 0 new and 0 missing runs, and the 89 stale `RUNNING` rows were identical on both sides. The switchover then ran on gorgona8. The MLflow server answers.
+  - **Baselines:** all 54 baseline units ended at 22:17 GMT-3 on 2026-12-04, none failed (1,620 files).
+  - **The first cell ran alone,** `kc2_40nan` seed 6047, from 01:32 to 01:38 GMT-3. It wrote ten probability files, and its MLflow run is `FINISHED` with the study's tag and a mirror. Its argmax reproduces the logged F1, and its test rows equal the baselines' folds. No score was read.
+  - **The other 80 cells** started at 01:38 on three lanes (`lane2.sh`, which closes stdin; lists `list_t1..3.txt`), on the user's go for the night's GPU work.
