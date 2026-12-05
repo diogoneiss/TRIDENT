@@ -243,6 +243,7 @@ fails when an entry has no row or a row no entry.
 | E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | holds | TabPFN higher than E98-tuned TRIDENT by PR AUC at 40, 60 and 80nan (+0.022 to +0.028), 8 tables |
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
+| E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | in progress | |
 
 ## Entries
 
@@ -5912,3 +5913,18 @@ fails when an entry has no row or a row no entry.
   one-BLAS-thread files and E187's default-thread files, chosen by the macro-F1 check alone.
 - **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
   `scripts/experiments/sliced_utility_prauc.py`.
+
+### E207 · Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? (pre-registered 2026-12-05 17:48 GMT-3)
+
+- **Status:** in progress.
+- **Hypothesis:** a question. E205 had no verdict under MNAR (TRIDENT A − TabPFN +0.0044 [−0.0016, +0.0104], 60 pairs);
+  does a call appear on three new seeds?
+- **Scenarios:** E147's four MNAR variants (`spambase`, `vehicle`, `biodeg`, `kc2` at `probit_60nan`), seeds
+  1717/8484/9595, five folds; E145's arms A and B retrained on medusa1 (24 cells; B only because the `trident` group
+  needs its ledger), then the `trident` and `tabpfn` groups of `imputer_utility.run` (24 units), all on medusa1.
+- **Measures and decision rule:** PR AUC (complete protocol, mean of logistic regression and the MLP), TRIDENT A −
+  TabPFN over E207's 60 (variant, seed, fold) pairs alone, the project's rule: higher, lower or no verdict; no margin,
+  so no verdict is not "equal". Never pooled with E205. Beside: macro-F1, own-rows PR AUC, per-variant means, levels.
+  Checks: 24 units, 25 rows per (variant, seed), PR AUC finite.
+- **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
+  `scripts/experiments/imputer_prauc_mnar.py`.
