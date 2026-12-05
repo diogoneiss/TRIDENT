@@ -67,3 +67,11 @@ directory and printed no score.
 
 - `kc2_40nan`, seed 6047, ten folds: 13 s; ten files; test rows and labels equal to E202's TRIDENT files; plain and
   balanced rows sum to one.
+
+## Notes
+
+- **2026-12-05 12:03 GMT-3, the first three cells (no score).** `electricity_40nan`, `kr-vs-kp_40nan` and `pendigits_40nan`,
+  seed 6047, ran alone from 11:59 to 12:02 GMT-3. Each wrote ten files whose test rows and labels equal E202's; every
+  probability is finite with rows summing to one; the balanced probabilities differ from the plain ones on every test
+  row, so the switch takes effect; `electricity`'s context is capped at 10,000 rows. The other 69 units started at
+  once on one lane (`list_main.txt`). E205 runs on medusa1 meanwhile.
