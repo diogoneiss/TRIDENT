@@ -5,6 +5,13 @@ when the classifier is scored by PR AUC instead of macro-F1?
     DOWNSTREAM_OUT=<OUT> uv run --python 3.11 python -B scripts/experiments/imputer_utility.py run <state> <variant> <seed> <group>
     uv run --python 3.11 python -B scripts/experiments/imputer_prauc.py --check      # counts and E147 reproduction, no score
     uv run --python 3.11 python -B scripts/experiments/imputer_prauc.py --tally
+    uv run --python 3.11 python -B scripts/experiments/imputer_prauc.py --units-e205 <root>   # E205's 132 units, states under <root>
+    uv run --python 3.11 python -B scripts/experiments/imputer_prauc.py --check-tabpfn   # counts and E147 reproduction, no score
+    uv run --python 3.11 python -B scripts/experiments/imputer_prauc.py --tally-tabpfn   # E205's read
+
+E205 (imputation-protocol/92) adds the ``tabpfn`` group (TabPFN v2 as imputer, GPU, ``--extra tabpfn``), E147's
+fifth strong imputer, which E203 left out for want of a GPU. It runs on medusa1 with the ``trident`` group rerun
+there, so TRIDENT's fill and TabPFN's are scored on one machine (ADR 0035), and its CSVs come back to ``E205_OUT``.
 
 CPU only. E147's 22 variants (12 MCAR, 6 MAR, 4 MNAR), seeds 42/7/13, five folds; the groups ``trident`` (arms A and B
 from E145's and E147's ledgers, the mean/mode fill, the truth), ``missforest`` and ``linear`` (condexp, SoftImpute,
@@ -127,6 +134,78 @@ def tally() -> int:
     return 0
 
 
+E205_OUT = Path("/scratch2/diogoneiss/trident-2026-12-05-imputer-prauc-tabpfn")  # medusa1's CSVs, copied back here
+E205_GROUPS = ("tabpfn", "trident")  # TabPFN and TRIDENT's fills both on medusa1: one machine per pair (ADR 0035)
+
+
+def e205_units(root: str) -> list[str]:
+    """E205's 132 units, TabPFN first, with each ledger state moved under ``root`` (medusa1 has no /scratch2)."""
+    lines = [line.rsplit(" ", 1)[0] for line in units() if line.endswith(" trident")]
+    return [f"{root}/{Path(state).name} {v} {s} {g}" for g in E205_GROUPS for state, v, s in (x.split() for x in lines)]
+
+
+def _e205_files() -> dict[tuple[str, int, str], Path]:
+    return {(v, s, g): E205_OUT / "csv_imputers" / f"{v}_s{s}__{g}.csv" for v in VARIANTS for s in SEEDS for g in E205_GROUPS}
+
+
+def load_tabpfn() -> pd.DataFrame:
+    """E205's rows (TRIDENT's fills and TabPFN's, medusa1), then E203's strong imputers (gorgona8), marked by ``run``."""
+    files = _e205_files()
+    assert all(p.exists() for p in files.values()), "an E205 unit is missing"
+    new = pd.concat([pd.read_csv(p) for p in files.values()], ignore_index=True)
+    assert len(new) == (20 + 5) * len(VARIANTS) * len(SEEDS), f"{len(new)} rows: an E205 unit is short"  # 4 methods + TabPFN, 5 folds
+    new["mechanism"] = new["variant"].map(mechanism)
+    for kind in ("f1", "prauc"):
+        for protocol in ("complete", "own"):
+            new[f"{kind}_{protocol}"] = new[[f"{kind}_{protocol}_{learner}" for learner in LEARNERS]].mean(axis=1)
+    old = load()
+    return pd.concat([new.assign(run="E205"), old[old["method"].isin(STRONG)].assign(run="E203")], ignore_index=True)
+
+
+def check_tabpfn() -> None:
+    """No score: counts; how exactly TabPFN's F1 reproduces E147's, and E205's TRIDENT-group F1 reproduces E203's."""
+    files = _e205_files()
+    done = sum(p.exists() for p in files.values())
+    print(f"E205 units {done}/{len(files)}")
+    if done < len(files):
+        return
+    data = load_tabpfn()
+    columns = [f"f1_{protocol}_{learner}" for protocol in ("complete", "own") for learner in LEARNERS]
+    key = ["variant", "seed", "fold", "method"]
+    for group, source in (("tabpfn", E147), ("trident", OUT / "csv_imputers")):
+        new = data[(data["run"] == "E205") & (data["group"] == group)]
+        old = pd.concat([pd.read_csv(source / f"{v}_s{s}__{group}.csv") for v in VARIANTS for s in SEEDS], ignore_index=True)
+        both = new.merge(old[key + columns], on=key, suffixes=("", "_old"), validate="one_to_one")
+        assert len(both) == len(new), f"a (fold, method) of E205's {group} group is missing from its reference"
+        exact = int(np.all([np.isclose(both[c], both[f"{c}_old"], rtol=0, atol=1e-12) for c in columns], axis=0).sum())
+        gap = max(float(np.abs(both[c] - both[f"{c}_old"]).max()) for c in columns)
+        print(f"{group} (medusa1) against {'E147' if group == 'tabpfn' else 'E203 (gorgona8)'}: {exact}/{len(both)} rows "
+              f"reproduce the four F1 values exactly; largest difference {gap:.2e}")
+
+
+def tally_tabpfn() -> int:
+    from scripts.experiments import report_common as common
+
+    data = load_tabpfn()
+    words = {"better": "TRIDENT higher", "worse": "TRIDENT lower", "none": "no verdict", "equivalent": "equivalent"}
+    for measure, title in (("prauc_complete", "PR AUC (primary)"), ("f1_complete", "macro-F1, the same fits (beside, no call)"),
+                           ("prauc_own", "PR AUC, learner fitted on each imputer's own rows (beside, no call)")):
+        print(f"\n## {title}: TRIDENT A − TabPFN, mean of logistic regression and the MLP, paired by (variant, seed, fold)")
+        mine = data[data["run"] == "E205"]
+        wide = mine.pivot_table(index=["mechanism", "variant", "seed", "fold"], columns="method", values=measure).reset_index()
+        for mech in MECHANISMS:
+            part = wide[wide["mechanism"] == mech]
+            # TabPFN − TRIDENT, so the rule's "better" (below zero) means TRIDENT higher
+            per_seed = [(part[part["seed"] == s]["tabpfn"] - part[part["seed"] == s]["trident_A"]).to_numpy(dtype=float) for s in SEEDS]
+            v = common.verdict(per_seed)
+            print(f"- {mech}: {-v.mean:+.4f} [{-v.high:+.4f}, {-v.low:+.4f}] seeds "
+                  f"{', '.join(f'{-x:+.4f}' for x in v.seeds)} ({sum(len(d) for d in per_seed)} pairs) -> {words[v.call]}")
+    print("\n## Levels, mean PR AUC (complete) by mechanism (descriptive; TRIDENT A and TabPFN on medusa1, the other four on gorgona8)")
+    keep = data[data["method"].isin(["trident_A", *STRONG, "tabpfn"])]
+    print(keep.groupby(["mechanism", "method"])["prauc_complete"].mean().unstack(0)[list(MECHANISMS)].round(4).to_string())
+    return 0
+
+
 def selftest() -> None:
     from sklearn.linear_model import LogisticRegression
 
@@ -140,6 +219,9 @@ def selftest() -> None:
     assert abs(_pr_auc(model, x.iloc[:3], pd.Series([0, 0, 2])) - (1.0 + 1 / 3) / 2) < 1e-12
     assert mechanism("kc2_probit_60nan") == "MNAR" and mechanism("biodeg_marf_60nan") == "MAR" and mechanism("kc2_60nan") == "MCAR"
     assert len(units()) == 198
+    e205 = e205_units("/scratch/diogoneiss/e205-ledgers")
+    assert len(e205) == 132 and e205[0].endswith(" tabpfn") and e205[-1].endswith(" trident")
+    assert e205[0].startswith("/scratch/diogoneiss/e205-ledgers/trident-2026-11-05-")
     print("selftest ok")
 
 
@@ -153,5 +235,11 @@ if __name__ == "__main__":
         selftest()
     elif argv == ["--tally"]:
         sys.exit(tally())
+    elif argv[:1] == ["--units-e205"] and len(argv) == 2:
+        print("\n".join(e205_units(argv[1])))
+    elif argv == ["--check-tabpfn"]:
+        check_tabpfn()
+    elif argv == ["--tally-tabpfn"]:
+        sys.exit(tally_tabpfn())
     else:
         sys.exit(__doc__)
