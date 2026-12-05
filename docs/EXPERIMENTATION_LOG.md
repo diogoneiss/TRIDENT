@@ -5794,6 +5794,8 @@ fails when an entry has no row or a row no entry.
   No unit failed; the TRIDENT lanes took about 8 h on gorgona8.
 - **Conclusion:** holds. The macro-F1 lead over MLP and SAINT at 40–80nan is not an artefact of the threshold, on
   these seeds and gorgona8, with nothing tuned for PR AUC. TabNet and TabPFN are outside it. No default or ADR change.
+- **Correction 2026-12-05 09:33 GMT-3:** the ticket's Outcome said the macro-F1 beside "reads as E99 did" without reopening E99's
+  per-level calls; those words are withdrawn. The call and the numbers stand.
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.
 

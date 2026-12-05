@@ -182,3 +182,11 @@ source runs and 81 mirrors `FINISHED`, all `cosine_legacy` on host gorgona8. The
 - vehicle_60nan: − mlp +0.0368, − saint +0.0232
 - vehicle_80nan: − mlp +0.0278, − saint +0.0262
 ```
+
+## Corrections
+
+- **2026-12-05 09:33 GMT-3, after the Outcome.** The words "reads as E99 did" in the macro-F1 bullet are withdrawn: E99's per-level
+  calls were not reopened for this comparison, and this ticket's "What it cannot say" already says the macro-F1 beside
+  is a new reading on new seeds. The bullet stands as this study's own calls only: by macro-F1, TRIDENT higher than
+  SAINT at all three levels and than MLP at 40 and 60nan, no verdict against MLP at 80nan. The call and every number
+  of the read stand.
