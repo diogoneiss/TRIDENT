@@ -294,6 +294,18 @@ Rejected on the way:
    At 15.5 GB a store, a reconciliation keeps about four copies at once, about 62 GB.
    `status` reports what `sync/backups/` holds.
 
+   **Amended 2026-12-05 10:07 GMT-3 by the user:** "O backup pode ser feito no hd desde que não seja
+   bloqueante, isto é, não afete os experimentos (como no caso de concorrência de leitura ou
+   escrita pesada no hdd)". The backups stay on the hard disk. Background: the reconcile of
+   2026-12-05 spent over an hour in the `quick_check` of a 33.5 GB copy on gorgona8's hard
+   disk, which SQLite reads in page order at about 1.2 MB/s, while the replica cron queued
+   behind it; the deposed side could not log meanwhile. The leader's server stays up during
+   every backup, so no lock stops a training; what an experiment can feel is the time and the
+   disk contention. So each copy is now read once from start to end before its check
+   (`store_replica.read_through`), which puts it in the page cache and lets the check run from
+   memory; a pass at sequential speed takes minutes. This holds while the store fits the free
+   RAM (62 GB on gorgona8, 251 GB on medusa1, whose disk is an SSD anyway).
+
 8. **Reconciliation: a three-way merge, run by hand with `leadership.py reconcile`.**
    - **Reconnection.** Every cron tick that reaches the peer compares epochs. The side with
      the lower epoch demotes itself: it writes `deposed` into its own `role.json` and stops

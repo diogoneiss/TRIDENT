@@ -85,6 +85,20 @@ def quick_check(store: Path) -> str:
         return str(error)
 
 
+def read_through(path: Path, chunk: int = 8 << 20) -> None:
+    """Read ``path`` once, start to end, so a ``quick_check`` after it reads the page cache, not the disk.
+
+    On the hard disk, ``quick_check`` of a 33 GB copy reads it in page order at about 1.2 MB/s
+    and took over an hour on 2026-12-05; one sequential pass takes minutes (ADR 0033 decision 7,
+    amended 2026-12-05). shortcut: helps only while the file fits the page cache (62 GB of RAM
+    on gorgona8); past that the check falls back to slow reads, so revisit when the store nears it.
+    """
+    with path.open("rb", buffering=0) as handle:
+        os.posix_fadvise(handle.fileno(), 0, 0, os.POSIX_FADV_SEQUENTIAL)
+        while handle.read(chunk):
+            pass
+
+
 def journal_mode(store: Path) -> str:
     connection = open_store(store)
     try:
@@ -111,6 +125,7 @@ def copy_store(source: Path, target: Path) -> None:
             writer.close()
     finally:
         reader.close()
+    read_through(staged)
     verdict = quick_check(staged)
     if verdict != "ok":
         staged.unlink()
