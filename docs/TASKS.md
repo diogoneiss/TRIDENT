@@ -1250,6 +1250,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   ([classification-step-zero/17](tickets/classification-step-zero/17-prauc.md)): 27 variants at 40–80nan, fresh seeds
   6047/9461/2738, TRIDENT with E98's configurations against MLP and SAINT with E99's, E99's rule on PR AUC; gorgona8 only.
   The downstream-utility studies (E186/E187) rescored by PR AUC are a separate ticket, on the CPU.
+  **Done 2026-12-05 09:31 GMT-3, holds:** TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6 of 6);
+  by macro-F1 beside, no verdict against MLP at 80nan. No default or ADR change. Open: TabPFN on these folds (a later ticket).
 - **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
   user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,

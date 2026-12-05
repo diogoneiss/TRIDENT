@@ -100,3 +100,85 @@ below wrote to a scratch directory and printed no score.
   - **Baselines:** all 54 baseline units ended at 22:17 GMT-3 on 2026-12-04, none failed (1,620 files).
   - **The first cell ran alone,** `kc2_40nan` seed 6047, from 01:32 to 01:38 GMT-3. It wrote ten probability files, and its MLflow run is `FINISHED` with the study's tag and a mirror. Its argmax reproduces the logged F1, and its test rows equal the baselines' folds. No score was read.
   - **The other 80 cells** started at 01:38 on three lanes (`lane2.sh`, which closes stdin; lists `list_t1..3.txt`), on the user's go for the night's GPU work.
+
+## Outcome (written 2026-12-05 09:31 GMT-3)
+
+**Holds.** By PR AUC, TRIDENT is higher than MLP at 40, 60 and 80nan and higher than SAINT at 40, 60 and 80nan
+(6 of 6 calls, every seed's mean on the same side). By the registered rule TRIDENT leads both baselines, so E99's
+and E111's lead at 40–80nan is not an artefact of where the threshold falls, for MLP and SAINT, on gorgona8 and these
+three seeds, with no model tuned or early-stopped for PR AUC. TabNet and TabPFN are not in this comparison, and the
+study is not a reproduction of E111 (other machine, other seeds). No default and no ADR changes.
+
+Beside, no call:
+- Macro-F1 from the same probabilities reads as E99 did: TRIDENT higher than SAINT at all three levels and than MLP
+  at 40 and 60nan, no verdict against MLP at 80nan.
+- Per table, TRIDENT's PR AUC is below both baselines on `kc2` at every level and on `biodeg_80nan` and
+  `credit-g_80nan`; descriptive only.
+
+Run record: no unit failed and none was rerun. Baselines 2026-12-04 19:49–22:17 GMT-3; the first TRIDENT cell ran
+alone 01:32–01:38 GMT-3 on 2026-12-05, the other 80 on three lanes until 09:28 GMT-3, about 8 h against the 12–16 h
+estimate. Checks before the read (between 09:28 and 09:31 GMT-3, no score): 81/81 cells, 54/54 baseline units; test rows paired and
+argmax F1 reproduced on 2,430 (fold, arm) rows; all 2,430 probability files finite with rows summing to one; the 81
+source runs and 81 mirrors `FINISHED`, all `cosine_legacy` on host gorgona8. The read ran once at 09:31 GMT-3
+(exit 0, stderr empty); the printout below is unedited (`/scratch2/diogoneiss/trident-2026-12-04-prauc/e202_read.txt`).
+
+```text
+
+## PR AUC (primary)
+- 40nan TRIDENT − mlp: +0.0162 [+0.0122, +0.0202] seeds +0.0163, +0.0176, +0.0148 (270 pairs) -> TRIDENT higher
+- 60nan TRIDENT − mlp: +0.0206 [+0.0161, +0.0251] seeds +0.0196, +0.0197, +0.0224 (270 pairs) -> TRIDENT higher
+- 80nan TRIDENT − mlp: +0.0116 [+0.0068, +0.0165] seeds +0.0141, +0.0135, +0.0073 (270 pairs) -> TRIDENT higher
+- 40nan TRIDENT − saint: +0.0308 [+0.0253, +0.0364] seeds +0.0311, +0.0320, +0.0294 (270 pairs) -> TRIDENT higher
+- 60nan TRIDENT − saint: +0.0393 [+0.0330, +0.0456] seeds +0.0391, +0.0362, +0.0425 (270 pairs) -> TRIDENT higher
+- 80nan TRIDENT − saint: +0.0333 [+0.0264, +0.0402] seeds +0.0311, +0.0358, +0.0329 (270 pairs) -> TRIDENT higher
+
+## macro-F1 (beside, no call)
+- 40nan TRIDENT − mlp: +0.0100 [+0.0055, +0.0145] seeds +0.0136, +0.0069, +0.0094 (270 pairs) -> TRIDENT higher
+- 60nan TRIDENT − mlp: +0.0079 [+0.0022, +0.0135] seeds +0.0064, +0.0112, +0.0059 (270 pairs) -> TRIDENT higher
+- 80nan TRIDENT − mlp: +0.0003 [-0.0057, +0.0064] seeds +0.0037, -0.0007, -0.0019 (270 pairs) -> no verdict
+- 40nan TRIDENT − saint: +0.0354 [+0.0287, +0.0421] seeds +0.0382, +0.0314, +0.0365 (270 pairs) -> TRIDENT higher
+- 60nan TRIDENT − saint: +0.0365 [+0.0286, +0.0444] seeds +0.0353, +0.0369, +0.0374 (270 pairs) -> TRIDENT higher
+- 80nan TRIDENT − saint: +0.0281 [+0.0200, +0.0363] seeds +0.0237, +0.0338, +0.0269 (270 pairs) -> TRIDENT higher
+
+## minority-class average precision, binary tables only (beside, no call)
+- 40nan TRIDENT − mlp: +0.0133 [+0.0064, +0.0201] seeds +0.0191, +0.0129, +0.0078 (180 pairs) -> TRIDENT higher
+- 60nan TRIDENT − mlp: +0.0208 [+0.0125, +0.0291] seeds +0.0230, +0.0160, +0.0234 (180 pairs) -> TRIDENT higher
+- 80nan TRIDENT − mlp: +0.0057 [-0.0034, +0.0147] seeds +0.0082, +0.0132, -0.0044 (180 pairs) -> no verdict
+- 40nan TRIDENT − saint: +0.0257 [+0.0163, +0.0350] seeds +0.0306, +0.0279, +0.0185 (180 pairs) -> TRIDENT higher
+- 60nan TRIDENT − saint: +0.0381 [+0.0278, +0.0485] seeds +0.0387, +0.0327, +0.0430 (180 pairs) -> TRIDENT higher
+- 80nan TRIDENT − saint: +0.0266 [+0.0143, +0.0389] seeds +0.0217, +0.0347, +0.0234 (180 pairs) -> TRIDENT higher
+
+## Call (PR AUC, E99's rule)
+- TRIDENT leads mlp
+- TRIDENT leads saint
+- E202: holds
+
+## Per table, PR AUC, TRIDENT − baseline, mean over seeds and folds (descriptive)
+- biodeg_40nan: − mlp +0.0183, − saint +0.0108
+- biodeg_60nan: − mlp -0.0033, − saint +0.0033
+- biodeg_80nan: − mlp -0.0074, − saint -0.0116
+- credit-g_40nan: − mlp +0.0164, − saint -0.0119
+- credit-g_60nan: − mlp +0.0484, − saint +0.0283
+- credit-g_80nan: − mlp -0.0069, − saint -0.0014
+- electricity_40nan: − mlp +0.0108, − saint +0.0104
+- electricity_60nan: − mlp +0.0206, − saint +0.0185
+- electricity_80nan: − mlp +0.0056, − saint +0.0048
+- kc2_40nan: − mlp -0.0198, − saint -0.0129
+- kc2_60nan: − mlp -0.0238, − saint -0.0207
+- kc2_80nan: − mlp -0.0280, − saint -0.0148
+- kr-vs-kp_40nan: − mlp +0.0345, − saint +0.0449
+- kr-vs-kp_60nan: − mlp +0.0484, − saint +0.0434
+- kr-vs-kp_80nan: − mlp +0.0566, − saint +0.0298
+- letter_40nan: − mlp +0.0125, − saint +0.0815
+- letter_60nan: − mlp +0.0306, − saint +0.1010
+- letter_80nan: − mlp +0.0164, − saint +0.0634
+- pendigits_40nan: − mlp +0.0001, − saint +0.0107
+- pendigits_60nan: − mlp +0.0034, − saint +0.0314
+- pendigits_80nan: − mlp +0.0110, − saint +0.0554
+- spambase_40nan: − mlp +0.0142, − saint +0.1041
+- spambase_60nan: − mlp +0.0243, − saint +0.1251
+- spambase_80nan: − mlp +0.0295, − saint +0.1477
+- vehicle_40nan: − mlp +0.0590, − saint +0.0400
+- vehicle_60nan: − mlp +0.0368, − saint +0.0232
+- vehicle_80nan: − mlp +0.0278, − saint +0.0262
+```

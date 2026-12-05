@@ -238,7 +238,7 @@ fails when an entry has no row or a row no entry.
 | E199 | Does the default's standing on `biodeg` (E195) hold against the tuned bar? | 2026-12-01 | supported | on `biodeg`, on E195's twelve runs, the default is better than the tuned bar at all four levels (−0.0438 at 20nan, −0.0764, −0.0858, −0.0206 at 80nan; induced impute_score, every seed agreeing), so by E44's reading against both bars the four are wins; the tuned bar's mean is below the untuned bar's at every level; a table the defaults have seen, the decoder's scores seen before the rule; no default change, no ADR |
 | E200 | Does the imputation default's standing against the bar, tuned or not, hold on the six OpenML tables left in the draw? | 2026-12-01 | mixed | on the six OpenML tables left in the draw the default wins on 16 of 24 variants, is neither on 3 and loses on 5 (a win is better than both the bar and the tuned bar): `steel-plates-fault`, `wdbc` and `texture` 4 wins each, `churn` 3 wins and 1 neither, `diabetes` 1 win, 2 neither and 1 loss, `splice` (all categorical) 0 wins and 4 losses; more wins than "supported" needs but more losses than it allows; the tuned bar moved five calls; never pooled with E197 (refuted) or E198 (supported at its threshold); no default change, no ADR |
 | E201 | Does ADR 0031's deployable hybrid with TabPFN hold on the twelve OpenML tables nothing was developed on? | 2026-12-01 to 2026-12-02 | mixed | on the twelve OpenML tables of E197's draw (48 variants, 144 runs of H with TabPFN and missForest refit offline) `table_tabpfn` is worse than H on none and worse than TabPFN on 3 (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows and under the 6 "refuted" needs; against H better on 42, against TabPFN better on 15, equivalent on 14, none on 16. No call; decision 6 neither confirmed nor scoped down. Never pooled with E197, E198 or E200 |
-| E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 | in progress | |
+| E202 | Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC instead of macro-F1? | 2026-12-04 – 2026-12-05 | holds | TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6/6) |
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
 
 ## Entries
@@ -5767,7 +5767,7 @@ fails when an entry has no row or a row no entry.
 
 ### E202 · Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC? (pre-registered 2026-12-04 19:49 GMT-3)
 
-- **Status:** in progress
+- **Status:** done 2026-12-05 09:31 GMT-3. Holds: TRIDENT leads MLP and SAINT by PR AUC at every level.
 - **Hypothesis:** the question is whether E99's and E111's reading, TRIDENT ahead of MLP and SAINT at 40–80nan by
   macro-F1, survives a threshold-free metric. All three models train on the same balanced class weights.
 - **Scenarios:** the 27 variants at 40–80nan, fresh seeds 6047/9461/2738, ten folds; TRIDENT with E98's
@@ -5786,6 +5786,14 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-05 01:38 GMT-3:** the baselines ended at 22:17 on 2026-12-04, none failed. Leadership was restored to gorgona8 at
   00:44 GMT-3 on 2026-12-05 (reconcile and switchover on the user's word). A first TRIDENT cell passed its checks without a score,
   and the other 80 cells started at 01:38 on three lanes.
+- **Results (read once 2026-12-05 09:31 GMT-3; numbers copied from the ticket's printout):** PR AUC, TRIDENT − MLP
+  +0.0162 [+0.0122, +0.0202] at 40nan, +0.0206 [+0.0161, +0.0251] at 60nan, +0.0116 [+0.0068, +0.0165] at 80nan;
+  TRIDENT − SAINT +0.0308 [+0.0253, +0.0364], +0.0393 [+0.0330, +0.0456], +0.0333 [+0.0264, +0.0402]; all six TRIDENT
+  higher, 270 pairs each. Beside, no call: macro-F1 TRIDENT higher than SAINT at all levels and than MLP at 40 and 60nan,
+  no verdict against MLP at 80nan (+0.0003 [−0.0057, +0.0064]); per table, TRIDENT below both on `kc2` at every level.
+  No unit failed; the TRIDENT lanes took about 8 h on gorgona8.
+- **Conclusion:** holds. The macro-F1 lead over MLP and SAINT at 40–80nan is not an artefact of the threshold, on
+  these seeds and gorgona8, with nothing tuned for PR AUC. TabNet and TabPFN are outside it. No default or ADR change.
 - **Sources:** [classification-step-zero/17](tickets/classification-step-zero/17-prauc.md);
   `scripts/experiments/prauc_classification.py`.
 
