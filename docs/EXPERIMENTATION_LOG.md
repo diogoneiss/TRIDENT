@@ -242,6 +242,7 @@ fails when an entry has no row or a row no entry.
 | E203 | Does E147's downstream reading of TRIDENT's fill against the strong imputers change when the classifier is scored by PR AUC? | 2026-12-04 | leads by PR AUC in all three mechanisms (four imputers, each separately, no TabPFN) | MCAR higher than 4/4, MAR 4/4, MNAR 3/4 (no verdict against missForest, which is ahead by macro-F1); no pair reverses between PR AUC and macro-F1; no default or ADR change |
 | E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | holds | TabPFN higher than E98-tuned TRIDENT by PR AUC at 40, 60 and 80nan (+0.022 to +0.028), 8 tables |
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
+| E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | in progress | |
 
 ## Entries
 
@@ -5880,3 +5881,18 @@ fails when an entry has no row or a row no entry.
   machine, not those versions or files.
 - **Sources:** [imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md);
   `scripts/experiments/imputer_prauc.py`.
+
+### E206 · Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? (pre-registered 2026-12-05 14:49 GMT-3)
+
+- **Status:** in progress.
+- **Hypothesis:** a question. E186 and E187 found by macro-F1 that TRIDENT's fill (K) helps a forest on the numerical
+  tables and hurts on `kr-vs-kp` and `credit-g`, against leaving the gaps; does the split hold when the ranking is scored?
+- **Scenarios:** E186's and E187's cells refitted as they were (26 MCAR variants, seeds 101/202/303 and 1717/8484/9595,
+  five folds, forest and logistic regression, protocols `own` and `complete`), 156 cells, gorgona8's CPUs; macro-F1 and
+  PR AUC (E202's) from the same fits.
+- **Measures and decision rule:** per variant PR AUC(K) − PR AUC(missing), forest, `own`, plain interval, counted
+  against E186's 14 macro-F1 calls with E187's rule per seed set; holds if both sets replicate, does not hold if either
+  does not, partly otherwise. "Does not hold" reads "not confirmed", no margin. Beside: pooled S − K, K − missing,
+  S − missing, levels, logistic, `complete`. Checks: macro-F1 equal to the studies' CSVs on every row; PR AUC finite.
+- **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
+  `scripts/experiments/sliced_utility_prauc.py`.
