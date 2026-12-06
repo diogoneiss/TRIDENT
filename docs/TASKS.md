@@ -1289,7 +1289,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   on `kr-vs-kp` and `credit-g` against E174's TabPFN and missForest fills and refit baselines, split by class, cardinality and
   determinedness; CPU, gorgona8.
   **E209 done 2026-12-06 18:05 GMT-3, descriptive:** the decoder leans to the training mode as much as TabPFN; behind it on rare
-  `kr-vs-kp` cells at 40–80nan and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever.
+  `kr-vs-kp` cells at 40 and 80nan (60nan no direction; corrected 2026-12-06 18:09 GMT-3) and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

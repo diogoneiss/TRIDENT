@@ -474,3 +474,15 @@ Descriptive only, no verdict. Error rate = 1 − correct / cells on induced cate
   stray `lane1.debug` (empty) sits in the state directory. 44 of 44 units done, none failed, launched about 13:35, first unit done 13:38:02, last 13:44 GMT-3.
 - No default or ADR change. Complete or partial is the user's call (the smoke's T = 32 arm was cut short).
 
+## Correction (2026-12-06 18:09 GMT-3)
+
+- **Correction 2026-12-06 18:09 GMT-3** (to the Outcome of 18:05 and its log, Index and TASKS lines; the commit message of cb0b44e is
+  left as pushed):
+  1. On `kr-vs-kp` the decoder is behind TabPFN on rare cells at **40 and 80nan** (+0.011, seeds +0.009/+0.015/+0.008;
+     +0.040, seeds +0.019/+0.040/+0.062). At 60nan the row reads +0.005 with seeds +0.018/−0.010/+0.008, which changes
+     sign across seeds and is not a direction, as `credit-g_60nan` rare was treated. "40 to 80nan" was wrong.
+  2. The sentence on hgb, lgbm and knn5 was too broad. As printed: on `kr-vs-kp` at 20nan all three fill the training
+     mode more often than the decoder (0.84, 0.84, 0.85 against 0.83), and knn5 equals it at 40nan (0.88). "More error
+     on majority cells and less on rare ones than the decoder" holds for hgb and lgbm on `kr-vs-kp` at 40 to 80nan and on
+     `credit-g` at every level; for knn5 only on `kr-vs-kp_80nan` and `credit-g` at 60 and 80nan; elsewhere knn5 errs
+     more than the decoder on both strata.

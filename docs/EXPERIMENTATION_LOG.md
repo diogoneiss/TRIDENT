@@ -245,7 +245,7 @@ fails when an entry has no row or a row no entry.
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
 | E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
 | E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | in progress | |
-| E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40–80nan and on majority `credit-g` cells at 20–60nan; no lever |
+| E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 | in progress | |
 
 ## Entries
@@ -6038,7 +6038,16 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** where the errors sit, not why. E61's "no target" stands; no lever proposed; no default or ADR change.
   Incidents in execution (T = 32 smoke stopped, a duplicate lane stopped before writing, byte-equal rows), none with a
   score seen; complete or partial is the user's call.
-
+- **Correction 2026-12-06 18:09 GMT-3** (to the Outcome of 18:05 and its log, Index and TASKS lines; the commit message of cb0b44e is
+  left as pushed):
+  1. On `kr-vs-kp` the decoder is behind TabPFN on rare cells at **40 and 80nan** (+0.011, seeds +0.009/+0.015/+0.008;
+     +0.040, seeds +0.019/+0.040/+0.062). At 60nan the row reads +0.005 with seeds +0.018/−0.010/+0.008, which changes
+     sign across seeds and is not a direction, as `credit-g_60nan` rare was treated. "40 to 80nan" was wrong.
+  2. The sentence on hgb, lgbm and knn5 was too broad. As printed: on `kr-vs-kp` at 20nan all three fill the training
+     mode more often than the decoder (0.84, 0.84, 0.85 against 0.83), and knn5 equals it at 40nan (0.88). "More error
+     on majority cells and less on rare ones than the decoder" holds for hgb and lgbm on `kr-vs-kp` at 40 to 80nan and on
+     `credit-g` at every level; for knn5 only on `kr-vs-kp_80nan` and `credit-g` at 60 and 80nan; elsewhere knn5 errs
+     more than the decoder on both strata.
 
 ### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
 
