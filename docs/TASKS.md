@@ -1276,6 +1276,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   E203's lead covers its four imputers only.
   **E207 pre-registered 2026-12-05 17:48 GMT-3** ([imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md)):
   E205's MNAR arm (no verdict) on seeds 1717/8484/9595, TRIDENT A against TabPFN by downstream PR AUC, all on medusa1.
+  **E207 done 2026-12-06 01:31 GMT-3, no verdict:** −0.0027 [−0.0079, +0.0024] (E205 +0.0044, not pooled); MNAR stays unsettled.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

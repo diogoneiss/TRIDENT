@@ -86,3 +86,56 @@ E147 and E205 already used), wrote to a scratch directory, and printed no PR AUC
   directories moved to `superseded/` unread. `chain2.sh` reruns the remaining 20 cells from the start with
   `OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=12` per cell and keeps the four finished ones; the downstream
   units are unchanged. Cells, variants, seeds, measures and rule are unchanged.
+- **2026-12-06 01:30 GMT-3, run and checks before the read (no PR AUC seen).** `chain2.sh` ran the 20 remaining cells
+  from 00:51 to 01:20 GMT-3 and the 24 downstream units to 01:29; none failed, no traceback in any log, 24 cells with five
+  ledgers each. The CSVs were copied back to gorgona8. `--check` (exit 0, stderr empty): units 24/24; 25 rows per
+  (variant, seed) on all 12 pairs; methods naive, tabpfn, trident_A, trident_B, truth; PR AUC finite on all 120
+  trident_A and tabpfn rows.
+- **2026-12-06 01:31 GMT-3, after the read: the thread setting did not change the fills.** The 12 fold ledgers of the
+  uncapped run set aside in `superseded/` (the note above said unread; they were read now for this check only) hold the
+  same cells and byte-identical `imputed` values as the capped rerun's same folds (spambase 1717, 8484, 9595 and vehicle
+  9595, arm A). So the four cells kept from the uncapped run (`biodeg` 1717 and `kc2` 8484, both arms; the TRIDENT side
+  of 10 of the 60 primary pairs) are not expected to differ for that reason.
+
+## Outcome (written 2026-12-06 01:31 GMT-3)
+
+**No verdict, as registered.** By downstream PR AUC (complete protocol, mean of the two learners), TRIDENT's fill (arm
+A) minus TabPFN's under MNAR is **−0.0027 [−0.0079, +0.0024]** on E207's 60 pairs, seed means −0.0007, −0.0046, −0.0029.
+E205 had **+0.0044 [−0.0016, +0.0104]** on its own 60 pairs; the two are not pooled.
+
+By the Meaning fixed before the read: the MNAR comparison of TRIDENT's fill against TabPFN's stays unsettled on six
+seeds; nothing is claimed either way. No equivalence margin was fixed, so this is not "equal". No default and no ADR
+changes.
+
+Beside, no call: macro-F1 on the same fits +0.0029 (no verdict); PR AUC with the learner fitted on each imputer's own
+rows −0.0036 (no verdict). The per-variant means have no intervals and are descriptive (`kc2` +0.0200, the other three
+negative). The levels table shows `trident_B`; arm B was trained only for the `trident` group's assertion and **no
+reading is taken from it**.
+
+Run record: 24 cells and 24 units on medusa1. Amended mid-run in execution only (Notes): the first chain stalled with
+both GPUs idle from 17:48 to 00:49 GMT-3 (about 7 h against about 2 h proposed); the rerun took 40 minutes. Cells,
+variants, seeds, measures and rule did not change. As with E206, whether this counts as complete or partial is the
+user's call. The read ran once at 01:30 GMT-3 (exit 0, stderr empty); the printout below is unedited
+(`/scratch2/diogoneiss/trident-2026-12-05-mnar-fresh/e207_read.txt`).
+
+```text
+
+## PR AUC (primary): TRIDENT A − TabPFN under MNAR, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- -0.0027 [-0.0079, +0.0024] seeds -0.0007, -0.0046, -0.0029 (60 pairs) -> no verdict
+- per variant (descriptive): biodeg_probit_60nan -0.0121, kc2_probit_60nan +0.0200, spambase_probit_60nan -0.0069, vehicle_probit_60nan -0.0120
+
+## macro-F1, the same fits (beside, no call): TRIDENT A − TabPFN under MNAR, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- +0.0029 [-0.0047, +0.0106] seeds +0.0059, +0.0037, -0.0008 (60 pairs) -> no verdict
+
+## PR AUC, learner fitted on each imputer's own rows (beside, no call): TRIDENT A − TabPFN under MNAR, mean of logistic regression and the MLP, paired by (variant, seed, fold)
+- -0.0036 [-0.0114, +0.0042] seeds +0.0019, -0.0073, -0.0053 (60 pairs) -> no verdict
+
+## Levels, mean PR AUC (complete) by imputer (descriptive)
+method
+naive        0.6737
+tabpfn       0.7851
+trident_A    0.7823
+trident_B    0.7867
+truth        0.8647
+```
+

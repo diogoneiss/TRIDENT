@@ -243,7 +243,7 @@ fails when an entry has no row or a row no entry.
 | E204 | Does TabPFN v2's classification lead over TRIDENT hold when scored by PR AUC, on E202's folds? | 2026-12-05 | holds | TabPFN higher than E98-tuned TRIDENT by PR AUC at 40, 60 and 80nan (+0.022 to +0.028), 8 tables |
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
-| E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | in progress | |
+| E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
 
 ## Entries
 
@@ -5916,7 +5916,7 @@ fails when an entry has no row or a row no entry.
 
 ### E207 · Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? (pre-registered 2026-12-05 17:48 GMT-3)
 
-- **Status:** in progress.
+- **Status:** done 2026-12-06 01:31 GMT-3. No verdict.
 - **Hypothesis:** a question. E205 had no verdict under MNAR (TRIDENT A − TabPFN +0.0044 [−0.0016, +0.0104], 60 pairs);
   does a call appear on three new seeds?
 - **Scenarios:** E147's four MNAR variants (`spambase`, `vehicle`, `biodeg`, `kc2` at `probit_60nan`), seeds
@@ -5929,5 +5929,14 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-06 00:51 GMT-3:** the four cell lanes oversubscribed medusa1's 64 cores and the cells stalled after
   decoding (one fold in five hours); four finished cells kept, the unfinished four set aside unread, the remaining 20
   rerun with 12 OpenMP/BLAS threads per cell. Design and rule unchanged.
+- **Note 2026-12-06 01:30 GMT-3:** rerun done 00:51–01:29, none failed; `--check` passed (24/24 units, 25 rows per
+  pair, PR AUC finite). After the read, the uncapped run's 12 set-aside fold ledgers equal the capped rerun's byte for
+  byte, so the thread setting did not change the fills.
+- **Results:** TRIDENT A − TabPFN by PR AUC under MNAR −0.0027 [−0.0079, +0.0024], seeds −0.0007, −0.0046, −0.0029, 60
+  pairs: no verdict. E205's +0.0044 [−0.0016, +0.0104] not pooled. Beside: macro-F1 +0.0029, own-rows PR AUC −0.0036,
+  both no verdict; per variant `kc2` +0.0200, the other three negative (descriptive).
+- **Conclusion:** under MNAR, TRIDENT's fill against TabPFN's by downstream PR AUC stays unsettled on six seeds (signs
+  differ between E205 and E207); not "equal", no margin. No default or ADR change. Amended in execution only; complete
+  or partial is the user's call.
 - **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
   `scripts/experiments/imputer_prauc_mnar.py`.
