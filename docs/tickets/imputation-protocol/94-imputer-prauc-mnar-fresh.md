@@ -139,3 +139,9 @@ trident_B    0.7867
 truth        0.8647
 ```
 
+## Notes after the Outcome
+
+- **2026-12-06 01:33 GMT-3:** the note "run and checks before the read" was written at 01:31, after the read; the checks
+  themselves ran before it (`check.out` written 01:30:14, `e207_read.txt` 01:30:30). "Byte-identical" in the note on
+  the thread setting was first shown by comparing parsed `imputed` values; `cmp` now confirms the 12 file pairs are
+  identical byte for byte (12 same, 0 differ).

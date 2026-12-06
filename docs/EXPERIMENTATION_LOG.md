@@ -5938,5 +5938,7 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** under MNAR, TRIDENT's fill against TabPFN's by downstream PR AUC stays unsettled on six seeds (signs
   differ between E205 and E207); not "equal", no margin. No default or ADR change. Amended in execution only; complete
   or partial is the user's call.
+- **Note 2026-12-06 01:33 GMT-3:** `cmp` confirms the 12 ledger pairs byte for byte; the 01:30 checks note was written
+  after the read, the checks ran before it.
 - **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
   `scripts/experiments/imputer_prauc_mnar.py`.
