@@ -5926,5 +5926,8 @@ fails when an entry has no row or a row no entry.
   TabPFN over E207's 60 (variant, seed, fold) pairs alone, the project's rule: higher, lower or no verdict; no margin,
   so no verdict is not "equal". Never pooled with E205. Beside: macro-F1, own-rows PR AUC, per-variant means, levels.
   Checks: 24 units, 25 rows per (variant, seed), PR AUC finite.
+- **Note 2026-12-06 00:51 GMT-3:** the four cell lanes oversubscribed medusa1's 64 cores and the cells stalled after
+  decoding (one fold in five hours); four finished cells kept, the unfinished four set aside unread, the remaining 20
+  rerun with 12 OpenMP/BLAS threads per cell. Design and rule unchanged.
 - **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
   `scripts/experiments/imputer_prauc_mnar.py`.

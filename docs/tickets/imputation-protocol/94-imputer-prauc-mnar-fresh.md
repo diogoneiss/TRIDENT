@@ -73,3 +73,16 @@ E147 and E205 already used), wrote to a scratch directory, and printed no PR AUC
 - **Cost (estimate from these):** three lanes carry a spambase pair (A and B, about 26 min on a card alone), two lanes
   share each card, so the cells should take about 1 h; the 24 downstream units (E205 ran 132 in 40 min) about 15 min.
   About 1 to 1.5 h in all, within the 2 h proposed.
+
+## Notes
+
+- **2026-12-06 00:51 GMT-3, the cells stalled; stopped and relaunched (no PR AUC seen, no ledger read).** From 17:48 the four
+  cell lanes kept medusa1's 64 cores full (about 15 cores per process, load about 125) with both GPUs at 0%. Each
+  fold's pre-training and decoding ran at the smoke cell's pace (about 35 s and 65 s), but a cell then stalled after
+  decoding: `spambase_probit_60nan` seed 1717 arm A wrote fold 1's ledger at 22:42, folds 2 and 3 five minutes apart,
+  and nothing more by 00:49. Four cells had finished (`biodeg` 1717 and `kc2` 8484, both arms, five ledgers each); four
+  were unfinished. Read as thread oversubscription: each process starts its OpenMP/BLAS pools at the machine's 64
+  threads (not shown otherwise). At 00:50 the chain and the four running cells were stopped; the unfinished cells'
+  directories moved to `superseded/` unread. `chain2.sh` reruns the remaining 20 cells from the start with
+  `OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=12` per cell and keeps the four finished ones; the downstream
+  units are unchanged. Cells, variants, seeds, measures and rule are unchanged.
