@@ -1161,6 +1161,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   zero in 8 rows), every method has the same squared error, and the calls rest on the categorical columns; the
   80nan interval ends at −0.000029. By absolute error missForest is ahead only at 20nan. Open, the user's call: a
   declared rule for `nomao`'s near-constant columns under a new pre-registration, and TabPFN v2 on a capped table.
+  **E210 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md), the user's
+  "so gas drift, mas use a medusa1 tb"): TabPFN v2 against the default on `gas-drift` (inside TabPFN's context: the cap never
+  binds there); seeds 42/7 paired with E190 on gorgona8, seed 13 rerun whole on medusa1.
 - **T69 · Does the fill's downstream standing against the gaps left missing change off MCAR?** (the user's go of
   2026-11-29; first proposed 2026-11-24 after E189).
   **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
@@ -1277,6 +1280,14 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E207 pre-registered 2026-12-05 17:48 GMT-3** ([imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md)):
   E205's MNAR arm (no verdict) on seeds 1717/8484/9595, TRIDENT A against TabPFN by downstream PR AUC, all on medusa1.
   **E207 done 2026-12-06 01:31 GMT-3, no verdict:** −0.0027 [−0.0079, +0.0024] (E205 +0.0044, not pooled); MNAR stays unsettled.
+  **E208 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md), the user's
+  "vamos fazer 1, 3 e 4"): ADR 0031 decision 6's hybrid against TabPFN's fill by downstream PR AUC, E147's 22 variants on fresh
+  seeds 5311/6823/7457, one call per mechanism plus non-inferiority at 0.005; all on medusa1.
+- **T82 · Where on categorical columns does the default decoder lose?** (the user's "vamos fazer 1, 3 e 4", 2026-12-06,
+  then "Rodar como extensão do E61"). **E209 pre-registered 2026-12-06 12:46 GMT-3**
+  ([imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md)): descriptive, no call; E184's default fills
+  on `kr-vs-kp` and `credit-g` against E174's TabPFN and missForest fills and refit baselines, split by class, cardinality and
+  determinedness; CPU, gorgona8.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

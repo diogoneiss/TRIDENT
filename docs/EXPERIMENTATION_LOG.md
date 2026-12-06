@@ -244,6 +244,9 @@ fails when an entry has no row or a row no entry.
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
 | E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
+| E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | in progress | |
+| E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | in progress | |
+| E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 | in progress | |
 
 ## Entries
 
@@ -5942,3 +5945,128 @@ fails when an entry has no row or a row no entry.
   after the read, the checks ran before it.
 - **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
   `scripts/experiments/imputer_prauc_mnar.py`.
+
+### E208 · By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (pre-registered 2026-12-06 12:46 GMT-3)
+
+- **Status:** in progress.
+- **Hypothesis:** a question. E205 found TRIDENT's fill (arm A, K) lower than TabPFN's by downstream PR AUC under MCAR
+  (−0.0078 [−0.0110, −0.0045]) and MAR (−0.0070 [−0.0102, −0.0038]), with no verdict under MNAR (E205 and E207). Does
+  ADR 0031 decision 6's deployable hybrid (`table_tabpfn`: H and TabPFN v2 blended by E89's `table` rule, chosen on
+  observed validation cells) close that gap?
+- **Scenarios:** E147's 22 variants (12 MCAR; 6 `marf_60nan`; 4 `probit_60nan`), fresh seeds 5311/6823/7457, five
+  folds. 66 H cells (`deployable_hybrid.train`, MLflow off, with the selection cells), 66 TabPFN refits
+  (`hybrid_selection_rules.cells`), 66 downstream units (naive, H, tabpfn, table_tabpfn, truth; logistic regression
+  and E146's MLP; `complete` and `own`), all on medusa1 (ADR 0035 by construction; the chain refuses any other host).
+  Threads: 8 per H cell (4 lanes, 2 per card) and 4 per refit lane (one per card), recorded in `progress.log`; 4 per
+  downstream lane (4 on the CPU), recorded in every downstream row and required by `--check` to be one setting on one
+  host. `biodeg` is a confirmation table (nothing tuned); `biodeg_80nan` was in E82's `HARD` set on which E89 chose the
+  rule.
+- **Measures and decision rule:** per mechanism (180/90/60 pairs, three calls, never pooled with each other or with
+  E205/E207), `table_tabpfn − tabpfn` by PR AUC, `complete` protocol, mean of the two learners, paired by (variant,
+  seed, fold), the project's rule: higher, lower or no verdict. Also non-inferiority at margin 0.005 (the lower end
+  above −0.005), a margin chosen after E205's −0.0078 had been read. Synthetic MAR and MNAR lie outside decision 6's
+  scope, and their calls do not extend it. Beside, no call:
+  - H − tabpfn and table_tabpfn − H;
+  - macro-F1 and own-rows PR AUC;
+  - per-variant means and levels;
+  - the chosen weights and picks;
+  - per mechanism, the number of pairs where the rule took TabPFN whole (difference 0 by construction), with the
+    primary on the other pairs.
+
+  Checks before the read:
+  - `--check`: 66 units, 100 rows each, finite scores, weights on the grid, pair counts, one host and one set thread
+    setting;
+  - `--repro`, which the chain runs on one fold per mechanism (`spambase_40nan`, `credit-g_marf_60nan`,
+    `spambase_probit_60nan`, seed 5311, fold 1). A miss is a deviation, not a stop.
+- **Sources:** [imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md);
+  `scripts/experiments/hybrid_utility_cells.py`, `hybrid_utility.py`, `hybrid_utility_prauc.py`.
+
+### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
+
+- **Status:** in progress. Descriptive, no call.
+- **Hypothesis:** a question, extending E61. E61 split K's deficit to TabPFN by column and found no column stuck at
+  the marginal. Here the question is where, on the categorical cells of the two development tables, the decoder errs
+  more than each other imputer. The cells are split by class within a column (the training-fold mode against the
+  rest), by cardinality on `credit-g`, and by how far the other features determine the column. The read describes;
+  it opens or closes nothing.
+- **Scenarios:**
+  - `kr-vs-kp` (36 categorical) and `credit-g` (13 categorical, 7 numerical) at 20–80nan, seeds 101/202/303, five
+    folds: 24 units, gorgona8 CPU only, offline.
+  - Fills:
+    - the decoder: E184's K-arm ledgers, the run's headline (K at 20nan, KC at 40–80nan);
+    - TabPFN and missForest: E174's per-cell files, joined by (row, column);
+    - mean_mode, knn5, knn10, hgb, lgbm, condexp, softimpute and ice: refitted per fold, as `metric_panel` does.
+  - Determinedness: for each column of the complete table, the 5-fold accuracy of a fixed HGB classifier minus the
+    mode share. This is an oracle property of the table.
+  - Beside: E188's KR ledgers (seeds 2718/6464/7272, 40–80nan), the calibrated against the uncalibrated fills of one
+    model. Never pooled.
+  - BLAS threads (T) and the lightgbm pool (P): chosen by the gate in a smoke (T = 1, 2, 32; P = 4, or 8 if lgbm
+    misses under every T), never by results. Four lanes with explicit threads, one lane if T = 32. `STOP` file
+    between units.
+- **Measures and decision rule:** for each variant, the decoder's error rate on induced categorical cells minus each
+  method's, pooled over seeds and folds:
+  - by majority against rare class;
+  - by cardinality (`credit-g`);
+  - by determinedness tertile;
+  - the share of cells filled with the mode;
+  - decoder − TabPFN per seed.
+
+  No verdict, no interval, no threshold. Gates (tolerance 1e-5; a drift that is not a number is a miss):
+  - the ledger's fold score must equal the run's headline, or the read is refused;
+  - each refit must equal the run's logged baseline score, or the method is dropped from that table;
+  - E174's cell sets must equal the ledger's, or the unit stops;
+  - a missing, short or cut unit refuses the read (each unit writes its rows file, then its gate file, both renamed
+    into place);
+  - mixed thread settings across the run units refuse the read;
+  - on the beside read, a calibrated or uncalibrated miss drops only that table's beside lines.
+
+  `--tally` loads and refuses everything before printing anything. Any later proposal needs its own
+  pre-registration.
+- **Sources:** [imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md);
+  `scripts/experiments/categorical_strata.py`; E61 ([16](tickets/imputation-protocol/16-categorical-deficit.md)).
+
+### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
+
+- **Status:** in progress. Follow-up of T67/T68. On the user's go of 2026-12-06: `gas-drift` only (not `nomao`), with medusa1 used as well.
+  Ticket [imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md).
+- **Hypothesis:** a question. E190 put the default ahead of the bar at all four levels and ahead of the logged strong tier at 40 to 80nan on
+  `gas-drift`, but left out TabPFN v2, ADR 0028's offline member of the strong tier. Where does the default stand against it?
+  This is **not** a study past TabPFN's context: each fold trains on 9,726 rows and has at most about 7,861 observed rows per column,
+  under `CONTEXT_ROWS = 10_000`, so the cap never binds. E190's ticket wording "over its 10,000-row limit" is corrected in ticket 97.
+- **Scenarios:**
+  - `gas-drift_20nan` to `_80nan` (MCAR), seeds 42/7/13, five folds, induced cells.
+  - Decoder = the default's output (`KC` at 40 to 80nan, `K` at 20nan).
+  - TabPFN v2 as ADR 0028 pins it, on the folds `recompute_folds` rebuilds. Each fold also logs the mean/mode fill on the same cells,
+    for the cell check.
+  - Each pair on one machine (ADR 0035):
+    - seeds 42 and 7: E190's runs against TabPFN on gorgona8 (one lane, 3090 Ti, 4 threads);
+    - seed 13: moved whole to medusa1. The default's four cells are rerun there with E190's runner (tag
+      `wide-table-tabpfn-2026-12-06`, host `medusa`; two queues, one per card, 8 threads against E190's 2). TabPFN then runs one lane
+      per card after each card's queue, and does not start on a card whose queue logged a failed cell.
+  - E190's seed-13 runs are not used.
+  - Smoke of 2026-12-06 (seed 999, one 20nan fold, 3090 Ti alone): fit 1101 s, predict and score 1829 s, GPU memory peaking at 23.4 GB of 24.5 GB.
+- **Measures and decision rule:**
+  - **Per variant:** decoder − TabPFN on the induced `impute_score`, 15 (seed, fold) pairs, by `report_common.verdict`, with an equivalence
+    margin of 1% of TabPFN's mean (E176's rule).
+  - **Study call:** "decoder ahead" with better on at least 3 of 4 and worse on none; "TabPFN ahead" with worse on at least 3 and better on
+    none; mixed otherwise.
+  - **Beside, no call:** `rmse_num_z` and `mae_num_z`; decoder − strong tier with TabPFN in it; TabPFN − `strong_live`; fit seconds.
+  - **Checks before the read (`--check`, no score):**
+    - one run and one TabPFN file of five folds per pair;
+    - the readout is `K` at 20nan and `KC` above and equals the headline; `DECODE_CHECKPOINT` is `induced`, and `DECODE_CALIBRATION` is
+      `none` at 20nan and `gaps` above;
+    - the store holds exactly one `FINISHED` non-mirror parent per pair under its tag, with the pair's host;
+    - `recompute_folds(naive_only)` reproduces each run's mean/mode `rmse_num_z` within 1e-9, and so does the TabPFN pass's own mean/mode
+      column;
+    - sidecars name the pair's machine and a GPU;
+    - the medusa1 files match their `SHA256SUMS`;
+    - seed 13's configuration equals E190's on shared keys.
+  - Run before any launch on 2026-12-06 at 12:38 GMT-3 with no score printed: every check for seeds 42 and 7 passed.
+  - No default or ADR change in any case.
+  - Seen before the ticket: E190's whole outcome (the decoder's half of seeds 42 and 7) and E176/E177. TabPFN has never been scored on
+    `gas-drift` on a study seed. The seed-999 smoke fold computed its scores on one 20nan fold; whether anyone looked at them:
+    no one: the smoke printed only clocks and memory, and its scores were discarded unprinted.
+- **Sources:** [imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md);
+  `scripts/experiments/wide_tabpfn_run.py`, `scripts/experiments/wide_tabpfn_report.py`; E190's state
+  `/scratch2/diogoneiss/trident-2026-11-25-wide-standing`; E210's state `/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn` (gorgona8)
+  and `/scratch/diogoneiss/trident-2026-12-06-wide-tabpfn` (medusa1).
