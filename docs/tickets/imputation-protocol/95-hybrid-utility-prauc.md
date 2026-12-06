@@ -202,3 +202,14 @@ scratch directory, and print no PR AUC.
 - `hybrid_utility_prauc.py --tally`, once, after `--check` passes and the three `--repro` lines (`repro.txt`) are
   recorded. The
   printout goes into the Outcome unedited.
+
+## Note (2026-12-06 13:34 GMT-3): smoke
+
+- Smoke on seed 999, `/scratch/diogoneiss/e208-smoke`, 12:47 to 13:22 GMT-3, beside E210's two `gas-drift` cells on
+  both cards (cost only). H cells at four lanes: `vehicle_60nan` 4.7 min, `credit-g_60nan` 5.5, `kr-vs-kp_60nan` 11.6,
+  `spambase_40nan` 19.0. TabPFN refits: `vehicle` and `credit-g` about 1 min, `kr-vs-kp_60nan` 2.4 min (E169's
+  213 minutes did not recur), `spambase_40nan` 14.5 min. Downstream units 5 to 10 s. `--repro`: 3 of 3 folds reproduce.
+  `--check` (no score): 4/4 units, 100 rows each, finite scores, weights and picks on the grid, one host and one
+  thread setting; exit 0, stderr empty.
+- Projection from these times: about 2.5 h of H cells and 2.5 h of refits for the 66 units, so **about 5 to 7 h**, not
+  the 6 to 38 h above. The full chain waits for the user's go, since the cost first proposed was 3 to 4 h.

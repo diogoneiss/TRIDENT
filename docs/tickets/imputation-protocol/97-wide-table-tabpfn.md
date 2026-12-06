@@ -273,3 +273,13 @@ uv run --python 3.11 python -B scripts/experiments/wide_tabpfn_report.py > $S/e2
 ```
 
 The printout goes into the Outcome unedited.
+
+## Note (2026-12-06 13:34 GMT-3): launch readings
+
+- 12:46 GMT-3, gorgona8: GPU 1 MiB, 0%; load 1.67. TabPFN lane 1 launched at 12:46:52 (seeds 42 and 7).
+- 12:46 GMT-3, medusa1: both cards 2 MiB, 0%; load 0.13; the leader's `/health` answered OK from medusa1;
+  `MLFLOW_TRACKING_URI` set; hostname `medusa`. `--todo 1 2` and `--todo 2 2` listed two cells each. The two queues
+  started at 12:47:08. At about 12:50 the leader's store held two RUNNING non-mirror parents, host `medusa`, under the
+  new tag.
+- E208's smoke ran on both medusa1 cards beside seed 13's cells from 12:47 to 13:22 (cost only). E209's smoke and lanes
+  share gorgona8's CPU with lane 1.

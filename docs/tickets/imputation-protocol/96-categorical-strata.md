@@ -219,3 +219,13 @@ done
 
 - `--tally` runs once after `--check` passes. Its printout goes unedited in the Outcome, with the run record. The
   Outcome describes; it does not decide.
+
+## Note (2026-12-06 13:34 GMT-3): smoke, thread choice and launch
+
+- Smoke, DONE lines only (no row read, no score): under T = 1 and T = 2 both units passed every gate ("gate misses
+  none", decoder included) in 50 to 53 s each. By the registered rule (most gates passed, ties to the earlier T),
+  **T = 1, pool P = 4**. Under T = 32 the `credit-g_40nan` unit stalled: 41 minutes at about 2,700% CPU, load 35, beside
+  E210's TabPFN lane, against 52 s at T = 1. It was stopped by PID at 13:33 GMT-3 and `kr-vs-kp_80nan` was not run at
+  T = 32. This cannot change the choice: T = 1 already passes every gate, so T = 32 could at most tie, and ties go to
+  the earlier T. lightgbm passed at P = 4, so no P = 8 smoke.
+- Pace: about 52 s a unit, so the 24 run units take minutes on four lanes; the four lanes launch now with T = 1, P = 4.

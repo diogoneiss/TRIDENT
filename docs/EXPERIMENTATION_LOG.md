@@ -5980,6 +5980,7 @@ fails when an entry has no row or a row no entry.
     `spambase_probit_60nan`, seed 5311, fold 1). A miss is a deviation, not a stop.
 - **Sources:** [imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md);
   `scripts/experiments/hybrid_utility_cells.py`, `hybrid_utility.py`, `hybrid_utility_prauc.py`.
+- **Note 2026-12-06 13:34 GMT-3:** smoke passed (`--check` exit 0, repro 3/3); H cells 4.7 to 19 min, refits 1 to 14.5 min; projection about 5 to 7 h; the full chain waits for the user's go.
 
 ### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -6024,6 +6025,7 @@ fails when an entry has no row or a row no entry.
   pre-registration.
 - **Sources:** [imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md);
   `scripts/experiments/categorical_strata.py`; E61 ([16](tickets/imputation-protocol/16-categorical-deficit.md)).
+- **Note 2026-12-06 13:34 GMT-3:** smoke chose T = 1, P = 4 (every gate passes at T = 1 and 2; the T = 32 unit stalled the CPU beside E210 and was stopped, which cannot change the choice); lanes launched.
 
 ### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -6070,3 +6072,4 @@ fails when an entry has no row or a row no entry.
   `scripts/experiments/wide_tabpfn_run.py`, `scripts/experiments/wide_tabpfn_report.py`; E190's state
   `/scratch2/diogoneiss/trident-2026-11-25-wide-standing`; E210's state `/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn` (gorgona8)
   and `/scratch/diogoneiss/trident-2026-12-06-wide-tabpfn` (medusa1).
+- **Note 2026-12-06 13:34 GMT-3:** launched 12:46 (gorgona8 lane 1) and 12:47 (medusa1 queues); readings in the ticket; two RUNNING parents with host `medusa` in the leader's store.
