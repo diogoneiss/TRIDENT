@@ -283,3 +283,13 @@ The printout goes into the Outcome unedited.
   new tag.
 - E208's smoke ran on both medusa1 cards beside seed 13's cells from 12:47 to 13:22 (cost only). E209's smoke and lanes
   share gorgona8's CPU with lane 1.
+
+## Note (2026-12-06 18:05 GMT-3): seed 13's cells done; TabPFN waiter
+
+- medusa1: `gas-drift_40nan` s13 done 15:22, `20nan` 15:39, `80nan` 17:21, `60nan` 17:55 GMT-3; both queues logged
+  `queue complete` and no `cell FAILED`.
+- E208 started on both cards at 17:55. By the card-sharing rule above, the seed-13 TabPFN lanes wait: a script,
+  `/scratch/diogoneiss/trident-2026-12-06-wide-tabpfn/tabpfn_wait.sh`, replaces the ticket's wait command. It waits
+  for E208's `repro: ended`, `chain halted` or `CHAIN DONE`, records `nvidia-smi` in `tabpfn-wait.log`, then starts
+  each card's lane only if its queue completed without a FAILED cell, with the registered threads (8) and device.
+- gorgona8: `gas-drift_20nan` s42 done in 15,287 s (5 folds, none resumed), against 4.1 h projected.

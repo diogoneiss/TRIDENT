@@ -213,3 +213,9 @@ scratch directory, and print no PR AUC.
   thread setting; exit 0, stderr empty.
 - Projection from these times: about 2.5 h of H cells and 2.5 h of refits for the 66 units, so **about 5 to 7 h**, not
   the 6 to 38 h above. The full chain waits for the user's go, since the cost first proposed was 3 to 4 h.
+
+## Note (2026-12-06 18:05 GMT-3): launch
+
+- The user's go, 2026-12-06 (answer to the cost question): "Lançar agora". The full chain was copied to
+  `/scratch/diogoneiss/trident-2026-12-06-hybrid-utility/chain.sh` and started at 17:55:19 GMT-3 (66 units, code
+  861a2d6). Before launch: card 0 11.4 GB at 0% (E210's last seed-13 cell, done 17:55:44), card 1 2 MiB, load 0.24.

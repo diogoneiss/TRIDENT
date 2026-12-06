@@ -229,3 +229,248 @@ done
   T = 32. This cannot change the choice: T = 1 already passes every gate, so T = 32 could at most tie, and ties go to
   the earlier T. lightgbm passed at P = 4, so no P = 8 smoke.
 - Pace: about 52 s a unit, so the 24 run units take minutes on four lanes; the four lanes launch now with T = 1, P = 4.
+
+## Outcome (2026-12-06 18:05 GMT-3): done, descriptive, no call
+
+Checks before the read (`--check`, no score; exit 0, stderr empty), unedited:
+
+```
+run: 24 units, five folds each, rows whole; threads ['OMP=1,MKL=1,OPENBLAS=1,pool=4']
+  decoder: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  missforest: recorded, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  mean_mode: gated, max drift 1.1e-16, folds over 1e-05 or NaN: 0
+  knn5: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  knn10: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  hgb: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  lgbm: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  condexp: gated, max drift 1.1e-16, folds over 1e-05 or NaN: 0
+  softimpute: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  ice: gated, max drift 5.4e-03, folds over 1e-05 or NaN: 2
+  dropped from their table by the gate (as registered): ['credit-g:ice']
+calibration: 18 units, five folds each, rows whole; threads ['OMP=1,MKL=1,OPENBLAS=1,pool=4']
+  decoder: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+  uncalibrated: gated, max drift 2.2e-16, folds over 1e-05 or NaN: 0
+determined kr-vs-kp: 36 columns, unique True, threads ['OMP=1,MKL=1,OPENBLAS=1,pool=4']
+determined credit-g: 13 columns, unique True, threads ['OMP=1,MKL=1,OPENBLAS=1,pool=4']
+```
+
+Read once at 2026-12-06 18:02:17 GMT-3 (`--tally`, exit 0, stderr empty, 178 lines), unedited:
+
+```
+Dropped by the gate (excluded from that table's every line): ['credit-g:ice']
+Descriptive only, no verdict. Error rate = 1 − correct / cells on induced categorical cells, pooled over seeds and folds; '− m' is the decoder's error rate minus method m's (negative: the decoder errs less).
+
+## `kr-vs-kp_20nan`: 69012 cells; share filled with the training mode: decoder 0.83, tabpfn 0.85, missforest 0.84, mean_mode 1.00, knn5 0.85, knn10 0.88, hgb 0.84, lgbm 0.84, condexp 1.00, softimpute 1.00, ice 0.85; truth 0.81
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 55989 | 0.058 | +0.015 | +0.002 | +0.058 | -0.001 | +0.019 | +0.007 | +0.006 | +0.058 | +0.058 | +0.003 | +0.015, +0.017, +0.013 |
+  | rare (other classes) | 13023 | 0.337 | -0.058 | -0.085 | -0.663 | -0.121 | -0.179 | -0.053 | -0.044 | -0.663 | -0.663 | -0.093 | -0.054, -0.065, -0.056 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 23004 | 0.070 | +0.002 | -0.005 | -0.007 | -0.008 | -0.003 | -0.001 | -0.002 | -0.007 | -0.007 | -0.002 | +0.003, +0.002, +0.001 |
+  | 2 mid | 23004 | 0.111 | +0.001 | -0.016 | -0.043 | -0.019 | -0.017 | -0.005 | -0.003 | -0.043 | -0.043 | -0.009 | +0.004, -0.001, +0.000 |
+  | 3 high | 23004 | 0.151 | +0.000 | -0.024 | -0.185 | -0.043 | -0.036 | -0.008 | -0.007 | -0.185 | -0.185 | -0.033 | -0.002, +0.003, -0.001 |
+
+## `kr-vs-kp_40nan`: 138024 cells; share filled with the training mode: decoder 0.88, tabpfn 0.88, missforest 0.88, mean_mode 1.00, knn5 0.88, knn10 0.91, hgb 0.86, lgbm 0.86, condexp 1.00, softimpute 1.00, ice 0.86; truth 0.81
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 112227 | 0.043 | -0.000 | -0.010 | +0.043 | -0.022 | +0.002 | -0.015 | -0.017 | +0.043 | +0.043 | -0.020 | +0.001, -0.000, -0.001 |
+  | rare (other classes) | 25797 | 0.538 | +0.011 | -0.034 | -0.462 | -0.111 | -0.165 | +0.017 | +0.029 | -0.462 | -0.462 | +0.022 | +0.009, +0.015, +0.008 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 46008 | 0.075 | +0.002 | -0.007 | -0.003 | -0.008 | -0.003 | -0.003 | -0.003 | -0.003 | -0.003 | -0.006 | +0.002, +0.003, +0.001 |
+  | 2 mid | 46008 | 0.131 | +0.002 | -0.012 | -0.024 | -0.025 | -0.019 | -0.007 | -0.007 | -0.024 | -0.024 | -0.008 | +0.001, +0.003, -0.000 |
+  | 3 high | 46008 | 0.201 | +0.002 | -0.025 | -0.127 | -0.084 | -0.066 | -0.016 | -0.015 | -0.127 | -0.127 | -0.022 | +0.003, +0.001, +0.001 |
+
+## `kr-vs-kp_60nan`: 207144 cells; share filled with the training mode: decoder 0.91, tabpfn 0.91, missforest 0.92, mean_mode 1.00, knn5 0.90, knn10 0.94, hgb 0.88, lgbm 0.88, condexp 1.00, softimpute 1.00, ice 0.88; truth 0.81
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 168159 | 0.040 | +0.006 | -0.005 | +0.040 | -0.032 | +0.000 | -0.025 | -0.027 | +0.040 | +0.040 | -0.020 | +0.003, +0.009, +0.007 |
+  | rare (other classes) | 38985 | 0.689 | +0.005 | -0.056 | -0.311 | -0.073 | -0.147 | +0.058 | +0.065 | -0.311 | -0.311 | +0.041 | +0.018, -0.010, +0.008 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 69048 | 0.077 | +0.002 | -0.008 | -0.001 | -0.010 | -0.004 | -0.005 | -0.006 | -0.001 | -0.001 | -0.006 | +0.001, +0.001, +0.003 |
+  | 2 mid | 69048 | 0.147 | +0.004 | -0.016 | -0.010 | -0.024 | -0.017 | -0.008 | -0.008 | -0.010 | -0.010 | -0.010 | +0.004, +0.004, +0.005 |
+  | 3 high | 69048 | 0.261 | +0.013 | -0.021 | -0.068 | -0.086 | -0.061 | -0.014 | -0.015 | -0.068 | -0.068 | -0.009 | +0.012, +0.011, +0.015 |
+
+## `kr-vs-kp_80nan`: 276156 cells; share filled with the training mode: decoder 0.97, tabpfn 0.96, missforest 0.96, mean_mode 1.00, knn5 0.90, knn10 0.94, hgb 0.88, lgbm 0.88, condexp 1.00, softimpute 1.00, ice 0.93; truth 0.81
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 224475 | 0.017 | -0.002 | -0.010 | +0.017 | -0.061 | -0.027 | -0.064 | -0.062 | +0.017 | +0.017 | -0.030 | +0.002, -0.001, -0.007 |
+  | rare (other classes) | 51681 | 0.898 | +0.040 | +0.006 | -0.102 | +0.106 | +0.029 | +0.180 | +0.174 | -0.102 | -0.102 | +0.092 | +0.019, +0.040, +0.062 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − ice | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 92052 | 0.079 | -0.000 | -0.005 | +0.000 | -0.011 | -0.004 | -0.010 | -0.011 | +0.000 | +0.000 | -0.005 | +0.000, -0.001, -0.000 |
+  | 2 mid | 92052 | 0.155 | +0.003 | -0.009 | +0.000 | -0.021 | -0.014 | -0.021 | -0.019 | +0.000 | +0.000 | -0.014 | +0.003, +0.004, +0.001 |
+  | 3 high | 92052 | 0.313 | +0.016 | -0.008 | -0.015 | -0.058 | -0.032 | -0.024 | -0.025 | -0.015 | -0.015 | -0.002 | +0.012, +0.017, +0.017 |
+
+## `credit-g_20nan`: 7800 cells; share filled with the training mode: decoder 0.75, tabpfn 0.79, missforest 0.74, mean_mode 1.00, knn5 0.69, knn10 0.76, hgb 0.70, lgbm 0.70, condexp 1.00, softimpute 1.00; truth 0.59
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 4602 | 0.107 | +0.029 | -0.008 | +0.107 | -0.083 | -0.021 | -0.041 | -0.057 | +0.107 | +0.107 | +0.031, +0.028, +0.029 |
+  | rare (other classes) | 3198 | 0.703 | -0.050 | -0.014 | -0.297 | -0.044 | -0.074 | +0.016 | +0.013 | -0.297 | -0.297 | -0.052, -0.050, -0.050 |
+
+  | cardinality_bin | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 2 | 1200 | 0.184 | +0.010 | +0.006 | -0.051 | -0.029 | -0.019 | -0.019 | -0.026 | -0.051 | -0.051 | +0.025, +0.000, +0.005 |
+  | 3–4 | 4200 | 0.318 | -0.002 | -0.012 | -0.050 | -0.078 | -0.051 | -0.009 | -0.029 | -0.050 | -0.050 | -0.006, -0.008, +0.008 |
+  | 5+ | 2400 | 0.493 | -0.012 | -0.017 | -0.078 | -0.066 | -0.039 | -0.032 | -0.029 | -0.078 | -0.078 | -0.011, +0.001, -0.027 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 2400 | 0.177 | +0.001 | +0.001 | +0.002 | -0.025 | -0.001 | -0.013 | -0.015 | +0.002 | +0.002 | +0.004, +0.004, -0.004 |
+  | 2 mid | 2400 | 0.395 | -0.009 | -0.011 | -0.056 | -0.082 | -0.055 | -0.013 | -0.033 | -0.056 | -0.056 | -0.011, -0.010, -0.005 |
+  | 3 high | 3000 | 0.456 | -0.003 | -0.020 | -0.109 | -0.088 | -0.065 | -0.024 | -0.036 | -0.109 | -0.109 | -0.002, -0.005, -0.002 |
+
+## `credit-g_40nan`: 15600 cells; share filled with the training mode: decoder 0.80, tabpfn 0.86, missforest 0.78, mean_mode 1.00, knn5 0.72, knn10 0.79, hgb 0.72, lgbm 0.72, condexp 1.00, softimpute 1.00; truth 0.58
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 9048 | 0.093 | +0.040 | -0.014 | +0.093 | -0.087 | -0.025 | -0.066 | -0.070 | +0.093 | +0.093 | +0.047, +0.032, +0.041 |
+  | rare (other classes) | 6552 | 0.789 | -0.037 | +0.012 | -0.211 | -0.011 | -0.050 | +0.043 | +0.036 | -0.211 | -0.211 | -0.058, -0.027, -0.025 |
+
+  | cardinality_bin | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 2 | 2400 | 0.197 | +0.008 | +0.008 | -0.032 | -0.033 | -0.028 | -0.018 | -0.017 | -0.032 | -0.032 | +0.000, +0.009, +0.014 |
+  | 3–4 | 8400 | 0.357 | +0.010 | -0.007 | -0.033 | -0.052 | -0.035 | -0.016 | -0.024 | -0.033 | -0.033 | +0.007, +0.006, +0.017 |
+  | 5+ | 4800 | 0.530 | +0.004 | -0.002 | -0.039 | -0.071 | -0.040 | -0.027 | -0.033 | -0.039 | -0.039 | -0.002, +0.008, +0.006 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 4800 | 0.184 | +0.001 | -0.001 | +0.002 | -0.016 | -0.005 | -0.015 | -0.019 | +0.002 | +0.002 | +0.000, +0.003, +0.002 |
+  | 2 mid | 4800 | 0.427 | +0.010 | -0.009 | -0.028 | -0.063 | -0.033 | -0.031 | -0.039 | -0.028 | -0.028 | +0.006, +0.010, +0.013 |
+  | 3 high | 6000 | 0.513 | +0.011 | +0.000 | -0.069 | -0.079 | -0.062 | -0.015 | -0.020 | -0.069 | -0.069 | +0.003, +0.008, +0.023 |
+
+## `credit-g_60nan`: 23400 cells; share filled with the training mode: decoder 0.86, tabpfn 0.89, missforest 0.78, mean_mode 1.00, knn5 0.70, knn10 0.77, hgb 0.69, lgbm 0.69, condexp 1.00, softimpute 1.00; truth 0.59
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 13836 | 0.080 | +0.036 | -0.046 | +0.080 | -0.141 | -0.063 | -0.124 | -0.132 | +0.080 | +0.080 | +0.002, +0.052, +0.054 |
+  | rare (other classes) | 9564 | 0.877 | -0.003 | +0.065 | -0.123 | +0.066 | +0.033 | +0.116 | +0.104 | -0.123 | -0.123 | +0.034, -0.013, -0.029 |
+
+  | cardinality_bin | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 2 | 3600 | 0.202 | +0.012 | -0.009 | -0.011 | -0.028 | -0.015 | -0.013 | -0.019 | -0.011 | -0.011 | +0.011, +0.013, +0.012 |
+  | 3–4 | 12600 | 0.379 | +0.021 | +0.007 | +0.004 | -0.055 | -0.018 | -0.026 | -0.035 | +0.004 | +0.004 | +0.019, +0.022, +0.021 |
+  | 5+ | 7200 | 0.556 | +0.024 | -0.010 | -0.010 | -0.074 | -0.040 | -0.033 | -0.044 | -0.010 | -0.010 | +0.012, +0.037, +0.022 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 7200 | 0.183 | +0.004 | -0.008 | +0.004 | -0.017 | -0.000 | -0.032 | -0.036 | +0.004 | +0.004 | +0.000, +0.003, +0.009 |
+  | 2 mid | 7200 | 0.455 | +0.022 | +0.003 | +0.005 | -0.082 | -0.032 | -0.038 | -0.053 | +0.005 | +0.005 | +0.018, +0.025, +0.022 |
+  | 3 high | 9000 | 0.545 | +0.032 | +0.002 | -0.014 | -0.068 | -0.037 | -0.012 | -0.021 | -0.014 | -0.014 | +0.025, +0.043, +0.027 |
+
+## `credit-g_80nan`: 31200 cells; share filled with the training mode: decoder 0.95, tabpfn 0.95, missforest 0.80, mean_mode 1.00, knn5 0.71, knn10 0.79, hgb 0.69, lgbm 0.70, condexp 1.00, softimpute 1.00; truth 0.59
+
+  | class_stratum | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | majority (training mode) | 18300 | 0.029 | +0.002 | -0.111 | +0.029 | -0.180 | -0.110 | -0.199 | -0.192 | +0.029 | +0.029 | -0.006, +0.016, -0.004 |
+  | rare (other classes) | 12900 | 0.966 | +0.011 | +0.088 | -0.034 | +0.146 | +0.107 | +0.142 | +0.140 | -0.034 | -0.034 | +0.021, +0.003, +0.007 |
+
+  | cardinality_bin | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 2 | 4800 | 0.225 | +0.010 | -0.005 | +0.001 | -0.014 | +0.000 | -0.031 | -0.022 | +0.001 | +0.001 | +0.011, +0.012, +0.007 |
+  | 3–4 | 16800 | 0.387 | +0.006 | -0.027 | +0.005 | -0.041 | -0.014 | -0.053 | -0.053 | +0.005 | +0.005 | +0.004, +0.012, +0.002 |
+  | 5+ | 9600 | 0.564 | +0.003 | -0.044 | +0.001 | -0.067 | -0.041 | -0.080 | -0.073 | +0.001 | +0.001 | +0.006, +0.008, -0.005 |
+
+  | tertile | cells | decoder error | − tabpfn | − missforest | − mean_mode | − knn5 | − knn10 | − hgb | − lgbm | − condexp | − softimpute | − tabpfn by seed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 1 low | 9600 | 0.177 | +0.000 | -0.019 | +0.000 | -0.022 | -0.004 | -0.056 | -0.049 | +0.000 | +0.000 | +0.001, +0.000, +0.000 |
+  | 2 mid | 9600 | 0.461 | +0.000 | -0.044 | +0.001 | -0.068 | -0.034 | -0.069 | -0.074 | +0.001 | +0.001 | +0.002, +0.006, -0.007 |
+  | 3 high | 12000 | 0.573 | +0.014 | -0.024 | +0.007 | -0.045 | -0.022 | -0.050 | -0.043 | +0.007 | +0.007 | +0.012, +0.023, +0.007 |
+
+## Determinedness (oracle, complete table): accuracy − mode share, per column
+- `credit-g`: savings_status -0.06, other_payment_plans -0.02, foreign_worker -0.00, other_parties +0.00, job +0.02, personal_status +0.05, purpose +0.06, housing +0.07, checking_status +0.08, own_telephone +0.11, employment +0.11, credit_history +0.12, property_magnitude +0.16
+- `kr-vs-kp`: dsopp -0.04, thrsk -0.01, skach -0.00, spcop -0.00, qxmsq +0.00, reskd +0.00, hdchk +0.00, mulch +0.01, simpl +0.01, wtoeg +0.01, stlmt +0.01, skrxp +0.02, katri +0.02, bkona +0.02, rxmsq +0.02, bkon8 +0.02, dwipd +0.03, skewr +0.03, reskr +0.03, rimmx +0.04, bknwy +0.05, wkna8 +0.05, bkblk +0.07, wkpos +0.11, wkcti +0.12, bkspr +0.12, wknck +0.13, bkxbq +0.14, rkxwp +0.15, bxqsq +0.18, r2ar8 +0.19, bkxwp +0.20, bkxcr +0.24, wkovl +0.26, cntxt +0.36, blxwp +0.38
+
+## Beside, no call: E188's KR runs (seeds 2718/6464/7272, no TabPFN), calibrated (decoder) − uncalibrated
+
+### `kr-vs-kp_40nan`: share filled with the training mode: decoder 0.88, uncalibrated 0.86; truth 0.81
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 112227 | 0.043 | -0.014 | -0.014, -0.013, -0.014 |
+  | rare (other classes) | 25797 | 0.531 | +0.055 | +0.062, +0.051, +0.052 |
+
+### `kr-vs-kp_60nan`: share filled with the training mode: decoder 0.91, uncalibrated 0.88; truth 0.81
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 168159 | 0.040 | -0.015 | -0.015, -0.016, -0.015 |
+  | rare (other classes) | 38985 | 0.686 | +0.060 | +0.061, +0.064, +0.054 |
+
+### `kr-vs-kp_80nan`: share filled with the training mode: decoder 0.97, uncalibrated 0.96; truth 0.81
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 224475 | 0.016 | -0.009 | -0.008, -0.008, -0.013 |
+  | rare (other classes) | 51681 | 0.905 | +0.034 | +0.029, +0.029, +0.044 |
+
+### `credit-g_40nan`: share filled with the training mode: decoder 0.80, uncalibrated 0.77; truth 0.58
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 9048 | 0.094 | -0.018 | -0.015, -0.021, -0.020 |
+  | rare (other classes) | 6552 | 0.787 | +0.025 | +0.020, +0.025, +0.031 |
+
+### `credit-g_60nan`: share filled with the training mode: decoder 0.83, uncalibrated 0.79; truth 0.59
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 13842 | 0.089 | -0.031 | -0.033, -0.030, -0.032 |
+  | rare (other classes) | 9558 | 0.850 | +0.036 | +0.040, +0.034, +0.035 |
+
+### `credit-g_80nan`: share filled with the training mode: decoder 0.92, uncalibrated 0.91; truth 0.58
+
+  | class_stratum | cells | decoder error | − uncalibrated | − uncalibrated by seed |
+  |---|---|---|---|---|
+  | majority (training mode) | 18232 | 0.043 | -0.010 | -0.005, -0.015, -0.009 |
+  | rare (other classes) | 12968 | 0.949 | +0.011 | +0.005, +0.016, +0.011 |
+```
+
+- **What the printout shows (descriptive, no call):**
+  - **Every method that fills the training mode often errs less on majority cells and more on rare ones, by
+    construction**, so each stratum row is read beside the variant's "share filled with the training mode" line.
+  - The decoder fills the training mode more often than the truth holds it: on `kr-vs-kp` 0.83, 0.88, 0.91, 0.97 at 20
+    to 80nan against a truth of 0.81; on `credit-g` 0.75, 0.80, 0.86, 0.95 against 0.58 to 0.59. Its rare-class error
+    rises with the level (0.337 to 0.898 on `kr-vs-kp`, 0.703 to 0.966 on `credit-g`).
+  - **That lean does not separate the decoder from TabPFN**: TabPFN's mode share equals the decoder's on `kr-vs-kp`
+    at 40 to 80nan (0.88, 0.91, 0.96 against 0.88, 0.91, 0.97) and is higher on `credit-g` at 20 to 60nan (0.79,
+    0.86, 0.89 against 0.75, 0.80, 0.86). It does separate both from hgb, lgbm and knn5, which fill the mode less
+    (0.69 to 0.90) and, at 40 to 80nan, err more on majority cells and less on rare ones than the decoder.
+  - Against TabPFN, by stratum, as printed: the signs differ by table and level. On `kr-vs-kp` the decoder is behind
+    on rare cells at 40, 60 and 80nan (+0.011, +0.005, +0.040; by seed +0.009/+0.015/+0.008, +0.018/−0.010/+0.008,
+    +0.019/+0.040/+0.062) and ahead at 20nan (−0.058). On `credit-g` it is behind on majority cells at 20, 40 and
+    60nan (+0.029, +0.040, +0.036; at 60nan by seed +0.002/+0.052/+0.054) and ahead on rare cells at 20 and 40nan
+    (−0.050, −0.037). `credit-g_60nan` rare (−0.003) changes sign across seeds and is not a direction. No overall
+    decoder − TabPFN per variant is printed, and none is computed here.
+  - By determinedness tertile, the decoder's deficit to TabPFN is largest in the top tertile at 60 and 80nan
+    (`kr-vs-kp` +0.013 and +0.016; `credit-g` +0.032 and +0.014). **This axis is confounded**: accuracy minus mode share
+    is capped by one minus the mode share, and the decoder's own error rises across tertiles at every level, so the
+    tertiles also sort columns by how balanced they are.
+  - By cardinality on `credit-g` (2, 3–4, 5+ classes), the deficit to TabPFN is not concentrated in any bin.
+  - **Beside (E188's runs, other seeds, no TabPFN):** ADR 0027's calibration moves errors from majority to rare
+    cells on every variant and every seed: rare-class error up by +0.034 to +0.060 on `kr-vs-kp` and +0.011 to +0.036
+    on `credit-g`, majority error down by 0.009 to 0.031. It is not subtracted from any gap to TabPFN.
+- **Frame:** E61's "no target" stands. This read gives where the errors sit, not why; it proposes no lever.
+- **Limits:** ICE was dropped from `credit-g` by the gate (2 folds over 1e-5, largest drift 5.4e-03) under T = 1; T = 1 won
+  only as the tie-break with T = 2, E184's runner defaults to 2 threads, and T = 2 was not tested on those folds (not
+  rerun). Determinedness is computed on the complete table, an oracle property. The decoder side is KC at 40 to
+  80nan, so the calibration's mode fallback is in its rows.
+- **Execution incidents (no score seen in any):** the T = 32 smoke unit was stopped (note of 13:34). Stopping the smoke
+  loop by a `pgrep -f` pattern also matched and ended my own shell, not a study process. While debugging the lane
+  launch I started a second copy of lane 1 at 13:37:19 GMT-3; it ran 21 s on `kr-vs-kp_80nan` s101 and was stopped
+  by PID before writing (units write through a temporary name only at the end). The study's rows and gate files for
+  the two smoke units equal the smoke's T = 1 files byte for byte (`cmp`, 4 files), and no `.tmp` file is left. A
+  stray `lane1.debug` (empty) sits in the state directory. 44 of 44 units done, none failed, launched about 13:35, first unit done 13:38:02, last 13:44 GMT-3.
+- No default or ADR change. Complete or partial is the user's call (the smoke's T = 32 arm was cut short).
+

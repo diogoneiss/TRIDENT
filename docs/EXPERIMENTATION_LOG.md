@@ -245,7 +245,7 @@ fails when an entry has no row or a row no entry.
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
 | E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
 | E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | in progress | |
-| E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | in progress | |
+| E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40–80nan and on majority `credit-g` cells at 20–60nan; no lever |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 | in progress | |
 
 ## Entries
@@ -5981,10 +5981,11 @@ fails when an entry has no row or a row no entry.
 - **Sources:** [imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md);
   `scripts/experiments/hybrid_utility_cells.py`, `hybrid_utility.py`, `hybrid_utility_prauc.py`.
 - **Note 2026-12-06 13:34 GMT-3:** smoke passed (`--check` exit 0, repro 3/3); H cells 4.7 to 19 min, refits 1 to 14.5 min; projection about 5 to 7 h; the full chain waits for the user's go.
+- **Note 2026-12-06 18:05 GMT-3:** full chain launched 17:55 GMT-3 on the user's "Lançar agora"; medusa1 card 0 11.4 GB (E210's last seed-13 cell), card 1 free, load 0.24.
 
 ### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
 
-- **Status:** in progress. Descriptive, no call.
+- **Status:** done 2026-12-06 18:05 GMT-3. Descriptive, no call.
 - **Hypothesis:** a question, extending E61. E61 split K's deficit to TabPFN by column and found no column stuck at
   the marginal. Here the question is where, on the categorical cells of the two development tables, the decoder errs
   more than each other imputer. The cells are split by class within a column (the training-fold mode against the
@@ -6026,6 +6027,18 @@ fails when an entry has no row or a row no entry.
 - **Sources:** [imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md);
   `scripts/experiments/categorical_strata.py`; E61 ([16](tickets/imputation-protocol/16-categorical-deficit.md)).
 - **Note 2026-12-06 13:34 GMT-3:** smoke chose T = 1, P = 4 (every gate passes at T = 1 and 2; the T = 32 unit stalled the CPU beside E210 and was stopped, which cannot change the choice); lanes launched.
+- **Results:** read once 2026-12-06 18:02 GMT-3; checks passed (ICE dropped from `credit-g` by the gate). The decoder
+  fills the training mode more often than the truth (`kr-vs-kp` 0.83 to 0.97 against 0.81; `credit-g` 0.75 to 0.95
+  against 0.58–0.59), so it errs little on majority cells and much on rare ones; TabPFN leans to the mode as much
+  (`kr-vs-kp` 40–80nan) or more (`credit-g` 20–60nan); hgb, lgbm and knn5 lean less. Against TabPFN: behind on rare
+  cells of `kr-vs-kp` at 40–80nan (+0.011, +0.005, +0.040), behind on majority cells of `credit-g` at 20–60nan (+0.029,
+  +0.040, +0.036), ahead on rare cells at 20nan on both tables. The top determinedness tertile carries the largest
+  deficit at 60–80nan, an axis confounded with class balance. Calibration (E188's runs, beside) moves errors from
+  majority to rare cells on every seed.
+- **Conclusion:** where the errors sit, not why. E61's "no target" stands; no lever proposed; no default or ADR change.
+  Incidents in execution (T = 32 smoke stopped, a duplicate lane stopped before writing, byte-equal rows), none with a
+  score seen; complete or partial is the user's call.
+
 
 ### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -6073,3 +6086,4 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-11-25-wide-standing`; E210's state `/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn` (gorgona8)
   and `/scratch/diogoneiss/trident-2026-12-06-wide-tabpfn` (medusa1).
 - **Note 2026-12-06 13:34 GMT-3:** launched 12:46 (gorgona8 lane 1) and 12:47 (medusa1 queues); readings in the ticket; two RUNNING parents with host `medusa` in the leader's store.
+- **Note 2026-12-06 18:05 GMT-3:** seed 13's four cells done 15:22–17:55 GMT-3, none failed; a waiter script (`tabpfn_wait.sh`) starts the seed-13 TabPFN lanes once E208's GPU stages end, in place of the ticket's wait command. `gas-drift_20nan` s42 done on gorgona8 in 15,287 s.
