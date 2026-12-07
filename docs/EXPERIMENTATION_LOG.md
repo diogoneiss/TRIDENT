@@ -5982,6 +5982,7 @@ fails when an entry has no row or a row no entry.
   `scripts/experiments/hybrid_utility_cells.py`, `hybrid_utility.py`, `hybrid_utility_prauc.py`.
 - **Note 2026-12-06 13:34 GMT-3:** smoke passed (`--check` exit 0, repro 3/3); H cells 4.7 to 19 min, refits 1 to 14.5 min; projection about 5 to 7 h; the full chain waits for the user's go.
 - **Note 2026-12-06 18:05 GMT-3:** full chain launched 17:55 GMT-3 on the user's "Lançar agora"; medusa1 card 0 11.4 GB (E210's last seed-13 cell), card 1 free, load 0.24.
+- **Note 2026-12-06 21:55 GMT-3 (checks, no score):** chain ended 21:47 GMT-3 (3 h 52 min), 66/66 CSVs, 0 failed; `--check` passed (exit 0; pairs 180/90/60; one host, one thread setting); `--repro` 3 of 3 folds reproduce exactly; 66/66 H logs with `CELL_DONE`, 66/66 refits with `DONE`, no traceback; code unchanged since 861a2d6. Printouts in the ticket.
 
 ### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
 

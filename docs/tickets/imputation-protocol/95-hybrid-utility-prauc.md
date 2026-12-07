@@ -219,3 +219,30 @@ scratch directory, and print no PR AUC.
 - The user's go, 2026-12-06 (answer to the cost question): "Lançar agora". The full chain was copied to
   `/scratch/diogoneiss/trident-2026-12-06-hybrid-utility/chain.sh` and started at 17:55:19 GMT-3 (66 units, code
   861a2d6). Before launch: card 0 11.4 GB at 0% (E210's last seed-13 cell, done 17:55:44), card 1 2 MiB, load 0.24.
+
+## Note (2026-12-06 21:55 GMT-3): checks before the read (no score)
+
+- The chain ended at 21:47:27 GMT-3 (3 h 52 min, under the smoke's 5 to 7 h): `CHAIN DONE: 66/66 CSVs, failed items
+  0`. The CSVs were copied to gorgona8 (`/scratch2/diogoneiss/trident-2026-12-06-hybrid-utility/csv/`, 66 files).
+  `git diff --stat 861a2d6 HEAD -- scripts/ src/` is empty: the read runs the registered code.
+- Logs on medusa1: 66 of 66 H-cell logs with `CELL_DONE`, 66 of 66 refit logs with `DONE`, no traceback in any of the
+  331 log files.
+- `--check`, exit 0, stderr empty, printout unedited:
+
+  ```
+  units 66/66
+  rows per (variant, seed): min 100, max 100 over 66 units; methods ['H', 'naive', 'table_tabpfn', 'tabpfn', 'truth']
+  PR AUC and macro-F1 finite on all 6600 rows: True
+  folds 330: a numerical weight on 270, a categorical pick on 120, all on the grid
+  pairs per mechanism: MCAR 180 (registered 180), MAR 90 (registered 90), MNAR 60 (registered 60)
+  downstream hosts ['medusa']; thread settings [{'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4'}]: one host, one setting
+  check passed
+  ```
+
+- `--repro` (`repro.txt`, the three result lines):
+
+  ```
+  REPRO spambase_40nan s5311 fold 1 on medusa (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4): 20903/20903 cells equal, largest numerical |difference| 0.00e+00 -> reproduces
+  REPRO credit-g_marf_60nan s5311 fold 1 on medusa (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4): 1676/1676 cells equal, largest numerical |difference| 0.00e+00 -> reproduces
+  REPRO spambase_probit_60nan s5311 fold 1 on medusa (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4): 31541/31541 cells equal, largest numerical |difference| 0.00e+00 -> reproduces
+  ```
