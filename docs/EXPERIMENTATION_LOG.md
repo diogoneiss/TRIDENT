@@ -6109,3 +6109,4 @@ fails when an entry has no row or a row no entry.
   and `/scratch/diogoneiss/trident-2026-12-06-wide-tabpfn` (medusa1).
 - **Note 2026-12-06 13:34 GMT-3:** launched 12:46 (gorgona8 lane 1) and 12:47 (medusa1 queues); readings in the ticket; two RUNNING parents with host `medusa` in the leader's store.
 - **Note 2026-12-06 18:05 GMT-3:** seed 13's four cells done 15:22–17:55 GMT-3, none failed; a waiter script (`tabpfn_wait.sh`) starts the seed-13 TabPFN lanes once E208's GPU stages end, in place of the ticket's wait command. `gas-drift_20nan` s42 done on gorgona8 in 15,287 s.
+- **Note 2026-12-07 07:54 GMT-3 (checks, no score):** all twelve TabPFN pairs done (medusa1 seed 13 at 21:51–00:53, gorgona8 seeds 42/7 by 07:49), none failed or resumed; medusa1 files copied by `SHA256SUMS` (104, verified); `--check` exit 0, `CHECKS: 0 problem(s)`; code unchanged since 861a2d6. Details in the ticket.

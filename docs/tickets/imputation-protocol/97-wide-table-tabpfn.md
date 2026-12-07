@@ -293,3 +293,21 @@ The printout goes into the Outcome unedited.
   for E208's `repro: ended`, `chain halted` or `CHAIN DONE`, records `nvidia-smi` in `tabpfn-wait.log`, then starts
   each card's lane only if its queue completed without a FAILED cell, with the registered threads (8) and device.
 - gorgona8: `gas-drift_20nan` s42 done in 15,287 s (5 folds, none resumed), against 4.1 h projected.
+
+## Note (2026-12-07 07:54 GMT-3): all lanes done; checks before the read (no score)
+
+- medusa1: the waiter started both seed-13 TabPFN lanes at 21:51 GMT-3 on 2026-12-06, once E208's GPU stages had
+  ended (both cards 2 MiB, 0%). Lane 2 complete 23:46 (40nan 5216 s, 80nan 1681 s), lane 1 complete 00:53 on
+  2026-12-07 (20nan 7854 s, 60nan 2966 s). No FAILED line, no traceback.
+- gorgona8: lane 1 complete 07:49 GMT-3 on 2026-12-07, eight pairs, none resumed: 20nan 15287 / 15210 s, 40nan
+  9950 / 9907 s, 60nan 5740 / 5689 s, 80nan 3167 / 3141 s (s42 / s7). The 5090 ran each level about 1.9 times faster.
+- Copy back by hash at 00:55 on 2026-12-07: `SHA256SUMS` on medusa1 lists 104 files (no `.partial`), rsync to
+  `$S/medusa1/`, `sha256sum -c --quiet` exit 0.
+- The gorgona8 sidecars record the checkout's HEAD at each pair's start (861a2d6, a871abe, 885ce69, fcf2fed): the
+  lane process ran from 861a2d6 throughout, and `git diff --stat 861a2d6 HEAD -- scripts/ src/` is empty, so only
+  docs changed in between.
+- `wide_tabpfn_report.py --check`, exit 0, stderr empty, stdout in `$S/check.out` (65 lines; summarised here, the file kept unedited:
+  every pair's masked and induced cells are the run's within 1e-9 for the run and for TabPFN's CSV; readouts K at
+  20nan and KC above; seed 13's configuration equal to E190's on 33 keys, none added or gone; folds 1 to 5 on every
+  pair; seeds 42/7 TabPFN on the 3090 Ti, threads 4; seed 13 on the 5090, threads 8; tabpfn 9.2.0 throughout). Last
+  line: `CHECKS: 0 problem(s)`.
