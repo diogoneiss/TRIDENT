@@ -311,3 +311,139 @@ The printout goes into the Outcome unedited.
   20nan and KC above; seed 13's configuration equal to E190's on 33 keys, none added or gone; folds 1 to 5 on every
   pair; seeds 42/7 TabPFN on the 3090 Ti, threads 4; seed 13 on the 5090, threads 8; tabpfn 9.2.0 throughout). Last
   line: `CHECKS: 0 problem(s)`.
+
+## Outcome (2026-12-07 07:57 GMT-3): decoder ahead (4 of 4 better, none worse)
+
+- Read once, 2026-12-07 07:56 to 07:57 GMT-3, on gorgona8 (`wide_tabpfn_report.py`, exit 0, stderr empty, into
+  `/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn/e210_read.txt`); its checks repeat `--check` with 0 problems.
+- **Primary, decoder − TabPFN v2 on the induced `impute_score` (lower is better), 15 fold pairs each:** better at all
+  four levels, every seed's mean negative on every variant, seed 13 included:
+  20nan −0.0417 [−0.0514, −0.0320], 40nan −0.0400 [−0.0516, −0.0284], 60nan −0.0421 [−0.0489, −0.0354],
+  80nan −0.0530 [−0.0571, −0.0489].
+- **Study call: decoder ahead** (better 4, no difference 0, worse 0). The study-level rule ("better" on at least 3 of
+  4 and "worse" on none) was chosen by me, the agent, at pre-registration, not by the user.
+- **Meaning as registered:** on `gas-drift` (MCAR), the default's lead over the logged strong tier extends to TabPFN
+  v2: one development table (ADR 0026, so not confirmation), MCAR, seeds 42/7/13 on two machines, better at 20, 40,
+  60 and 80nan. **At 20nan there is no lead over the strong tier to extend** (E190 put the default ahead of it at 40
+  to 80nan only, and the beside reading here is no difference at 20nan): there it is only better than TabPFN. And
+  TabPFN is itself behind the logged strong tier at 20 to 60nan, so at those levels it is not the hardest opponent on
+  this table.
+- **Beside, no call:**
+  - `rmse_num_z` repeats the primary on all four levels.
+  - **`mae_num_z` does not:** the decoder is worse than TabPFN by `mae_num_z` at 20nan (+0.0131), 40nan (+0.0123)
+    and 60nan (+0.0083), better at 80nan (−0.0069), beside and no call. The primary tracks `rmse_num_z` on this
+    all-numerical table.
+  - Against the strong tier with TabPFN in it (ADR 0028): no difference at 20nan (−0.0080 [−0.0161, +0.0001], the
+    best by run ICE or missForest), better at 40 to 80nan. TabPFN against the strong tier the runs log: worse at 20 to
+    60nan, better at 80nan. Both strong-tier readings mix thread settings (CPU-fitted baselines at 2 threads in E190's
+    runs, 8 in seed 13's), as the ticket says.
+  - TabPFN's fit seconds a fold, descriptive: 1241 / 1225 / 793 at 20nan down to 150 / 146 / 117 at 80nan
+    (s42 / s7 on the 3090 Ti, s13 on the 5090).
+- **What it cannot say** (restated): the decoder's half of seeds 42 and 7 was known from E190; seed 13 differs in
+  seed, machine, threads and checkout date at once (here its sign agrees with the other two on every variant, so
+  nothing rests on it alone); the row cap never binds on `gas-drift`, so nothing is said about TabPFN past its
+  context; TabPFN v2 only; nothing on `nomao`. No number here is set against E176, E177 or E190, and E190's call
+  against the bar is untouched.
+- **Conclusion:** on `gas-drift` under MCAR, the default's induced `impute_score` is better than TabPFN v2's at all
+  four levels (at 20nan without a lead over the strong tier); the decoder is worse than TabPFN by `mae_num_z` at 20
+  to 60nan (beside, no call). No default and no ADR change. Whether the study
+  counts as complete is the user's call.
+
+Printout, unedited (`e210_read.txt` whole):
+
+```
+gas-drift_20nan s42: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s42: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s42: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s42: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s42: run 20261125_133629, readout K; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit 861a2d6 folds [1, 2, 3, 4, 5]
+gas-drift_20nan s7: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s7: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s7: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s7: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s7: run 20261126_075244, readout K; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit a871abe folds [1, 2, 3, 4, 5]
+gas-drift_20nan s13: configuration equal to E190's on 33 keys; added since: []; gone: []
+gas-drift_20nan s13: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s13: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_20nan s13: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s13: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_20nan s13: run 20261206_124711, readout K; TabPFN on medusa NVIDIA GeForce RTX 5090 torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '8', 'MKL_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': None, 'TZ': 'America/Sao_Paulo'} commit 861a2d6 folds [1, 2, 3, 4, 5]
+gas-drift_40nan s42: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s42: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s42: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s42: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s42: run 20261125_184932, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit 885ce69 folds [1, 2, 3, 4, 5]
+gas-drift_40nan s7: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s7: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s7: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s7: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s7: run 20261126_075244, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit fcf2fed folds [1, 2, 3, 4, 5]
+gas-drift_40nan s13: configuration equal to E190's on 33 keys; added since: []; gone: []
+gas-drift_40nan s13: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s13: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_40nan s13: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s13: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_40nan s13: run 20261206_124711, readout KC; TabPFN on medusa NVIDIA GeForce RTX 5090 torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '8', 'MKL_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8', 'CUDA_VISIBLE_DEVICES': '1', 'TABPFN_MODEL_CACHE_DIR': None, 'TZ': 'America/Sao_Paulo'} commit 861a2d6 folds [1, 2, 3, 4, 5]
+gas-drift_60nan s42: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s42: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s42: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s42: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s42: run 20261125_231831, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit fcf2fed folds [1, 2, 3, 4, 5]
+gas-drift_60nan s7: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s7: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s7: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s7: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s7: run 20261126_124600, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit fcf2fed folds [1, 2, 3, 4, 5]
+gas-drift_60nan s13: configuration equal to E190's on 33 keys; added since: []; gone: []
+gas-drift_60nan s13: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s13: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_60nan s13: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s13: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_60nan s13: run 20261206_153959, readout KC; TabPFN on medusa NVIDIA GeForce RTX 5090 torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '8', 'MKL_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': None, 'TZ': 'America/Sao_Paulo'} commit 861a2d6 folds [1, 2, 3, 4, 5]
+gas-drift_80nan s42: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s42: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s42: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s42: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s42: run 20261126_032828, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit fcf2fed folds [1, 2, 3, 4, 5]
+gas-drift_80nan s7: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s7: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s7: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s7: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s7: run 20261126_123541, readout KC; TabPFN on gorgona8 NVIDIA GeForce RTX 3090 Ti torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'OPENBLAS_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0', 'TABPFN_MODEL_CACHE_DIR': '/scratch2/diogoneiss/tabpfn-weights', 'TZ': 'America/Sao_Paulo'} commit fcf2fed folds [1, 2, 3, 4, 5]
+gas-drift_80nan s13: configuration equal to E190's on 33 keys; added since: []; gone: []
+gas-drift_80nan s13: masked cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s13: induced cells are the run's (mean/mode rmse_num_z within 1e-09 on 5 folds)
+gas-drift_80nan s13: TabPFN's masked cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s13: TabPFN's induced cells are the run's (mean/mode rmse_num_z within 1e-09)
+gas-drift_80nan s13: run 20261206_152235, readout KC; TabPFN on medusa NVIDIA GeForce RTX 5090 torch 2.11.0+cu128 tabpfn 9.2.0 {'OMP_NUM_THREADS': '8', 'MKL_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8', 'CUDA_VISIBLE_DEVICES': '1', 'TABPFN_MODEL_CACHE_DIR': None, 'TZ': 'America/Sao_Paulo'} commit 861a2d6 folds [1, 2, 3, 4, 5]
+CHECKS: 0 problem(s)
+gas-drift_20nan: decoder (K) 0.1396, TabPFN 0.1813, 15 fold pairs
+  PRIMARY decoder - TabPFN, impute_score (margin 0.0018): -0.0417 [-0.0514, -0.0320], by seed -0.0390, -0.0455, -0.0406 -> better
+  beside, decoder - TabPFN, rmse_num_z: -0.0419 [-0.0517, -0.0321], by seed -0.0393, -0.0456, -0.0408 -> better
+  beside, decoder - TabPFN, mae_num_z: +0.0131 [+0.0117, +0.0145], by seed +0.0138, +0.0128, +0.0127 -> worse
+  beside, decoder - strong tier with TabPFN (ADR 0028), best by run ['ice', 'missforest']: -0.0080 [-0.0161, +0.0001], by seed -0.0041, -0.0093, -0.0105 -> none
+  beside, TabPFN - strong_live, best by run ['ice', 'missforest']: +0.0337 [+0.0246, +0.0429], by seed +0.0350, +0.0361, +0.0301 -> worse
+  TabPFN fit seconds a fold, by seed: s42 (gorgona8) 1241, s7 (gorgona8) 1225, s13 (medusa) 793
+gas-drift_40nan: decoder (KC) 0.1582, TabPFN 0.1982, 15 fold pairs
+  PRIMARY decoder - TabPFN, impute_score (margin 0.0020): -0.0400 [-0.0516, -0.0284], by seed -0.0404, -0.0430, -0.0366 -> better
+  beside, decoder - TabPFN, rmse_num_z: -0.0404 [-0.0523, -0.0285], by seed -0.0409, -0.0433, -0.0370 -> better
+  beside, decoder - TabPFN, mae_num_z: +0.0123 [+0.0094, +0.0152], by seed +0.0132, +0.0108, +0.0131 -> worse
+  beside, decoder - strong tier with TabPFN (ADR 0028), best by run ['missforest']: -0.0117 [-0.0203, -0.0031], by seed -0.0076, -0.0175, -0.0099 -> better
+  beside, TabPFN - strong_live, best by run ['missforest']: +0.0283 [+0.0200, +0.0366], by seed +0.0327, +0.0255, +0.0267 -> worse
+  TabPFN fit seconds a fold, by seed: s42 (gorgona8) 719, s7 (gorgona8) 710, s13 (medusa) 504
+gas-drift_60nan: decoder (KC) 0.1650, TabPFN 0.2072, 15 fold pairs
+  PRIMARY decoder - TabPFN, impute_score (margin 0.0021): -0.0421 [-0.0489, -0.0354], by seed -0.0421, -0.0470, -0.0373 -> better
+  beside, decoder - TabPFN, rmse_num_z: -0.0423 [-0.0492, -0.0353], by seed -0.0423, -0.0471, -0.0375 -> better
+  beside, decoder - TabPFN, mae_num_z: +0.0083 [+0.0059, +0.0107], by seed +0.0074, +0.0068, +0.0107 -> worse
+  beside, decoder - strong tier with TabPFN (ADR 0028), best by run ['missforest']: -0.0351 [-0.0415, -0.0286], by seed -0.0340, -0.0396, -0.0315 -> better
+  beside, TabPFN - strong_live, best by run ['missforest']: +0.0071 [+0.0010, +0.0131], by seed +0.0081, +0.0073, +0.0059 -> worse
+  TabPFN fit seconds a fold, by seed: s42 (gorgona8) 324, s7 (gorgona8) 314, s13 (medusa) 231
+gas-drift_80nan: decoder (KC) 0.2465, TabPFN 0.2995, 15 fold pairs
+  PRIMARY decoder - TabPFN, impute_score (margin 0.0030): -0.0530 [-0.0571, -0.0489], by seed -0.0536, -0.0539, -0.0515 -> better
+  beside, decoder - TabPFN, rmse_num_z: -0.0531 [-0.0575, -0.0487], by seed -0.0537, -0.0539, -0.0516 -> better
+  beside, decoder - TabPFN, mae_num_z: -0.0069 [-0.0079, -0.0059], by seed -0.0066, -0.0083, -0.0058 -> better
+  beside, decoder - strong tier with TabPFN (ADR 0028), best by run ['tabpfn']: -0.0530 [-0.0571, -0.0489], by seed -0.0536, -0.0539, -0.0515 -> better
+  beside, TabPFN - strong_live, best by run ['condexp']: -0.0986 [-0.1029, -0.0942], by seed -0.0980, -0.0984, -0.0992 -> better
+  TabPFN fit seconds a fold, by seed: s42 (gorgona8) 150, s7 (gorgona8) 146, s13 (medusa) 117
+STUDY, decoder against TabPFN v2 over 4 variants: better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) -> decoder ahead (margin 1% of TabPFN's mean)
+```

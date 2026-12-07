@@ -246,7 +246,7 @@ fails when an entry has no row or a row no entry.
 | E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
 | E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | done, three calls | MCAR narrowed, not closed (−0.0027, partly folds where the rule took TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the 0.005 margin (+0.0018); MAR/MNAR outside ADR 0031 decision 6 |
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
-| E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 | in progress | |
+| E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
 
 ## Entries
 
@@ -6064,7 +6064,7 @@ fails when an entry has no row or a row no entry.
 
 ### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
 
-- **Status:** in progress. Follow-up of T67/T68. On the user's go of 2026-12-06: `gas-drift` only (not `nomao`), with medusa1 used as well.
+- **Status:** done 2026-12-07 07:57 GMT-3, decoder ahead (4 of 4 better). Follow-up of T67/T68. On the user's go of 2026-12-06: `gas-drift` only (not `nomao`), with medusa1 used as well.
   Ticket [imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md).
 - **Hypothesis:** a question. E190 put the default ahead of the bar at all four levels and ahead of the logged strong tier at 40 to 80nan on
   `gas-drift`, but left out TabPFN v2, ADR 0028's offline member of the strong tier. Where does the default stand against it?
@@ -6110,3 +6110,13 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-06 13:34 GMT-3:** launched 12:46 (gorgona8 lane 1) and 12:47 (medusa1 queues); readings in the ticket; two RUNNING parents with host `medusa` in the leader's store.
 - **Note 2026-12-06 18:05 GMT-3:** seed 13's four cells done 15:22–17:55 GMT-3, none failed; a waiter script (`tabpfn_wait.sh`) starts the seed-13 TabPFN lanes once E208's GPU stages end, in place of the ticket's wait command. `gas-drift_20nan` s42 done on gorgona8 in 15,287 s.
 - **Note 2026-12-07 07:54 GMT-3 (checks, no score):** all twelve TabPFN pairs done (medusa1 seed 13 at 21:51–00:53, gorgona8 seeds 42/7 by 07:49), none failed or resumed; medusa1 files copied by `SHA256SUMS` (104, verified); `--check` exit 0, `CHECKS: 0 problem(s)`; code unchanged since 861a2d6. Details in the ticket.
+- **Results:** read once 2026-12-07 07:57 GMT-3. Decoder − TabPFN v2, induced `impute_score`, 15 fold pairs each: 20nan
+  −0.0417 [−0.0514, −0.0320], 40nan −0.0400 [−0.0516, −0.0284], 60nan −0.0421 [−0.0489, −0.0354], 80nan −0.0530
+  [−0.0571, −0.0489], all better, every seed negative: **decoder ahead** (study rule chosen by the agent). Beside:
+  `rmse_num_z` agrees; `mae_num_z` worse at 20–60nan (+0.0131, +0.0123, +0.0083), better at 80nan; against the strong
+  tier with TabPFN no difference at 20nan, better at 40–80nan (thread settings mixed).
+- **Conclusion:** on `gas-drift` under MCAR the default is better than TabPFN v2 at all four levels; at 40–80nan
+  that extends its lead over the logged strong tier, at 20nan there was no such lead (only better than TabPFN), and
+  TabPFN is itself behind the strong tier at 20–60nan. The decoder is worse than TabPFN by `mae_num_z` at 20–60nan
+  (beside, no call; the primary tracks `rmse_num_z`). One development table, three seeds on two machines;
+  nothing on `nomao` or past TabPFN's context. No default or ADR change; complete or partial is the user's call.

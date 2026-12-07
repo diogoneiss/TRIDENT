@@ -1164,6 +1164,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E210 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md), the user's
   "so gas drift, mas use a medusa1 tb"): TabPFN v2 against the default on `gas-drift` (inside TabPFN's context: the cap never
   binds there); seeds 42/7 paired with E190 on gorgona8, seed 13 rerun whole on medusa1.
+  **E210 done 2026-12-07 07:57 GMT-3, decoder ahead:** better than TabPFN v2 by induced `impute_score` at 20–80nan (4/4, −0.040
+  to −0.053, every seed); decoder worse by `mae_num_z` at 20–60nan (beside, no call); study rule chosen by the agent; no default or ADR change.
 - **T69 · Does the fill's downstream standing against the gaps left missing change off MCAR?** (the user's go of
   2026-11-29; first proposed 2026-11-24 after E189).
   **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
