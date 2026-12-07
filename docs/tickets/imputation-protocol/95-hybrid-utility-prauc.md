@@ -246,3 +246,85 @@ scratch directory, and print no PR AUC.
   REPRO credit-g_marf_60nan s5311 fold 1 on medusa (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4): 1676/1676 cells equal, largest numerical |difference| 0.00e+00 -> reproduces
   REPRO spambase_probit_60nan s5311 fold 1 on medusa (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, OPENBLAS_NUM_THREADS=4): 31541/31541 cells equal, largest numerical |difference| 0.00e+00 -> reproduces
   ```
+
+## Outcome (2026-12-06 21:56 GMT-3): three calls, one per mechanism
+
+- Read once, 2026-12-06 21:56 GMT-3, on gorgona8 from medusa1's 66 CSVs, after the checks above (`--tally`, exit 0,
+  stderr empty, into `/scratch2/diogoneiss/trident-2026-12-06-hybrid-utility/e208_read.txt`).
+- **MCAR (180 pairs): lower and does not lose: narrowed, not closed.** `table_tabpfn − tabpfn` −0.0027 [−0.0046,
+  −0.0009], every seed negative; the lower end is above −0.005. The rule took TabPFN whole on 48 of the 180 pairs
+  (difference 0 by construction); on the other 132 pairs, beside and no call, −0.0037 [−0.0062, −0.0012], whose lower
+  end is below −0.005. So the no-loss reading rests in part on the folds where the rule picked TabPFN, as the ticket
+  warned; the registered call is unchanged.
+- **MAR (90 pairs): lower, a loss of the margin not ruled out: the gap stays for the hybrid too.** −0.0032 [−0.0055,
+  −0.0009]. Outside ADR 0031 decision 6's scope (synthetic MAR); this describes the blend's downstream use, it extends
+  nothing.
+- **MNAR (60 pairs): no verdict and does not lose: closed within the margin, not "equal".** +0.0018 [−0.0017, +0.0052],
+  seeds +0.0026, +0.0027, +0.0000; the rule took TabPFN whole on 2 of 60 pairs only. Outside decision 6's scope
+  (synthetic MNAR).
+- **MCAR and MAR differ by a hair, not by mechanism.** Their intervals are nearly the same (−0.0027 [−0.0046, −0.0009]
+  and −0.0032 [−0.0055, −0.0009]); the lower ends sit 0.0004 inside and 0.0005 outside a margin fixed after E205. The
+  two labels, "narrowed" and "the gap stays", should not be read as a difference between the mechanisms.
+- Beside, no call: H alone is lower than TabPFN under all three mechanisms (−0.0110, −0.0064, −0.0067), and the blend is
+  higher than H under all three (+0.0082, +0.0032, +0.0085). Macro-F1 does not repeat the primary everywhere (MCAR
+  lower, MAR no verdict, MNAR higher). Own-rows PR AUC, as printed: MCAR −0.0029 [−0.0054, −0.0003] lower, MAR −0.0033
+  [−0.0071, +0.0005] no verdict, MNAR −0.0032 [−0.0083, +0.0019] no verdict; all three lower ends are below −0.005.
+  Per variant, descriptive: the largest negative MCAR means are `spambase_80nan` −0.0214 and `spambase_60nan` −0.0069,
+  both among the six MCAR variants outside decision 6's named list.
+- **What it cannot say** (restated): the margin 0.005 was fixed after E205's −0.0078 had been read; E205's gap was
+  TRIDENT's K, this hybrid is built on H; TabPFN's fill is medusa1's; nothing is pooled with E205 or E207, and no
+  number here is subtracted from theirs. Six of the 12 MCAR variants are outside decision 6's named list.
+- **Conclusion:** by downstream PR AUC, ADR 0031 decision 6's hybrid is lower than TabPFN's fill under MCAR by less
+  than the margin (part of that rests on folds where it is TabPFN), lower under synthetic MAR with a loss of the margin
+  not ruled out, and within the margin under synthetic MNAR; the MCAR and MAR labels differ by a hair. No default and no ADR change. Whether the study counts as complete is the
+  user's call.
+
+Printout, unedited:
+
+```
+## Primary: table_tabpfn − tabpfn by PR AUC, complete protocol, mean of logistic regression and the MLP, paired by (variant, seed, fold); non-inferiority margin 0.005
+- MCAR: -0.0027 [-0.0046, -0.0009] seeds -0.0006, -0.0020, -0.0055 (180 pairs) -> lower; lower end above −0.005 -> lower, by less than the margin: narrowed, not closed
+- MAR: -0.0032 [-0.0055, -0.0009] seeds -0.0058, -0.0013, -0.0025 (90 pairs) -> lower; lower end not above −0.005 -> lower: the gap stays [outside ADR 0031 decision 6's scope: synthetic MAR and MNAR stay outside (E93, E167)]
+- MNAR: +0.0018 [-0.0017, +0.0052] seeds +0.0026, +0.0027, +0.0000 (60 pairs) -> no verdict; lower end above −0.005 -> no difference shown, and no loss of the margin: closed within the margin [outside ADR 0031 decision 6's scope: synthetic MAR and MNAR stay outside (E93, E167)]
+
+## Beside, no call
+### H − tabpfn, PR AUC
+- MCAR: -0.0110 [-0.0147, -0.0072] seeds -0.0078, -0.0105, -0.0146 (180 pairs) -> lower
+- MAR: -0.0064 [-0.0095, -0.0033] seeds -0.0098, -0.0041, -0.0054 (90 pairs) -> lower
+- MNAR: -0.0067 [-0.0116, -0.0018] seeds -0.0047, -0.0067, -0.0085 (60 pairs) -> lower
+### table_tabpfn − H, PR AUC
+- MCAR: +0.0082 [+0.0053, +0.0112] seeds +0.0071, +0.0085, +0.0091 (180 pairs) -> higher
+- MAR: +0.0032 [+0.0018, +0.0046] seeds +0.0040, +0.0028, +0.0029 (90 pairs) -> higher
+- MNAR: +0.0085 [+0.0057, +0.0112] seeds +0.0074, +0.0094, +0.0086 (60 pairs) -> higher
+### table_tabpfn − tabpfn, macro-F1
+- MCAR: -0.0029 [-0.0056, -0.0003] seeds -0.0028, -0.0031, -0.0030 (180 pairs) -> lower
+- MAR: +0.0009 [-0.0030, +0.0049] seeds +0.0000, +0.0029, -0.0000 (90 pairs) -> no verdict
+- MNAR: +0.0065 [+0.0005, +0.0124] seeds +0.0125, +0.0022, +0.0046 (60 pairs) -> higher
+### table_tabpfn − tabpfn, PR AUC, own rows
+- MCAR: -0.0029 [-0.0054, -0.0003] seeds -0.0021, -0.0023, -0.0043 (180 pairs) -> lower
+- MAR: -0.0033 [-0.0071, +0.0005] seeds -0.0034, -0.0004, -0.0061 (90 pairs) -> no verdict
+- MNAR: -0.0032 [-0.0083, +0.0019] seeds -0.0002, -0.0045, -0.0049 (60 pairs) -> no verdict
+### Pairs where the rule took TabPFN whole (the blend's fill is TabPFN's, the difference 0 by construction); the primary on the other pairs
+- MCAR, TabPFN whole on 48 of 180; the other: -0.0037 [-0.0062, -0.0012] seeds -0.0008, -0.0028, -0.0079 (132 pairs) -> lower
+- MAR, TabPFN whole on 3 of 90; the other: -0.0033 [-0.0057, -0.0009] seeds -0.0060, -0.0013, -0.0026 (87 pairs) -> lower
+- MNAR, TabPFN whole on 2 of 60; the other: +0.0018 [-0.0017, +0.0054] seeds +0.0026, +0.0027, +0.0000 (58 pairs) -> no verdict
+
+### Per variant, table_tabpfn − tabpfn by PR AUC (descriptive, no interval)
+- MCAR: biodeg_60nan -0.0010, credit-g_40nan -0.0044, credit-g_60nan +0.0006, credit-g_80nan +0.0021, kc2_60nan -0.0012, kr-vs-kp_40nan -0.0007, kr-vs-kp_60nan +0.0000, kr-vs-kp_80nan -0.0013, spambase_40nan +0.0003, spambase_60nan -0.0069, spambase_80nan -0.0214, vehicle_60nan +0.0012
+- MAR: biodeg_marf_60nan -0.0004, credit-g_marf_60nan +0.0000, kc2_marf_60nan +0.0057, kr-vs-kp_marf_60nan -0.0075, spambase_marf_60nan -0.0020, vehicle_marf_60nan -0.0149
+- MNAR: biodeg_probit_60nan +0.0023, kc2_probit_60nan +0.0082, spambase_probit_60nan -0.0030, vehicle_probit_60nan -0.0003
+
+### Levels, mean PR AUC (complete) by method and mechanism (descriptive)
+mechanism       MCAR     MAR    MNAR
+method                              
+H             0.7589  0.8134  0.7798
+naive         0.7331  0.7539  0.6755
+table_tabpfn  0.7671  0.8166  0.7882
+tabpfn        0.7699  0.8198  0.7864
+truth         0.8834  0.8677  0.8657
+
+### The table rule's choices, folds per value (H's numerical weight; categorical pick 1 = H, 0 = TabPFN)
+- MCAR: weight 0: 7, 0.25: 24, 0.5: 49, 0.75: 43, 1: 12; pick TabPFN: 73, H: 17
+- MAR: weight 0.25: 4, 0.5: 13, 0.75: 37, 1: 21; pick TabPFN: 10, H: 20
+- MNAR: weight 0: 2, 0.25: 5, 0.5: 22, 0.75: 19, 1: 12; pick none
+```

@@ -244,7 +244,7 @@ fails when an entry has no row or a row no entry.
 | E205 | By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? | 2026-12-05 | TRIDENT lower under MCAR and MAR, no verdict under MNAR | TabPFN's fill ahead by downstream PR AUC under MCAR (−0.008) and MAR (−0.007); E203's lead covers its four imputers only |
 | E206 | Does the by-table split of E186 and E187 (fill or leave the gaps for a forest) hold by PR AUC? | 2026-12-05 | holds | By PR AUC the fill-or-leave split by table repeats (14/14 and 13/14 of E186's calls, none opposite); pooled K − missing no verdict on either seed set |
 | E207 | Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? | 2026-12-05 | no verdict | TRIDENT A − TabPFN −0.0027 [−0.0079, +0.0024] on fresh seeds, E205 +0.0044 on its own; MNAR stays unsettled, not pooled |
-| E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | in progress | |
+| E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | done, three calls | MCAR narrowed, not closed (−0.0027, partly folds where the rule took TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the 0.005 margin (+0.0018); MAR/MNAR outside ADR 0031 decision 6 |
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 | in progress | |
 
@@ -5948,7 +5948,7 @@ fails when an entry has no row or a row no entry.
 
 ### E208 · By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (pre-registered 2026-12-06 12:46 GMT-3)
 
-- **Status:** in progress.
+- **Status:** done 2026-12-06 21:56 GMT-3. Three calls: MCAR narrowed, not closed; MAR the gap stays; MNAR closed within the margin.
 - **Hypothesis:** a question. E205 found TRIDENT's fill (arm A, K) lower than TabPFN's by downstream PR AUC under MCAR
   (−0.0078 [−0.0110, −0.0045]) and MAR (−0.0070 [−0.0102, −0.0038]), with no verdict under MNAR (E205 and E207). Does
   ADR 0031 decision 6's deployable hybrid (`table_tabpfn`: H and TabPFN v2 blended by E89's `table` rule, chosen on
@@ -5983,6 +5983,18 @@ fails when an entry has no row or a row no entry.
 - **Note 2026-12-06 13:34 GMT-3:** smoke passed (`--check` exit 0, repro 3/3); H cells 4.7 to 19 min, refits 1 to 14.5 min; projection about 5 to 7 h; the full chain waits for the user's go.
 - **Note 2026-12-06 18:05 GMT-3:** full chain launched 17:55 GMT-3 on the user's "Lançar agora"; medusa1 card 0 11.4 GB (E210's last seed-13 cell), card 1 free, load 0.24.
 - **Note 2026-12-06 21:55 GMT-3 (checks, no score):** chain ended 21:47 GMT-3 (3 h 52 min), 66/66 CSVs, 0 failed; `--check` passed (exit 0; pairs 180/90/60; one host, one thread setting); `--repro` 3 of 3 folds reproduce exactly; 66/66 H logs with `CELL_DONE`, 66/66 refits with `DONE`, no traceback; code unchanged since 861a2d6. Printouts in the ticket.
+- **Results:** read once 2026-12-06 21:56 GMT-3. `table_tabpfn − tabpfn` by PR AUC (complete, mean of the two learners):
+  MCAR −0.0027 [−0.0046, −0.0009] (180 pairs; lower, does not lose: narrowed, not closed; TabPFN whole on 48 pairs, the
+  other 132 −0.0037 [−0.0062, −0.0012], beside); MAR −0.0032 [−0.0055, −0.0009] (90; lower, the gap stays); MNAR
+  +0.0018 [−0.0017, +0.0052] (60; no verdict, closed within the margin). MAR and MNAR outside ADR 0031 decision 6's
+  scope. MCAR and MAR differ by a hair (lower ends 0.0004 inside and 0.0005 outside the margin), not by mechanism.
+  Beside: H − tabpfn lower on all three (−0.0110, −0.0064, −0.0067); the blend above H on all three; own-rows PR AUC
+  −0.0029 (lower), −0.0033 and −0.0032 (no verdict), all three lower ends below −0.005. Largest negative MCAR
+  per-variant means `spambase_80nan` −0.0214 and `spambase_60nan` −0.0069 (outside decision 6's named list), descriptive.
+- **Conclusion:** the hybrid is lower than TabPFN's fill under MCAR by less than the margin, partly through folds where
+  it is TabPFN; lower under synthetic MAR with a loss of the margin not ruled out; within the margin under synthetic
+  MNAR. Margin fixed after E205; H, not K; never pooled with E205/E207. No default or ADR change; complete or partial
+  is the user's call.
 
 ### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
 
