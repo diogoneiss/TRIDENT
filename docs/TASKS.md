@@ -1284,7 +1284,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   "vamos fazer 1, 3 e 4"): ADR 0031 decision 6's hybrid against TabPFN's fill by downstream PR AUC, E147's 22 variants on fresh
   seeds 5311/6823/7457, one call per mechanism plus non-inferiority at 0.005; all on medusa1.
   **E208 done 2026-12-06 21:56 GMT-3:** MCAR narrowed, not closed (−0.0027 [−0.0046, −0.0009], partly folds where the rule took
-  TabPFN); MAR the gap stays (−0.0032); MNAR closed within the margin (+0.0018); MAR/MNAR outside decision 6; no default or ADR change.
+  TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the margin (+0.0018); MAR/MNAR outside decision 6; no default or ADR change.
 - **T82 · Where on categorical columns does the default decoder lose?** (the user's "vamos fazer 1, 3 e 4", 2026-12-06,
   then "Rodar como extensão do E61"). **E209 pre-registered 2026-12-06 12:46 GMT-3**
   ([imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md)): descriptive, no call; E184's default fills
