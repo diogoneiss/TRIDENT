@@ -356,3 +356,17 @@ BESIDE, the untuned bar as the runs score it, no call (better / equivalent / non
     cmc (4): better 3 / equivalent 0 / none 1 / worse 0
     80nan (4): better 1 / equivalent 1 / none 2 / worse 0
 ```
+
+
+## Correction (2026-12-08 01:11 GMT-3) to the Outcome of 01:09 and its log, Index and TASKS lines (commit message left as pushed)
+
+1. **"`kr-vs-kp`, the most categorical table here" was unchecked and is wrong.** By script, categorical columns over
+   features: `tic-tac-toe` 9 of 9, `splice` 60 of 60, `kr-vs-kp` 36 of 36, `cmc` 7 of 9. Three of the four tables are
+   wholly categorical; what separates `kr-vs-kp` is that it is the development table (and that E174 read it before).
+   The design does not separate "categorical" from "never developed on", as the Outcome says.
+2. **"Improves on H wherever they differ" claims more than printed.** As printed: better than H on 9, no verdict on 3
+   (`tic-tac-toe_20nan` mean +0.0016), worse on none. The log's "improves on H" reads the same way.
+3. **"Exact zeros are folds where the rule took TabPFN whole" was not checked from the selection files.** As printed:
+   `table_tabpfn − tabpfn` is zero on every fold for `splice_40nan` and `kr-vs-kp_80nan`.
+4. Added, as printed: `cmc_60nan` is the thinnest of the four (seed means +0.0265, +0.0086, +0.0009; lower end +0.0017);
+   without it 3 of 12 remain and the call holds.

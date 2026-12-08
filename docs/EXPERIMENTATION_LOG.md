@@ -6154,3 +6154,4 @@ fails when an entry has no row or a row no entry.
   by small amounts except `tic-tac-toe_60nan`; E201's losses there are not one seed set's accident. The design does not
   separate categorical tables from tables never developed on (`kr-vs-kp` shows no loss). Never pooled with E201. No
   default or ADR change; narrowing ADR 0031 decision 6 and complete or partial are the user's.
+- **Correction 2026-12-08 01:11 GMT-3:** (1) `kr-vs-kp` is not "the most categorical": `tic-tac-toe` 9/9, `splice` 60/60, `kr-vs-kp` 36/36, `cmc` 7/9 categorical; only its development role separates it. (2) Against H: better on 9, no verdict on 3, worse on none (not "wherever they differ"). (3) The exact zeros are zero on every fold as printed; the TabPFN-whole pick was not checked. (4) `cmc_60nan` is the thinnest loss (lower end +0.0017); without it 3 of 12 remain.
