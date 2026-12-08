@@ -309,3 +309,7 @@ e187 macro-F1 call -> PR AUC call, where they differ:
   - electricity_80nan: no difference -> K
   80nan (7): PR AUC K on 5 , macro-F1 K on 0
 ```
+
+## Decision (2026-12-07 21:24 GMT-3)
+
+The user classes E206 complete ("Completo"): the one-BLAS-thread rerun came before any PR AUC was seen and left the rule unchanged.

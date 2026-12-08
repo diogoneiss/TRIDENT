@@ -447,3 +447,7 @@ gas-drift_80nan: decoder (KC) 0.2465, TabPFN 0.2995, 15 fold pairs
   TabPFN fit seconds a fold, by seed: s42 (gorgona8) 150, s7 (gorgona8) 146, s13 (medusa) 117
 STUDY, decoder against TabPFN v2 over 4 variants: better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) -> decoder ahead (margin 1% of TabPFN's mean)
 ```
+
+## Decision (2026-12-07 21:24 GMT-3)
+
+The user classes E210 complete ("Completo"): for `gas-drift` under MCAR, the question asked; T68's row-cap question stays open.

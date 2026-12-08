@@ -328,3 +328,7 @@ truth         0.8834  0.8677  0.8657
 - MAR: weight 0.25: 4, 0.5: 13, 0.75: 37, 1: 21; pick TabPFN: 10, H: 20
 - MNAR: weight 0: 2, 0.25: 5, 0.5: 22, 0.75: 19, 1: 12; pick none
 ```
+
+## Decision (2026-12-07 21:24 GMT-3)
+
+The user classes E208 complete ("Completo"): run as registered; the margin's timing (fixed after E205, before E208) stays as written. ADR 0031 decision 6 left untouched, no note added (the user: "Manter sem tocar na ADR").

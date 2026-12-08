@@ -145,3 +145,7 @@ truth        0.8647
   themselves ran before it (`check.out` written 01:30:14, `e207_read.txt` 01:30:30). "Byte-identical" in the note on
   the thread setting was first shown by comparing parsed `imputed` values; `cmp` now confirms the 12 file pairs are
   identical byte for byte (12 same, 0 differ).
+
+## Decision (2026-12-07 21:24 GMT-3)
+
+The user classes E207 complete ("Completo"): the capped rerun's fills equal the uncapped run's byte for byte.

@@ -486,3 +486,7 @@ Descriptive only, no verdict. Error rate = 1 − correct / cells on induced cate
      on majority cells and less on rare ones than the decoder" holds for hgb and lgbm on `kr-vs-kp` at 40 to 80nan and on
      `credit-g` at every level; for knn5 only on `kr-vs-kp_80nan` and `credit-g` at 60 and 80nan; elsewhere knn5 errs
      more than the decoder on both strata.
+
+## Decision (2026-12-07 21:24 GMT-3)
+
+The user classes E209 complete ("Completo"): as a descriptive study; the incidents saw no score.

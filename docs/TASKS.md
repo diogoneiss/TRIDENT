@@ -1165,7 +1165,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   "so gas drift, mas use a medusa1 tb"): TabPFN v2 against the default on `gas-drift` (inside TabPFN's context: the cap never
   binds there); seeds 42/7 paired with E190 on gorgona8, seed 13 rerun whole on medusa1.
   **E210 done 2026-12-07 07:57 GMT-3, decoder ahead:** better than TabPFN v2 by induced `impute_score` at 20–80nan (4/4, −0.040
-  to −0.053, every seed); decoder worse by `mae_num_z` at 20–60nan (beside, no call); study rule chosen by the agent; no default or ADR change.
+  to −0.053, every seed); decoder worse by `mae_num_z` at 20–60nan (beside, no call); study rule chosen by the agent; no default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
 - **T69 · Does the fill's downstream standing against the gaps left missing change off MCAR?** (the user's go of
   2026-11-29; first proposed 2026-11-24 after E189).
   **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
@@ -1265,7 +1265,7 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   E186's and E187's downstream cells refitted and rescored by PR AUC; whether the by-table split (fill or leave the
   gaps for a forest) holds; gorgona8's CPUs.
   **E206 done 2026-12-05 16:12 GMT-3, holds:** the by-table split repeats by PR AUC (14/14 and 13/14 of E186's calls, none
-  opposite); pooled K − missing has no verdict on either seed set. No default or ADR change.
+  opposite); pooled K − missing has no verdict on either seed set. No default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
 - **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
   user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
   ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,
@@ -1281,19 +1281,19 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   E203's lead covers its four imputers only.
   **E207 pre-registered 2026-12-05 17:48 GMT-3** ([imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md)):
   E205's MNAR arm (no verdict) on seeds 1717/8484/9595, TRIDENT A against TabPFN by downstream PR AUC, all on medusa1.
-  **E207 done 2026-12-06 01:31 GMT-3, no verdict:** −0.0027 [−0.0079, +0.0024] (E205 +0.0044, not pooled); MNAR stays unsettled.
+  **E207 done 2026-12-06 01:31 GMT-3, no verdict:** −0.0027 [−0.0079, +0.0024] (E205 +0.0044, not pooled); MNAR stays unsettled. **Complete (the user, 2026-12-07 21:24 GMT-3).**
   **E208 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md), the user's
   "vamos fazer 1, 3 e 4"): ADR 0031 decision 6's hybrid against TabPFN's fill by downstream PR AUC, E147's 22 variants on fresh
   seeds 5311/6823/7457, one call per mechanism plus non-inferiority at 0.005; all on medusa1.
   **E208 done 2026-12-06 21:56 GMT-3:** MCAR narrowed, not closed (−0.0027 [−0.0046, −0.0009], partly folds where the rule took
-  TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the margin (+0.0018); MAR/MNAR outside decision 6; no default or ADR change.
+  TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the margin (+0.0018); MAR/MNAR outside decision 6; no default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
 - **T82 · Where on categorical columns does the default decoder lose?** (the user's "vamos fazer 1, 3 e 4", 2026-12-06,
   then "Rodar como extensão do E61"). **E209 pre-registered 2026-12-06 12:46 GMT-3**
   ([imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md)): descriptive, no call; E184's default fills
   on `kr-vs-kp` and `credit-g` against E174's TabPFN and missForest fills and refit baselines, split by class, cardinality and
   determinedness; CPU, gorgona8.
   **E209 done 2026-12-06 18:05 GMT-3, descriptive:** the decoder leans to the training mode as much as TabPFN; behind it on rare
-  `kr-vs-kp` cells at 40 and 80nan (60nan no direction; corrected 2026-12-06 18:09 GMT-3) and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever.
+  `kr-vs-kp` cells at 40 and 80nan (60nan no direction; corrected 2026-12-06 18:09 GMT-3) and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever. **Complete (the user, 2026-12-07 21:24 GMT-3).**
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

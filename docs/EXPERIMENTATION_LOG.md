@@ -5916,6 +5916,7 @@ fails when an entry has no row or a row no entry.
   one-BLAS-thread files and E187's default-thread files, chosen by the macro-F1 check alone.
 - **Sources:** [imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md);
   `scripts/experiments/sliced_utility_prauc.py`.
+- **Decision 2026-12-07 21:24 GMT-3:** the user classes E206 complete ("Completo"): the one-BLAS-thread rerun came before any PR AUC was seen and left the rule unchanged.
 
 ### E207 · Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? (pre-registered 2026-12-05 17:48 GMT-3)
 
@@ -5945,6 +5946,7 @@ fails when an entry has no row or a row no entry.
   after the read, the checks ran before it.
 - **Sources:** [imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md);
   `scripts/experiments/imputer_prauc_mnar.py`.
+- **Decision 2026-12-07 21:24 GMT-3:** the user classes E207 complete ("Completo"): the capped rerun's fills equal the uncapped run's byte for byte.
 
 ### E208 · By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -5995,6 +5997,7 @@ fails when an entry has no row or a row no entry.
   it is TabPFN; lower under synthetic MAR with a loss of the margin not ruled out; within the margin under synthetic
   MNAR. Margin fixed after E205; H, not K; never pooled with E205/E207. No default or ADR change; complete or partial
   is the user's call.
+- **Decision 2026-12-07 21:24 GMT-3:** the user classes E208 complete ("Completo"): run as registered; the margin's timing (fixed after E205, before E208) stays as written. ADR 0031 decision 6 left untouched, no note added (the user: "Manter sem tocar na ADR").
 
 ### E209 · Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -6061,6 +6064,7 @@ fails when an entry has no row or a row no entry.
      on majority cells and less on rare ones than the decoder" holds for hgb and lgbm on `kr-vs-kp` at 40 to 80nan and on
      `credit-g` at every level; for knn5 only on `kr-vs-kp_80nan` and `credit-g` at 60 and 80nan; elsewhere knn5 errs
      more than the decoder on both strata.
+- **Decision 2026-12-07 21:24 GMT-3:** the user classes E209 complete ("Completo"): as a descriptive study; the incidents saw no score.
 
 ### E210 · On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (pre-registered 2026-12-06 12:46 GMT-3)
 
@@ -6120,3 +6124,4 @@ fails when an entry has no row or a row no entry.
   TabPFN is itself behind the strong tier at 20–60nan. The decoder is worse than TabPFN by `mae_num_z` at 20–60nan
   (beside, no call; the primary tracks `rmse_num_z`). One development table, three seeds on two machines;
   nothing on `nomao` or past TabPFN's context. No default or ADR change; complete or partial is the user's call.
+- **Decision 2026-12-07 21:24 GMT-3:** the user classes E210 complete ("Completo"): for `gas-drift` under MCAR, the question asked; T68's row-cap question stays open.
