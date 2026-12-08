@@ -6182,3 +6182,6 @@ fails when an entry has no row or a row no entry.
   cells on a 5090, K 2.30/2.45 h and HU 0.46/0.46 h (HU read K's cached baselines: 10 to 12 s against 1340 to 1446 s
   per fold). Projection about 10.6 h on medusa1 (four queues, longest two units) and 7.5 h on gorgona8: launch.
   Details in the ticket.
+- **2026-12-08 17:21 GMT-3, launched:** report checks and column names verified on the smoke (no score); six queues from 17:21
+  GMT-3, gorgona8 two (seed 7346 at 20 and 40nan), medusa1 four (two per card, the other seven units). Projection
+  about 10.6 h.

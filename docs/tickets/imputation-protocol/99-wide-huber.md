@@ -114,3 +114,13 @@ own tag and directory, with five decode epochs, and prints no score.
   units, about 10.6 h. gorgona8 runs one unit per queue; E190's cells there took 3.95 to 4.96 h two at a time, so
   K plus HU is about 7.5 h. Under 15 h: launch follows. gorgona8 has a 24 GB card and the smoke peaked at 22.7 GB on
   a 32 GB one, so its memory is watched in the first minutes.
+- **2026-12-08 17:21 GMT-3, launched.** Before it, on the smoke and no score read: `wide_huber_report.py --checks` passed on
+  medusa1 (4 runs, five folds, delta per arm); every column the read uses is in the smoke's `raw_fold_metrics.csv`
+  (`impute/induced/uncalibrated/{mae_num_z,impute_score}` checked in an E190 40nan run instead, the smoke being 20nan);
+  the missForest column of HU equals K's on both smoke seeds (True/False only). `--todo` in the launch environment:
+  gorgona8 lists the two 7346 units, medusa1 the seven others (no smoke seed), both GPUs idle. Six queues started
+  17:21 GMT-3 at 43c1a31's code (421f7e2 adds only notes): gorgona8 two queues on its 3090 Ti, 15 threads each,
+  state `/scratch2/diogoneiss/trident-2026-12-08-wide-huber`; medusa1 four queues from `bash -lc` (tracking URI the
+  leader's tunnel), queues 1 and 3 on card 0, 2 and 4 on card 1, 8 threads each, state
+  `/scratch/diogoneiss/trident-2026-12-08-wide-huber`. No `src/` change is pulled on either machine until the study
+  ends (the baseline cache key holds module sources). gorgona8's memory is watched through the first fold.
