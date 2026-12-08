@@ -91,3 +91,19 @@ tag and directory, and print no score.
   projects above 5 h, I go back to the user before the full launch.
 - **Fallback, on scheduling grounds only, with a dated note:** a unit not started may move between cards; if a card
   drops, its unfinished units rerun from the start on the other. No score is read to decide any of this.
+
+
+## Note (2026-12-07 22:53 GMT-3): smoke passed, full study launched
+
+- **Before the first cell:** medusa1's checkout pulled to 0f1e46e; the 16 variants' files, column-type files and the
+  three tables' split files compared by sha256 with gorgona8, identical (`tic-tac-toe_split.json` is absent on medusa1
+  and unused: with `cv_folds=5` the folds are built, not read, as in E201); `--selftest` passed there and `--check`
+  printed `960d39b627d0` for the 12 confirmation variants.
+- **Smoke (seed 999, clocks only, no score printed):** H cells alone on a card: `kr-vs-kp_20nan` 11 min, `splice_20nan`
+  21 min; offline cells 5.5 and 13 min (missForest equal to the run's on 5 folds); no traceback; `CELL_DONE` once in
+  each H log. The leader's store holds 4 FINISHED runs under the smoke tag (two runs and their mirrors); E201's state
+  directory holds 8105 files before and after. Projection: 48 H cells on 10 queues, about 3 h with the offline tail,
+  under the 5 h that would have sent it back to the user.
+- **Launched 22:53 GMT-3** by `launch.sh` in the state directory: 10 training queues (odd on GPU 0, even on GPU 1),
+  2 threads each, and 4 offline lanes (2 a card), 4 threads each; the lane script is E201's with the state directory
+  and runner changed. Card memory 8.7 and 8.3 GB with ten cells; load 19.
