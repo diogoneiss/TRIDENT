@@ -45,7 +45,7 @@ from scripts.experiments import report_common as common  # noqa: E402
 
 EXPERIMENT = "new-tables-hybrid-2026-12-01"
 STATE = Path("/scratch/diogoneiss/trident-2026-12-01-new-tables-hybrid")  # the same path on gorgona8 and medusa1
-SEEDS = (7311, 8039, 7969)  # in no store parameter, script, document or state directory (ticket 90)
+SEEDS: tuple[int, ...] = (7311, 8039, 7969)  # in no store parameter, script, document or state directory (ticket 90)
 _RECORD = json.loads((ROOT / "datasets" / "new_tables.json").read_text())["strata"]
 # table -> the study that read the default on it, by its position in its stratum's order
 SETS: dict[str, str] = {t["name"]: ("E197", "E198")[k] if k < 2 else "E200" for s in "SMC" for k, t in enumerate(_RECORD[s])}

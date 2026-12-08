@@ -247,6 +247,7 @@ fails when an entry has no row or a row no entry.
 | E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | done, three calls | MCAR narrowed, not closed (−0.0027, partly folds where the rule took TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the 0.005 margin (+0.0018); MAR/MNAR outside ADR 0031 decision 6 |
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
+| E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 | in progress | |
 
 ## Entries
 
@@ -6125,3 +6126,20 @@ fails when an entry has no row or a row no entry.
   (beside, no call; the primary tracks `rmse_num_z`). One development table, three seeds on two machines;
   nothing on `nomao` or past TabPFN's context. No default or ADR change; complete or partial is the user's call.
 - **Decision 2026-12-07 21:24 GMT-3:** the user classes E210 complete ("Completo"): for `gas-drift` under MCAR, the question asked; T68's row-cap question stays open.
+
+### E211 · Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? (pre-registered 2026-12-07 21:56 GMT-3)
+
+- **Status:** in progress. On the user's go of 2026-12-07 ("Híbrido nas categóricas"). T83.
+- **Hypothesis:** a question. E201 found ADR 0031 decision 6's `table_tabpfn` worse than TabPFN on 3 of 48 variants,
+  all on mostly categorical tables (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`); does that repeat on fresh seeds?
+  The tables were chosen after seeing E201.
+- **Scenarios:** `tic-tac-toe`, `splice`, `cmc` (confirmation, primary) and `kr-vs-kp` (development, beside) at
+  20–80nan, seeds 5741/3325/4470, five folds; E201's unit unchanged (H run, TabPFN v2 and missForest refits), 48 units,
+  medusa1 only, both cards.
+- **Measures and decision rule:** E201's per-variant verdicts on induced `impute_score` (15 fold pairs, margin 1% of
+  the opponent's mean). On the 12 confirmation variants: **repeats** if `table_tabpfn` is worse than TabPFN on 2 or
+  more; **does not repeat** if worse than TabPFN on none and worse than H on none ("not confirmed", no margin claim);
+  **not settled** otherwise. The rule is the agent's. Beside, no call: E201's three variants, `kr-vs-kp`, E201's
+  secondary pairs, the untuned bar. Never pooled with E201; no change to decision 6 without the user.
+- **Sources:** [imputation-protocol/98](tickets/imputation-protocol/98-categorical-hybrid.md);
+  `scripts/experiments/categorical_hybrid.py`, `scripts/experiments/new_tables_hybrid.py`.

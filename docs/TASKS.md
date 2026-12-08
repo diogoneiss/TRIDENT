@@ -1294,6 +1294,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   determinedness; CPU, gorgona8.
   **E209 done 2026-12-06 18:05 GMT-3, descriptive:** the decoder leans to the training mode as much as TabPFN; behind it on rare
   `kr-vs-kp` cells at 40 and 80nan (60nan no direction; corrected 2026-12-06 18:09 GMT-3) and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+- **T83 · Do the deployable hybrid's losses to TabPFN on categorical tables repeat?** (the user's go of 2026-12-07,
+  "Híbrido nas categóricas"). **E211 pre-registered 2026-12-07 21:56 GMT-3** ([imputation-protocol/98](tickets/imputation-protocol/98-categorical-hybrid.md)):
+  `tic-tac-toe`, `splice`, `cmc` (primary) and `kr-vs-kp` (beside) at 20–80nan, fresh seeds 5741/3325/4470, E201's unit, medusa1;
+  repeats from 2 of 12 worse than TabPFN. No change to ADR 0031 decision 6 without the user.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

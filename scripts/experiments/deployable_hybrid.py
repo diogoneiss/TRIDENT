@@ -47,7 +47,7 @@ from scripts.experiments import tabpfn_blend as tb  # noqa: E402
 EXPERIMENT = "deployable-hybrid-2026-10-27"
 STATE = Path("/scratch2/diogoneiss/trident-2026-10-27-deployable-hybrid")
 E74 = Path("/scratch2/diogoneiss/trident-2026-10-24-hybrid-blend/blend/csv")
-SEEDS = (1212, 2323, 3434)
+SEEDS: tuple[int, ...] = (1212, 2323, 3434)
 VARIANTS = weights.HARD
 GROUPS = 5
 SESOI = 0.01
