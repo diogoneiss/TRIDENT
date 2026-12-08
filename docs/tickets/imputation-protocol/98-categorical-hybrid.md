@@ -370,3 +370,8 @@ BESIDE, the untuned bar as the runs score it, no call (better / equivalent / non
    `table_tabpfn − tabpfn` is zero on every fold for `splice_40nan` and `kr-vs-kp_80nan`.
 4. Added, as printed: `cmc_60nan` is the thinnest of the four (seed means +0.0265, +0.0086, +0.0009; lower end +0.0017);
    without it 3 of 12 remain and the call holds.
+
+## Decision (2026-12-08 08:45 GMT-3)
+
+The user classes E211 complete ("Completo"). ADR 0031 decision 6 stays silent on it ("Manter calada"): asked after the
+read, with the option of a dated limits line citing E201 and E211; decision 6's scope never included these three tables.
