@@ -107,3 +107,13 @@ tag and directory, and print no score.
 - **Launched 22:53 GMT-3** by `launch.sh` in the state directory: 10 training queues (odd on GPU 0, even on GPU 1),
   2 threads each, and 4 offline lanes (2 a card), 4 threads each; the lane script is E201's with the state directory
   and runner changed. Card memory 8.7 and 8.3 GB with ten cells; load 19.
+
+
+## Note (2026-12-08 01:04 GMT-3): all 48 units done; checks before the read (no score)
+
+- Training 22:48:59 to the last offline unit at 01:00:55 GMT-3 (2 h 12 min); 10/10 queues and 4/4 lanes complete,
+  no `FAILED` line, nothing set aside, no traceback in any log.
+- 48 H logs, each with `CELL_DONE` exactly once (counted, not printed); 48 offline logs ending `DONE` (missForest equal
+  to the run's); every unit has exactly one finished run and `cells-mf/.../selection_fold_5.csv`.
+- The leader's store: 48 parent runs (`is_mirror = false`) under `categorical-hybrid-2026-12-07`, 96 with mirrors, all
+  FINISHED. E201's state directory still 8105 files. medusa1's checkout at 0f1e46e; no code change since.

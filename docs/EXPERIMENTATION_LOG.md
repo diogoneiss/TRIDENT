@@ -6144,3 +6144,4 @@ fails when an entry has no row or a row no entry.
 - **Sources:** [imputation-protocol/98](tickets/imputation-protocol/98-categorical-hybrid.md);
   `scripts/experiments/categorical_hybrid.py`, `scripts/experiments/new_tables_hybrid.py`.
 - **Note 2026-12-07 22:53 GMT-3:** smoke passed (seed 999; H alone 11 and 21 min, offline 5.5 and 13 min; smoke tag in the leader's store; E201's directory unchanged); full study launched 22:53 on medusa1, 10 queues and 4 offline lanes; about 3 h projected.
+- **Note 2026-12-08 01:04 GMT-3 (checks, no score):** 48/48 units done 01:00:55 (2 h 12 min), no failure or traceback; one finished run and offline cells per unit; 48 parent runs in the leader's store. Printout in the ticket.
