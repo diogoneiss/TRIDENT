@@ -6221,3 +6221,5 @@ fails when an entry has no row or a row no entry.
   Outcome first said; the candidate mechanism is the loss checkpoint on a fixed validation mask over the same rows.
   "Noisy pick" dropped from the conclusion (noise and bias are not separated).
 
+- **2026-12-08 18:30 GMT-3:** gorgona8's two cells passed fold 1 (about 68 min each) with a peak of 22,085 MiB of 24,564; no
+  failure. Its unit projects to about 8 h.

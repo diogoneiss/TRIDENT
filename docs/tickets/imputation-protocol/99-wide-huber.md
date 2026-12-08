@@ -124,3 +124,7 @@ own tag and directory, with five decode epochs, and prints no score.
   leader's tunnel), queues 1 and 3 on card 0, 2 and 4 on card 1, 8 threads each, state
   `/scratch/diogoneiss/trident-2026-12-08-wide-huber`. No `src/` change is pulled on either machine until the study
   ends (the baseline cache key holds module sources). gorgona8's memory is watched through the first fold.
+- **2026-12-08 18:30 GMT-3, gorgona8's memory through fold 1 (no score).** Both K cells on gorgona8 reached fold 2 by 18:29 GMT-3
+  (about 68 min for fold 1, baselines included); peak memory on its card 22,085 MiB of 24,564 from the launch to then,
+  no out-of-memory and no `FAILED`. At that pace a gorgona8 K cell takes about 5.7 h, so its unit runs about 8 h,
+  still under 15 h.
