@@ -1308,6 +1308,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
 - **T85 · Where does the deployable hybrid's pick go wrong against TabPFN?** (the user's go of 2026-12-08, "2.
   Diagnóstico do híbrido"). **E213 pre-registered 2026-12-08 17:26 GMT-3** ([imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md)):
   descriptive, on E174's, E201's and E211's offline cells, CPU only; no call, no ADR change.
+  **Done 2026-12-08 18:19 GMT-3:** losses sit where TabPFN is already the best choice on test; on categorical tables
+  the cost is the categorical pick on a margin of a few validation cells; the rule's objective is not at fault; noise
+  and bias not separated. No rule proposed.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

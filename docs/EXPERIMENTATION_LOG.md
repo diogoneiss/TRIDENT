@@ -249,7 +249,7 @@ fails when an entry has no row or a row no entry.
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 | in progress | |
-| E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | in progress | |
+| E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 
 ## Entries
 
@@ -6189,7 +6189,7 @@ fails when an entry has no row or a row no entry.
 
 ### E213 · Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (pre-registered 2026-12-08 17:26 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-08 17:26 GMT-3 on the user's go of 2026-12-08 ("2. Diagnóstico do
+- **Status:** done, descriptive (read once 2026-12-08 18:19 GMT-3); pre-registered 2026-12-08 17:26 GMT-3 on the user's go of 2026-12-08 ("2. Diagnóstico do
   híbrido"; "vá"). T85. Ticket [imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md).
   Descriptive: E174, E201 and E211 were already read.
 - **Question:** where `table_tabpfn` (ADR 0031 decision 6) lost to TabPFN (E174 `credit-g_80nan`; E201 `tic-tac-toe_20nan`,
@@ -6202,4 +6202,18 @@ fails when an entry has no row or a row no entry.
   pick and weight agreement of a and b, ties, validation margin and count, each side's validation-minus-test accuracy.
   Every variant as the base rate. Three blocks, no totals across studies; no call, no rule, no search on the
   confirmation tables; any rule drawn from it needs its own pre-registration and the user's go.
+- **Results (read once 2026-12-08 18:19 GMT-3, 142ff3e; checks: counts 78/144/48, H and TabPFN reproduced exactly,
+  `table_tabpfn` equal to `both_sides` to 0.00e+00):** `b − c` +0.0000 on every loss, at most +0.0009 anywhere.
+  Headroom `c − tabpfn` on the losses −0.0014 (E174), −0.0011 (E201), −0.0002 (E211), against −0.0288, −0.0084,
+  −0.0045 on the rest. `a − b` +0.0081/+0.0105/+0.0169 on the losses, +0.0064/+0.0049/+0.0070 on the rest (an upper
+  bound: b is fitted on its own cells). On `tic-tac-toe` and `splice` all of `a − b` is the categorical pick, on `cmc`
+  most; `credit-g_80nan` about half and half. On the losses b picked the model on 0/15, 6/45, 0/60 folds, a on 5, 18,
+  26; median validation margins a few cells; ties 0 to 2 per variant. In the rest a picked the model on 66/44/39 folds
+  against b's 59/29/34.
+- **Conclusion:** descriptive, no call. The hybrid loses to TabPFN where TabPFN is already about the best of the rule's
+  choices on test, so the noisy pick of validation cells (on categorical tables, the categorical pick on a margin of a
+  few cells) costs with nothing to gain; the rule's objective agrees with the score. Noise and a lean toward the model
+  on validation cells are not separated by this design; H's checkpoint being chosen on the same validation rows is a
+  candidate mechanism, untested. No rule proposed, no ADR change. Sources: ticket
+  [imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md), `hybrid_pick_diagnostic.py`.
 
