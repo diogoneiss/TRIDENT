@@ -6211,9 +6211,13 @@ fails when an entry has no row or a row no entry.
   26; median validation margins a few cells; ties 0 to 2 per variant. In the rest a picked the model on 66/44/39 folds
   against b's 59/29/34.
 - **Conclusion:** descriptive, no call. The hybrid loses to TabPFN where TabPFN is already about the best of the rule's
-  choices on test, so the noisy pick of validation cells (on categorical tables, the categorical pick on a margin of a
+  choices on test, so the pick from validation cells (on categorical tables, the categorical pick on a margin of a
   few cells) costs with nothing to gain; the rule's objective agrees with the score. Noise and a lean toward the model
-  on validation cells are not separated by this design; H's checkpoint being chosen on the same validation rows is a
-  candidate mechanism, untested. No rule proposed, no ADR change. Sources: ticket
+  on validation cells are not separated by this design; H's checkpoint being chosen on the same validation rows (by
+  decode loss on a fixed validation mask; corrected 2026-12-08, see below) is a candidate mechanism, untested. No rule proposed, no ADR change. Sources: ticket
   [imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md), `hybrid_pick_diagnostic.py`.
+- **Correction, 2026-12-08 (ticket):** H in these studies runs with `decode_checkpoint="loss"` and
+  `decode_calibration="none"` (`deployable_hybrid.train`), not ADR 0015's checkpoint with calibration as the ticket's
+  Outcome first said; the candidate mechanism is the loss checkpoint on a fixed validation mask over the same rows.
+  "Noisy pick" dropped from the conclusion (noise and bias are not separated).
 

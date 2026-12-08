@@ -212,3 +212,13 @@ tic-tac-toe_40nan | +0.0069 | +0.0128 | +0.0000 | -0.0059 | +0.0128 | +0.0000 | 
 - losses (4 variants, 60 folds): mean a−tabpfn +0.0166, a−b +0.0169, b−c +0.0000, c−tabpfn -0.0002; categorical pick a=b on 34 of 60 folds with categorical cells, ties 1, a picked the model on 26, b on 0
 - the rest (12 variants, 180 folds): mean a−tabpfn +0.0025, a−b +0.0070, b−c +0.0000, c−tabpfn -0.0045; categorical pick a=b on 133 of 180 folds with categorical cells, ties 1, a picked the model on 39, b on 34
 ```
+
+## Correction (2026-12-08 18:24 GMT-3)
+
+- **Point 4's candidate mechanism, corrected.** The Outcome says H's checkpoint is ADR 0015's, with calibration at 40
+  and 60nan. Wrong for these studies: `deployable_hybrid.train` runs H with `decode_checkpoint="loss"` and
+  `decode_calibration="none"`. The candidate, still untested, is the weaker one: H's checkpoint is the epoch of lowest
+  decode loss on a fixed validation mask over the same validation rows the pick reads, while TabPFN is fit on the
+  training split only.
+- **The checks' start time.** "From about 17:27" was not read from a clock: the checks' error file was created at
+  17:26:18 GMT-3, before the commit 142ff3e (whose stamp reads 17:26). Nothing else in the Outcome changes.
