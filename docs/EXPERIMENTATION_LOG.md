@@ -247,7 +247,7 @@ fails when an entry has no row or a row no entry.
 | E208 | By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? | 2026-12-06 | done, three calls | MCAR narrowed, not closed (−0.0027, partly folds where the rule took TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the 0.005 margin (+0.0018); MAR/MNAR outside ADR 0031 decision 6 |
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
-| E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 | in progress | |
+| E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 
 ## Entries
 
@@ -6129,7 +6129,7 @@ fails when an entry has no row or a row no entry.
 
 ### E211 · Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? (pre-registered 2026-12-07 21:56 GMT-3)
 
-- **Status:** in progress. On the user's go of 2026-12-07 ("Híbrido nas categóricas"). T83.
+- **Status:** done 2026-12-08 01:09 GMT-3. Repeats. On the user's go of 2026-12-07 ("Híbrido nas categóricas"). T83.
 - **Hypothesis:** a question. E201 found ADR 0031 decision 6's `table_tabpfn` worse than TabPFN on 3 of 48 variants,
   all on mostly categorical tables (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`); does that repeat on fresh seeds?
   The tables were chosen after seeing E201.
@@ -6145,3 +6145,12 @@ fails when an entry has no row or a row no entry.
   `scripts/experiments/categorical_hybrid.py`, `scripts/experiments/new_tables_hybrid.py`.
 - **Note 2026-12-07 22:53 GMT-3:** smoke passed (seed 999; H alone 11 and 21 min, offline 5.5 and 13 min; smoke tag in the leader's store; E201's directory unchanged); full study launched 22:53 on medusa1, 10 queues and 4 offline lanes; about 3 h projected.
 - **Note 2026-12-08 01:04 GMT-3 (checks, no score):** 48/48 units done 01:00:55 (2 h 12 min), no failure or traceback; one finished run and offline cells per unit; 48 parent runs in the leader's store. Printout in the ticket.
+- **Results:** read once 2026-12-08 01:07 GMT-3. On the 12 confirmation variants `table_tabpfn` is worse than TabPFN on 4
+  (`tic-tac-toe_60nan` +0.0270, `tic-tac-toe_80nan` +0.0180, `splice_20nan` +0.0095, `cmc_60nan` +0.0120; only the first
+  beyond 1% of TabPFN's mean) and worse than H on none: **repeats**. Of E201's three only `splice_20nan` is worse again.
+  Against TabPFN better 0 / equivalent 3 / no verdict 5 / worse 4; against H better 9 / worse 0; H worse than TabPFN on
+  9. Beside: `kr-vs-kp` 0 worse than TabPFN. Without any one table 2 or 3 losses remain.
+- **Conclusion:** on `tic-tac-toe`, `splice` and `cmc` the hybrid improves on H but stays behind TabPFN on fresh seeds,
+  by small amounts except `tic-tac-toe_60nan`; E201's losses there are not one seed set's accident. The design does not
+  separate categorical tables from tables never developed on (`kr-vs-kp` shows no loss). Never pooled with E201. No
+  default or ADR change; narrowing ADR 0031 decision 6 and complete or partial are the user's.

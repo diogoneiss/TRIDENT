@@ -1298,6 +1298,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   "Híbrido nas categóricas"). **E211 pre-registered 2026-12-07 21:56 GMT-3** ([imputation-protocol/98](tickets/imputation-protocol/98-categorical-hybrid.md)):
   `tic-tac-toe`, `splice`, `cmc` (primary) and `kr-vs-kp` (beside) at 20–80nan, fresh seeds 5741/3325/4470, E201's unit, medusa1;
   repeats from 2 of 12 worse than TabPFN. No change to ADR 0031 decision 6 without the user.
+  **E211 done 2026-12-08 01:09 GMT-3, repeats:** `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (only `splice_20nan`
+  of E201's three), worse than H on none; `kr-vs-kp` beside 0 worse. ADR 0031 decision 6 untouched; narrowing it is the user's.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
