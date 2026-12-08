@@ -249,6 +249,7 @@ fails when an entry has no row or a row no entry.
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 | in progress | |
+| E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | in progress | |
 
 ## Entries
 
@@ -6185,3 +6186,20 @@ fails when an entry has no row or a row no entry.
 - **2026-12-08 17:21 GMT-3, launched:** report checks and column names verified on the smoke (no score); six queues from 17:21
   GMT-3, gorgona8 two (seed 7346 at 20 and 40nan), medusa1 four (two per card, the other seven units). Projection
   about 10.6 h.
+
+### E213 · Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (pre-registered 2026-12-08 17:26 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-08 17:26 GMT-3 on the user's go of 2026-12-08 ("2. Diagnóstico do
+  híbrido"; "vá"). T85. Ticket [imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md).
+  Descriptive: E174, E201 and E211 were already read.
+- **Question:** where `table_tabpfn` (ADR 0031 decision 6) lost to TabPFN (E174 `credit-g_80nan`; E201 `tic-tac-toe_20nan`,
+  `cmc_80nan`, `splice_20nan`; E211 `tic-tac-toe_60nan`, `tic-tac-toe_80nan`, `splice_20nan`, `cmc_60nan`), does the
+  loss come from the validation cells (the rule on test cells would choose otherwise), from the rule's objective
+  against `impute_score`, or from neither?
+- **Scenarios:** no training; the three studies' offline cells (78, 144, 48 units, five folds). Per fold: a, the rule
+  on validation cells; b, the rule on test cells; c, the best of 10 (weight, pick) by `impute_score` on test.
+- **Measures:** `a − tabpfn = (a − b) + (b − c) + (c − tabpfn)` per variant (mean of 15 folds), `a − b` split by kind;
+  pick and weight agreement of a and b, ties, validation margin and count, each side's validation-minus-test accuracy.
+  Every variant as the base rate. Three blocks, no totals across studies; no call, no rule, no search on the
+  confirmation tables; any rule drawn from it needs its own pre-registration and the user's go.
+
