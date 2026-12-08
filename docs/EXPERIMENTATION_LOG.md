@@ -6177,3 +6177,8 @@ fails when an entry has no row or a row no entry.
   better on none; mixed otherwise. Beside, no call: HU and K against missForest by `mae_num_z`, `rmse_num_z`,
   uncalibrated and masked readouts, wall time, checkpoint epochs. 80nan outside. Never pooled with or differenced
   against E190 or E210. The rule is mine. No default change and no ADR either way.
+- **2026-12-08 17:12 GMT-3, smoke done (no score):** four parents `FINISHED` with mirrors, tag 0.0 on K and 0.036 on
+  HU, `baseline_cache = on`, HU's first-epoch decode loss differs from K's on both seeds, peak 22,735 MiB for two
+  cells on a 5090, K 2.30/2.45 h and HU 0.46/0.46 h (HU read K's cached baselines: 10 to 12 s against 1340 to 1446 s
+  per fold). Projection about 10.6 h on medusa1 (four queues, longest two units) and 7.5 h on gorgona8: launch.
+  Details in the ticket.

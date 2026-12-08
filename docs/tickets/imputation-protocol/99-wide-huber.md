@@ -100,3 +100,17 @@ own tag and directory, with five decode epochs, and prints no score.
   watched in the first minutes after the launch.
 
 ## Notes
+
+- **2026-12-08 17:12 GMT-3, smoke done (no score read).** medusa1 card 0, two queues, 14:05 to 17:10 GMT-3, no
+  `FAILED`. Four parents `FINISHED` in the leader's store, each with its mirror; tag `decode_huber_delta` 0.0 on both
+  K and 0.036 on both HU; `baseline_cache = on` on all four; host medusa. HU's first-epoch `cv/decode/train_loss/mean`
+  (step 0) differs from K's on both seeds (inequality only). Peak memory of two cells on card 0: 22,735 MiB of 32,607.
+  Wall time per lane: K 2.30 h and 2.45 h, HU 0.46 h and 0.46 h; per fold, `finetune_seconds` (which holds the
+  baselines) 1340 s and 1446 s for K against 10 s and 12 s for HU, so HU read K's cached baselines;
+  `pretrain_seconds` 314 to 315 s per fold in every run. Decode pace with two cells on one card: at most about 2 s
+  per epoch per fold (HU's 10 to 12 s hold five epochs plus loading and scoring). **Projection** at the 450-epoch cap
+  with no early stop: on medusa1 a K cell about 0.44 h pretraining + 1.9 h baselines + 1.25 h decoding, about 3.6 h,
+  an HU cell about 1.7 h; with four queues (queues 1 and 3 on card 0, 2 and 4 on card 1) the longest queue holds two
+  units, about 10.6 h. gorgona8 runs one unit per queue; E190's cells there took 3.95 to 4.96 h two at a time, so
+  K plus HU is about 7.5 h. Under 15 h: launch follows. gorgona8 has a 24 GB card and the smoke peaked at 22.7 GB on
+  a 32 GB one, so its memory is watched in the first minutes.
