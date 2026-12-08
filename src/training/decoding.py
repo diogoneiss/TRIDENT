@@ -100,6 +100,7 @@ def train_and_evaluate_decoder(
         batched_heads=hyperparameters.decoder_heads == "batched",
         lambda_num=hyperparameters.lambda_num,
         sw_weight=hyperparameters.decode_sw_weight,
+        huber_delta=hyperparameters.decode_huber_delta,
     ).to(device)
     optimizer = optim.AdamW(
         _decode_parameters(model, hyperparameters),

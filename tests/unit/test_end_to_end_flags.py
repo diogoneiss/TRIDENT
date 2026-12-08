@@ -42,6 +42,7 @@ IMPUTATION_CASES: list[tuple[str, list[str], tuple[str, ...]]] = [
     ("decode_freeze_epochs", ["--decode_freeze_epochs", "1", "--decode_epochs", "3"], ("tag", "decode_freeze_epochs", "1")),
     ("decode_encoder_lr_scale", ["--decode_encoder_lr_scale", "0.5"], ("tag", "decode_encoder_lr_scale", "0.5")),
     ("decode_sw_weight", ["--decode_sw_weight", "0.5"], ("tag", "decode_sw_weight", "0.5")),
+    ("decode_huber_delta", ["--decode_huber_delta", "0.1"], ("tag", "decode_huber_delta", "0.1")),
     ("train_rows", ["--train_rows", "40"], ("tag", "train_rows", "40")),
     ("min_steps_per_epoch", ["--min_steps_per_epoch", "4"], ("tag", "min_steps_per_epoch", "4")),
     ("embedding_lookup", ["--embedding_lookup", "batched"], ("tag", "embedding_lookup", "batched")),

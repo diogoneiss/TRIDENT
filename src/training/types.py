@@ -280,6 +280,9 @@ class Hyperparameters:
     # imputation-protocol/73: the weight on a sliced Wasserstein term in the decode stage's training loss, between the
     # batch's rows as filled and as true (``TridentDecoder.sw_weight``). 0.0, every run before it, adds nothing.
     decode_sw_weight: float = 0.0
+    # imputation-protocol/99: above 0, the decode stage's numerical loss is twice the Huber loss at this delta
+    # (``TridentDecoder.huber_delta``). 0.0, every run before it, is the squared error.
+    decode_huber_delta: float = 0.0
     decoder_heads: str = DEFAULT_DECODER_HEADS
     decode_gap_token: str = DEFAULT_DECODE_GAP_TOKEN
     decode_checkpoint: str = DEFAULT_DECODE_CHECKPOINT
@@ -405,6 +408,8 @@ class Hyperparameters:
             raise ValueError(f"The encoder's learning-rate scale must be positive, not {self.decode_encoder_lr_scale}")
         if not (math.isfinite(self.decode_sw_weight) and self.decode_sw_weight >= 0):
             raise ValueError(f"The sliced Wasserstein weight must be finite and at least 0, not {self.decode_sw_weight}")
+        if not (math.isfinite(self.decode_huber_delta) and self.decode_huber_delta >= 0):
+            raise ValueError(f"The Huber delta must be finite and at least 0, not {self.decode_huber_delta}")
         if self.pretraining_objective not in PRETRAINING_OBJECTIVES:
             raise ValueError(
                 f"Unknown pre-training objective {self.pretraining_objective!r}; "
@@ -458,6 +463,7 @@ class Hyperparameters:
             decode_freeze_epochs=int(values.get("DECODE_FREEZE_EPOCHS", values.get("decode_freeze_epochs", 0))),
             decode_encoder_lr_scale=float(values.get("DECODE_ENCODER_LR_SCALE", values.get("decode_encoder_lr_scale", 1.0))),
             decode_sw_weight=float(values.get("DECODE_SW_WEIGHT", values.get("decode_sw_weight", 0.0))),
+            decode_huber_delta=float(values.get("DECODE_HUBER_DELTA", values.get("decode_huber_delta", 0.0))),
             decode_mask_weighting=str(
                 values.get("DECODE_MASK_WEIGHTING", values.get("decode_mask_weighting", DEFAULT_DECODE_MASK_WEIGHTING))
             ),

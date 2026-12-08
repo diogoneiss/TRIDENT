@@ -94,6 +94,11 @@ DECODE_ENCODER_BACKFILLED_TAG = "decode_encoder_backfilled"
 # ``scripts/backfill_decode_sw_weight_tag.py`` and marked DECODE_SW_WEIGHT_BACKFILLED_TAG.
 DECODE_SW_WEIGHT_TAG = "decode_sw_weight"
 DECODE_SW_WEIGHT_BACKFILLED_TAG = "decode_sw_weight_backfilled"
+# The delta of the decode stage's Huber numerical loss (imputation-protocol/99), "0.0" for the squared error. On every
+# imputation parent and trial; runs recorded before it are stamped "0.0" by
+# ``scripts/backfill_decode_huber_delta_tag.py`` and marked DECODE_HUBER_DELTA_BACKFILLED_TAG.
+DECODE_HUBER_DELTA_TAG = "decode_huber_delta"
+DECODE_HUBER_DELTA_BACKFILLED_TAG = "decode_huber_delta_backfilled"
 # How the decode stage picked the training cells it hid (E65): "uniform" or "propensity". On every
 # imputation parent and trial; runs recorded before it are stamped "uniform" by a backfill and
 # marked DECODE_MASK_WEIGHTING_BACKFILLED_TAG.

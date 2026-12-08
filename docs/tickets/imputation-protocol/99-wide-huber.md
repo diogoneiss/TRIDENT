@@ -1,0 +1,102 @@
+# Does a Huber numerical loss close the decoder's absolute-error gap to missForest on `gas-drift`? (E212; pre-registered 2026-12-08 14:05 GMT-3)
+
+This ticket was written and committed before the study's first cell. The smoke runs on seeds 9901 and 9902 under its
+own tag and directory, with five decode epochs, and prints no score.
+
+- **Why:** on `gas-drift`, the wide development table, the default decoder is ahead of every logged baseline by the
+  squared-error score but behind missForest by absolute error at 20 to 60nan (E190, [79](79-wide-table-standing.md):
+  `mae_num_z` 0.0492 against 0.0337, 0.0581 against 0.0409, 0.0713 against 0.0664; E210, [97](97-wide-table-tabpfn.md),
+  read the decoder behind TabPFN v2 by `mae_num_z` at 20 to 60nan, beside, while ahead of it by `impute_score`). The decoder trains its numerical heads on the squared error, whose minimiser is the
+  conditional mean; an absolute-error loss targets the median. This study changes only the numerical loss.
+- **The user's go (2026-12-08):** the answer "1. Loss Huber no gas-drift, 2. Diagnóstico do híbrido, 3. T17, teste
+  ponta a ponta" to my backlog proposals, then "na verdade comece pelo 3" (T17 done first, 9fec99b and 1d14f79), then
+  "vá". The code change was authorized as a flag off by default, with a tag.
+- **Task:** T84 (new).
+- **Code:** `--decode_huber_delta` (`DECODE_HUBER_DELTA`), imputation only, default 0.0: above 0 the decode stage's
+  numerical loss is twice the Huber loss at that delta, `r²` for `|r| <= delta` and `2 delta |r| - delta²` beyond, in
+  the scaled units the model trains in; both head paths (`TridentDecoder._numerical_sums`). At 0 the loss is the same
+  `mse_loss` tensor as before. The logged `mse` stays the squared error at every delta. Tag `decode_huber_delta` on every
+  imputation parent and trial; `scripts/backfill_decode_huber_delta_tag.py` stamps "0.0" on earlier runs (written and
+  tested, **not applied**: applying it is the user's go). One T17 case. Runner
+  `scripts/experiments/wide_huber_run.py` (`--selftest` passes).
+
+## What this study is and is not (disclosures)
+
+- **The validation loss changes with the training loss.** The decode stage's validation loss is the same forward, so
+  under HU it is the Huber loss too: the loss checkpoint, the plateau scheduler and patience read it. The default
+  checkpoint is the induced one (ADR 0015, chosen on validation gaps by `impute_score`), which does not read the loss,
+  so the default output's checkpoint rule is unchanged; the epoch it lands on can differ.
+- **Checked in the store before this ticket (no GPU):** the deficit is the same at every readout the runs log: the
+  headline, the uncalibrated output and the masked cells (20nan 0.0492 / – / 0.0506 against missForest 0.0337 / 0.0357;
+  40nan 0.0581 / 0.0577 / 0.0594 against 0.0409 / 0.0442; 60nan 0.0713 / 0.0708 / 0.0725 against 0.0664 / 0.0732; E190's
+  12 parents). Calibration and the scored population do not cause it. **Not checked:** the loss checkpoint against the
+  induced one; no metric key holds it.
+- **How delta was chosen (the rule, written before computing it):** the median of `|imputed - actual|` over every
+  numerical induced cell of E190's nine runs at 20, 40 and 60nan (`imputation_fold_*_cells.csv`, the model's training
+  units: StandardScaler on the training fold; E190's final `decode/val_loss` 0.0146 to 0.0226 against `rmse_num_z`²
+  0.020 to 0.027, the same scale; the cells' `imputed` is the headline output, calibrated at 40 and 60nan, whose
+  `mae_num_z` is within 0.0005 of the uncalibrated one), rounded to two figures. The loss sees training cells: E190's
+  final `decode/train_loss` is 0.0151, 0.0162 and 0.0202 against `decode/val_loss` 0.0146, 0.0185 and 0.0226 at 20,
+  40 and 60nan, so training residuals are on the same scale and delta leaves a comparable share of them linear. Computed 2026-12-08 13:42 GMT-3: **0.03589 → delta 0.036**.
+  The quantiles (25/50/75/90/99%) were 0.012/0.028/0.057/0.105/0.330 at 20nan, 0.015/0.034/0.068/0.124/0.381 at 40nan,
+  0.018/0.041/0.083/0.154/0.473 at 60nan; 0.1 to 0.2% of cells beyond 1, so a delta of 1 would have left the loss the
+  squared error on almost every cell. One setting, no second try.
+- **Seen before this ticket:** E190's and E210's whole outcomes on this table (seeds 42/7/13). Nothing on the new seeds.
+  **Never pooled with or differenced against E190 or E210.**
+- **80nan is outside the study** (there the decoder is already ahead of missForest by absolute error, 0.1104 against
+  0.1995): a cost of HU there goes unseen.
+- **One development table, MCAR.** Whatever the call, it says nothing about `nomao` or the other tables; no default
+  change and no ADR follows from it; a flag change of default is the user's.
+- **The rule is mine**, written here before the first cell.
+- **Expectation, written before the first cell:** supported about 30, trades about 35, mixed about 20, refuted about
+  15. I expect HU's gain by absolute error to be largest at 20nan and its cost by `impute_score` to show at 60nan.
+
+## Design and rule (fixed before the first cell)
+
+- **Arms:** `K`, the imputation defaults with no flag (tag `decode_huber_delta = 0.0`), and `HU`, the same with
+  `--decode_huber_delta 0.036`. MLflow tag `experiment = wide-huber-2026-12-08`, `arm = K | HU`.
+- **Variants:** `gas-drift_20nan`, `_40nan`, `_60nan` (MCAR), five folds.
+- **Seeds:** 7346, 3918, 5207, chosen by me and checked by script in no `SEED`/`seed` parameter or tag value in the
+  live store (the same query finds 42 and 5741),
+  in no state directory name on either machine, and by `git grep -w` in no tracked file outside the data
+  except as unrelated numbers (a row count, score digits). Smoke seeds 9901 and 9902, checked the same way.
+- **Units and machines (ADR 0035):** a unit is one variant and seed: its K cell, then its HU cell, in the same queue, so
+  the pair is on one machine and HU reads the fold's baselines from the cache K wrote (the cache key holds the machine,
+  data and cells, never the model's flags). gorgona8 (RTX 3090 Ti, two queues): 20nan and 40nan of seed 7346. medusa1
+  (two RTX 5090, two queues per card): 60nan of seed 7346 and all three levels of seeds 3918 and 5207. 18 runs.
+  Within each variant, the comparison the rule reads, the cells split by seed (ADR 0035): at 20 and 40nan seed 7346 is
+  on gorgona8 and the other two on medusa1; 60nan is all on medusa1.
+- **Readout:** induced cells, the run's headline output (`impute/induced/...`; calibrated at 40 and 60nan by ADR 0027,
+  uncalibrated at 20nan). Per variant, HU minus K over the 15 fold pairs by `report_common.verdict` (plain 95% t interval
+  excluding zero with every seed agreeing in sign; equivalence margin 1% of K's mean).
+- **Primary:** per variant, HU − K on `mae_num_z` and on `impute_score`.
+  - **supported:** HU better by `mae_num_z` on 2 or 3 of the 3 variants, and worse by `impute_score` on none;
+  - **trades:** HU better by `mae_num_z` on 2 or 3, and worse by `impute_score` on at least one;
+  - **refuted:** HU better by `mae_num_z` on none;
+  - **mixed:** otherwise (better on exactly one).
+- **What each call would mean, written now:** supported, the squared-error loss costs absolute error on this table and
+  a robust loss recovers some at no squared-error cost, a candidate for `nomao` under its own pre-registration;
+  trades, the loss moves the fill along the mean-to-median line, a choice of metric rather than a gain; refuted, the
+  absolute-error gap is not the loss's; mixed, no reading.
+- **Beside, no call:** HU − missForest and K − missForest by `mae_num_z` on the same cells (whether HU closes the gap);
+  HU − K on `rmse_num_z` and on the uncalibrated readouts; HU − K on the masked cells; wall time and the decode epoch
+  each fold's checkpoint lands on.
+- **Report:** `scripts/experiments/wide_huber_report.py`, committed with this ticket: `--checks` prints no score (one
+  finished run per cell, five folds each, each arm's delta from its `hyperparameters.json`, units by machine); without
+  it, the checks, the primary and the things beside, then the call. Run against the smoke's directories with
+  `--checks` only. medusa1's run directories are copied into `<gorgona8 state>/medusa1/results` before the read. Before
+  it, in the store: 18 parents `FINISHED`, none `RUNNING`, any `FAILED` under the tag listed and explained, mirrors,
+  the `decode_huber_delta` tag per arm, hosts. Read once.
+
+## Smoke (before the launch)
+
+- medusa1 card 0, two queues at once: seed 9901 and seed 9902 at 20nan, each K then HU, `--decode_epochs 5`, tag
+  `wide-huber-smoke-2026-12-08`, state `/scratch/diogoneiss/e212-smoke`. Checks, no score: four runs `FINISHED` in the
+  leader's store with mirrors; `decode_huber_delta` 0.0 on K and 0.036 on HU; peak memory of two cells on one card; the
+  tag `baseline_cache = on`, and in each lane HU's wall time against K's (HU reads the baselines K wrote); HU's
+  first-epoch `decode/train_loss` differs from K's on the same seed (the flag reaches the model; compared as an
+  inequality only); the decode epoch's pace with two cells per card, which sets the projection. If the projection
+  passes 15 h, I return to the user before the launch. gorgona8 is not in the smoke: its memory with two cells is
+  watched in the first minutes after the launch.
+
+## Notes

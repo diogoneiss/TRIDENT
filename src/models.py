@@ -211,6 +211,7 @@ class TridentDecoder(nn.Module):
         lambda_num: float = 1.0,
         batched_heads: bool = False,
         sw_weight: float = 0.0,
+        huber_delta: float = 0.0,
     ):
         super().__init__()
         self.embedder = embedder
@@ -219,6 +220,9 @@ class TridentDecoder(nn.Module):
         # ``--decode_sw_weight`` (imputation-protocol/73): the weight on a sliced Wasserstein term between the
         # batch's rows as filled and as true, in training only; 0, every run before it, adds nothing at all.
         self.sw_weight = sw_weight
+        # ``--decode_huber_delta`` (imputation-protocol/99): above 0, the numerical term is twice the Huber loss at
+        # this delta, which is the squared error inside it and linear beyond; 0, every run before it, is the MSE.
+        self.huber_delta = huber_delta
         # Apply the per-column heads as a few batched operations instead of one small
         # kernel per column (``--decoder_heads batched``). The same parameters and the same
         # arithmetic, regrouped, so it differs from the per-column path in rounding only.
@@ -347,6 +351,14 @@ class TridentDecoder(nn.Module):
         metrics["sliced"] = term.detach()
         return loss + self.sw_weight * term, metrics
 
+    def _numerical_sums(self, predicted, expected) -> tuple[torch.Tensor, torch.Tensor]:
+        """The hidden cells' summed squared error, which the ``mse`` metric reports whatever the loss, and the summed
+        numerical loss: the same tensor at ``huber_delta`` 0, so every run before the flag computes exactly as it did."""
+        squared = nn.functional.mse_loss(predicted, expected, reduction="sum")
+        if self.huber_delta == 0:
+            return squared, squared
+        return squared, 2 * nn.functional.huber_loss(predicted, expected, reduction="sum", delta=self.huber_delta)
+
     def _encode(self, data) -> torch.Tensor:
         """Contextual output for every column token, dropping the [CLS] position."""
         return self.transformer(self.embedder(data))[:, 1:, :]
@@ -400,6 +412,7 @@ class TridentDecoder(nn.Module):
                 filled["probabilities"].append(nn.functional.pad(logits.softmax(-1), (0, widest - logits.shape[1])))
 
         numerical_loss = torch.zeros((), device=device)
+        numerical_squared = torch.zeros((), device=device)
         numerical_cells = 0
         offset = len(self.embedder.categorical_keys)
         for index, key in enumerate(self.embedder.numerical_keys):
@@ -408,9 +421,9 @@ class TridentDecoder(nn.Module):
             hidden_rows = rows_by_column[offset + index]
             predicted = self.numerical_heads[key](context[hidden_rows, offset + index, :]).squeeze(-1)
             expected = targets.num_values[index][hidden_rows]
-            numerical_loss = numerical_loss + nn.functional.mse_loss(
-                predicted, expected, reduction="sum"
-            )
+            squared, column_loss = self._numerical_sums(predicted, expected)
+            numerical_squared = numerical_squared + squared
+            numerical_loss = numerical_loss + column_loss
             numerical_cells += hidden_per_column[offset + index]
             if sliced:
                 filled["num_rows"].append(hidden_rows)
@@ -429,9 +442,8 @@ class TridentDecoder(nn.Module):
             loss = loss + categorical_mean
             metrics["cross_entropy"] = categorical_mean.detach()
         if numerical_cells:
-            numerical_mean = numerical_loss / numerical_cells
-            loss = loss + self.lambda_num * numerical_mean
-            metrics["mse"] = numerical_mean.detach()
+            loss = loss + self.lambda_num * (numerical_loss / numerical_cells)
+            metrics["mse"] = (numerical_squared / numerical_cells).detach()
         if sliced:
             flat = {name: torch.cat(parts) if parts else None for name, parts in filled.items()}
             return self._with_sliced(
@@ -451,7 +463,7 @@ class TridentDecoder(nn.Module):
         """
         n_categorical = len(self.embedder.categorical_keys)
         categorical_loss = torch.zeros((), device=device)
-        numerical_loss = torch.zeros((), device=device)
+        numerical_loss = numerical_squared = torch.zeros((), device=device)
         rows, columns = mask[:, :n_categorical].nonzero(as_tuple=True)
         # what the sliced term reads, only when it is on; None for a kind with no column
         sliced = self.sw_weight > 0 and self.training
@@ -485,7 +497,7 @@ class TridentDecoder(nn.Module):
             )
             predicted = (hidden_units * second_weight[columns]).sum(-1) + second_bias[columns]
             expected_values = torch.stack(list(targets.num_values))[columns, rows]
-            numerical_loss = nn.functional.mse_loss(predicted, expected_values, reduction="sum")
+            numerical_squared, numerical_loss = self._numerical_sums(predicted, expected_values)
             if sliced:
                 numerical = (rows, columns, predicted)
 
@@ -498,9 +510,8 @@ class TridentDecoder(nn.Module):
             loss = loss + categorical_mean
             metrics["cross_entropy"] = categorical_mean.detach()
         if numerical_cells:
-            numerical_mean = numerical_loss / numerical_cells
-            loss = loss + self.lambda_num * numerical_mean
-            metrics["mse"] = numerical_mean.detach()
+            loss = loss + self.lambda_num * (numerical_loss / numerical_cells)
+            metrics["mse"] = (numerical_squared / numerical_cells).detach()
         if sliced:
             return self._with_sliced(loss, metrics, targets, numerical, categorical)
         return loss, metrics

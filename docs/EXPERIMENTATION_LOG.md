@@ -248,6 +248,7 @@ fails when an entry has no row or a row no entry.
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
+| E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 | in progress | |
 
 ## Entries
 
@@ -6156,3 +6157,23 @@ fails when an entry has no row or a row no entry.
   default or ADR change; narrowing ADR 0031 decision 6 and complete or partial are the user's.
 - **Correction 2026-12-08 01:11 GMT-3:** (1) `kr-vs-kp` is not "the most categorical": `tic-tac-toe` 9/9, `splice` 60/60, `kr-vs-kp` 36/36, `cmc` 7/9 categorical; only its development role separates it. (2) Against H: better on 9, no verdict on 3, worse on none (not "wherever they differ"). (3) The exact zeros are zero on every fold as printed; the TabPFN-whole pick was not checked. (4) `cmc_60nan` is the thinnest loss (lower end +0.0017); without it 3 of 12 remain.
 - **Decision 2026-12-08 08:45 GMT-3:** the user classes E211 complete ("Completo"); ADR 0031 decision 6 stays silent on it ("Manter calada", asked after the read, with the option of a dated limits line citing E201 and E211; decision 6's scope never included these three tables).
+
+### E212 · Does a Huber numerical loss close the decoder's absolute-error gap to missForest on `gas-drift`? (pre-registered 2026-12-08 14:05 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-08 14:05 GMT-3 on the user's go of 2026-12-08 ("1. Loss Huber no gas-drift,
+  ..."; "vá"). T84. Ticket [imputation-protocol/99](tickets/imputation-protocol/99-wide-huber.md).
+- **Hypothesis:** on `gas-drift` the decoder's absolute-error gap to missForest at 20 to 60nan (E190) comes from the
+  squared-error loss; training the numerical heads on twice the Huber loss at delta 0.036 lowers `mae_num_z` without
+  raising `impute_score`.
+- **Scenarios:** arms `K` (defaults) and `HU` (`--decode_huber_delta 0.036`, new flag, default 0.0 = the squared error)
+  on `gas-drift_20nan`, `_40nan`, `_60nan` (MCAR), fresh seeds 7346/3918/5207, five folds: 18 runs, tag
+  `experiment = wide-huber-2026-12-08`. A unit (variant, seed) runs K then HU in one queue on one machine (ADR 0035);
+  gorgona8 20 and 40nan of seed 7346, medusa1 the other seven units. Delta by a rule written before computing it: the
+  median `|fill - truth|` of E190's induced numerical cells at 20 to 60nan (0.03589), two figures. Smoke first (seeds
+  9901/9902, five decode epochs, own tag, no score).
+- **Measures and decision rule:** induced cells, headline output. Per variant HU − K on `mae_num_z` and `impute_score`,
+  15 fold pairs, `report_common.verdict`, margin 1% of K's mean. Supported: better by `mae_num_z` on 2 or 3 of 3 and
+  worse by `impute_score` on none; trades: better on 2 or 3 and worse by `impute_score` on at least one; refuted:
+  better on none; mixed otherwise. Beside, no call: HU and K against missForest by `mae_num_z`, `rmse_num_z`,
+  uncalibrated and masked readouts, wall time, checkpoint epochs. 80nan outside. Never pooled with or differenced
+  against E190 or E210. The rule is mine. No default change and no ADR either way.
