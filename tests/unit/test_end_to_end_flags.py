@@ -24,6 +24,7 @@ import torch
 from mlflow.tracking import MlflowClient
 
 import train
+from src.training.cli import parse_args
 from src.training.config import build_training_parser
 
 TABLE = "e2etoy"
@@ -147,7 +148,7 @@ def _run(root: Path, case: str, task: str, extra: list[str]) -> tuple[mlflow.ent
     outputs = [root / "results" / case, root / "metrics" / case]
     arguments = ["--dataset_name", VARIANT, "--task", task, "--cv_folds", "2", "--seed", "1",
                  "--output_dir", str(outputs[0]), "--metrics_dir", str(outputs[1]), *extra]
-    train.main(build_training_parser().parse_args(arguments))
+    train.main(parse_args(arguments))  # what train.py's __main__ does, validation included
     client = MlflowClient()
     experiments = [e.experiment_id for e in client.search_experiments()]
     parents = client.search_runs(
@@ -190,11 +191,16 @@ def test_each_flag_runs_end_to_end_and_is_recorded(
     elif kind == "metrics":
         assert set(run.data.metrics) - default_metrics, "the flag added no metric"
     elif kind == "file":
-        assert any(d.glob(expect[1]) for d in outputs), f"no {expect[1]} under {outputs}"
+        assert any(any(d.glob(expect[1])) for d in outputs), f"no {expect[1]} under {outputs}"
     if kind == "no_mirror":
         assert _mirrors(run.info.run_id) == 0
     else:
         assert _mirrors(run.info.run_id) == 1
+
+
+def test_the_cli_refuses_a_flag_on_the_wrong_task() -> None:
+    with pytest.raises(SystemExit, match="requires --task classification"):
+        parse_args(["--dataset_name", VARIANT, "--task", "imputation", "--export_test_probabilities"])
 
 
 def test_every_flag_is_covered_or_exempt() -> None:
