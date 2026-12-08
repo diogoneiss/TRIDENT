@@ -1303,7 +1303,15 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
-  study 04's finalisation crash before 37 minutes of GPU time.
+  study 04's finalisation crash before 37 minutes of GPU time. **Done 2026-12-08 09:46 GMT-3** (the user's "3", 2026-12-08):
+  `tests/unit/test_end_to_end_flags.py`, in the ordinary unit suite (about 2 minutes). Every CLI flag runs `train.main`
+  from parsed arguments on a fabricated two-type table (two folds, two epochs, CPU) against a scratch SQLite store in a
+  temporary directory; each case checks only that the parent FINISHED, nothing is left RUNNING, its tag, parameter,
+  extra metrics or file is there, and the mirror exists (none under `--disable_mirror`); no score. 37 flag cases plus
+  the default imputation and classification runs; a guard fails when a parser flag has neither a case nor a reason in
+  `EXEMPT` (the Optuna flags point to `test_opt_tracking.py`). Red check: with fa38425's summary fix reversed, the
+  `decode_patience` case fails with study 04's error ("must have matching steps across folds"). No test run reached
+  the real store (no `e2etoy` run in the leader's).
 
 ## Done (2026-09-30)
 
