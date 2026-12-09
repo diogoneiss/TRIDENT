@@ -1305,6 +1305,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   new flag `--decode_huber_delta` (default 0.0, the squared error; tag `decode_huber_delta`, backfill written, not applied);
   K against HU (delta 0.036) on `gas-drift` 20–60nan, fresh seeds 7346/3918/5207, gorgona8 + medusa1. No default change
   without the user.
+  **Done 2026-12-09 02:01 GMT-3, supported:** HU better by `mae_num_z` at all three levels, worse by `impute_score` at
+  none (no call at any level; a cost at 20 and 40nan not excluded); still behind missForest at 20 and 40nan, ahead at
+  60nan. Next, the user's call: HU on `nomao` under its own pre-registration.
 - **T85 · Where does the deployable hybrid's pick go wrong against TabPFN?** (the user's go of 2026-12-08, "2.
   Diagnóstico do híbrido"). **E213 pre-registered 2026-12-08 17:26 GMT-3** ([imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md)):
   descriptive, on E174's, E201's and E211's offline cells, CPU only; no call, no ADR change.

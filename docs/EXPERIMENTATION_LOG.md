@@ -248,7 +248,7 @@ fails when an entry has no row or a row no entry.
 | E209 | Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g (by class, cardinality, determinedness)? | 2026-12-06 | done, descriptive | the decoder leans to the training mode as much as TabPFN; behind it on rare `kr-vs-kp` cells at 40 and 80nan (60nan no direction) and on majority `credit-g` cells at 20–60nan; no lever (corrected 2026-12-06 18:09) |
 | E210 | On the wide development table gas-drift, where does the imputation default stand against TabPFN v2? | 2026-12-06 – 2026-12-07 | decoder ahead | better than TabPFN v2 by induced impute_score at 20–80nan (4/4, −0.040 to −0.053, every seed); decoder worse by mae_num_z at 20–60nan (beside); one development table, MCAR |
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
-| E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 | in progress | |
+| E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 
 ## Entries
@@ -6161,7 +6161,7 @@ fails when an entry has no row or a row no entry.
 
 ### E212 · Does a Huber numerical loss close the decoder's absolute-error gap to missForest on `gas-drift`? (pre-registered 2026-12-08 14:05 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-08 14:05 GMT-3 on the user's go of 2026-12-08 ("1. Loss Huber no gas-drift,
+- **Status:** supported (read once 2026-12-09 02:00 GMT-3); pre-registered 2026-12-08 14:05 GMT-3 on the user's go of 2026-12-08 ("1. Loss Huber no gas-drift,
   ..."; "vá"). T84. Ticket [imputation-protocol/99](tickets/imputation-protocol/99-wide-huber.md).
 - **Hypothesis:** on `gas-drift` the decoder's absolute-error gap to missForest at 20 to 60nan (E190) comes from the
   squared-error loss; training the numerical heads on twice the Huber loss at delta 0.036 lowers `mae_num_z` without
@@ -6186,12 +6186,31 @@ fails when an entry has no row or a row no entry.
 - **2026-12-08 17:21 GMT-3, launched:** report checks and column names verified on the smoke (no score); six queues from 17:21
   GMT-3, gorgona8 two (seed 7346 at 20 and 40nan), medusa1 four (two per card, the other seven units). Projection
   about 10.6 h.
+- **2026-12-08 18:30 GMT-3:** gorgona8's two cells passed fold 1 (about 68 min each) with a peak of 22,085 MiB of 24,564; no
+  failure. Its unit projects to about 8 h. (Moved here 2026-12-09 from the end of E213's entry, where it was misplaced.)
 - **2026-12-09 01:59 GMT-3, all 18 cells done, checks before the read (no score):** gorgona8's last cell 01:27, medusa1's
   01:56 GMT-3, no `FAILED`; 18 parents `FINISHED` with one mirror each, none `RUNNING`, tag 0.0 on K and 0.036 on HU,
   hosts as designed, `baseline_cache = on` on all 18; missForest column HU = K in all 9 units; K and HU differ only in
   `DECODE_HUBER_DELTA`; every read column present with five values (20nan has no separate uncalibrated columns, its
   headline being uncalibrated); `--checks` passed. gorgona8's runs carry commits 421f7e2 (K) and 39f962f (HU), docs
   only after 43c1a31 (`git diff 43c1a31 HEAD -- src train.py main.py opt.py` empty). Details in the ticket.
+- **Results (read once 2026-12-09 02:00 GMT-3, `wide_huber_report.py`, printout unedited in the ticket):** per level, HU − K
+  over 15 fold pairs, induced cells:
+
+  | variant | `mae_num_z` HU − K [95% CI] | call | `impute_score` HU − K [95% CI] | call |
+  |---|---|---|---|---|
+  | `gas-drift_20nan` | −0.0094 [−0.0114, −0.0075] | better | +0.0054 [−0.0049, +0.0157] | none |
+  | `gas-drift_40nan` | −0.0107 [−0.0128, −0.0086] | better | +0.0027 [−0.0031, +0.0085] | none |
+  | `gas-drift_60nan` | −0.0127 [−0.0135, −0.0119] | better | −0.0019 [−0.0062, +0.0023] | none |
+
+  Every seed agrees in sign on `mae_num_z` at every level. Beside, no call: masked cells and uncalibrated readouts move
+  like the headline; against missForest by `mae_num_z` HU is still behind at 20nan (+0.0069) and 40nan (+0.0052) and
+  ahead at 60nan (−0.0086), K behind at all three; wall time not comparable (HU read K's cached baselines).
+- **Conclusion (2026-12-09 02:01 GMT-3): supported**, better by `mae_num_z` on 3 of 3 and worse by `impute_score` on
+  none. "No squared-error cost" is not shown as equivalence: the three `impute_score` calls are `none`, and two of three
+  seeds are positive at 20 and 40nan, so a cost there is not excluded. The delta came from this development table's
+  E190 cells. No default change, no ADR change, no backfill applied. Next step for the user to decide: HU on `nomao`
+  (confirmation) under its own pre-registration.
 
 ### E213 · Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (pre-registered 2026-12-08 17:26 GMT-3)
 
@@ -6226,6 +6245,3 @@ fails when an entry has no row or a row no entry.
   `decode_calibration="none"` (`deployable_hybrid.train`), not ADR 0015's checkpoint with calibration as the ticket's
   Outcome first said; the candidate mechanism is the loss checkpoint on a fixed validation mask over the same rows.
   "Noisy pick" dropped from the conclusion (noise and bias are not separated).
-
-- **2026-12-08 18:30 GMT-3:** gorgona8's two cells passed fold 1 (about 68 min each) with a peak of 22,085 MiB of 24,564; no
-  failure. Its unit projects to about 8 h.

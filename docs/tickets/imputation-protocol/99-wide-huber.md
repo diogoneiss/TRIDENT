@@ -141,3 +141,70 @@ own tag and directory, with five decode epochs, and prints no score.
   39f962f, commits after 43c1a31 that change only docs (`git diff --stat 43c1a31 HEAD -- src train.py main.py opt.py`
   empty). `wide_huber_report.py --checks`: exit 0, "checks passed: 18 runs, five folds each, delta per arm K 0.0,
   HU 0.036; units by machine: gorgona8 2, medusa1 7". The read follows, once.
+
+## Outcome (2026-12-09 02:01 GMT-3): supported
+
+Read once at 2026-12-09 02:00:22 GMT-3 (`wide_huber_report.py`, exit 0, stderr empty), the printout unedited:
+
+```text
+checks passed: 18 runs, five folds each, delta per arm K 0.0, HU 0.036; units by machine: gorgona8 2, medusa1 7
+
+gas-drift_20nan (seeds [3918, 5207, 7346], 15 fold pairs; headline output, induced cells)
+  PRIMARY HU − K mae_num_z: 0.0405 against 0.0500, -0.0094 [-0.0114, -0.0075], by seed -0.0099, -0.0093, -0.0091 -> better
+  PRIMARY HU − K impute_score: 0.1508 against 0.1454, +0.0054 [-0.0049, +0.0157], by seed -0.0013, +0.0117, +0.0058 -> none
+  beside, no call:
+  HU − K rmse_num_z: 0.1519 against 0.1463, +0.0056 [-0.0049, +0.0161], by seed -0.0012, +0.0119, +0.0061 -> none
+  HU − K masked cells mae_num_z: 0.0421 against 0.0514, -0.0093 [-0.0112, -0.0074], by seed -0.0099, -0.0091, -0.0089 -> better
+  HU − missForest mae_num_z: 0.0405 against 0.0336, +0.0069 [+0.0060, +0.0079], by seed +0.0066, +0.0064, +0.0077 -> worse
+  K − missForest mae_num_z: 0.0500 against 0.0336, +0.0164 [+0.0147, +0.0180], by seed +0.0166, +0.0157, +0.0168 -> worse
+  K: induced checkpoint epoch per fold 194 to 421 (median 374); 3.81 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 224 to 413 (median 380); 1.76 h per run (folds' total_seconds)
+
+gas-drift_40nan (seeds [3918, 5207, 7346], 15 fold pairs; headline output, induced cells)
+  PRIMARY HU − K mae_num_z: 0.0463 against 0.0570, -0.0107 [-0.0128, -0.0086], by seed -0.0111, -0.0118, -0.0092 -> better
+  PRIMARY HU − K impute_score: 0.1600 against 0.1573, +0.0027 [-0.0031, +0.0085], by seed +0.0028, +0.0054, -0.0001 -> none
+  beside, no call:
+  HU − K rmse_num_z: 0.1608 against 0.1581, +0.0027 [-0.0031, +0.0085], by seed +0.0029, +0.0052, -0.0001 -> none
+  HU − K uncalibrated mae_num_z: 0.0457 against 0.0568, -0.0111 [-0.0133, -0.0089], by seed -0.0116, -0.0123, -0.0094 -> better
+  HU − K uncalibrated impute_score: 0.1597 against 0.1572, +0.0024 [-0.0035, +0.0084], by seed +0.0024, +0.0049, +0.0000 -> none
+  HU − K masked cells mae_num_z: 0.0469 against 0.0582, -0.0113 [-0.0134, -0.0093], by seed -0.0119, -0.0126, -0.0096 -> better
+  HU − missForest mae_num_z: 0.0463 against 0.0411, +0.0052 [+0.0048, +0.0057], by seed +0.0058, +0.0048, +0.0051 -> worse
+  K − missForest mae_num_z: 0.0570 against 0.0411, +0.0160 [+0.0138, +0.0181], by seed +0.0169, +0.0166, +0.0143 -> worse
+  K: induced checkpoint epoch per fold 174 to 449 (median 365); 3.45 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 333 to 436 (median 391); 1.65 h per run (folds' total_seconds)
+
+gas-drift_60nan (seeds [3918, 5207, 7346], 15 fold pairs; headline output, induced cells)
+  PRIMARY HU − K mae_num_z: 0.0580 against 0.0707, -0.0127 [-0.0135, -0.0119], by seed -0.0127, -0.0132, -0.0122 -> better
+  PRIMARY HU − K impute_score: 0.1633 against 0.1652, -0.0019 [-0.0062, +0.0023], by seed -0.0001, -0.0001, -0.0056 -> none
+  beside, no call:
+  HU − K rmse_num_z: 0.1635 against 0.1654, -0.0019 [-0.0062, +0.0023], by seed -0.0001, -0.0001, -0.0056 -> none
+  HU − K uncalibrated mae_num_z: 0.0572 against 0.0701, -0.0129 [-0.0136, -0.0122], by seed -0.0131, -0.0134, -0.0122 -> better
+  HU − K uncalibrated impute_score: 0.1629 against 0.1647, -0.0018 [-0.0060, +0.0023], by seed -0.0001, -0.0004, -0.0050 -> none
+  HU − K masked cells mae_num_z: 0.0579 against 0.0714, -0.0135 [-0.0142, -0.0128], by seed -0.0134, -0.0140, -0.0130 -> better
+  HU − missForest mae_num_z: 0.0580 against 0.0667, -0.0086 [-0.0093, -0.0080], by seed -0.0087, -0.0086, -0.0086 -> better
+  K − missForest mae_num_z: 0.0707 against 0.0667, +0.0041 [+0.0031, +0.0051], by seed +0.0040, +0.0046, +0.0036 -> worse
+  K: induced checkpoint epoch per fold 371 to 435 (median 402); 2.45 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 320 to 436 (median 395); 1.25 h per run (folds' total_seconds)
+
+E212 PRIMARY over 3 variants: HU better by mae_num_z on 3, worse by impute_score on 0 -> supported
+  (supported: better on 2 or 3 and worse on none; trades: better on 2 or 3 and worse on 1 or more; refuted: better on none; mixed: better on 1; fold-pair t, seed agreement; margin 1% of K's mean)
+```
+
+- **Call: supported** by the rule fixed before the first cell. HU is better than K by `mae_num_z` at all three levels
+  (−0.0094, −0.0107, −0.0127; every seed agrees, every interval excludes zero) and worse by `impute_score` at none.
+  The ticket's meaning, written before the launch: "the squared-error loss costs absolute error on this table and a
+  robust loss recovers some at no squared-error cost, a candidate for `nomao` under its own pre-registration".
+- **"No squared-error cost" is not shown as equivalence.** All three `impute_score` calls are `none`, not
+  `equivalent`: the intervals are [−0.0049, +0.0157] at 20nan, [−0.0031, +0.0085] at 40nan and [−0.0062, +0.0023] at
+  60nan against margins near 0.0015, and two of three seeds are positive at 20 and 40nan. The study found no cost by
+  its rule; it cannot exclude one at 20 and 40nan. `rmse_num_z` moves with `impute_score` (all-numerical table).
+- **Beside, no call.** The masked cells and the uncalibrated readouts (40 and 60nan) move like the headline. Against
+  missForest by `mae_num_z`: HU still behind at 20nan (+0.0069) and 40nan (+0.0052), ahead at 60nan (−0.0086); K
+  behind at all three. Checkpoint epochs overlap between the arms. Wall time is not an arm comparison: HU read the
+  baselines K had cached, so its hours exclude the baselines.
+- **Scope.** `gas-drift` is the development table (ADR 0026), and delta 0.036 came from E190's `gas-drift` cells, so
+  the delta is tuned to this table. The rule is mine. No default change, no ADR change, no backfill applied; nothing
+  is pooled with or differenced against E190 or E210. The split ran as designed: seed 7346 at 20 and 40nan on
+  gorgona8, the rest on medusa1, each K/HU pair on one machine.
+- **Next, for the user to decide:** HU on `nomao` (confirmation table) under its own pre-registration, with delta kept
+  at 0.036 or re-derived by the same rule on `nomao`'s cells.
