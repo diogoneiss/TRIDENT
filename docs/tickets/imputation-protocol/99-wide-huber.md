@@ -208,3 +208,13 @@ E212 PRIMARY over 3 variants: HU better by mae_num_z on 3, worse by impute_score
   gorgona8, the rest on medusa1, each K/HU pair on one machine.
 - **Next, for the user to decide:** HU on `nomao` (confirmation table) under its own pre-registration, with delta kept
   at 0.036 or re-derived by the same rule on `nomao`'s cells.
+
+## Correction (2026-12-09 02:03 GMT-3)
+
+- **Code identity.** The 01:59 note said gorgona8's commits after 43c1a31 "change only docs". The range 43c1a31 to
+  39f962f also adds `scripts/experiments/hybrid_pick_diagnostic.py` (142ff3e, E213's script), which no training or
+  runner module imports; `git diff --stat 43c1a31 39f962f -- . ':!docs' ':!graphify-out'` lists that file only, and
+  nothing under `src`, `train.py`, `main.py` or `opt.py` changed. 421f7e2 changes no file outside `docs`.
+- **Next step.** Re-deriving delta on `nomao`'s cells would set a hyperparameter from the confirmation table's scored
+  cells, which ADR 0026 decision 2 rules out ("nothing is tuned or chosen on `nomao`"). The confirmation keeps delta
+  0.036, fixed on `gas-drift`; re-deriving it is not an option under that ADR.

@@ -6211,6 +6211,10 @@ fails when an entry has no row or a row no entry.
   seeds are positive at 20 and 40nan, so a cost there is not excluded. The delta came from this development table's
   E190 cells. No default change, no ADR change, no backfill applied. Next step for the user to decide: HU on `nomao`
   (confirmation) under its own pre-registration.
+- **Correction, 2026-12-09 02:03 GMT-3 (ticket):** gorgona8's commits after 43c1a31 also add E213's
+  `hybrid_pick_diagnostic.py` (imported by nothing in training), not only docs; nothing under `src`, `train.py`,
+  `main.py` or `opt.py` changed. A `nomao` confirmation keeps delta 0.036: re-deriving it on `nomao`'s cells would
+  choose on a confirmation table (ADR 0026 decision 2).
 
 ### E213 · Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (pre-registered 2026-12-08 17:26 GMT-3)
 
