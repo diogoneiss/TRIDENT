@@ -252,6 +252,8 @@ fails when an entry has no row or a row no entry.
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – | in progress | |
+| E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 
 ## Entries
 
@@ -6340,3 +6342,72 @@ fails when an entry has no row or a row no entry.
   is at f028729, before this ticket's commit: it runs only `baseline_budget_run.py`, which no commit since 43c1a31
   touched, and `src/` stays frozen there for E215. The launch came 93 minutes after the pre-registration commit
   (5169571, 15:39 GMT-3): my session was interrupted in between; no file existed before 17:12.
+
+### E217 · Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-09 18:43 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+  relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1c of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/104](tickets/imputation-protocol/104-biodeg-h.md).
+- **Hypothesis:** E195's reading (the default better than the bar on `biodeg` at 4 of 4 levels) and E199's (better
+  than both the bar and the tuned bar, a win on 4 of 4), both made on the oracle readouts K and KC, hold at H: the
+  epoch of the lowest validation loss, no calibration.
+- **Scenarios:** arm `default` (E195's arm K renamed), every cell with `--decode_checkpoint loss
+  --decode_calibration none --score_induced_checkpoint --score_calibrated`, on E195's variants (`biodeg` 20/40/60/80nan),
+  seeds (1123/5813/2917) and machine: 12 runs on gorgona8 only, four queues at two threads a cell
+  (`QUEUE_THREADS=2`, refused otherwise), tag `experiment = biodeg-h-2026-12-09`, state
+  `/scratch2/diogoneiss/trident-2026-12-09-biodeg-h`. A second readout of E195's trainings (decode patience 0, same
+  seeds and machine), not a replication. Baselines from E195's cache; E199's twelve tuned-bar files reused; `src/`
+  frozen on gorgona8. Smoke on gorgona8 (`biodeg_20nan` and `_40nan` on seed 1123, five decode epochs, tag
+  `biodeg-h-smoke-2026-12-09`, state `/scratch2/diogoneiss/e217-smoke`, cell directories suffixed `_smoke`, no
+  score); a chain starts the queues after E215's two gorgona8 queues end (about 21:15 GMT-3) and the smoke's
+  `--checks` exits 0. Every queue stops at 10:00 GMT-3 on 2026-12-10; a study cut there stays partial and resumes
+  later.
+- **Measures and decision rule:** induced `impute_score` at H. Two calls, never merged. E195's rule: per variant H
+  minus the bar's best by run, 15 fold pairs, `report_common.verdict`, margin 1% of the opponent's mean; supported
+  with "better" on all four, refuted on none, mixed otherwise. E199's rule: a win is "better" against both the bar
+  and the tuned bar, a loss "worse" against either; supported with a win on all four, refuted on none, mixed
+  otherwise. The two are nested: E199's call cannot be higher than E195's. Beside, with no label: H against the weak
+  tier tuned on the validation mask, H − K and H − KC on the same trajectory, E195's own readout against both bars,
+  epochs, hours. A gate prints, as counts and with no score, whether each cell's epochs, K, KC and baselines equal
+  E195's run; failing it leaves the study standing on its own runs. Already seen: every number of E195 and E199,
+  and H on `biodeg` on other seeds in 22 committed tickets (means 0.5862 to 0.5991, 0.6652 to 0.6832, 0.7684 to
+  0.7795 and 0.9775 to 0.9886 at 20 to 80nan); at 80nan every one of them sits above the tuned bar's 0.9700 on these
+  folds, so a win there is very unlikely. Expectation: E195's rule supported about 85; E199's rule mixed about 95.
+  Never pooled with E195, E199 or E44. Confirmation table (ADR 0026). No default change and no ADR either way.
+
+### E218 · Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-09 18:43 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+  relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1b of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md).
+- **Hypothesis:** E119's reading (ADR 0037 decision 3: the bigger encoder better on pendigits and letter at 40 and
+  60nan, MAR `marf` and MNAR `probit`) and E121's (ADR 0018 decision 4: the same at 20nan), made on K (E121, and
+  E119's two `marf_40nan` variants) or KC (E119's other six), hold at H: the epoch of the lowest validation loss, no
+  calibration. Expectation: block A holds under MAR about 70, under MNAR about 60; block B about 75 under each.
+  BIG's lead is expected to shrink at H, where the epoch is chosen on the loss and not on the gaps.
+- **Scenarios:** one study, two blocks never pooled: A is E119's 8 variants, B is E121's 4. Arms `SMALL` (E119's
+  and E121's `M` renamed: LAYERS 2, DIM_FEED 32, no final norm) and `BIG` (LAYERS 4, DIM_FEED 256, final layer
+  norm), each as the original override over the MCAR sibling's configuration, every cell with
+  `--decode_checkpoint loss --decode_calibration none --score_induced_checkpoint --score_calibrated`. Seeds 42, 7,
+  13, five folds, 72 runs in 36 units (SMALL then BIG), each on the machine that recorded it: gorgona8 10 units
+  (seed 42), medusa1 26 (seeds 7 and 13 and the two seed-42 pairs the originals moved there). Four threads a cell,
+  tag `experiment = encoder-off-mcar-h-2026-12-09` with `arm` and `block`. A second readout of the recorded
+  trainings (decode patience 0 in the recorded files of all 12 variants), not a replication. Baselines refit by
+  SMALL, read from the cache by BIG; `src/` frozen on both machines. Smoke on medusa1 after its E215 queues end
+  (seed 9903, `pendigits_probit_20nan` and `pendigits_probit_60nan`, five decode epochs, own tag, no score); the
+  chain starts medusa1's queues only on `--checks` exit 0. gorgona8 starts after E217, about 23:30 GMT-3; projected
+  ends about 05:35 GMT-3 (gorgona8) and 04:25 to 05:40 GMT-3 (medusa1) on 2026-12-10. Everything stops at 10:00
+  GMT-3 on 2026-12-10 by a STOP file; a study cut there stays partial and resumes later.
+- **Measures and decision rule:** induced cells at H. Per variant BIG − SMALL on `impute_score`, relative to SMALL,
+  15 fold pairs, `report_common.verdict`, 1% SESOI. Block A per mechanism (4 variants): holds if better on 3 or more
+  and worse on none; does not hold if better on 1 or fewer or worse on any; partial otherwise. Block B per mechanism
+  (2 variants): holds if better on both and worse on none; does not hold if better on neither or worse on any;
+  partial otherwise. Four calls. Secondary, no call: masked cells. Beside, no call: the contrast at K and KC, each
+  arm's H − K and H − KC, each arm at H against the bar, epochs, wall time. A gate prints, as counts and with no
+  score, whether each cell's epochs, K, KC, baselines and configuration equal the recorded run; failing it leaves
+  the study standing on its own runs. Disclosed beforehand: in 7 of 360 recorded folds the loss and induced epochs
+  coincide, so H is already inside them (4 inside E121's published K means); ticket 81's K and KC against the bar on
+  `pendigits_marf_{20,40,60}nan` (other seeds). Never pooled with E119, E121, E113, E116 or E38. No ADR change
+  either way; each call's question for the user is written in the ticket.

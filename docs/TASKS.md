@@ -1322,6 +1322,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     step 1a, E212's Huber contrast on `gas-drift` read at H. In progress.
   - **E216 pre-registered 2026-12-09 15:39 GMT-3** ([imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md)):
     step 0c, E201's H runs on the new tables against the bar and the tuned bar. Tuned-bar lanes launched 2026-12-09 17:12 GMT-3.
+  - **E217 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/104](tickets/imputation-protocol/104-biodeg-h.md)): step
+    1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain.
+  - **E218 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md)):
+    step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

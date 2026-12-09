@@ -87,7 +87,7 @@ off-MCAR utility line (E192 to E196) and the new tables on their K seeds (E195, 
 | Study | Cells | Where | Wall time | Why it is measured |
 |---|---|---|---|---|
 | 1a. E212 on H: K and HU, `gas-drift` 20/40/60nan, E212's seeds and machines | 18 | both | about 6 h | a training contrast; gates E214 |
-| 1b. E119 and E121 on H: bigger encoder under MAR and MNAR | 48 + E121's | gorgona8 or medusa1 | about 5 h | ADR 0037 decision 3 and ADR 0018 decision 4 rest on K/KC off MCAR, which ADR 0024 decision 2 rules out |
+| 1b. E119 and E121 on H: bigger encoder under MAR and MNAR (E218: 72 cells in all, no baseline cache hit) | 48 + E121's | gorgona8 or medusa1 | about 5 h | ADR 0037 decision 3 and ADR 0018 decision 4 rest on K/KC off MCAR, which ADR 0024 decision 2 rules out |
 | 1c. `biodeg` confirmation on H (E195's seeds; E199's tuned-bar files reused) | 12 | gorgona8 | about 2 h | cheap, complete, no estimate needed |
 | 1d. Sentinels for 0a on tables the pool never saw: `gas-drift` seed 42 at four levels; one cell per new table at a level fixed by a written rule | 4 + 12 | gorgona8, medusa1 | about 6 h + 1 h | tests the estimator out of sample; the read prints coverage only |
 
