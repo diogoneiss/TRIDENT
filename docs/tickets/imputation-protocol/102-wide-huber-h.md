@@ -137,3 +137,9 @@ with five decode epochs, and prints no score.
   17:13 GMT-3: both SQ cells in fold 4, about 33 minutes a fold; `results/baseline_cache` still 96,820 files (the
   cache is read); peak card memory 22,099 MiB of 24,564 through three folds' scoring, no out-of-memory, no
   `FAILED`. Unit suite, run at f028729 plus the uncommitted report of E216: 597 passed, 2 deselected.
+- **2026-12-09 18:30 GMT-3, gate on the first two cells (no score).** gorgona8's two SQ cells ended 18:28 GMT-3 (3.0 h each);
+  both HU cells started at once. `--gate` with `E212_STATE=/scratch2/diogoneiss/trident-2026-12-08-wide-huber`, exit
+  0, stderr empty: 2 finished cells of 18; equal on 2 of 2 for the loss epoch, the induced epoch, K beside, K beside on
+  the masked cells and every baseline column, and **KC beside equal on 1 of 1** (the 40nan cell, against E212's
+  calibrated headline), exactly and within 1e-9. So KC logged beside an H run equals a default run's calibrated
+  headline on this cell, the comparison the smoke could not test. Peak card memory 22,099 MiB, unchanged.
