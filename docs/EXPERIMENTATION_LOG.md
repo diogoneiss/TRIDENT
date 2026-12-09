@@ -6411,3 +6411,9 @@ fails when an entry has no row or a row no entry.
   coincide, so H is already inside them (4 inside E121's published K means); ticket 81's K and KC against the bar on
   `pendigits_marf_{20,40,60}nan` (other seeds). Never pooled with E119, E121, E113, E116 or E38. No ADR change
   either way; each call's question for the user is written in the ticket.
+- **2026-12-09 18:51 GMT-3, chains launched (no score).** At e0f303d on both machines (medusa1 pulled it; `git diff --stat f028729
+  HEAD` empty there for `src/`, `train.py`, `main.py`, `opt.py`, `c15_queue.sh` and `wide_huber_run.py`, so E215's
+  running cells are untouched). medusa1: `MLFLOW_TRACKING_URI` the leader's tunnel; E218's `--selftest` passed for the
+  study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
+  equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
+  queues on its machine; each 10:00 timer process is running.

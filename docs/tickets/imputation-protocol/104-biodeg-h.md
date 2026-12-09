@@ -282,3 +282,9 @@ directory and cell directories, with five decode epochs, and its scores are neve
   amanha". The chain waits for E215's queues on each machine, runs the smoke, requires `--checks` exit 0 on it, then
   starts the queues; it writes STOP files at 10:00 GMT-3 on 2026-12-10. Its bare `wait` was checked on a stub not to
   wait for the 10:00 timer.
+- **2026-12-09 18:51 GMT-3, chains launched (no score).** At e0f303d on both machines (medusa1 pulled it; `git diff --stat f028729
+  HEAD` empty there for `src/`, `train.py`, `main.py`, `opt.py`, `c15_queue.sh` and `wide_huber_run.py`, so E215's
+  running cells are untouched). medusa1: `MLFLOW_TRACKING_URI` the leader's tunnel; E218's `--selftest` passed for the
+  study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
+  equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
+  queues on its machine; each 10:00 timer process is running.

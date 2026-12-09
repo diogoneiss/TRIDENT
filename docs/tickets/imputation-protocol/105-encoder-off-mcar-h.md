@@ -288,3 +288,9 @@ From tickets 49 and 50, the log, `large_batch.py` and the recorded state directo
   `DECODE_CALIBRATION`: 20 of 20, 0 differing. Keys added since and absent in the records: `DECODE_HUBER_DELTA`,
   `DECODE_METRIC`, `DECODE_SW_WEIGHT`, `TRAIN_ROWS`, each at its default, which the code treats as the earlier
   behaviour. medusa1's records were not compared.
+- **2026-12-09 18:51 GMT-3, chains launched (no score).** At e0f303d on both machines (medusa1 pulled it; `git diff --stat f028729
+  HEAD` empty there for `src/`, `train.py`, `main.py`, `opt.py`, `c15_queue.sh` and `wide_huber_run.py`, so E215's
+  running cells are untouched). medusa1: `MLFLOW_TRACKING_URI` the leader's tunnel; E218's `--selftest` passed for the
+  study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
+  equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
+  queues on its machine; each 10:00 timer process is running.
