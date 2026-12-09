@@ -6275,3 +6275,14 @@ fails when an entry has no row or a row no entry.
   on its own runs. HU's loss checkpoint is picked on the Huber validation loss, so the contrast moves the selector
   too. Never pooled with E212, E190 or E210. The rule is E212's on another readout. No default change and no ADR
   either way.
+- **2026-12-09 15:30 GMT-3, launched (no score).** Pre-registration at f028729. gorgona8: `--todo` listed the two seed-7346
+  units (SQ then HU at 20nan in queue 1, at 40nan in queue 2); two queues started 15:26:59 GMT-3 on its 3090 Ti, 15
+  threads each, state `/scratch2/diogoneiss/trident-2026-12-09-wide-huber-h`. medusa1: pulled f028729
+  (`git diff --stat 43c1a31 HEAD -- src train.py main.py opt.py` empty there too), `--selftest` passed, and the smoke's
+  four cells started 15:27 GMT-3 by direct command from `bash -l`, two per card, state
+  `/scratch/diogoneiss/e215-smoke`, tracking URI the leader's tunnel. In the store at 15:28 GMT-3: two parents under
+  `wide-huber-h-2026-12-09` (arm SQ, host gorgona8) and four under the smoke's tag (two SQ, two HU, host medusa),
+  all `RUNNING`, every one with parameters `DECODE_CHECKPOINT = loss` and `DECODE_CALIBRATION = none`, the tags
+  `decode_checkpoint = loss`, `decode_calibration = none` and `baseline_cache = on`, and `DECODE_HUBER_DELTA` 0.0 on
+  SQ and 0.036 on HU. `src/` is frozen on both machines until the study ends. medusa1's four queues wait for the
+  smoke's checks.
