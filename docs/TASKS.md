@@ -1320,6 +1320,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   amended the same day: every new imputation study runs H as headline, K and KC beside.
   - **E215 pre-registered 2026-12-09 15:25 GMT-3** ([imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md)):
     step 1a, E212's Huber contrast on `gas-drift` read at H. In progress.
+  - **E216 pre-registered 2026-12-09 15:39 GMT-3** ([imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md)):
+    step 0c, E201's H runs on the new tables against the bar and the tuned bar. Tuned-bar lanes **not launched yet**.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

@@ -251,6 +251,7 @@ fails when an entry has no row or a row no entry.
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – | in progress | |
 
 ## Entries
 
@@ -6286,3 +6287,27 @@ fails when an entry has no row or a row no entry.
   `decode_checkpoint = loss`, `decode_calibration = none` and `baseline_cache = on`, and `DECODE_HUBER_DELTA` 0.0 on
   SQ and 0.036 on HU. `src/` is frozen on both machines until the study ends. medusa1's four queues wait for the
   smoke's checks.
+- **2026-12-09 15:39 GMT-3, amendment before any cell finished (no score): the cache-miss check.** The ticket's "a first fold
+  taking over 40 minutes" would misfire: a cached cell took 2.85 to 2.9 h on gorgona8 in E212, about 35 minutes a
+  fold, and the CPU is busier today. A miss is read instead from `results/baseline_cache`: 96,820 files on each
+  machine at 15:38 GMT-3; a count that grows is a miss. gorgona8's card memory is logged every 20 s to
+  `<state>/gpu_mem.log` from 15:38 GMT-3 (5,107 MiB then, both cells in fold 1's pre-training).
+
+### E216 · Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (pre-registered 2026-12-09 15:39 GMT-3)
+
+- **Status:** in progress (pre-registered, **tuned-bar lanes not launched yet**); pre-registered 2026-12-09 15:39 GMT-3 on the user's
+  go of 2026-12-09 ("concordo com tudo, va"). T86, step 0c of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md).
+- **Hypothesis:** the default decoder read at H (E201's 144 runs, seeds 7311/8039/7969) wins against the bar and
+  the tuned bar on the twelve new OpenML tables by E197's rule.
+- **Scenarios:** no training. The tuned bar (`baseline_budget_run.py`, unchanged) on E201's variants and seeds, 144
+  files on the CPU, each seed on the machine its runs trained on. Three blocks, never one call: the tables of E197
+  (12 variants), of E198 (12) and of E200 (24).
+- **Measures and decision rule:** induced `impute_score` at H minus the bar's best and minus the tuned bar, 15 fold
+  pairs, `report_common.verdict`, margin 1%. Win: better than both; loss: worse than either. Per block, the K
+  study's thresholds (12: supported with at least 7 wins and at most 1 loss, refuted with at least 4 losses or at
+  most 3 wins; 24: 13 and 3, 8 and 6). Already seen (ticket 90): H against the untuned bar, by set 4/1/7, 9/2/1 and
+  18/1/5 (better / no call / worse), so E197's block is forced to "refuted" and E200's cannot be "supported".
+  Beside, no call: the strong tier, the weak tier tuned on the validation mask, the count over the 48. Never pooled
+  with or differenced against E197, E198 or E200. Confirmation tables (ADR 0026). `new_tables_h_report.py`.

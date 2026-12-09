@@ -116,3 +116,8 @@ with five decode epochs, and prints no score.
   `decode_checkpoint = loss`, `decode_calibration = none` and `baseline_cache = on`, and `DECODE_HUBER_DELTA` 0.0 on
   SQ and 0.036 on HU. `src/` is frozen on both machines until the study ends. medusa1's four queues wait for the
   smoke's checks.
+- **2026-12-09 15:39 GMT-3, amendment before any cell finished (no score): the cache-miss check.** The ticket's "a first fold
+  taking over 40 minutes" would misfire: a cached cell took 2.85 to 2.9 h on gorgona8 in E212, about 35 minutes a
+  fold, and the CPU is busier today. A miss is read instead from `results/baseline_cache`: 96,820 files on each
+  machine at 15:38 GMT-3; a count that grows is a miss. gorgona8's card memory is logged every 20 s to
+  `<state>/gpu_mem.log` from 15:38 GMT-3 (5,107 MiB then, both cells in fold 1's pre-training).
