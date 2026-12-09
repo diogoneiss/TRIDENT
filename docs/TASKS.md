@@ -1314,6 +1314,19 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **Done 2026-12-08 18:19 GMT-3:** losses sit where TabPFN is already the best choice on test; on categorical tables
   the cost is the categorical pick on a margin of a few validation cells; the rule's objective is not at fault; noise
   and bias not separated. No rule proposed.
+- **T86 · State the imputation results on H, the deployable readout** (the user, 2026-12-09: "Pq nao H, se ele é o
+  'entregável' válido do projeto?", "quero replicar os experimentos relevantes anteriores em H"; plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) accepted 2026-12-09 15:25 GMT-3, "concordo com tudo, va"). ADR 0024
+  amended the same day: every new imputation study runs H as headline, K and KC beside.
+  - **E215 pre-registered 2026-12-09 15:25 GMT-3** ([imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md)):
+    step 1a, E212's Huber contrast on `gas-drift` read at H. In progress.
+  - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
+    already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
+    (sentinels). Step 2's optional families are decided after 0a and 1d.
+  - **Pending, deferred by the user ("deixamos e214 pra depois, registe como pendencia"):** **E214**, the Huber
+    loss on `nomao` (confirmation table), H as primary, delta 0.036, seeds 2694 (gorgona8), 4817 and 9236
+    (medusa1), one cell per card. Ticket 101 not written; levels not chosen (20 and 40nan about 14 h; with the
+    degenerate 60nan about 21 h). The runner's `nomao` mode is committed dormant: `train` refuses.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

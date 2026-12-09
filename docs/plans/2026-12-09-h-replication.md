@@ -1,6 +1,7 @@
 # Stating the imputation results on H, the deployable readout (plan, 2026-12-09 13:27 GMT-3)
 
-Status: **proposed**, nothing launched. The user asked for it on 2026-12-09 ("quero replicar os experimentos
+Status: **accepted 2026-12-09 15:24 GMT-3** (the user: "concordo com tudo, va. deixamos e214 pra depois, registe como
+pendencia"; section "The user's decisions" below). First drafted as a proposal at 13:27 GMT-3. The user asked for it on 2026-12-09 ("quero replicar os experimentos
 relevantes anteriores em H ... talvez executar menos celulas e estimar com algumas sentinelas a partir do resultado
 de K e KC"). Every study below gets its own ticket, log entry and single read; this file only orders them.
 
@@ -90,8 +91,9 @@ off-MCAR utility line (E192 to E196) and the new tables on their K seeds (E195, 
 | 1c. `biodeg` confirmation on H (E195's seeds; E199's tuned-bar files reused) | 12 | gorgona8 | about 2 h | cheap, complete, no estimate needed |
 | 1d. Sentinels for 0a on tables the pool never saw: `gas-drift` seed 42 at four levels; one cell per new table at a level fixed by a written rule | 4 + 12 | gorgona8, medusa1 | about 6 h + 1 h | tests the estimator out of sample; the read prints coverage only |
 
-- 1a's K arm is also the default on `gas-drift` read on H against the bar and missForest at 20 to 60nan, on E212's
-  seeds: a fresh statement, never differenced against E190.
+- 1a's default arm is also the default on `gas-drift` read on H against the bar and missForest at 20 to 60nan, on
+  E212's seeds: a second readout of E212's trainings (same seeds and machines, decode patience 0), not a fresh
+  sample; never differenced against E190.
 - All cells use the recipe of finding 4, so K and KC come beside in every run.
 
 ### Step 2 (GPU; decided after Steps 0 and 1, by a rule written before them)
@@ -121,6 +123,30 @@ only (about 14 h) or with 60nan (about 21 h; degenerate there, E191).
 4. From now on, every imputation study runs H as headline with calibration none and K and KC beside. This is an
    amendment to ADR 0024, whose decision 1 keeps K as the benchmark headline.
 5. E214's levels.
+
+## The user's decisions (2026-12-09 15:24 GMT-3)
+
+Asked as five numbered questions plus E214's levels; answered "concordo com tudo, va. deixamos e214 pra depois,
+registe como pendencia".
+
+1. **Scope and order: accepted as proposed.** CPU: 0a and 0b. GPU: 1a first, then 1b, 1c, 1d.
+2. **Step 2's optional families** (sliced loss term, E196, mimic-wide's capped arms): as my question stated for a
+   bare go, they are decided after the estimator's test (0a, 1d). None is scheduled.
+3. **Estimates: accepted** as a labelled column, never a verdict, and as triage on development tables only.
+4. **Pooling the paid pairs to fit the estimator: accepted.**
+5. **ADR 0024 amended**: H headline with calibration none, K and KC beside, for every new imputation study.
+6. **E214 (Huber on `nomao`): deferred by the user, a pending item** (TASKS T86). Its levels were not chosen. The
+   runner's `nomao` mode is committed dormant (`train` refuses).
+
+Numbering: 1a is **E215** (ticket imputation-protocol/102); E214 and ticket 101 stay reserved for `nomao`.
+
+Found while preparing 1a, for 0a: early stopping counts from the epoch of the run's own criterion
+(`decoding.py`, `kept_epoch`). Where `DECODE_PATIENCE` is above 0, the H logged beside a K run is the loss
+checkpoint of the K run's trajectory, which can be longer than the one an H run would train. The pool therefore
+mixes two kinds of pair; 0a's ticket separates them.
+
+Still open with the user, untouched: the thesis sentences (T47, T48, T51, T57, T75), the smoke runs (E211 seed
+999; E212 seeds 9901/9902, which E215's smoke and gate reuse), the `decode_huber_delta` backfill.
 
 ## Costs in one place
 

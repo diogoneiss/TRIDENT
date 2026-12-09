@@ -250,6 +250,7 @@ fails when an entry has no row or a row no entry.
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
+| E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 
 ## Entries
 
@@ -6249,3 +6250,28 @@ fails when an entry has no row or a row no entry.
   `decode_calibration="none"` (`deployable_hybrid.train`), not ADR 0015's checkpoint with calibration as the ticket's
   Outcome first said; the candidate mechanism is the loss checkpoint on a fixed validation mask over the same rows.
   "Noisy pick" dropped from the conclusion (noise and bias are not separated).
+
+### E215 · Does the Huber loss's absolute-error gain on `gas-drift` hold on H, the deployable readout? (pre-registered 2026-12-09 15:25 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-09 15:25 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+  relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1a of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md).
+- **Hypothesis:** E212's reading (Huber loss better by `mae_num_z` at 20 to 60nan on `gas-drift`, no call on
+  `impute_score`), made on the oracle readouts K and KC, holds at H: the epoch of the lowest validation loss, no
+  calibration.
+- **Scenarios:** arms `SQ` (default loss; E212's arm K renamed) and `HU` (`--decode_huber_delta 0.036`), every cell
+  with `--decode_checkpoint loss --decode_calibration none --score_induced_checkpoint --score_calibrated`, on
+  E212's variants (`gas-drift` 20/40/60nan), seeds (7346/3918/5207), units and machines: 18 runs, tag
+  `experiment = wide-huber-h-2026-12-09`. A second readout of E212's trainings (decode patience 0, same seeds and
+  machines), not a replication. Baselines from E212's cache; `src/` frozen on both machines. Smoke on medusa1
+  (seeds 9901/9902, five decode epochs, own tag, no score); gorgona8's queues start with it.
+- **Measures and decision rule:** induced cells at H. Per variant HU − SQ on `mae_num_z` and `impute_score`, 15 fold
+  pairs, `report_common.verdict`, margin 1% of SQ's mean. Supported: better by `mae_num_z` on at least 2 of 3 and
+  worse by `impute_score` on none; trades: better on at least 2 and worse by `impute_score` on at least one;
+  refuted: better on none; mixed otherwise. Beside, no call: the contrast at K and KC, each arm's H − K and H − KC,
+  each arm at H against the bar and missForest, masked cells, epochs, wall time. A gate prints, as counts and with
+  no score, whether each cell's epochs, K, KC and baselines equal E212's run; failing it leaves the study standing
+  on its own runs. HU's loss checkpoint is picked on the Huber validation loss, so the contrast moves the selector
+  too. Never pooled with E212, E190 or E210. The rule is E212's on another readout. No default change and no ADR
+  either way.
