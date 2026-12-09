@@ -6186,6 +6186,12 @@ fails when an entry has no row or a row no entry.
 - **2026-12-08 17:21 GMT-3, launched:** report checks and column names verified on the smoke (no score); six queues from 17:21
   GMT-3, gorgona8 two (seed 7346 at 20 and 40nan), medusa1 four (two per card, the other seven units). Projection
   about 10.6 h.
+- **2026-12-09 01:59 GMT-3, all 18 cells done, checks before the read (no score):** gorgona8's last cell 01:27, medusa1's
+  01:56 GMT-3, no `FAILED`; 18 parents `FINISHED` with one mirror each, none `RUNNING`, tag 0.0 on K and 0.036 on HU,
+  hosts as designed, `baseline_cache = on` on all 18; missForest column HU = K in all 9 units; K and HU differ only in
+  `DECODE_HUBER_DELTA`; every read column present with five values (20nan has no separate uncalibrated columns, its
+  headline being uncalibrated); `--checks` passed. gorgona8's runs carry commits 421f7e2 (K) and 39f962f (HU), docs
+  only after 43c1a31 (`git diff 43c1a31 HEAD -- src train.py main.py opt.py` empty). Details in the ticket.
 
 ### E213 · Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (pre-registered 2026-12-08 17:26 GMT-3)
 

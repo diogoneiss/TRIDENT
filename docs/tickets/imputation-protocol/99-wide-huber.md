@@ -128,3 +128,16 @@ own tag and directory, with five decode epochs, and prints no score.
   (about 68 min for fold 1, baselines included); peak memory on its card 22,085 MiB of 24,564 from the launch to then,
   no out-of-memory and no `FAILED`. At that pace a gorgona8 K cell takes about 5.7 h, so its unit runs about 8 h,
   still under 15 h.
+- **2026-12-09 01:59 GMT-3, all 18 cells done; checks before the read (no score).** Last cells: gorgona8 01:27 GMT-3
+  (K 5.1 and 5.2 h, HU 2.9 and 2.85 h), medusa1 01:56 GMT-3; no `FAILED` in either progress log. medusa1's run
+  directories copied to `<gorgona8 state>/medusa1/results` (14). In the store: 18 parents under the tag, all
+  `FINISHED`, none `RUNNING` or `FAILED`, each with exactly one mirror (`source_run_id`); `decode_huber_delta` 0.0 on
+  the 9 K and 0.036 on the 9 HU; host gorgona8 on the four seed-7346 runs at 20 and 40nan, medusa on the other 14;
+  `baseline_cache = on` on all 18. Within each of the 9 units the per-fold missForest column of HU equals K's
+  (True/False only), and K and HU differ in no parameter but `DECODE_HUBER_DELTA` and in no configuration tag but
+  `decode_huber_delta`. Every column the report reads has five non-null values in all 18 `raw_fold_metrics.csv`,
+  except the separate `uncalibrated/*` columns at 20nan, which do not exist there (20nan's headline is uncalibrated;
+  the report reads them only when present). Code: medusa1's 14 runs at 43c1a31; gorgona8's K at 421f7e2 and HU at
+  39f962f, commits after 43c1a31 that change only docs (`git diff --stat 43c1a31 HEAD -- src train.py main.py opt.py`
+  empty). `wide_huber_report.py --checks`: exit 0, "checks passed: 18 runs, five folds each, delta per arm K 0.0,
+  HU 0.036; units by machine: gorgona8 2, medusa1 7". The read follows, once.
