@@ -6292,10 +6292,26 @@ fails when an entry has no row or a row no entry.
   fold, and the CPU is busier today. A miss is read instead from `results/baseline_cache`: 96,820 files on each
   machine at 15:38 GMT-3; a count that grows is a miss. gorgona8's card memory is logged every 20 s to
   `<state>/gpu_mem.log` from 15:38 GMT-3 (5,107 MiB then, both cells in fold 1's pre-training).
+- **2026-12-09 17:13 GMT-3, smoke done and medusa1 launched (no score).** The smoke's four cells ended 16:14 GMT-3, each with
+  `CELL_DONE` and no traceback; four parents `FINISHED` under `wide-huber-h-smoke-2026-12-09`, each with its mirror.
+  On medusa1: `--checks` exit 0 ("4 runs, five folds each, delta per arm SQ 0.0, HU 0.036; loss checkpoint and no
+  calibration in every run"); every column the read uses is in the fold files by name (`induced_checkpoint/*`,
+  `induced_checkpoint_calibrated/*`, `calibrated/*`, both epoch columns), 96 columns with no null; baselines read
+  from the cache (`finetune_seconds` 12 to 13 s a fold). **`--gate` against E212's smoke
+  (`/scratch/diogoneiss/e212-smoke`): 4 finished cells of 4, equal on 4 of 4 for the loss epoch, the induced epoch,
+  K beside, K beside on the masked cells and every baseline column, exactly and within 1e-9.** So on medusa1 a
+  rerun of a recorded cell reproduced it bit for bit at five decode epochs. The smoke is at 20nan, where E212's
+  headline is uncalibrated: the KC comparison is untested until the first 40nan cell. medusa1's four queues started
+  17:12:06 GMT-3 at f028729 (queues 1 and 3 on card 0, 2 and 4 on card 1, 8 threads each, state
+  `/scratch/diogoneiss/trident-2026-12-09-wide-huber-h`), `--todo` listing its seven units. **Its cards were idle
+  from 16:14 to 17:12 GMT-3**: my session was interrupted between the smoke's end and its checks. gorgona8 through
+  17:13 GMT-3: both SQ cells in fold 4, about 33 minutes a fold; `results/baseline_cache` still 96,820 files (the
+  cache is read); peak card memory 22,099 MiB of 24,564 through three folds' scoring, no out-of-memory, no
+  `FAILED`. Unit suite, run at f028729 plus the uncommitted report of E216: 597 passed, 2 deselected.
 
 ### E216 · Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (pre-registered 2026-12-09 15:39 GMT-3)
 
-- **Status:** in progress (pre-registered, **tuned-bar lanes not launched yet**); pre-registered 2026-12-09 15:39 GMT-3 on the user's
+- **Status:** in progress (tuned-bar lanes launched 2026-12-09 17:12 GMT-3); pre-registered 2026-12-09 15:39 GMT-3 on the user's
   go of 2026-12-09 ("concordo com tudo, va"). T86, step 0c of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md).
@@ -6311,3 +6327,10 @@ fails when an entry has no row or a row no entry.
   18/1/5 (better / no call / worse), so E197's block is forced to "refuted" and E200's cannot be "supported".
   Beside, no call: the strong tier, the weak tier tuned on the validation mask, the count over the 48. Never pooled
   with or differenced against E197, E198 or E200. Confirmation tables (ADR 0026). `new_tables_h_report.py`.
+- **2026-12-09 17:13 GMT-3, launched (no score).** Lanes started 17:12:55 GMT-3 from the same `lane.sh` (sha256 `0fc6389a8952`,
+  in each state directory) over the 48 variants, largest tables first: gorgona8 seed 7311 on **five** lanes, medusa1
+  seeds 8039 and 7969 on six. **Deviation from the ticket's "six lanes" on gorgona8:** five, because the machine has
+  32 cores and E215's two cells hold up to 30 threads; lanes change the wall time, not any file. medusa1's checkout
+  is at f028729, before this ticket's commit: it runs only `baseline_budget_run.py`, which no commit since 43c1a31
+  touched, and `src/` stays frozen there for E215. The launch came 93 minutes after the pre-registration commit
+  (5169571, 15:39 GMT-3): my session was interrupted in between; no file existed before 17:12.

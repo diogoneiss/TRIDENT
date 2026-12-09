@@ -121,3 +121,19 @@ with five decode epochs, and prints no score.
   fold, and the CPU is busier today. A miss is read instead from `results/baseline_cache`: 96,820 files on each
   machine at 15:38 GMT-3; a count that grows is a miss. gorgona8's card memory is logged every 20 s to
   `<state>/gpu_mem.log` from 15:38 GMT-3 (5,107 MiB then, both cells in fold 1's pre-training).
+- **2026-12-09 17:13 GMT-3, smoke done and medusa1 launched (no score).** The smoke's four cells ended 16:14 GMT-3, each with
+  `CELL_DONE` and no traceback; four parents `FINISHED` under `wide-huber-h-smoke-2026-12-09`, each with its mirror.
+  On medusa1: `--checks` exit 0 ("4 runs, five folds each, delta per arm SQ 0.0, HU 0.036; loss checkpoint and no
+  calibration in every run"); every column the read uses is in the fold files by name (`induced_checkpoint/*`,
+  `induced_checkpoint_calibrated/*`, `calibrated/*`, both epoch columns), 96 columns with no null; baselines read
+  from the cache (`finetune_seconds` 12 to 13 s a fold). **`--gate` against E212's smoke
+  (`/scratch/diogoneiss/e212-smoke`): 4 finished cells of 4, equal on 4 of 4 for the loss epoch, the induced epoch,
+  K beside, K beside on the masked cells and every baseline column, exactly and within 1e-9.** So on medusa1 a
+  rerun of a recorded cell reproduced it bit for bit at five decode epochs. The smoke is at 20nan, where E212's
+  headline is uncalibrated: the KC comparison is untested until the first 40nan cell. medusa1's four queues started
+  17:12:06 GMT-3 at f028729 (queues 1 and 3 on card 0, 2 and 4 on card 1, 8 threads each, state
+  `/scratch/diogoneiss/trident-2026-12-09-wide-huber-h`), `--todo` listing its seven units. **Its cards were idle
+  from 16:14 to 17:12 GMT-3**: my session was interrupted between the smoke's end and its checks. gorgona8 through
+  17:13 GMT-3: both SQ cells in fold 4, about 33 minutes a fold; `results/baseline_cache` still 96,820 files (the
+  cache is read); peak card memory 22,099 MiB of 24,564 through three folds' scoring, no out-of-memory, no
+  `FAILED`. Unit suite, run at f028729 plus the uncommitted report of E216: 597 passed, 2 deselected.

@@ -90,3 +90,10 @@ No GPU. E200's 72 tuned-bar files took about 3.5 h on eleven lanes over the two 
 lanes, with E215's trainings on the same machines: about 4 h on gorgona8 and 6 to 8 h on medusa1.
 
 ## Notes
+- **2026-12-09 17:13 GMT-3, launched (no score).** Lanes started 17:12:55 GMT-3 from the same `lane.sh` (sha256 `0fc6389a8952`,
+  in each state directory) over the 48 variants, largest tables first: gorgona8 seed 7311 on **five** lanes, medusa1
+  seeds 8039 and 7969 on six. **Deviation from the ticket's "six lanes" on gorgona8:** five, because the machine has
+  32 cores and E215's two cells hold up to 30 threads; lanes change the wall time, not any file. medusa1's checkout
+  is at f028729, before this ticket's commit: it runs only `baseline_budget_run.py`, which no commit since 43c1a31
+  touched, and `src/` stays frozen there for E215. The launch came 93 minutes after the pre-registration commit
+  (5169571, 15:39 GMT-3): my session was interrupted in between; no file existed before 17:12.
