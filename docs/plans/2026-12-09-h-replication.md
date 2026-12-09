@@ -1,0 +1,129 @@
+# Stating the imputation results on H, the deployable readout (plan, 2026-12-09 13:27 GMT-3)
+
+Status: **proposed**, nothing launched. The user asked for it on 2026-12-09 ("quero replicar os experimentos
+relevantes anteriores em H ... talvez executar menos celulas e estimar com algumas sentinelas a partir do resultado
+de K e KC"). Every study below gets its own ticket, log entry and single read; this file only orders them.
+
+## Why
+
+K (ADR 0015) keeps the epoch that scores best on the validation rows' own gaps against the complete table, and KC
+(ADR 0027) calibrates on those gaps: both are oracle readouts. H (ADR 0024: lowest validation loss on the fixed
+mask, no calibration) is the only deployable one. Since 2026-11-17 no study outside the hybrid line logged H, as
+headline or beside: the sliced-Wasserstein line (E183 to E189), the wide tables (E190, E191, E210, E212), the
+off-MCAR utility line (E192 to E196) and the new tables on their K seeds (E195, E197 to E200).
+
+## What the inventory found (store and files, read-only, 2026-12-09)
+
+1. **Much of the thesis already has H, unread or half read.**
+   - Development table (21 variants, seeds 101/202/303, 42/7/13, 404/505/606): H is the headline of
+     `selection-2026-10-03`, `selection-replication-2026-10-04` and `deployable-calibration-2026-10-18` with K
+     beside, and beside on `remask-development-2026-10-25` and the ADR 0036/0037 reruns. `thesis_table.py` is
+     hard-wired to K; a tally of H against the bar, the tuned bar, the strong tier and TabPFN was never printed.
+   - Confirmation set (E44, 45 runs): H, M and KC beside on the same trajectory. H against the bar is read (11
+     better, 2 no difference, 1 equivalent, 1 worse); H against TabPFN is read (5/5/5, E57).
+   - MNAR and MAR standing (E45, E46, E64, E65, E58): already read on H.
+   - New tables: E201 ran H as headline on all 48 variants, on its own seeds (7311/7969/8039, not E197 to E200's).
+     H against the untuned bar is printed in ticket 90, beside and without a call. Missing: the tuned bar on
+     those seeds (CPU only).
+   - Sliced grid: E174 holds H ledgers for the 26 MCAR variants at seeds 101/202/303, the grid of E183 to E186.
+   - mimic-wide: E178 ran H on E176's variants and seeds; "H minus TabPFN" was never printed. MIMIC transplant
+     variants: E163 is H on E149's variants and seeds.
+2. **About 1,000 finished runs hold K and H (most also M and KC) on one trajectory**: the October studies that used
+   `--score_checkpoints` or `--score_induced_checkpoint` (19 experiment tags, 2026-10-03 to 2026-11-03). These are
+   sentinels already paid for.
+3. **Nothing gives H for free on the others.** The loss epoch equals the induced epoch on about 1% of folds; no
+   model was saved; a run's cell ledger holds only its headline's fills.
+4. **Mechanics.**
+   - The recipe for a deployable cell is `--decode_checkpoint loss --decode_calibration none`. Without the second
+     flag `auto` resolves to a calibration on gap truth from 30% missing up, an oracle.
+   - Adding `--score_induced_checkpoint --score_calibrated` logs K and KC beside. So one run gives H as headline,
+     H's fills in the ledger, H-based gaps to every baseline, and K and KC as metrics.
+   - Baselines, the tuned bar and TabPFN's fills do not depend on the checkpoint and are reused as files. The
+     baseline cache hits for cells first run from 2026-11-17 on, on the same machine; there a rerun pays for
+     training only (43% to 67% of a wide-table cell was baselines in E212).
+   - Cells first run from 2026-10-28 on (torch 2.11.0) are expected to reproduce on the same machine. Not shown
+     across commit 43c1a31 (the Huber flag): the first rerun is gated on its K beside and its per-fold epochs
+     equalling the recorded run's before any score is read.
+5. **Not verified:** that E174's H runs and E184/E185's K runs of the same seed are one trajectory on all five
+   folds (E174's fold files carry no epoch column; a reader matched the per-epoch loss series on one kept fold for
+   74 of 78 pairs). medusa1's state directories and cache were not inspected.
+
+## What can and cannot be estimated
+
+- **The default's H from its K or KC can be estimated**, per variant, as K (or KC) plus a gap learned from the
+  paid pairs. At 40nan and above the headline was KC, so the gap there includes the loss of the calibration.
+- **A contrast between two trainings cannot.** For HU minus K (E212), the sliced loss term (E184, E185) and the
+  bigger encoder off MCAR (E119, E121), the H of each arm is a different epoch of a different trajectory; E65
+  recorded signs that differ between H and K. These are measured or left on K with the limit stated.
+- **A selection-side study has no H analogue.** S against K (E183, E187) and calibration against none (E188) are
+  one model at H. What can be stated on H there is the level: the `sw_score` and the downstream F1 of H's fills.
+- **An estimate is never a result.** It gets its own column and label with its interval, never enters
+  `report_common.verdict`, and no verdict is restated from it. "Loses on K, so loses on H" is an inference from
+  E43 and E44 (K never worse than H there), not a bound.
+
+## Steps
+
+### Step 0 (CPU only, no GPU; each a pre-registered single read)
+
+- **0a. The estimator, tested on what is already paid.** Rule fixed before any number: per variant, predicted
+  `H − K` (and `H − KC` from 40nan) on induced `impute_score` from the pool, with the table left out; covariates
+  the missing level and the per-fold distance between the loss and induced epochs, which every K run already
+  stores. The read prints the coverage of a 90% prediction interval per level, nothing else. Pass: coverage of at
+  least 85% at every level. Fail: the sentinel idea is dropped and Step 2 is planned by priority alone. Pooling
+  pairs across studies is new here and needs the user's go (the pool is one estimator's training set, not a
+  claim).
+- **0b. The free reads.** One ticket per block, never pooled:
+  the development table on H (bar, tuned bar, strong tier, TabPFN; three seed sets separately);
+  the confirmation set's missing H contrasts (tuned bar, missForest);
+  mimic-wide H minus TabPFN and minus the bar (E178's runs); E149's variants on H (E163's runs);
+  `sw_score` at H and F1 of H's fills against gaps left missing on the sliced grid (E174's ledgers).
+- **0c. The tuned bar on E201's seeds** (144 files, about 8 to 10 h on six CPU lanes), then E197 to E200's win
+  and loss rule applied to E201's H, as its own statement on its own seeds. The tuned bar is itself oracle-tuned
+  (ADR 0022); the read says so.
+
+### Step 1 (GPU; what cannot be estimated, plus the sentinels)
+
+| Study | Cells | Where | Wall time | Why it is measured |
+|---|---|---|---|---|
+| 1a. E212 on H: K and HU, `gas-drift` 20/40/60nan, E212's seeds and machines | 18 | both | about 6 h | a training contrast; gates E214 |
+| 1b. E119 and E121 on H: bigger encoder under MAR and MNAR | 48 + E121's | gorgona8 or medusa1 | about 5 h | ADR 0037 decision 3 and ADR 0018 decision 4 rest on K/KC off MCAR, which ADR 0024 decision 2 rules out |
+| 1c. `biodeg` confirmation on H (E195's seeds; E199's tuned-bar files reused) | 12 | gorgona8 | about 2 h | cheap, complete, no estimate needed |
+| 1d. Sentinels for 0a on tables the pool never saw: `gas-drift` seed 42 at four levels; one cell per new table at a level fixed by a written rule | 4 + 12 | gorgona8, medusa1 | about 6 h + 1 h | tests the estimator out of sample; the read prints coverage only |
+
+- 1a's K arm is also the default on `gas-drift` read on H against the bar and missForest at 20 to 60nan, on E212's
+  seeds: a fresh statement, never differenced against E190.
+- All cells use the recipe of finding 4, so K and KC come beside in every run.
+
+### Step 2 (GPU; decided after Steps 0 and 1, by a rule written before them)
+
+- **Where the estimator passed** (0a and 1d): the remaining K/KC-only levels get an "estimated H" column, labelled.
+  No further cells, except where the user wants a measured number.
+- **Where it failed, or where a measured H is wanted for the thesis:** full replication, in this order of reliance:
+  `gas-drift` standing and against TabPFN on E190's seeds (12 cells, 9 to 17 h; TabPFN's files reused);
+  the new tables on their K seeds (144 cells, about 6 h on both machines, tuned-bar files reused);
+  the sliced loss term on H (78 new cells against E174's H, about 7 h; the result was "mixed, stays off");
+  the off-MCAR utility superset E196 (72 cells, about 8 h; every recorded effect is thin, no sentence rests on it);
+  mimic-wide's capped arms (27 cells).
+- **`nomao`:** no sentinel and no triage there, because choosing cells from a read of a confirmation table is
+  ruled out by ADR 0026. The H statement on `nomao` comes from E214 (below), whose K arm is the default on H on
+  fresh seeds.
+
+### E214 (Huber on `nomao`), held
+
+Runs after 1a, with H as the headline and primary, K and KC beside, delta 0.036. Open with the user: 20 and 40nan
+only (about 14 h) or with 60nan (about 21 h; degenerate there, E191).
+
+## Decisions asked of the user
+
+1. The scope and order above; which of Step 2's optional families are wanted at all.
+2. Estimates as a labelled column and as triage on development tables only (never on `nomao` or the new tables).
+3. Pooling the paid pairs across studies to fit the estimator (0a).
+4. From now on, every imputation study runs H as headline with calibration none and K and KC beside. This is an
+   amendment to ADR 0024, whose decision 1 keeps K as the benchmark headline.
+5. E214's levels.
+
+## Costs in one place
+
+- CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.
+- GPU, Step 1: about 20 h of wall time spread over both machines (1a and 1b first).
+- GPU, Step 2 if everything were measured: about 45 to 55 h more; with the estimator, the user picks.
