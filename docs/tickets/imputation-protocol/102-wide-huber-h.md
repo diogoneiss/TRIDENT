@@ -143,3 +143,12 @@ with five decode epochs, and prints no score.
   the masked cells and every baseline column, and **KC beside equal on 1 of 1** (the 40nan cell, against E212's
   calibrated headline), exactly and within 1e-9. So KC logged beside an H run equals a default run's calibrated
   headline on this cell, the comparison the smoke could not test. Peak card memory 22,099 MiB, unchanged.
+- **2026-12-10 00:01 GMT-3, all 18 cells done, checks and gate (no score).** gorgona8's two queues completed at 21:26 and
+  21:27 on 2026-12-09 (4 cells), medusa1's four at 20:36, 22:30, 23:56 and 23:56 (14 cells); 0 failed. medusa1's
+  `results` copied to `<gorgona8 state>/medusa1/results` with `rsync --ignore-existing` (14 cell directories).
+  `WIDE_HUBER_H=1 wide_huber_report.py --checks` exit 0, stderr empty: "checks passed: 18 runs, five folds each, delta
+  per arm SQ 0.0, HU 0.036; loss checkpoint and no calibration in every run; units by machine: gorgona8 2, medusa1 7".
+  `--gate` with `E212_STATE=/scratch2/diogoneiss/trident-2026-12-08-wide-huber`, exit 0, stderr empty: 18 finished
+  cells of 18; loss epoch, induced epoch, K beside, K beside on masked cells and baselines equal on 18 of 18 (exactly
+  and within 1e-9); KC beside equal on 12 of 12. So the H read is a second readout of E212's trainings. `STOPMEM`
+  touched. The read waits for the morning, after the advisor.

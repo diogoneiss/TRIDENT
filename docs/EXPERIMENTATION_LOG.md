@@ -6316,6 +6316,8 @@ fails when an entry has no row or a row no entry.
   the masked cells and every baseline column, and **KC beside equal on 1 of 1** (the 40nan cell, against E212's
   calibrated headline), exactly and within 1e-9. So KC logged beside an H run equals a default run's calibrated
   headline on this cell, the comparison the smoke could not test. Peak card memory 22,099 MiB, unchanged.
+- **2026-12-10 00:01 GMT-3, done, gate passed (no score):** 18 cells done, 0 failed (last at 23:56); `--checks` exit 0;
+  `--gate` against E212: epochs, K, masked cells and baselines equal on 18 of 18, KC on 12 of 12. Read in the morning.
 
 ### E216 · Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (pre-registered 2026-12-09 15:39 GMT-3)
 
