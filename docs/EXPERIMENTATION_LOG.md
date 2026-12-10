@@ -6503,3 +6503,6 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 12:57 GMT-3, launched (no score).** Both chains at 9dfa575: gorgona8 12:54:15 GMT-3 (E197's tables,
   queues 1 to 4), medusa1 12:54:24 GMT-3 (four queues, two per card); freeze and runner `--selftest` passed on both
   (ticket 106, Notes).
+- **2026-12-10 13:32 GMT-3, first cells (no score):** `--checks --partial` and `--gate` by hand on medusa1's first 12
+  and gorgona8's first 8 cells: all equal to the recorded runs; gorgona8's checks passed on a rerun after a race between
+  a parent and its mirror (ticket 106, Notes). Cache hits so far.
