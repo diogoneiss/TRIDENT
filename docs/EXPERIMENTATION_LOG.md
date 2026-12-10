@@ -254,7 +254,7 @@ fails when an entry has no row or a row no entry.
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported / mixed | E195's rule at H supported (better than the bar 4 of 4); E199's rule at H mixed (wins 20 to 60nan, loses to the tuned bar at 80nan); a second readout of E195's trainings |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | holds | BIG better than SMALL at H on 12 of 12: block A (40 and 60nan) and block B (20nan) hold under MAR and MNAR; a second readout of E119's and E121's trainings |
-| E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
+| E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 | not refuted | all four lines not refuted (new tables 42/48 and 32/36, gas-drift 13/13 and 9/9), for the record: E220's width failed, so no estimated column; the 52 cells are measured H |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 – | in progress | |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – | in progress | |
@@ -6476,7 +6476,8 @@ fails when an entry has no row or a row no entry.
 
 ### E219 · Does the H estimator of step 0a hold on tables its pool never saw? (pre-registered 2026-12-10 12:54 GMT-3)
 
-- **Status:** in progress, pre-registered 2026-12-10 12:54 GMT-3. On the user's go of 2026-12-09 ("concordo com
+- **Status:** done 2026-12-10 (read once 20:01 GMT-3): not refuted on all four lines, for the record; pre-registered
+  2026-12-10 12:54 GMT-3. On the user's go of 2026-12-09 ("concordo com
   tudo, va" to the plan) and 2026-12-10 ("vamos! comece pelo 3 passo 1d, desenhando isso"), and the user's three
   decisions of 2026-12-10 about 10:40 GMT-3 ("48 células"; "Não refutado + largura"; "Incluir; leituras esperam").
   T86. Step 1d of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
@@ -6550,6 +6551,14 @@ fails when an entry has no row or a row no entry.
   (f969a56, 14:24:47); the 14:39 correction reads 14:38 (9ba32a6, 14:38:15).
 - **2026-12-10 19:59 GMT-3 (no score):** all 52 cells done (gorgona8's chain ended 19:53, 0 failed); full `--checks`
   passed on 52, `--gate` equal on every line on 52 of 52 (KC on 39 of 39), artifacts byte-equal on 52. Ready to read.
+- **Results (read once 2026-12-10 20:01 GMT-3 at f588c17, 0a frozen at 7870ebc; printout unedited in the ticket's
+  Outcome):** H from K: new tables 42 of 48 (p̄ 0.875, lower bound p̄ − t·SE 0.758), `gas-drift` 13 of 13; H from KC:
+  new tables 32 of 36 (p̄ 0.889, 0.776), `gas-drift` 9 of 9; `biodeg` beside 10 of 12 and 8 of 9. Clopper–Pearson
+  lower bounds 0.717 to 0.794.
+- **Conclusion (20:02 GMT-3): not refuted on all four lines, both targets.** For the record only: E220's width criterion
+  was met at no level, so no estimated H column follows; the band is wide and covers easily, every lower bound under
+  0.90. The 52 cells are measured H for Step 2. The expectation held. The freeze on `report_common.py`, `config.py`,
+  `types.py`, 0a's script, the pool's promoted files and tags is released.
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 

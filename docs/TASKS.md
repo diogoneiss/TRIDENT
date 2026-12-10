@@ -1340,6 +1340,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     `src/training/config.py`, `src/training/types.py` and `h_estimator_report.py` stay as at 7870ebc; until E219's and
     E220's reads, no promoted file of the pool's nine tables and no pooled tag changes (holds the `decode_huber_delta`
     backfill and E214).
+    **E219 done 2026-12-10** (read 20:01 GMT-3): not refuted on all four lines, for the record (no estimated column,
+    E220's width failed). The freeze on `report_common.py`, `config.py`, `types.py`, 0a's script, the pool's promoted
+    files and tags is released; `src`, `train.py`, `datasets`, `pyproject.toml`, `uv.lock`, the runners and
+    `c15_queue.sh` stay frozen until E221's and E222's chains end. The `decode_huber_delta` backfill and E214 are the
+    user's call.
   - **E220 pre-registered 2026-12-10 14:24 GMT-3** ([imputation-protocol/107](tickets/imputation-protocol/107-h-estimator.md)):
     step 0a, the estimator of H from K (20 to 80nan) and from KC (40 to 80nan), per run, on 252 paid runs of nine
     tables, each table left out; two calls, "refuted" or "not refuted" at binomial thresholds (5% per target), plus a

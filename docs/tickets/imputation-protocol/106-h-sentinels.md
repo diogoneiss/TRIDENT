@@ -591,3 +591,121 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
 - The read's byte check, run ahead by hand: the store's 52 finished parents under the tag, each artifact's
   `raw_fold_metrics.csv` sha256-equal to the checked copy (52 equal, 0 differ).
 - No cell is declared lost. gorgona8's card went to E222's seed 7 at 19:57 (ticket 109).
+
+## Outcome (read once 2026-12-10 20:01 GMT-3; written 2026-12-10 20:02 GMT-3): not refuted on all four lines, for the record
+
+Read once at 20:01:00 GMT-3 at f588c17, `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-10-h-sentinels`;
+`frozen()` on ticket 106 at HEAD accepted 7870ebc and blob `ba56183c945856b3b51ce7037664ca5446fd8d10`, no cell
+declared lost; the read's own checks passed on 52 cells, 0a's pool sha `c7fa38a045488bc0` held (the read stops
+otherwise). Exit 0, stderr empty, 73 lines, `/scratch2/diogoneiss/trident-2026-12-10-h-sentinels/read.out`, copied
+unedited below.
+
+**Calls, by the rule fixed above (all thresholds nominal):**
+
+| Target | Line | Covered | Rule's numbers | Call |
+|---|---|---|---|---|
+| H from K | new tables | 42 of 48 | p̄ 0.875, p̄ − t·SE 0.758 (so p̄ + t·SE 0.992); binomial refuted at ≤ 39; Clopper–Pearson lower bound 0.768 | not refuted |
+| H from K | `gas-drift` | 13 of 13 | refuted at ≤ 9; Clopper–Pearson lower bound 0.794 | not refuted |
+| H from KC | new tables | 32 of 36 | p̄ 0.889, p̄ − t·SE 0.776 (p̄ + t·SE 1.002); binomial refuted at ≤ 28; lower bound 0.764 | not refuted |
+| H from KC | `gas-drift` | 9 of 9 | refuted at ≤ 5; lower bound 0.717 | not refuted |
+
+- **Both targets not refuted** ("refuted when any line is refuted"). Beside, no call: `biodeg` 10 of 12 (H from K)
+  and 8 of 9 (H from KC).
+- **What follows, as written before the read and in the note of 14:29:** E220 (step 0a) did not refute either target
+  but its width criterion was met at no level, so by ticket 107's case "a target not refuted whose width fails at a
+  level: no column at that level". **No estimated H column follows, whatever these calls.** This study is read for the
+  record, and its 52 cells are measured H for Step 2 (the disclosed default).
+- **Do not read coverage as support for the estimator.** The band is E220's, two to three times wider than the 1%
+  margin the verdicts use; a wide band covers easily. Every Clopper–Pearson lower bound is under 0.90 (0.717 to
+  0.794); 42 of 48 is 87.5%, 32 of 36 is 88.9%.
+- **The clustered rule's non-monotone range** (32 to 40 of 48 from K, 24 to 29 of 36 from KC) does not hold either
+  count, so the call does not depend on it. On the new tables the 6 misses from K fall 3 at 20nan and 1 at each other
+  level; from KC 1, 1 and 2 at 40, 60 and 80nan.
+- **Already seen before this read, after the freeze line:** the nine `SQ` runs (E215, read 14:35) and the twelve
+  `biodeg` runs (E217, read 16:42). Two of 73 sentinels from K had x outside the training side's range (each counted).
+- **Machine and table are confounded** in the by-machine counts (gorgona8 holds E197's tables and `gas-drift`, medusa1
+  E198's and E200's), as the ticket said; no cause is given.
+- **The expectation:** the new-tables line not refuted (about 60) and the `gas-drift` line not refuted (about 55) both
+  held, and the target not refuted (about 35) held for both targets.
+- No ADR or default change. The freeze's hold on `report_common.py`, `src/training/config.py`, `src/training/types.py`
+  and `h_estimator_report.py`, and on the pool's promoted files and tags, is released with this read.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+  wall-robot-navigation_60nan s6237: finetune_seconds per fold 171 to 190
+  climate-model-simulation-crashes_60nan s6237: finetune_seconds per fold 20 to 24
+  climate-model-simulation-crashes_20nan s6237: finetune_seconds per fold 22 to 23
+  wall-robot-navigation_80nan s6237: finetune_seconds per fold 157 to 187
+  tic-tac-toe_40nan s6237: finetune_seconds per fold 20 to 22
+  climate-model-simulation-crashes_40nan s6237: finetune_seconds per fold 22 to 25
+  wall-robot-navigation_40nan s6237: finetune_seconds per fold 174 to 189
+  climate-model-simulation-crashes_80nan s6237: finetune_seconds per fold 19 to 25
+  tic-tac-toe_60nan s6237: finetune_seconds per fold 18 to 22
+  wall-robot-navigation_20nan s6237: finetune_seconds per fold 175 to 189
+  tic-tac-toe_20nan s6237: finetune_seconds per fold 20 to 22
+  tic-tac-toe_80nan s6237: finetune_seconds per fold 20 to 24
+  gas-drift_20nan s42: finetune_seconds per fold 1298 to 1306
+  gas-drift_40nan s42: finetune_seconds per fold 1291 to 1308
+  gas-drift_60nan s42: finetune_seconds per fold 1247 to 1330
+  gas-drift_80nan s42: finetune_seconds per fold 997 to 1704
+  splice_40nan s7025: finetune_seconds per fold 54 to 56
+  texture_80nan s7025: finetune_seconds per fold 53 to 67
+  churn_40nan s7025: finetune_seconds per fold 33 to 41
+  wdbc_80nan s7025: finetune_seconds per fold 8 to 9
+  segment_80nan s8126: finetune_seconds per fold 18 to 21
+  steel-plates-fault_20nan s7025: finetune_seconds per fold 20 to 21
+  wdbc_20nan s7025: finetune_seconds per fold 7 to 8
+  diabetes_80nan s7025: finetune_seconds per fold 7 to 8
+  cmc_20nan s8126: finetune_seconds per fold 10 to 12
+  splice_20nan s7025: finetune_seconds per fold 56 to 60
+  texture_20nan s7025: finetune_seconds per fold 52 to 66
+  churn_80nan s7025: finetune_seconds per fold 36 to 48
+  cmc_60nan s8126: finetune_seconds per fold 11 to 12
+  mfeat-zernike_20nan s8126: finetune_seconds per fold 22 to 23
+  wdbc_60nan s7025: finetune_seconds per fold 8 to 9
+  diabetes_40nan s7025: finetune_seconds per fold 6 to 9
+  segment_40nan s8126: finetune_seconds per fold 16 to 21
+  diabetes_20nan s7025: finetune_seconds per fold 7 to 7
+  splice_60nan s7025: finetune_seconds per fold 54 to 56
+  texture_60nan s7025: finetune_seconds per fold 53 to 75
+  churn_20nan s7025: finetune_seconds per fold 33 to 43
+  steel-plates-fault_60nan s7025: finetune_seconds per fold 16 to 18
+  cmc_80nan s8126: finetune_seconds per fold 11 to 12
+  wdbc_40nan s7025: finetune_seconds per fold 8 to 11
+  mfeat-zernike_80nan s8126: finetune_seconds per fold 28 to 33
+  segment_20nan s8126: finetune_seconds per fold 16 to 17
+  cmc_40nan s8126: finetune_seconds per fold 10 to 12
+  splice_80nan s7025: finetune_seconds per fold 44 to 66
+  texture_40nan s7025: finetune_seconds per fold 55 to 68
+  churn_60nan s7025: finetune_seconds per fold 34 to 44
+  steel-plates-fault_80nan s7025: finetune_seconds per fold 18 to 21
+  mfeat-zernike_40nan s8126: finetune_seconds per fold 22 to 24
+  mfeat-zernike_60nan s8126: finetune_seconds per fold 23 to 25
+  steel-plates-fault_40nan s7025: finetune_seconds per fold 16 to 18
+  diabetes_60nan s7025: finetune_seconds per fold 7 to 9
+  segment_60nan s8126: finetune_seconds per fold 18 to 22
+checks passed: 52 cells ({'gorgona8': 16, 'medusa1': 36}), 44 with numerical metrics; one finished run each, five folds, loss checkpoint and no calibration, every other recorded hyperparameter the recorded run's (DECODE_PATIENCE 0); every column the read and the gate use with no null; H, K and KC keys as report_common resolves them, with equal cell counts; no epochs_trained, no uncalibrated family; store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 52
+
+0a frozen at 7870ebc9731c35d9e1e327213090020bbfe7a7b4, scripts/experiments/h_estimator_report.py blob ba56183c945856b3b51ce7037664ca5446fd8d10
+
+H from K, 0a's frozen band, per run (2 of 73 sentinels with x outside the training side's x range, each counted):
+  new tables: 42 of 48 covered; by level 20nan 9 of 12; 40nan 11 of 12; 60nan 11 of 12; 80nan 11 of 12; by machine (no call) gorgona8 11 of 12; medusa 31 of 36
+    call: not refuted (clustered by table, 12 tables, mean share 0.875; P(refuted) at true coverage 90% 0.03, 80% 0.50, 70% 0.93, 50% 1.00 (nominal, independent runs); lower bound p̄ − t·SE 0.758; nominal binomial on 48: refuted at ≤ 39, not refuted, Clopper-Pearson lower bound 0.768)
+  gas-drift: 13 of 13 covered; by level 20nan 4 of 4; 40nan 4 of 4; 60nan 4 of 4; 80nan 1 of 1; by machine (no call) gorgona8 6 of 6; medusa 7 of 7
+    call: not refuted (exact binomial, nominal (one table): refuted at ≤ 9 of 13; P(refuted) at true coverage 90% 0.03, 80% 0.25, 70% 0.58, 50% 0.95; Clopper-Pearson lower bound 0.794)
+  biodeg (beside): 10 of 12 covered; by level 20nan 2 of 3; 40nan 2 of 3; 60nan 3 of 3; 80nan 3 of 3; by machine (no call) gorgona8 10 of 12
+  E219, H from K: not refuted (refuted when any line is refuted)
+
+H from KC, 0a's frozen band, per run (0 of 54 sentinels with x outside the training side's x range, each counted):
+  new tables: 32 of 36 covered; by level 40nan 11 of 12; 60nan 11 of 12; 80nan 10 of 12; by machine (no call) gorgona8 8 of 9; medusa 24 of 27
+    call: not refuted (clustered by table, 12 tables, mean share 0.889; P(refuted) at true coverage 90% 0.02, 80% 0.38, 70% 0.83, 50% 1.00 (nominal, independent runs); lower bound p̄ − t·SE 0.776; nominal binomial on 36: refuted at ≤ 28, not refuted, Clopper-Pearson lower bound 0.764)
+  gas-drift: 9 of 9 covered; by level 40nan 4 of 4; 60nan 4 of 4; 80nan 1 of 1; by machine (no call) gorgona8 4 of 4; medusa 5 of 5
+    call: not refuted (exact binomial, nominal (one table): refuted at ≤ 5 of 9; P(refuted) at true coverage 90% 0.01, 80% 0.09, 70% 0.27, 50% 0.75; Clopper-Pearson lower bound 0.717)
+  biodeg (beside): 8 of 9 covered; by level 40nan 2 of 3; 60nan 3 of 3; 80nan 3 of 3; by machine (no call) gorgona8 8 of 9
+  E219, H from KC: not refuted (refuted when any line is refuted)
+
+(not refuted is not passed: an estimated H column needs this, 0a's pass and 0a's width criterion; per level and per machine carry no call; the thresholds are nominal, see ticket 106)
+```
+
+</details>
