@@ -197,6 +197,19 @@ none: H from KC does not fill it.
 0a is **E220**, ticket [imputation-protocol/107](../tickets/imputation-protocol/107-h-estimator.md), which states the
 rule's numbers, its departures from step 0a above, and the order against E215's, E217's and E218's reads.
 
+## Step 2, item 2 decided (2026-12-10)
+
+E220 gave no estimated column (width not met at any level), so Step 2 needs measured H. Asked which family to measure
+first, the user answered at about 16:40 GMT-3 on 2026-12-10: **"Tabelas novas, sementes restantes (Recomendado)".**
+The twelve new tables run at all four levels on the two K seeds per table that E219 did not run, on medusa1: 96 new
+cells at H, which with E219's 48 (one K seed per table, ticket 106) complete the 144 of "the new tables on their K
+seeds" above. 63 of the 96 were recorded on gorgona8, so on medusa1 they are fresh measurements, not second readouts.
+
+This is **E221**, ticket [imputation-protocol/108](../tickets/imputation-protocol/108-new-tables-k-seeds-h.md): E197's
+rule per block against the bar and the K studies' tuned-bar files, read after E219's read and reported beside E216's
+calls; about 4.5 to 8 h on medusa1 instead of about 6 h on both machines. It runs Step 2's second family before the
+first (`gas-drift`), on the user's choice.
+
 ## Costs in one place
 
 - CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.

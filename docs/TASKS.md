@@ -1348,6 +1348,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     names it, pushed right after. CPU only, one read.
     **Done 2026-12-10** (read 14:26 GMT-3): H from K and H from KC not refuted, width not met at any level (half-width
     2.0 to 2.9 times the 1% limit): no estimated column; Step 2's planning without estimates is the user's.
+  - **E221 pre-registered 2026-12-10 17:24 GMT-3** ([imputation-protocol/108](tickets/imputation-protocol/108-new-tables-k-seeds-h.md)):
+    Step 2, item 2, the twelve new tables at H on the two K seeds per table E219 did not run (the user's "Tabelas
+    novas, sementes restantes (Recomendado)", 2026-12-10 about 16:40 GMT-3): 96 cells on medusa1 (33 second readouts,
+    63 fresh off their recorded machine), with E219's 48 the 144; E197's rule per block against the bar and the K
+    studies' tuned-bar files, three calls, each quoted beside E216's, never merged. The
+    read waits for E219's read. About 4.5 to 8 h on medusa1.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

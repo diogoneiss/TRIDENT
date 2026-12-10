@@ -256,6 +256,7 @@ fails when an entry has no row or a row no entry.
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | holds | BIG better than SMALL at H on 12 of 12: block A (40 and 60nan) and block B (20nan) hold under MAR and MNAR; a second readout of E119's and E121's trainings |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
+| E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 – | in progress | |
 
 ## Entries
 
@@ -6606,3 +6607,53 @@ fails when an entry has no row or a row no entry.
   0.90, and the two calls share the same 177 runs from 40nan. The band is two to three times wider than the 1% margin
   the verdicts use, so an estimate could not separate a win from a tie. Whatever E219 calls, Step 2 gets no estimate
   from 0a; planning it is the user's. No ADR or default change.
+
+### E221 · Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? (pre-registered 2026-12-10 17:24 GMT-3)
+
+- **Status:** in progress, pre-registered 2026-12-10 17:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
+  tudo, va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
+  2026-12-10 about 16:40 GMT-3 ("Tabelas novas, sementes restantes (Recomendado)"). T86. Step 2, item 2 of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/108](tickets/imputation-protocol/108-new-tables-k-seeds-h.md).
+- **Hypothesis:** on the seeds of the K studies E197, E198 and E200, the default decoder read at H (the loss
+  checkpoint, no calibration) gives the K studies' calls by E197's rule on two blocks, refuted on E197's tables and
+  mixed on E200's; on E198's, supported under K at the threshold, H is a little more likely to fall to mixed than to
+  stay supported. The family was fixed in the plan on 2026-12-09 (674bae0), before E216's read; the user picked it to
+  run first after E216 and E220. Expectation (percent, the lead's guesses): tables of E197 refuted about 85; of
+  E198 supported about 40, mixed about 45, refuted about 15; of E200 mixed about 60, refuted about 30, supported about
+  10.
+- **Scenarios:** arm `default`, every cell with `--decode_checkpoint loss --decode_calibration none
+  --score_induced_checkpoint --score_calibrated` and its recorded K run's configuration otherwise (patience 0), tag
+  `experiment = new-tables-k-seeds-h-2026-12-10`, two threads a cell. 96 new cells, all on medusa1: every new table at
+  20/40/60/80nan on the two K seeds E219 did not run (E197's tables 5080 and 9623, E198's 3362 and 5477, E200's 6391
+  and 4586). With E219's 48 cells (ticket 106, seeds 6237, 8126 and 7025) they make the 144 K cells at H.
+  - 33 of the 96 were recorded on medusa1 (store `host = medusa`): second readouts, gate expected equal. 63 were
+    recorded on gorgona8: fresh H measurements on another machine (E86; ADR 0034, 0035), baseline cache misses
+    (the key holds the hostname), K and KC beside from their own trajectory; epochs, K and KC expected to differ,
+    the recomputed CPU baselines may be equal; gate informational. E200's seeds split per cell.
+  - The K studies' 144 tuned-bar files reused (present and on their K runs' folds, checked 2026-12-10). They were
+    computed on gorgona8's CPU but for E200's seeds 4586 and 7025 (medusa1), so the H against tuned bar pair crosses
+    machines on 84 of the 144 read runs, against ADR 0035 decision 2 (both arms of a pair on one machine); the K
+    studies did so on 27. Guard: the mean-fill fold match on every run; if a new cell fails it, its tuned bar is
+    recomputed on medusa1's CPU on that cell's folds before any read (fixed in the ticket).
+  - One chain on medusa1 (`new_tables_k_seeds_h_chain.sh`): host check, source freeze, runner `--selftest`, GPU
+    memory logger, four queues (two per card, dealt by expected medusa1 walls: 405 minutes each), then `--checks` and
+    `--gate`. No smoke: the lead checks the first finished cells by hand on gorgona8 after a copy (queue 2 starts with
+    `churn_40nan` at 4586, recorded on medusa1, for an early same-machine gate). Projected about 4.5
+    to 8 h, most likely about 6.75 h. No timer.
+- **Measures and decision rule:** induced `impute_score` at H. Per variant, three runs (E219's seed and this study's
+  two), H minus the bar's best and minus the tuned bar, 15 fold pairs, `report_common.verdict`, margin 1%. Win: better
+  than both; loss: worse than either. Per block, the K study's thresholds (12 variants: supported with at least 7 wins
+  and at most 1 loss, refuted with at least 4 losses or at most 3 wins; 24: 13 and 3, 8 and 6). Three blocks, three
+  calls, never one, each quoted beside E216's call on the same block, never merged with it. Beside, no call (E216's lines): the strong tier, the weak
+  tier tuned on the validation mask, baseline means, the count over the 48. K and KC are logged, not read. Never pooled
+  with E216 or E201, never differenced against E197, E198 or E200. Confirmation tables (ADR 0026). The read waits for
+  E219's read (it refuses until ticket 106 holds an Outcome), because K per variant on these seeds is published and H
+  here would give E219's sentinels' y by subtraction. A gate prints, as counts and with no score, whether each cell's
+  epochs, K, KC and baselines equal its recorded K run's, in two groups by recording machine; it never blocks. A lost
+  cell reruns unchanged; the read refuses an incomplete set. `new_tables_k_seeds_h_run.py`,
+  `new_tables_k_seeds_h_report.py`.
+  - Already seen: K per variant on these seeds with the bar and the tuned bar on these folds (tickets 86, 87, 89:
+    2/4/6, 7/5/0, 16/3/5); H on E201's seeds (E216: 1/3/8, 7/4/1, 13/4/7); E219's 48 cells' checks and gate (equal),
+    not their H; E220's outcome (no estimated column). No H of any of the 144 cells was read. Read before this entry,
+    none on a new table: E220 (14:26), E215 (14:35), E217 (16:42), E218 (16:46); the user's decision came at about 16:40.
