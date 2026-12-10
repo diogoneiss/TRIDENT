@@ -1326,6 +1326,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain.
   - **E218 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md)):
     step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain.
+  - **E219 pre-registered 2026-12-10 12:54 GMT-3** ([imputation-protocol/106](tickets/imputation-protocol/106-h-sentinels.md)):
+    step 1d, sentinels for 0a's estimator on tables its pool never saw: 48 new-table cells (all four levels, one K
+    seed per table) and `gas-drift` seed 42, plus E215's nine `SQ` runs; read after 0a's freeze, "refuted" or "not
+    refuted". The user's decisions of 2026-12-10 in the plan's "Step 1d decided". E215's, E217's and E218's reads wait
+    for both pre-registration pushes, and E215's and E217's also for 106's freeze amendment, pushed right after 0a's.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

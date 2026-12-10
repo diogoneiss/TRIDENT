@@ -148,6 +148,28 @@ mixes two kinds of pair; 0a's ticket separates them.
 Still open with the user, untouched: the thesis sentences (T47, T48, T51, T57, T75), the smoke runs (E211 seed
 999; E212 seeds 9901/9902, which E215's smoke and gate reuse), the `decode_huber_delta` backfill.
 
+## Step 1d decided (2026-12-10)
+
+Asked three questions on the step-1d draft, the user answered at about 10:40 GMT-3 on 2026-12-10:
+
+1. **"48 células".** Every new OpenML table runs at all four levels (20, 40, 60 and 80nan) on one seed per table,
+   which replaces "one cell per new table at a level fixed by a written rule". The seed is the one all of whose cells
+   in its K study carry host `medusa` (E198's 8126 and E200's 7025, on medusa1); E197's tables never ran on medusa1,
+   so ticket 86's first seed, 6237, on gorgona8. `gas-drift` seed 42 at the four levels stays; seed 13 is not added.
+   52 new cells: gorgona8 16, medusa1 36.
+2. **"Não refutado + largura".** The outcome words are "refuted" and "not refuted", never "passed"; each call prints
+   its nominal power and a one-sided 95% lower bound of the coverage. Step 2's "estimated H" column (above, "Where the
+   estimator passed") needs 1d not refuted, 0a passing, and 0a's band-width criterion, which 0a's ticket defines.
+3. **"Incluir; leituras esperam".** E215's nine `SQ` runs enter 1d's `gas-drift` line. The reads of E215, E217 and
+   E218 wait until both 0a's and 1d's pre-registration commits are pushed; E216 may be read before.
+
+Order that follows from decision 3 (not the user's words): 1d's freeze amendment, naming 0a's pre-registration commit
+and the blob of `h_estimator_report.py`, is committed and pushed right after 0a's pre-registration push and before
+E215's and E217's reads, because those reads print the `SQ` and `biodeg` sentinels' y.
+
+1d is **E219**, ticket [imputation-protocol/106](../tickets/imputation-protocol/106-h-sentinels.md), which states
+its rule, its departures from row 1d above, and the cost (about 7 to 12.5 h on gorgona8, 1.5 to 3 h on medusa1).
+
 ## Costs in one place
 
 - CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.

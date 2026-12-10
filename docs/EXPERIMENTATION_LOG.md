@@ -254,6 +254,7 @@ fails when an entry has no row or a row no entry.
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – | in progress | |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
 
 ## Entries
 
@@ -6432,3 +6433,59 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 05:07 GMT-3, done, gate passed (no score):** 72 cells done, 0 failed (medusa1 04:54, gorgona8 05:05);
   `--checks` exit 0; `--gate` against E119/E121: epochs, K, masked cells and baselines equal on 72 of 72, KC on 36 of
   36, configuration on the 20 with a recorded file. Read in the morning.
+
+### E219 · Does the H estimator of step 0a hold on tables its pool never saw? (pre-registered 2026-12-10 12:54 GMT-3)
+
+- **Status:** in progress, pre-registered 2026-12-10 12:54 GMT-3. On the user's go of 2026-12-09 ("concordo com
+  tudo, va" to the plan) and 2026-12-10 ("vamos! comece pelo 3 passo 1d, desenhando isso"), and the user's three
+  decisions of 2026-12-10 about 10:40 GMT-3 ("48 células"; "Não refutado + largura"; "Incluir; leituras esperam").
+  T86. Step 1d of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/106](tickets/imputation-protocol/106-h-sentinels.md).
+- **Hypothesis:** step 0a's frozen rule (H − K, and H − KC from 40nan, predicted per run from the missing level and
+  the loss-to-induced epoch distance, fitted on 252 paid runs of nine tables) keeps its 90% band's coverage on tables
+  its pool holds no run of: the twelve new OpenML tables and `gas-drift`. Expectation (percent): new-tables line not
+  refuted about 60, `gas-drift` line about 55, a target not refuted about 35.
+- **Scenarios:** arm `default`, every cell with `--decode_checkpoint loss --decode_calibration none
+  --score_induced_checkpoint --score_calibrated`, tag `experiment = h-sentinels-2026-12-10`, two threads a cell. 52
+  new cells, each a rerun of a recorded K run on its seed and machine (patience 0):
+  - every new table at 20/40/60/80nan on one seed, by the rule "the seed all of whose cells in that K study carry
+    host `medusa`": E198's tables at 8126 and E200's at 7025 on medusa1 (36 cells); E197's three tables have no such
+    seed, so ticket 86's first seed, 6237, on gorgona8 (12 cells);
+  - `gas-drift` seed 42 at 20/40/60/80nan on gorgona8 (E190's cells).
+  - Paid, in the `gas-drift` line: E215's nine `SQ` runs (`gas-drift` 20/40/60nan, seeds 7346/3918/5207). E215's,
+    E217's and E218's reads wait until this ticket's and 0a's pre-registration commits are pushed.
+  - Beside, no call: E217's twelve `biodeg` runs. E201 and E211 hold no K and no epochs, so none is usable.
+  - One chain per machine (`h_sentinel_chain.sh`): source freeze, runner `--selftest`, GPU memory logger. gorgona8:
+    E197's twelve cells in four queues take the smoke's role; `gas-drift` (four one-cell queues, 20+40nan then
+    60+80nan, the source freeze rechecked before each round) starts only on their `--checks --partial` passing. medusa1: four queues, two per card.
+  - Projected: medusa1 about 1.5 to 3 h, gorgona8 about 7 to 12.5 h. No timer.
+- **Measures and decision rule:** the read applies 0a's committed procedure once per target on its sha-checked pool's
+  training side, per run, whatever 0a's unit; never refitted, never pooled with 0a's read. It refuses unless a dated
+  amendment of the ticket, committed and pushed right after 0a's pre-registration push and before E215's and E217's
+  reads, carries 0a's pre-registration commit (which must be the one commit that added `h_estimator_report.py`) and
+  that script's blob, both matching `git`, with 0a's imports (`report_common.py`, `src/training/config.py`,
+  `types.py`) unchanged since that commit; if they moved or `POOL_SHA` fails, the read stops and the user decides. It prints coverage counts only (per line, per level, per machine, and how many sentinels' x lies outside the
+  training side's range), never a score, gap, prediction or width.
+  - New tables (H from K 48 runs, H from KC 36, 12 tables): per table share p_t, p̄ over tables, SE = sd/√12;
+    **refuted** if p̄ + t(0.95, 11)·SE < 0.90 (SE 0: iff p̄ < 0.90). Size 0.027 / 0.023; P(refuted) at true coverage
+    80 / 70% 0.50 / 0.93 (K), 0.38 / 0.83 (KC), independent runs. Not monotone in hits: 37 of 48 covered can be
+    not refuted where 38 is refuted (ticket 106 gives the pairs).
+  - `gas-drift` (H from K 13 runs, H from KC 9): exact binomial, nominal (one table): refuted at ≤ 9 and ≤ 5.
+  - Beside each call: nominal power, a one-sided 95% lower bound (p̄ − t·SE; Clopper–Pearson), and on the new tables
+    the nominal binomial (refuted at ≤ 39 of 48, ≤ 28 of 36), which does not call.
+  - A target is **refuted** when any line is refuted, **not refuted** otherwise; never "passed". Family-wise, nominal:
+    0.060 (K), 0.031 (KC). Per level and per machine: no call.
+  - Lost cells: rerun unchanged; a cell that cannot finish, or an `SQ` or `biodeg` run failing `measure()` or
+    `off_default()` (not rerun), is declared lost by an amendment before the read, and its line is called on the
+    reduced n by the same formulas. If 0a's committed `TEST_ONLY` keeps `biodeg` on its training side, the beside
+    line is labelled in-sample. If 0a makes one call over both targets, 1d's is refuted when any of its four lines
+    is (nominal family-wise rate at most 0.092).
+  - Consequence: Step 2's "estimated H" column for a target needs 1d not refuted, 0a passing and 0a's width
+    criterion, and never on `nomao`, `biodeg` or the new tables. The cells are spent as a test (ADR 0026): no revised
+    estimator is tested on them again. Whatever the calls, the 52 cells are measured H for Step 2.
+  - A gate prints, as counts and with no score, whether each cell's epochs, K, KC and baselines equal the recorded
+    run's; failing it does not remove a sentinel.
+  - Already seen: K of every sentinel (tickets 79, 86, 87, 89, 99); H per variant on E201's seeds (ticket 90) and
+    E211's (ticket 98); x on disk in the recorded runs' fold tables, partly published (ticket 99). No sentinel's H or
+    x was computed before this entry. E216 was read at 11:39 GMT-3, before this entry's commit: H against the bar
+    and the tuned bar on E201's seeds, no K, no x (ticket 106, "Order against the other reads").
