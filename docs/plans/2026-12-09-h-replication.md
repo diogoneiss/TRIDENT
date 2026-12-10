@@ -170,6 +170,33 @@ E215's and E217's reads, because those reads print the `SQ` and `biodeg` sentine
 1d is **E219**, ticket [imputation-protocol/106](../tickets/imputation-protocol/106-h-sentinels.md), which states
 its rule, its departures from row 1d above, and the cost (about 7 to 12.5 h on gorgona8, 1.5 to 3 h on medusa1).
 
+## Step 0a decided (2026-12-10)
+
+Asked four questions on the step-0a draft, the user answered at about 13:20 GMT-3 on 2026-12-10:
+
+1. **"Run (Recomendado)".** The unit is one run, not a variant as in step 0a above.
+2. **"Refutado, 5% no conjunto (Recomendado)".** "Refuted" or "not refuted", never "passed": a target is refuted when
+   any of its levels has a covered count at or below the largest k with P(Bin(n, 0.9) ≤ k) ≤ 0.05 / its number of
+   levels. This replaces "at least 85% at every level", which at these counts fails an exact 90% band about one time
+   in three. Beside each call, its nominal power and a one-sided 95% Clopper–Pearson lower bound per level.
+3. **"Meia-largura <=1% do K (Recomendado)".** Step 2's column also needs, per target and level, the half-width
+   Step 2 would use to be at most 1% of the training tables' mean K (or KC) at that level (`biodeg` left out of
+   both), printed at the read only.
+4. **"Duas chamadas (Recomendado)".** Two targets, two calls: H from K at 20 to 80nan, H from KC at 40 to 80nan; H
+   from KC not refuted alone frees 40nan and above only.
+
+The other four open decisions were closed without the user, none on a score: `biodeg` never trains the estimator (a
+confirmation table, ADR 0026); the three-seed line is deleted (the read prints nothing else); off-MCAR runs stay out;
+if both targets are not refuted from 40nan, Step 2 uses H from K everywhere, H from KC only where 0a refutes H from K.
+So "Where the estimator passed" in Step 2 reads, per level: if 1d refutes a target, ticket 106 holds (priority alone,
+unless the user decides otherwise). Otherwise from K when 0a does not refute H from K and H from K's width is met at
+the level; otherwise, at 40nan and above, from KC when 0a refutes H from K, does not refute H from KC, and H from
+KC's width is met at the level; otherwise no estimate. A level where H from K is not refuted but fails its width gets
+none: H from KC does not fill it.
+
+0a is **E220**, ticket [imputation-protocol/107](../tickets/imputation-protocol/107-h-estimator.md), which states the
+rule's numbers, its departures from step 0a above, and the order against E215's, E217's and E218's reads.
+
 ## Costs in one place
 
 - CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.

@@ -255,6 +255,7 @@ fails when an entry has no row or a row no entry.
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
+| E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 – | in progress | |
 
 ## Entries
 
@@ -6506,3 +6507,52 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 13:32 GMT-3, first cells (no score):** `--checks --partial` and `--gate` by hand on medusa1's first 12
   and gorgona8's first 8 cells: all equal to the recorded runs; gorgona8's checks passed on a rerun after a race between
   a parent and its mirror (ticket 106, Notes). Cache hits so far.
+
+### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
+
+- **Status:** in progress, pre-registered 2026-12-10 14:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
+  tudo, va" to the plan, whose decision 4 accepts pooling the paid pairs) and the user's four decisions of 2026-12-10
+  about 13:20 GMT-3 ("Run (Recomendado)"; "Refutado, 5% no conjunto (Recomendado)"; "Meia-largura <=1% do K
+  (Recomendado)"; "Duas chamadas (Recomendado)"). T86. Step 0a of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/107](tickets/imputation-protocol/107-h-estimator.md). CPU only, one read, no training.
+- **Hypothesis:** per run, H − K (and H − KC from 40nan) on induced `impute_score`, where H is the loss checkpoint
+  with no calibration (ADR 0024), K the induced checkpoint (ADR 0015) and KC K calibrated (ADR 0027), is predicted
+  from the missing level and x, the mean distance between the loss and induced checkpoint epochs as a share of the
+  decode epochs, well enough that a 90% band, fitted with the run's table left out, holds the measured H at every
+  level. Expectation (percent, the lead's guesses): H from K not refuted about 60, H from KC about 60, both refuted about 30; the width
+  criterion met at 20 and 40nan about 50, at 60 and 80nan about 25.
+- **Scenarios:** 252 paid runs (one per variant and seed) of nine tables, from 22 `experiment` tags, all on
+  gorgona8 (231 on torch 2.5.1), finished 2026-10-03 to 2026-11-03: original MCAR files only, today's default
+  decoder by resolved parameters (the readout flags apart), `DECODE_PATIENCE` 0; pool sha256 `c7fa38a045488bc0`
+  frozen in the script. By level 75, 39, 81 and 57 runs (H from K); KC on the 177 from 40nan. `biodeg`, a
+  confirmation table (ADR 0026), is held out and counted, never trained on. Off-MCAR runs are out.
+- **Measures and decision rule:** least squares of y on one intercept per level and x; band per level = the
+  ceil(0.9 (n + 1))-th smallest absolute residual of each training table predicted without itself; each of the nine
+  tables held out of the whole procedure in turn; unit one run (a departure from the plan's variant).
+  - Two targets, two calls (H from K at 20 to 80nan, H from KC at 40 to 80nan). A target is **refuted** when any
+    level's covered count is at or below the largest k with P(Bin(n, 0.9) ≤ k) ≤ 0.05 / levels: H from K at ≤ 60,
+    29, 65, 45 of 75, 39, 81, 57; H from KC at ≤ 30, 66, 45 of 39, 81, 57. Otherwise **not refuted**, never
+    "passed". Nominal size 0.0265 and 0.0362; nominal power at true coverage 80% 0.921 and 0.893 (1.000 at 70% and
+    50%). Beside: a one-sided 95% Clopper–Pearson lower bound per level. Replaces the plan's "at least 85% at every
+    level", which fails an exact 90% band with probability 0.369 and 0.323 at these counts. All these rates take
+    runs as independent. Runs of one table move together: if each table at a level were covered or missed whole,
+    missed with probability 0.10, an exact band would be refuted with probability about 0.55 (H from K) and 0.54
+    (H from KC). With one level alone at 80% coverage and the others at 90%, the chance of refuting is 0.26 to 0.58
+    (H from K) and 0.39 to 0.68 (H from KC), depending on the level.
+  - Width criterion, per target and level, printed at the read only: the half-width Step 2 would use (the same band
+    procedure fitted on every training table) at most 1% of the training tables' mean K (H from K) or KC (H from
+    KC) at that level (`biodeg` out of both), the 1% the studies pass to `report_common.verdict` as `sesoi`.
+  - Consequence, per level, for Step 2's "estimated H" column (a labelled estimate, never a verdict, development
+    tables only): if E219 (ticket 106) refutes a target, 106's "Step 2 is planned by priority alone, unless the user
+    decides otherwise" holds. Otherwise from K when this study does not refute H from K and H from K's width is met
+    at the level; otherwise, at 40nan and above, from KC when this study refutes H from K, does not refute H from KC,
+    and H from KC's width is met at the level; otherwise none. A level where H from K is not refuted but fails its
+    width gets no column, with no fallback to KC. E219's cells are measured H for Step 2 whatever the calls.
+  - Order: E216 was read at 11:39 GMT-3 (H against the bar on E201's seeds, no K, so no y of any pool run). E215's,
+    E217's and E218's reads wait until this ticket's and ticket 106's pre-registrations are pushed. E215's and
+    E217's also wait for ticket 106's freeze line, naming this ticket's commit (the one commit that adds
+    `h_estimator_report.py`), pushed right after it.
+  - Already seen: K − H by variant and by level for E34, E35, E43, E44 and E51 in committed tickets and this log,
+    which partly shows the spread of y (near zero on most variants, −0.029 to −0.045 on a few at 60 and 80nan); no
+    coefficient, residual, half-width, reference mean of the pool or coverage was computed before this entry.

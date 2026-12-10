@@ -1333,6 +1333,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     refuted". The user's decisions of 2026-12-10 in the plan's "Step 1d decided". E215's, E217's and E218's reads wait
     for both pre-registration pushes, and E215's and E217's also for 106's freeze amendment, pushed right after 0a's.
     Launched 2026-12-10 12:54 GMT-3 on both machines at 9dfa575.
+  - **E220 pre-registered 2026-12-10 14:24 GMT-3** ([imputation-protocol/107](tickets/imputation-protocol/107-h-estimator.md)):
+    step 0a, the estimator of H from K (20 to 80nan) and from KC (40 to 80nan), per run, on 252 paid runs of nine
+    tables, each table left out; two calls, "refuted" or "not refuted" at binomial thresholds (5% per target), plus a
+    width criterion (half-width at most 1% of the mean K or KC) for Step 2's column. The user's decisions of
+    2026-12-10 in the plan's "Step 0a decided". This commit adds `h_estimator_report.py`; ticket 106's freeze line
+    names it, pushed right after. CPU only, one read.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.
