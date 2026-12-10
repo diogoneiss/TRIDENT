@@ -531,3 +531,18 @@ reused)".
     `git diff d39f518 -- src train.py datasets pyproject.toml uv.lock scripts/experiments/h_sentinel_run.py
     scripts/experiments/wide_table_run.py scripts/experiments/c15_queue.sh` is empty, and `git diff --stat 9dfa575 HEAD`
     over those and the imported report modules is empty.
+
+- **2026-12-10 20:54 GMT-3, launched; first cells checked by hand (no score).** Commit 4482435 pushed. medusa1 pulled to
+  it (E221's frozen paths and chain unchanged from d39f518); the runner's `--selftest` by hand: "… 4 TabPFN sidecars
+  on this disk fitted on their seed's recorded host; medusa1 deal equal to E210 progress.log; 4 units' recorded
+  configuration equal …". Its chain started 19:39:27 (cards at 5,950 and 5,716 MiB before the queues, E221 beside).
+  gorgona8's chain started 19:57:10 once E219's chain had ended (card at 1 MiB), round 1 (20 and 40nan, seed 7).
+  - Seed 13's 20nan and 40nan cells done at 20:48:55 and 20:48:40 (about 70 minutes; a cache hit). E222's medusa1
+    memory peak so far 15,159 MiB on a card of 32,607, E221's eight cells beside.
+  - On medusa1, into `<state>/manual-first/`: `--checks --partial` exit 0, stderr empty (seed 7's units left to
+    gorgona8; "TabPFN files: 4 of 12 (those on this disk) present … on the 2 found H cells'"); `--gate` exit 0: seed
+    13's group "2 finished cells of 4", every line equal on 2 of 2, KC beside on 1 of 1.
+  - The two finished cells, and only they, copied to gorgona8's `<state>/medusa1/results/`. On gorgona8: `--checks
+    --partial` exit 0, stderr empty: "checks passed: 2 cells ({'gorgona8': 0, 'medusa1': 2}) … store: one FINISHED
+    parent with its host, none RUNNING, and its mirror, for each of the 2"; "TabPFN files: 12 of 12 … on the 2 found H
+    cells'".

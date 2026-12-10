@@ -6736,3 +6736,6 @@ fails when an entry has no row or a row no entry.
     E215 (14:35), E217 (16:42), E218 (16:46); the user's decision came at about 18:10. The expectation was written
     after E215's read, the closest evidence (`gas-drift` at H against the bar on other seeds), so it is not
     independent of it.
+- **2026-12-10 20:54 GMT-3, launched (no score):** medusa1 (seed 13) from 19:39, gorgona8 (seed 7) from 19:57 after
+  E219's chain ended; seed 13's first two cells checked on both machines and gated equal on every line (2 of 2), the
+  TabPFN fold match held; medusa1 memory peak 15,159 MiB a card. Ticket 109, Notes.
