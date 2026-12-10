@@ -251,7 +251,7 @@ fails when an entry has no row or a row no entry.
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – | in progress | |
-| E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – | in progress | |
+| E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
@@ -6322,7 +6322,8 @@ fails when an entry has no row or a row no entry.
 
 ### E216 · Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (pre-registered 2026-12-09 15:39 GMT-3)
 
-- **Status:** in progress (tuned-bar lanes launched 2026-12-09 17:12 GMT-3); pre-registered 2026-12-09 15:39 GMT-3 on the user's
+- **Status:** done 2026-12-10 (read once 11:39 GMT-3): tables of E197 refuted, of E198 supported, of E200 mixed;
+  pre-registered 2026-12-09 15:39 GMT-3 on the user's
   go of 2026-12-09 ("concordo com tudo, va"). T86, step 0c of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md).
@@ -6347,6 +6348,16 @@ fails when an entry has no row or a row no entry.
   (5169571, 15:39 GMT-3): my session was interrupted in between; no file existed before 17:12.
 - **2026-12-09 23:27 GMT-3, tuned bar complete (no score):** 144 of 144 files (gorgona8 48, medusa1 96 copied, equal by
   md5), 0 failed; `--checks` exit 0. Read in the morning.
+- **Results (read once 2026-12-10 11:39 GMT-3 at 3d16c20, `new_tables_h_report.py` at 5169571, exit 0, stderr empty;
+  printout unedited in the ticket's Outcome):** win / neither / loss against the bar and the tuned bar, per block: tables
+  of E197 1 / 3 / 8 of 12; of E198 7 / 4 / 1 of 12; of E200 13 / 4 / 7 of 24. Beside, no call: 21 / 11 / 16 over the
+  48. Against the untuned bar alone, counted from the printout: 4/1/7, 9/2/1 and 18/1/5, equal to ticket 90's.
+- **Conclusion (2026-12-10): three calls, never one.** Tables of E197 **refuted** (forced before the read by ticket
+  90); tables of E198 **supported**, at both edges of the threshold (exactly 7 wins, exactly 1 loss); tables of E200
+  **mixed**, one loss short of refuted. On E198's tables the deployable decoder is ahead of the simple imputers even
+  when they are tuned with an oracle (ADR 0022); on E197's it is not; on E200's no reading. H and K come from
+  different runs and seeds, so nothing is set beside E197, E198 or E200 as an effect of the readout. No ADR or
+  default change; the thesis sentence (T75) is the user's.
 
 ### E217 · Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 
@@ -6489,3 +6500,6 @@ fails when an entry has no row or a row no entry.
     E211's (ticket 98); x on disk in the recorded runs' fold tables, partly published (ticket 99). No sentinel's H or
     x was computed before this entry. E216 was read at 11:39 GMT-3, before this entry's commit: H against the bar
     and the tuned bar on E201's seeds, no K, no x (ticket 106, "Order against the other reads").
+- **2026-12-10 12:57 GMT-3, launched (no score).** Both chains at 9dfa575: gorgona8 12:54:15 GMT-3 (E197's tables,
+  queues 1 to 4), medusa1 12:54:24 GMT-3 (four queues, two per card); freeze and runner `--selftest` passed on both
+  (ticket 106, Notes).

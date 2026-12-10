@@ -495,3 +495,13 @@ The plan's row 1d is "4 + 12 cells … about 6 h + 1 h … the read prints cover
   read's source lookup finds 9 `SQ` and 12 `biodeg` runs, each with its fold table at the artifact path.
   medusa1's 36 recorded units: 72 files equal by sha256 to gorgona8's copies; `/scratch/diogoneiss/trident-2026-12-01-
   new-tables-2` and `-3` exist there, E190's and E197's states do not (each machine checks its own).
+- **2026-12-10 12:57 GMT-3, launched (no score).** Both chains at 9dfa575, this ticket's commit. gorgona8's
+  started 12:54:15 GMT-3: source freeze and runner `--selftest` passed, queues 1 to 4 on E197's tables, seed 6237.
+  medusa1 pulled to 9dfa575 (working tree clean on the frozen paths; GPUs at 2 MiB); its runner `--selftest`, run by
+  hand first with a scratch `QUEUE_STATE`, passed: "52 units (gorgona8 16, medusa1 36) … seeds by the store's host
+  tags {'E197': 6237, 'E198': 8126, 'E200': 7025}; 36 units' recorded configuration equal to today's but for
+  DECODE_CHECKPOINT, DECODE_CALIBRATION (and DECODE_HUBER_DELTA 0.0, new since) … DECODE_PATIENCE 0" (36: the units
+  whose recorded run is on medusa1's disk). Its chain started 12:54:24 GMT-3 from a login shell: freeze and
+  `--selftest` passed, four queues, 1 and 3 on card 0, 2 and 4 on card 1, the four `splice` cells first. At the first
+  finished cell on each machine, `--checks --partial` and `--gate` are run by hand into files outside the state's
+  `checks_small.*`.
