@@ -253,7 +253,7 @@ fails when an entry has no row or a row no entry.
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported | HU better than SQ by mae_num_z on 3 of 3 at H, worse by impute_score on none (better at 60nan); a second readout of E212's trainings |
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported / mixed | E195's rule at H supported (better than the bar 4 of 4); E199's rule at H mixed (wins 20 to 60nan, loses to the tuned bar at 80nan); a second readout of E195's trainings |
-| E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | holds | BIG better than SMALL at H on 12 of 12: block A (40 and 60nan) and block B (20nan) hold under MAR and MNAR; a second readout of E119's and E121's trainings |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 
@@ -6415,7 +6415,8 @@ fails when an entry has no row or a row no entry.
 
 ### E218 · Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-09 18:43 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+- **Status:** done 2026-12-10 (read once 16:46 GMT-3): all four calls hold; pre-registered 2026-12-09 18:43
+  GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
   relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1b of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md).
@@ -6461,6 +6462,15 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 05:07 GMT-3, done, gate passed (no score):** 72 cells done, 0 failed (medusa1 04:54, gorgona8 05:05);
   `--checks` exit 0; `--gate` against E119/E121: epochs, K, masked cells and baselines equal on 72 of 72, KC on 36 of
   36, configuration on the 20 with a recorded file. Read in the morning.
+- **16:49 GMT-3, cost stop rule (times only):** not triggered; first SMALL cell per queue 0.72 to 1.30 times its
+  recorded wall (limit 2).
+- **Results (read once 2026-12-10 16:46 GMT-3 at 888cace; printout unedited in the ticket's Outcome):** BIG − SMALL at
+  H better on all 12 variants: block A MAR 4 of 4, MNAR 4 of 4 (−1.05% to −5.84%); block B MAR 2 of 2, MNAR 2 of 2
+  (−4.69% to −6.55%).
+- **Conclusion (16:49 GMT-3): all four calls hold.** ADR 0037 decision 3's and ADR 0018 decision 4's statements are
+  also found at H under MAR and MNAR. A second readout of E119's and E121's trainings. Thinnest: `letter_probit_60nan`
+  −1.05%. The lead shrinks at H on all 8 of block A against the recorded readout, not in block B (1 of 4). No ADR
+  change; which readout the ADRs cite is the user's.
 
 ### E219 · Does the H estimator of step 0a hold on tables its pool never saw? (pre-registered 2026-12-10 12:54 GMT-3)
 

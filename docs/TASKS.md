@@ -1328,7 +1328,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain. **Done 2026-12-10:** E195's rule
     at H supported (4 of 4), E199's rule at H mixed (loss to the tuned bar at 80nan).
   - **E218 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md)):
-    step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain.
+    step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain. **Done
+    2026-12-10:** all four calls hold (BIG better at H on 12 of 12).
   - **E219 pre-registered 2026-12-10 12:54 GMT-3** ([imputation-protocol/106](tickets/imputation-protocol/106-h-sentinels.md)):
     step 1d, sentinels for 0a's estimator on tables its pool never saw: 48 new-table cells (all four levels, one K
     seed per table) and `gas-drift` seed 42, plus E215's nine `SQ` runs; read after 0a's freeze, "refuted" or "not

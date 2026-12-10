@@ -321,3 +321,289 @@ From tickets 49 and 50, the log, `large_batch.py` and the recorded state directo
   configuration but for the checkpoint and calibration on 20 of 20 (the recorded `hyperparameters.json` exists only for
   gorgona8's cells; medusa1's copies on gorgona8 hold none). So the H read is a second readout of E119's and E121's
   trainings. The read, and the cost stop rule from the progress logs, wait for the morning, after the advisor.
+
+## Note (2026-12-10 16:49 GMT-3): the cost stop rule, applied from the progress logs (times only)
+
+- Not triggered. Each queue's first SMALL cell against the recorded wall of the same variant and seed in arm `M`
+  (E119's and E121's `progress.log`, each machine its own): gorgona8 queue 1 `pendigits_marf_40nan` s42 25 against
+  22 minutes (1.14), queue 2 `pendigits_probit_40nan` s42 25 against 20 (1.24); medusa1 queues 1 to 4
+  (`letter_*_60nan`, seeds 13 and 7) 28/24 (1.18), 29/23 (1.30), 32/32 (1.01), 32/44 (0.72). The limit was 2.
+- A first pass of the script matched both recorded arms (`M_` and `BIG_`) and was redone against `M` alone; the
+  figures above are the second pass. Script: the session scratchpad's `cost218.py` (timestamps only).
+
+## Outcome (read once 2026-12-10 16:46 GMT-3; written 2026-12-10 16:49 GMT-3): all four calls hold
+
+Read once at 16:46:33 GMT-3 at 888cace, `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-09-encoder-off-mcar-h`,
+`ENCODER_H_SMOKE` unset; `git diff --stat e0f303d 888cace` empty on `encoder_off_mcar_h_report.py`,
+`encoder_off_mcar_h_run.py` and `report_common.py`, working tree clean on them. Before it: `--checks` exit 0, stderr
+empty ("checks passed: 72 runs, five folds each; … baselines equal within the pair on 36 of 36; finetune_seconds a
+fold SMALL 46 to 542, BIG 41 to 654; units by machine: gorgona8 10, medusa1 26"); in the store, 72 parents
+`FINISHED` and active (gorgona8 10 SMALL and 10 BIG, `medusa` 26 and 26), `loss`/`none`, none `RUNNING`, 72 mirrors.
+Exit 0, stderr empty, 231 lines, `/scratch2/diogoneiss/trident-2026-12-09-encoder-off-mcar-h/read.out`, copied
+unedited below.
+
+**Four calls, never merged (BIG − SMALL on induced `impute_score` at H, relative to SMALL):**
+
+| Block | Mechanism | Better / no difference / worse | Call |
+|---|---|---|---|
+| A (E119's variants, 40 and 60nan, ADR 0037 decision 3) | MAR (`marf`) | 4 / 0 / 0 of 4 | holds |
+| A | MNAR (`probit`) | 4 / 0 / 0 of 4 | holds |
+| B (E121's variants, 20nan, ADR 0018 decision 4) | MAR | 2 / 0 / 0 of 2 | holds |
+| B | MNAR | 2 / 0 / 0 of 2 | holds |
+
+- **What it means, as written before the first cell:** each decision's statement for that mechanism is also found at
+  the readout a deployed model uses. The user may have ADR 0037 decision 3 (block A) and ADR 0018 decision 4 (block
+  B) say which readout each of its numbers is on. Nothing changes on its own.
+- **A second readout, not a replication.** The gate found epochs, K, the masked cells and the baselines equal to
+  E119's and E121's runs on 72 of 72 and KC on 36 of 36; the configuration was compared on gorgona8's 20 cells only
+  (medusa1's copies hold no recorded `hyperparameters.json`).
+- **The thinnest call:** `letter_probit_60nan`, −1.05% [−1.42%, −0.68%], about the size of the 1% margin, seeds
+  −0.76%, −1.47%, −0.92%.
+- **Beside, no call (counted by script from this printout):**
+  - Each arm at H against the bar: better on 11 of 12 variants for each arm; on `letter_marf_20nan` both arms are
+    worse than the bar, so there "BIG better than SMALL" is not "ahead of the bar".
+  - H − KC on the same trajectory is "worse" for both arms on all 12 variants; H − K is "worse" for each arm on 6 of
+    block A's 8 and, in block B, on 2 of 4 for SMALL and none for BIG ("equivalent" on 4).
+- **The expectation:** the four calls went better than guessed (holds about 70 and 60 in block A, 75 in block B).
+  "BIG's lead shrinks at H": against the recorded readout (K on the two `marf_40nan` variants, KC on the other six),
+  the lead is smaller at H on 8 of block A's 8; in block B (recorded readout K) it is smaller on 1 of 4 and larger on
+  3, by at most 0.13 points. Counts only, no test.
+- No ADR or default change; E220's band is not set beside any line here. The thesis sentences are the user's.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+checks passed: 72 runs, five folds each; loss checkpoint, no calibration, DECODE_PATIENCE 0 and the arm's encoder in every run; the 15 columns the read uses present with no null, H, K and KC keys as report_common resolves them, the bar resolved on every run; baselines equal within the pair on 36 of 36; finetune_seconds a fold SMALL 46 to 542, BIG 41 to 654; units by machine: gorgona8 10, medusa1 26
+
+## Block A (E119's variants, 40 and 60nan, ADR 0037 decision 3): BIG − SMALL on impute/induced/impute_score at H, relative to SMALL (fold-pair t, seed agreement, SESOI 0.01)
+
+pendigits_marf_40nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -3.53% [-4.74%, -2.33%], by seed -4.00%, -2.45%, -4.15% -> better; masked -4.22%
+  beside, no call:
+  BIG − SMALL impute_score at K: -3.61% [-4.41%, -2.81%], by seed -3.81%, -2.97%, -4.05% -> better
+  BIG − SMALL impute_score at KC: -5.48% [-6.32%, -4.64%], by seed -5.71%, -4.89%, -5.84% -> better
+  SMALL: H − K impute_score: 0.3284 against 0.3269: +0.0015 [-0.0004, +0.0034], by seed +0.0026, -0.0006, +0.0024 -> none
+  SMALL: H − KC impute_score: 0.3284 against 0.3254: +0.0030 [+0.0011, +0.0050], by seed +0.0044, +0.0008, +0.0039 -> worse
+  SMALL at H − bar (knn5) impute_score: 0.3284 against 0.3549: -0.0264 [-0.0300, -0.0228], by seed -0.0254, -0.0298, -0.0241 -> better
+  SMALL: loss checkpoint epoch per fold 423 to 571 (median 541)
+  SMALL: induced checkpoint epoch per fold 477 to 588 (median 538)
+  SMALL: 0.20 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.3169 against 0.3152: +0.0017 [-0.0002, +0.0035], by seed +0.0019, +0.0012, +0.0020 -> none
+  BIG: H − KC impute_score: 0.3169 against 0.3076: +0.0093 [+0.0072, +0.0114], by seed +0.0098, +0.0087, +0.0093 -> worse
+  BIG at H − bar (knn5) impute_score: 0.3169 against 0.3549: -0.0380 [-0.0425, -0.0336], by seed -0.0386, -0.0377, -0.0378 -> better
+  BIG: loss checkpoint epoch per fold 362 to 547 (median 514)
+  BIG: induced checkpoint epoch per fold 385 to 586 (median 526)
+  BIG: 0.29 h per run (folds' total_seconds)
+
+pendigits_marf_60nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -2.77% [-3.55%, -1.99%], by seed -3.17%, -3.14%, -2.01% -> better; masked -2.97%
+  beside, no call:
+  BIG − SMALL impute_score at K: -3.02% [-3.57%, -2.48%], by seed -3.31%, -2.92%, -2.84% -> better
+  BIG − SMALL impute_score at KC: -4.73% [-5.25%, -4.21%], by seed -4.96%, -4.59%, -4.65% -> better
+  SMALL: H − K impute_score: 0.3733 against 0.3701: +0.0032 [+0.0016, +0.0047], by seed +0.0008, +0.0044, +0.0043 -> worse
+  SMALL: H − KC impute_score: 0.3733 against 0.3677: +0.0056 [+0.0040, +0.0072], by seed +0.0026, +0.0069, +0.0073 -> worse
+  SMALL at H − bar (knn5) impute_score: 0.3733 against 0.4107: -0.0374 [-0.0412, -0.0335], by seed -0.0388, -0.0369, -0.0365 -> better
+  SMALL: loss checkpoint epoch per fold 423 to 575 (median 486)
+  SMALL: induced checkpoint epoch per fold 490 to 592 (median 542)
+  SMALL: 0.20 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.3629 against 0.3589: +0.0040 [+0.0009, +0.0071], by seed +0.0013, +0.0034, +0.0073 -> worse
+  BIG: H − KC impute_score: 0.3629 against 0.3503: +0.0126 [+0.0094, +0.0158], by seed +0.0091, +0.0119, +0.0169 -> worse
+  BIG at H − bar (knn5) impute_score: 0.3629 against 0.4107: -0.0477 [-0.0518, -0.0437], by seed -0.0506, -0.0486, -0.0440 -> better
+  BIG: loss checkpoint epoch per fold 322 to 571 (median 494)
+  BIG: induced checkpoint epoch per fold 450 to 562 (median 513)
+  BIG: 0.28 h per run (folds' total_seconds)
+
+letter_marf_40nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -5.84% [-6.20%, -5.49%], by seed -5.78%, -5.81%, -5.93% -> better; masked -5.24%
+  beside, no call:
+  BIG − SMALL impute_score at K: -5.94% [-6.26%, -5.63%], by seed -6.02%, -5.92%, -5.89% -> better
+  BIG − SMALL impute_score at KC: -7.38% [-7.75%, -7.02%], by seed -7.47%, -7.33%, -7.36% -> better
+  SMALL: H − K impute_score: 0.4445 against 0.4440: +0.0004 [-0.0001, +0.0009], by seed +0.0000, +0.0002, +0.0010 -> equivalent
+  SMALL: H − KC impute_score: 0.4445 against 0.4423: +0.0022 [+0.0016, +0.0028], by seed +0.0017, +0.0020, +0.0028 -> worse
+  SMALL at H − bar (knn5) impute_score: 0.4445 against 0.4652: -0.0208 [-0.0225, -0.0191], by seed -0.0211, -0.0207, -0.0205 -> better
+  SMALL: loss checkpoint epoch per fold 500 to 587 (median 536)
+  SMALL: induced checkpoint epoch per fold 496 to 595 (median 532)
+  SMALL: 0.30 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.4185 against 0.4176: +0.0009 [-0.0001, +0.0018], by seed +0.0011, +0.0007, +0.0008 -> equivalent
+  BIG: H − KC impute_score: 0.4185 against 0.4096: +0.0089 [+0.0078, +0.0099], by seed +0.0090, +0.0086, +0.0090 -> worse
+  BIG at H − bar (knn5) impute_score: 0.4185 against 0.4652: -0.0467 [-0.0485, -0.0449], by seed -0.0468, -0.0465, -0.0469 -> better
+  BIG: loss checkpoint epoch per fold 432 to 571 (median 501)
+  BIG: induced checkpoint epoch per fold 441 to 563 (median 523)
+  BIG: 0.46 h per run (folds' total_seconds)
+
+letter_marf_60nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -3.44% [-3.84%, -3.03%], by seed -3.29%, -3.42%, -3.61% -> better; masked -2.18%
+  beside, no call:
+  BIG − SMALL impute_score at K: -3.58% [-3.93%, -3.22%], by seed -3.28%, -3.64%, -3.81% -> better
+  BIG − SMALL impute_score at KC: -5.06% [-5.41%, -4.70%], by seed -4.86%, -4.98%, -5.33% -> better
+  SMALL: H − K impute_score: 0.5153 against 0.5141: +0.0012 [+0.0005, +0.0019], by seed +0.0012, +0.0014, +0.0009 -> worse
+  SMALL: H − KC impute_score: 0.5153 against 0.5116: +0.0037 [+0.0031, +0.0043], by seed +0.0035, +0.0040, +0.0037 -> worse
+  SMALL at H − bar (lgbm) impute_score: 0.5153 against 0.5387: -0.0234 [-0.0247, -0.0221], by seed -0.0250, -0.0233, -0.0218 -> better
+  SMALL: loss checkpoint epoch per fold 323 to 422 (median 387)
+  SMALL: induced checkpoint epoch per fold 366 to 442 (median 404)
+  SMALL: 0.56 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.4976 against 0.4957: +0.0019 [+0.0005, +0.0032], by seed +0.0012, +0.0024, +0.0019 -> worse
+  BIG: H − KC impute_score: 0.4976 against 0.4857: +0.0119 [+0.0102, +0.0135], by seed +0.0114, +0.0118, +0.0124 -> worse
+  BIG at H − bar (lgbm) impute_score: 0.4976 against 0.5387: -0.0411 [-0.0429, -0.0393], by seed -0.0419, -0.0409, -0.0405 -> better
+  BIG: loss checkpoint epoch per fold 314 to 413 (median 365)
+  BIG: induced checkpoint epoch per fold 332 to 431 (median 391)
+  BIG: 0.86 h per run (folds' total_seconds)
+
+pendigits_probit_40nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -4.84% [-5.82%, -3.87%], by seed -5.38%, -3.95%, -5.20% -> better; masked -3.78%
+  beside, no call:
+  BIG − SMALL impute_score at K: -5.48% [-5.96%, -5.00%], by seed -5.82%, -4.76%, -5.86% -> better
+  BIG − SMALL impute_score at KC: -6.89% [-7.34%, -6.43%], by seed -7.17%, -6.22%, -7.27% -> better
+  SMALL: H − K impute_score: 0.3896 against 0.3875: +0.0021 [+0.0006, +0.0037], by seed +0.0006, +0.0027, +0.0030 -> worse
+  SMALL: H − KC impute_score: 0.3896 against 0.3866: +0.0030 [+0.0015, +0.0045], by seed +0.0016, +0.0036, +0.0039 -> worse
+  SMALL at H − bar (hgb, lgbm) impute_score: 0.3896 against 0.4589: -0.0693 [-0.0720, -0.0666], by seed -0.0704, -0.0696, -0.0679 -> better
+  SMALL: loss checkpoint epoch per fold 420 to 591 (median 538)
+  SMALL: induced checkpoint epoch per fold 495 to 578 (median 551)
+  SMALL: 0.20 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.3706 against 0.3662: +0.0044 [+0.0021, +0.0067], by seed +0.0023, +0.0056, +0.0054 -> worse
+  BIG: H − KC impute_score: 0.3706 against 0.3599: +0.0107 [+0.0084, +0.0130], by seed +0.0084, +0.0120, +0.0116 -> worse
+  BIG at H − bar (hgb, lgbm) impute_score: 0.3706 against 0.4589: -0.0882 [-0.0918, -0.0847], by seed -0.0914, -0.0851, -0.0882 -> better
+  BIG: loss checkpoint epoch per fold 348 to 548 (median 478)
+  BIG: induced checkpoint epoch per fold 460 to 586 (median 528)
+  BIG: 0.29 h per run (folds' total_seconds)
+
+pendigits_probit_60nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -2.31% [-3.33%, -1.29%], by seed -3.48%, -1.46%, -1.98% -> better; masked -0.54%
+  beside, no call:
+  BIG − SMALL impute_score at K: -2.83% [-3.24%, -2.42%], by seed -2.73%, -2.64%, -3.13% -> better
+  BIG − SMALL impute_score at KC: -3.55% [-3.93%, -3.18%], by seed -3.49%, -3.32%, -3.85% -> better
+  SMALL: H − K impute_score: 0.5345 against 0.5258: +0.0088 [+0.0052, +0.0123], by seed +0.0122, +0.0060, +0.0080 -> worse
+  SMALL: H − KC impute_score: 0.5345 against 0.5248: +0.0097 [+0.0062, +0.0132], by seed +0.0131, +0.0072, +0.0088 -> worse
+  SMALL at H − bar (hgb, lgbm) impute_score: 0.5345 against 0.5858: -0.0512 [-0.0554, -0.0470], by seed -0.0478, -0.0551, -0.0508 -> better
+  SMALL: loss checkpoint epoch per fold 214 to 539 (median 396)
+  SMALL: induced checkpoint epoch per fold 429 to 550 (median 479)
+  SMALL: 0.20 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.5221 against 0.5109: +0.0112 [+0.0071, +0.0153], by seed +0.0078, +0.0121, +0.0138 -> worse
+  BIG: H − KC impute_score: 0.5221 against 0.5062: +0.0159 [+0.0119, +0.0200], by seed +0.0126, +0.0169, +0.0184 -> worse
+  BIG at H − bar (hgb, lgbm) impute_score: 0.5221 against 0.5858: -0.0637 [-0.0681, -0.0592], by seed -0.0666, -0.0629, -0.0614 -> better
+  BIG: loss checkpoint epoch per fold 212 to 434 (median 338)
+  BIG: induced checkpoint epoch per fold 358 to 544 (median 473)
+  BIG: 0.27 h per run (folds' total_seconds)
+
+letter_probit_40nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -4.12% [-4.68%, -3.55%], by seed -4.95%, -4.08%, -3.32% -> better; masked -3.41%
+  beside, no call:
+  BIG − SMALL impute_score at K: -4.57% [-4.95%, -4.19%], by seed -4.99%, -4.41%, -4.32% -> better
+  BIG − SMALL impute_score at KC: -5.30% [-5.64%, -4.96%], by seed -5.65%, -5.14%, -5.11% -> better
+  SMALL: H − K impute_score: 0.5434 against 0.5421: +0.0013 [+0.0004, +0.0023], by seed +0.0008, +0.0017, +0.0015 -> worse
+  SMALL: H − KC impute_score: 0.5434 against 0.5415: +0.0019 [+0.0010, +0.0027], by seed +0.0013, +0.0021, +0.0022 -> worse
+  SMALL at H − bar (lgbm) impute_score: 0.5434 against 0.6028: -0.0593 [-0.0614, -0.0573], by seed -0.0596, -0.0584, -0.0600 -> better
+  SMALL: loss checkpoint epoch per fold 462 to 575 (median 521)
+  SMALL: induced checkpoint epoch per fold 442 to 563 (median 532)
+  SMALL: 0.36 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.5210 against 0.5173: +0.0037 [+0.0010, +0.0065], by seed +0.0009, +0.0033, +0.0069 -> worse
+  BIG: H − KC impute_score: 0.5210 against 0.5128: +0.0082 [+0.0053, +0.0111], by seed +0.0050, +0.0078, +0.0118 -> worse
+  BIG at H − bar (lgbm) impute_score: 0.5210 against 0.6028: -0.0817 [-0.0849, -0.0786], by seed -0.0865, -0.0807, -0.0780 -> better
+  BIG: loss checkpoint epoch per fold 343 to 567 (median 493)
+  BIG: induced checkpoint epoch per fold 474 to 548 (median 506)
+  BIG: 0.42 h per run (folds' total_seconds)
+
+letter_probit_60nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read KC)
+  PRIMARY BIG − SMALL impute_score at H: -1.05% [-1.42%, -0.68%], by seed -0.76%, -1.47%, -0.92% -> better; masked +0.18%
+  beside, no call:
+  BIG − SMALL impute_score at K: -1.46% [-1.63%, -1.30%], by seed -1.55%, -1.23%, -1.61% -> better
+  BIG − SMALL impute_score at KC: -1.79% [-1.97%, -1.61%], by seed -1.88%, -1.56%, -1.92% -> better
+  SMALL: H − K impute_score: 0.6929 against 0.6879: +0.0050 [+0.0031, +0.0069], by seed +0.0050, +0.0070, +0.0029 -> worse
+  SMALL: H − KC impute_score: 0.6929 against 0.6874: +0.0055 [+0.0035, +0.0075], by seed +0.0055, +0.0077, +0.0033 -> worse
+  SMALL at H − bar (lgbm) impute_score: 0.6929 against 0.7205: -0.0276 [-0.0302, -0.0250], by seed -0.0284, -0.0250, -0.0294 -> better
+  SMALL: loss checkpoint epoch per fold 221 to 350 (median 303)
+  SMALL: induced checkpoint epoch per fold 250 to 393 (median 311)
+  SMALL: 0.37 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.6856 against 0.6779: +0.0078 [+0.0052, +0.0103], by seed +0.0104, +0.0052, +0.0076 -> worse
+  BIG: H − KC impute_score: 0.6856 against 0.6751: +0.0105 [+0.0078, +0.0133], by seed +0.0132, +0.0082, +0.0102 -> worse
+  BIG at H − bar (lgbm) impute_score: 0.6856 against 0.7205: -0.0349 [-0.0374, -0.0323], by seed -0.0336, -0.0352, -0.0358 -> better
+  BIG: loss checkpoint epoch per fold 115 to 354 (median 245)
+  BIG: induced checkpoint epoch per fold 216 to 346 (median 282)
+  BIG: 0.63 h per run (folds' total_seconds)
+
+PRIMARY (E218 block A, BIG − SMALL at H), MAR (marf): better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) of 4 -> holds
+
+PRIMARY (E218 block A, BIG − SMALL at H), MNAR (probit): better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) of 4 -> holds
+
+## Block B (E121's variants, 20nan, ADR 0018 decision 4): BIG − SMALL on impute/induced/impute_score at H, relative to SMALL (fold-pair t, seed agreement, SESOI 0.01)
+
+pendigits_marf_20nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -4.69% [-5.83%, -3.55%], by seed -5.29%, -4.70%, -4.08% -> better; masked -5.86%
+  beside, no call:
+  BIG − SMALL impute_score at K: -4.59% [-5.56%, -3.62%], by seed -5.58%, -4.15%, -4.05% -> better
+  BIG − SMALL impute_score at KC: -6.95% [-7.79%, -6.11%], by seed -7.65%, -6.76%, -6.44% -> better
+  SMALL: H − K impute_score: 0.2952 against 0.2946: +0.0006 [-0.0003, +0.0015], by seed -0.0000, +0.0004, +0.0015 -> equivalent
+  SMALL: H − KC impute_score: 0.2952 against 0.2927: +0.0025 [+0.0014, +0.0035], by seed +0.0019, +0.0022, +0.0033 -> worse
+  SMALL at H − bar (knn10, knn5) impute_score: 0.2952 against 0.3012: -0.0060 [-0.0099, -0.0021], by seed -0.0039, -0.0040, -0.0100 -> better
+  SMALL: loss checkpoint epoch per fold 454 to 582 (median 519)
+  SMALL: induced checkpoint epoch per fold 449 to 574 (median 520)
+  SMALL: 0.19 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.2812 against 0.2809: +0.0003 [-0.0014, +0.0019], by seed +0.0009, -0.0014, +0.0013 -> equivalent
+  BIG: H − KC impute_score: 0.2812 against 0.2723: +0.0090 [+0.0071, +0.0108], by seed +0.0088, +0.0081, +0.0100 -> worse
+  BIG at H − bar (knn10, knn5) impute_score: 0.2812 against 0.3012: -0.0199 [-0.0243, -0.0156], by seed -0.0197, -0.0181, -0.0220 -> better
+  BIG: loss checkpoint epoch per fold 452 to 583 (median 524)
+  BIG: induced checkpoint epoch per fold 428 to 582 (median 515)
+  BIG: 0.24 h per run (folds' total_seconds)
+
+letter_marf_20nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -5.94% [-6.33%, -5.54%], by seed -5.67%, -5.97%, -6.17% -> better; masked -6.49%
+  beside, no call:
+  BIG − SMALL impute_score at K: -5.81% [-6.25%, -5.37%], by seed -5.51%, -5.85%, -6.06% -> better
+  BIG − SMALL impute_score at KC: -7.61% [-7.99%, -7.23%], by seed -7.42%, -7.83%, -7.58% -> better
+  SMALL: H − K impute_score: 0.4027 against 0.4022: +0.0005 [-0.0001, +0.0011], by seed +0.0001, +0.0008, +0.0005 -> equivalent
+  SMALL: H − KC impute_score: 0.4027 against 0.3993: +0.0034 [+0.0026, +0.0042], by seed +0.0033, +0.0031, +0.0039 -> worse
+  SMALL at H − bar (knn5) impute_score: 0.4027 against 0.3745: +0.0282 [+0.0264, +0.0300], by seed +0.0274, +0.0289, +0.0282 -> worse
+  SMALL: loss checkpoint epoch per fold 484 to 586 (median 529)
+  SMALL: induced checkpoint epoch per fold 477 to 573 (median 517)
+  SMALL: 0.32 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.3788 against 0.3789: -0.0001 [-0.0005, +0.0004], by seed -0.0005, +0.0003, +0.0000 -> equivalent
+  BIG: H − KC impute_score: 0.3788 against 0.3689: +0.0099 [+0.0090, +0.0108], by seed +0.0100, +0.0104, +0.0093 -> worse
+  BIG at H − bar (knn5) impute_score: 0.3788 against 0.3745: +0.0043 [+0.0019, +0.0066], by seed +0.0046, +0.0049, +0.0033 -> worse
+  BIG: loss checkpoint epoch per fold 490 to 573 (median 551)
+  BIG: induced checkpoint epoch per fold 456 to 584 (median 513)
+  BIG: 0.39 h per run (folds' total_seconds)
+
+pendigits_probit_20nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -4.93% [-5.58%, -4.28%], by seed -5.22%, -4.30%, -5.28% -> better; masked -5.68%
+  beside, no call:
+  BIG − SMALL impute_score at K: -5.00% [-5.61%, -4.39%], by seed -4.97%, -4.70%, -5.33% -> better
+  BIG − SMALL impute_score at KC: -7.15% [-7.73%, -6.56%], by seed -7.10%, -6.80%, -7.54% -> better
+  SMALL: H − K impute_score: 0.3047 against 0.3039: +0.0008 [+0.0001, +0.0015], by seed +0.0012, +0.0006, +0.0006 -> worse
+  SMALL: H − KC impute_score: 0.3047 against 0.3030: +0.0017 [+0.0011, +0.0023], by seed +0.0018, +0.0015, +0.0018 -> worse
+  SMALL at H − bar (lgbm) impute_score: 0.3047 against 0.3474: -0.0427 [-0.0451, -0.0403], by seed -0.0416, -0.0438, -0.0428 -> better
+  SMALL: loss checkpoint epoch per fold 464 to 586 (median 521)
+  SMALL: induced checkpoint epoch per fold 470 to 582 (median 534)
+  SMALL: 0.20 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.2897 against 0.2887: +0.0010 [-0.0002, +0.0021], by seed +0.0003, +0.0018, +0.0008 -> equivalent
+  BIG: H − KC impute_score: 0.2897 against 0.2814: +0.0083 [+0.0071, +0.0096], by seed +0.0074, +0.0090, +0.0086 -> worse
+  BIG at H − bar (lgbm) impute_score: 0.2897 against 0.3474: -0.0577 [-0.0605, -0.0550], by seed -0.0575, -0.0569, -0.0588 -> better
+  BIG: loss checkpoint epoch per fold 460 to 598 (median 515)
+  BIG: induced checkpoint epoch per fold 432 to 592 (median 553)
+  BIG: 0.27 h per run (folds' total_seconds)
+
+letter_probit_20nan (seeds [42, 7, 13], 15 fold pairs; H: loss checkpoint, no calibration, induced cells; the recorded study read K)
+  PRIMARY BIG − SMALL impute_score at H: -6.55% [-7.03%, -6.07%], by seed -6.74%, -6.12%, -6.79% -> better; masked -5.95%
+  beside, no call:
+  BIG − SMALL impute_score at K: -6.50% [-6.98%, -6.02%], by seed -6.70%, -6.11%, -6.69% -> better
+  BIG − SMALL impute_score at KC: -7.69% [-8.14%, -7.25%], by seed -7.94%, -7.32%, -7.82% -> better
+  SMALL: H − K impute_score: 0.4395 against 0.4387: +0.0008 [+0.0003, +0.0013], by seed +0.0012, +0.0007, +0.0006 -> worse
+  SMALL: H − KC impute_score: 0.4395 against 0.4373: +0.0023 [+0.0015, +0.0030], by seed +0.0028, +0.0019, +0.0021 -> worse
+  SMALL at H − bar (knn10) impute_score: 0.4395 against 0.4846: -0.0451 [-0.0480, -0.0422], by seed -0.0438, -0.0474, -0.0439 -> better
+  SMALL: loss checkpoint epoch per fold 495 to 585 (median 547)
+  SMALL: induced checkpoint epoch per fold 510 to 573 (median 542)
+  SMALL: 0.19 h per run (folds' total_seconds)
+  BIG: H − K impute_score: 0.4107 against 0.4102: +0.0005 [-0.0001, +0.0011], by seed +0.0009, +0.0006, +0.0001 -> equivalent
+  BIG: H − KC impute_score: 0.4107 against 0.4036: +0.0071 [+0.0062, +0.0080], by seed +0.0079, +0.0070, +0.0065 -> worse
+  BIG at H − bar (knn10) impute_score: 0.4107 against 0.4846: -0.0739 [-0.0759, -0.0719], by seed -0.0735, -0.0743, -0.0738 -> better
+  BIG: loss checkpoint epoch per fold 468 to 562 (median 533)
+  BIG: induced checkpoint epoch per fold 462 to 574 (median 526)
+  BIG: 0.20 h per run (folds' total_seconds)
+
+PRIMARY (E218 block B, BIG − SMALL at H), MAR (marf): better 2 / no difference 0 / worse 0 (fold-pair t, seed agreement) of 2 -> holds
+
+PRIMARY (E218 block B, BIG − SMALL at H), MNAR (probit): better 2 / no difference 0 / worse 0 (fold-pair t, seed agreement) of 2 -> holds
+
+  (block A, per mechanism: holds if BIG is better on 3 or more of 4 and worse on none; does not hold if better on 1 or fewer, or worse on any; partial otherwise. Block B: holds if better on both and worse on none; does not hold if better on neither, or worse on any; partial otherwise. The blocks are never pooled.)
+```
+
+</details>
