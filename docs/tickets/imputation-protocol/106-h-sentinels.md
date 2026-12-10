@@ -559,3 +559,10 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
 - The read's byte check, run ahead by hand: for each of the store's 48 finished parents under the tag, the artifact's
   `raw_fold_metrics.csv` has the same sha256 as the copy checked above (48 equal, 0 differ, 0 missing).
 - Left: `gas-drift` seed 42 on gorgona8 (round 1, 20 and 40nan, since 13:38; then 60 and 80nan).
+
+## Correction (2026-12-10 14:39 GMT-3)
+
+- The note above is stamped 14:40, a time I wrote without the clock; its commit (2332586) is 14:35:02 GMT-3. The
+  stamp should read 14:35; the same holds for that note's log line.
+- E215 ([102](102-wide-huber-h.md)) was read at 14:35:31 GMT-3, after this ticket's freeze line (f969a56, 14:24:47):
+  the nine `SQ` sentinels' H − K and H − KC are now seen, by variant and by seed. That is the order ticket 106 fixed.

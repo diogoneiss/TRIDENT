@@ -1319,7 +1319,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) accepted 2026-12-09 15:25 GMT-3, "concordo com tudo, va"). ADR 0024
   amended the same day: every new imputation study runs H as headline, K and KC beside.
   - **E215 pre-registered 2026-12-09 15:25 GMT-3** ([imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md)):
-    step 1a, E212's Huber contrast on `gas-drift` read at H. In progress.
+    step 1a, E212's Huber contrast on `gas-drift` read at H. **Done 2026-12-10, supported** (HU better by `mae_num_z`
+    on 3 of 3 at H, worse by `impute_score` on none); a Huber default is the user's.
   - **E216 pre-registered 2026-12-09 15:39 GMT-3** ([imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md)):
     step 0c, E201's H runs on the new tables against the bar and the tuned bar. **Done 2026-12-10** (read 11:39 GMT-3):
     tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7); T75's sentence is the user's.

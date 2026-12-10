@@ -152,3 +152,136 @@ with five decode epochs, and prints no score.
   cells of 18; loss epoch, induced epoch, K beside, K beside on masked cells and baselines equal on 18 of 18 (exactly
   and within 1e-9); KC beside equal on 12 of 12. So the H read is a second readout of E212's trainings. `STOPMEM`
   touched. The read waits for the morning, after the advisor.
+
+## Outcome (read once 2026-12-10 14:35 GMT-3; written 2026-12-10 14:38 GMT-3): supported
+
+Read once at 14:35:31 GMT-3 at 2332586, with `WIDE_HUBER_H=1` and `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-09-wide-huber-h`;
+`git diff --stat f028729 2332586` empty on `wide_huber_report.py`, `wide_huber_run.py` and `report_common.py`,
+working tree clean on them. Before it: `--checks` exit 0, stderr empty ("checks passed: 18 runs, five folds each,
+delta per arm SQ 0.0, HU 0.036; loss checkpoint and no calibration in every run; units by machine: gorgona8 2,
+medusa1 7"); in the store, 18 parents `FINISHED` and active (gorgona8 2 SQ and 2 HU, `medusa` 7 and 7), `loss`/`none`,
+none `RUNNING`, 18 mirrors. The read came after E220's pre-registration (7870ebc, 14:24) and ticket 106's freeze
+line (f969a56, 14:24:47), as ticket 106 requires. Exit 0, stderr empty, 91 lines,
+`/scratch2/diogoneiss/trident-2026-12-09-wide-huber-h/read.out`, copied unedited below.
+
+**Call, by the rule fixed above:** HU better by `mae_num_z` on 3 of 3 variants, worse by `impute_score` on 0:
+**supported.**
+
+| Variant | HU − SQ `mae_num_z` at H | HU − SQ `impute_score` at H |
+|---|---|---|
+| `gas-drift_20nan` | −0.0105 [−0.0124, −0.0085], better | +0.0049 [−0.0045, +0.0143], none |
+| `gas-drift_40nan` | −0.0111 [−0.0122, −0.0100], better | +0.0009 [−0.0048, +0.0066], none |
+| `gas-drift_60nan` | −0.0149 [−0.0163, −0.0136], better | −0.0053 [−0.0083, −0.0023], better |
+
+- **What it means, as written before the first cell:** E212's reading holds at the readout a deployed model uses.
+- **A second readout, not a replication.** These are E212's trainings on E212's seeds (the gate found their epochs, K
+  and KC equal to E212's runs; by script from the two printouts, this read's "at K" lines at 20nan and "at KC" lines
+  at 40 and 60nan equal E212's primary lines in ticket 99, six of six). E212 and E215 are one experiment read twice.
+- **"Worse on none" is weak at 20nan:** the point estimate is against HU (+0.0049, two seeds of three positive) and
+  the interval is far wider than the 1% margin; nothing shows equivalence there.
+- **The margin** is 1% of SQ's mean (the code passes the second arm's mean; the printout's footer says "K", E212's
+  name for this arm). The call counts only better and worse, so it does not move.
+- **The expectation held in part.** The call and the `mae_num_z` gain at H went as guessed. "H − K small and positive
+  (H worse) in both arms" failed for HU, whose H is at or below K at every level, and held for SQ only at 60nan.
+- **Beside, no call:** at 60nan the `impute_score` gain appears at H but not at K or KC, where SQ's H is worse than its
+  K and HU's is not; nothing here says why. Each arm at H against the bar and missForest is in the printout; E190's
+  standing on `gas-drift` is not restated from it. No H − K here is set beside E220's band (that is E219's read).
+- No ADR or default change: whether the Huber loss becomes a default is the user's.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+checks passed: 18 runs, five folds each, delta per arm SQ 0.0, HU 0.036; loss checkpoint and no calibration in every run; units by machine: gorgona8 2, medusa1 7
+
+gas-drift_20nan (seeds [3918, 5207, 7346], 15 fold pairs; H: loss checkpoint, no calibration, induced cells)
+  PRIMARY HU − SQ mae_num_z: 0.0395 against 0.0500, -0.0105 [-0.0124, -0.0085], by seed -0.0119, -0.0098, -0.0097 -> better
+  PRIMARY HU − SQ impute_score: 0.1496 against 0.1447, +0.0049 [-0.0045, +0.0143], by seed -0.0026, +0.0115, +0.0058 -> none
+  beside, no call:
+  HU − SQ rmse_num_z: 0.1506 against 0.1455, +0.0051 [-0.0045, +0.0146], by seed -0.0025, +0.0117, +0.0060 -> none
+  HU − SQ at K mae_num_z: 0.0405 against 0.0500, -0.0094 [-0.0114, -0.0075], by seed -0.0099, -0.0093, -0.0091 -> better
+  HU − SQ at K impute_score: 0.1508 against 0.1454, +0.0054 [-0.0049, +0.0157], by seed -0.0013, +0.0117, +0.0058 -> none
+  HU − SQ at KC mae_num_z: 0.0411 against 0.0504, -0.0092 [-0.0111, -0.0074], by seed -0.0097, -0.0089, -0.0091 -> better
+  HU − SQ at KC impute_score: 0.1513 against 0.1458, +0.0055 [-0.0047, +0.0158], by seed -0.0011, +0.0118, +0.0058 -> none
+  SQ: H − K mae_num_z: 0.0500 against 0.0500, +0.0000 [-0.0026, +0.0026], by seed +0.0013, -0.0001, -0.0012 -> none
+  SQ: H − K impute_score: 0.1447 against 0.1454, -0.0008 [-0.0043, +0.0028], by seed +0.0008, -0.0003, -0.0028 -> none
+  SQ: H − KC mae_num_z: 0.0500 against 0.0504, -0.0004 [-0.0029, +0.0021], by seed +0.0009, -0.0005, -0.0016 -> none
+  SQ: H − KC impute_score: 0.1447 against 0.1458, -0.0011 [-0.0045, +0.0023], by seed +0.0005, -0.0005, -0.0033 -> none
+  SQ at H − bar (lgbm) impute_score: 0.1447 against 0.1676, -0.0229 [-0.0299, -0.0160], by seed -0.0170, -0.0252, -0.0266 -> better
+  SQ at H − missForest impute_score: 0.1447 against 0.1480, -0.0033 [-0.0119, +0.0053], by seed +0.0022, -0.0080, -0.0041 -> none
+  HU: H − K mae_num_z: 0.0395 against 0.0405, -0.0010 [-0.0018, -0.0003], by seed -0.0007, -0.0006, -0.0017 -> better
+  HU: H − K impute_score: 0.1496 against 0.1508, -0.0013 [-0.0027, +0.0002], by seed -0.0005, -0.0004, -0.0029 -> none
+  HU: H − KC mae_num_z: 0.0395 against 0.0411, -0.0016 [-0.0023, -0.0009], by seed -0.0013, -0.0013, -0.0022 -> better
+  HU: H − KC impute_score: 0.1496 against 0.1513, -0.0017 [-0.0031, -0.0003], by seed -0.0011, -0.0008, -0.0033 -> better
+  HU at H − bar (lgbm) impute_score: 0.1496 against 0.1676, -0.0180 [-0.0258, -0.0102], by seed -0.0196, -0.0136, -0.0209 -> better
+  HU at H − missForest impute_score: 0.1496 against 0.1480, +0.0016 [-0.0022, +0.0054], by seed -0.0004, +0.0035, +0.0017 -> none
+  HU − SQ masked cells mae_num_z: 0.0411 against 0.0514, -0.0103 [-0.0126, -0.0081], by seed -0.0121, -0.0095, -0.0093 -> better
+  HU − missForest mae_num_z: 0.0395 against 0.0336, +0.0059 [+0.0056, +0.0062], by seed +0.0059, +0.0058, +0.0060 -> worse
+  SQ − missForest mae_num_z: 0.0500 against 0.0336, +0.0164 [+0.0143, +0.0185], by seed +0.0179, +0.0156, +0.0157 -> worse
+  SQ: loss checkpoint epoch per fold 99 to 435 (median 390); 2.02 h per run (folds' total_seconds)
+  SQ: induced checkpoint epoch per fold 194 to 421 (median 374); 2.02 h per run (folds' total_seconds)
+  HU: loss checkpoint epoch per fold 422 to 449 (median 436); 2.01 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 224 to 413 (median 380); 2.01 h per run (folds' total_seconds)
+
+gas-drift_40nan (seeds [3918, 5207, 7346], 15 fold pairs; H: loss checkpoint, no calibration, induced cells)
+  PRIMARY HU − SQ mae_num_z: 0.0451 against 0.0562, -0.0111 [-0.0122, -0.0100], by seed -0.0121, -0.0110, -0.0102 -> better
+  PRIMARY HU − SQ impute_score: 0.1592 against 0.1583, +0.0009 [-0.0048, +0.0066], by seed +0.0026, +0.0011, -0.0010 -> none
+  beside, no call:
+  HU − SQ rmse_num_z: 0.1600 against 0.1591, +0.0009 [-0.0049, +0.0067], by seed +0.0027, +0.0009, -0.0011 -> none
+  HU − SQ at K mae_num_z: 0.0457 against 0.0568, -0.0111 [-0.0133, -0.0089], by seed -0.0116, -0.0123, -0.0094 -> better
+  HU − SQ at K impute_score: 0.1597 against 0.1572, +0.0024 [-0.0035, +0.0084], by seed +0.0024, +0.0049, +0.0000 -> none
+  HU − SQ at KC mae_num_z: 0.0463 against 0.0570, -0.0107 [-0.0128, -0.0086], by seed -0.0111, -0.0118, -0.0092 -> better
+  HU − SQ at KC impute_score: 0.1600 against 0.1573, +0.0027 [-0.0031, +0.0085], by seed +0.0028, +0.0054, -0.0001 -> none
+  SQ: H − K mae_num_z: 0.0562 against 0.0568, -0.0005 [-0.0026, +0.0015], by seed -0.0003, -0.0017, +0.0004 -> none
+  SQ: H − K impute_score: 0.1583 against 0.1572, +0.0011 [-0.0010, +0.0031], by seed -0.0009, +0.0037, +0.0004 -> none
+  SQ: H − KC mae_num_z: 0.0562 against 0.0570, -0.0008 [-0.0028, +0.0012], by seed -0.0006, -0.0018, +0.0001 -> none
+  SQ: H − KC impute_score: 0.1583 against 0.1573, +0.0010 [-0.0012, +0.0032], by seed -0.0010, +0.0039, +0.0001 -> none
+  SQ at H − bar (knn5, lgbm) impute_score: 0.1583 against 0.2076, -0.0493 [-0.0598, -0.0389], by seed -0.0532, -0.0490, -0.0459 -> better
+  SQ at H − missForest impute_score: 0.1583 against 0.1693, -0.0110 [-0.0176, -0.0043], by seed -0.0118, -0.0109, -0.0102 -> better
+  HU: H − K mae_num_z: 0.0451 against 0.0457, -0.0006 [-0.0008, -0.0003], by seed -0.0009, -0.0003, -0.0004 -> better
+  HU: H − K impute_score: 0.1592 against 0.1597, -0.0005 [-0.0009, -0.0001], by seed -0.0007, -0.0001, -0.0007 -> better
+  HU: H − KC mae_num_z: 0.0451 against 0.0463, -0.0012 [-0.0015, -0.0009], by seed -0.0016, -0.0010, -0.0009 -> better
+  HU: H − KC impute_score: 0.1592 against 0.1600, -0.0008 [-0.0012, -0.0004], by seed -0.0012, -0.0003, -0.0009 -> better
+  HU at H − bar (knn5, lgbm) impute_score: 0.1592 against 0.2076, -0.0484 [-0.0562, -0.0407], by seed -0.0505, -0.0479, -0.0469 -> better
+  HU at H − missForest impute_score: 0.1592 against 0.1693, -0.0101 [-0.0123, -0.0078], by seed -0.0092, -0.0098, -0.0113 -> better
+  HU − SQ masked cells mae_num_z: 0.0464 against 0.0577, -0.0113 [-0.0125, -0.0102], by seed -0.0125, -0.0112, -0.0103 -> better
+  HU − missForest mae_num_z: 0.0451 against 0.0411, +0.0041 [+0.0039, +0.0043], by seed +0.0042, +0.0039, +0.0042 -> worse
+  SQ − missForest mae_num_z: 0.0562 against 0.0411, +0.0152 [+0.0140, +0.0163], by seed +0.0163, +0.0148, +0.0144 -> worse
+  SQ: loss checkpoint epoch per fold 238 to 419 (median 373); 1.79 h per run (folds' total_seconds)
+  SQ: induced checkpoint epoch per fold 174 to 449 (median 365); 1.79 h per run (folds' total_seconds)
+  HU: loss checkpoint epoch per fold 412 to 446 (median 432); 1.78 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 333 to 436 (median 391); 1.78 h per run (folds' total_seconds)
+
+gas-drift_60nan (seeds [3918, 5207, 7346], 15 fold pairs; H: loss checkpoint, no calibration, induced cells)
+  PRIMARY HU − SQ mae_num_z: 0.0568 against 0.0717, -0.0149 [-0.0163, -0.0136], by seed -0.0161, -0.0152, -0.0135 -> better
+  PRIMARY HU − SQ impute_score: 0.1626 against 0.1679, -0.0053 [-0.0083, -0.0023], by seed -0.0049, -0.0046, -0.0064 -> better
+  beside, no call:
+  HU − SQ rmse_num_z: 0.1628 against 0.1681, -0.0053 [-0.0083, -0.0023], by seed -0.0049, -0.0046, -0.0064 -> better
+  HU − SQ at K mae_num_z: 0.0572 against 0.0701, -0.0129 [-0.0136, -0.0122], by seed -0.0131, -0.0134, -0.0122 -> better
+  HU − SQ at K impute_score: 0.1629 against 0.1647, -0.0018 [-0.0060, +0.0023], by seed -0.0001, -0.0004, -0.0050 -> none
+  HU − SQ at KC mae_num_z: 0.0580 against 0.0707, -0.0127 [-0.0135, -0.0119], by seed -0.0127, -0.0132, -0.0122 -> better
+  HU − SQ at KC impute_score: 0.1633 against 0.1652, -0.0019 [-0.0062, +0.0023], by seed -0.0001, -0.0001, -0.0056 -> none
+  SQ: H − K mae_num_z: 0.0717 against 0.0701, +0.0016 [+0.0003, +0.0029], by seed +0.0028, +0.0014, +0.0006 -> worse
+  SQ: H − K impute_score: 0.1679 against 0.1647, +0.0032 [+0.0007, +0.0057], by seed +0.0048, +0.0038, +0.0010 -> worse
+  SQ: H − KC mae_num_z: 0.0717 against 0.0707, +0.0010 [-0.0002, +0.0022], by seed +0.0022, +0.0008, -0.0000 -> none
+  SQ: H − KC impute_score: 0.1679 against 0.1652, +0.0027 [+0.0004, +0.0051], by seed +0.0044, +0.0034, +0.0004 -> worse
+  SQ at H − bar (knn5) impute_score: 0.1679 against 0.2416, -0.0736 [-0.0792, -0.0681], by seed -0.0740, -0.0743, -0.0726 -> better
+  SQ at H − missForest impute_score: 0.1679 against 0.1998, -0.0318 [-0.0358, -0.0278], by seed -0.0330, -0.0309, -0.0315 -> better
+  HU: H − K mae_num_z: 0.0568 against 0.0572, -0.0004 [-0.0008, -0.0000], by seed -0.0002, -0.0004, -0.0008 -> better
+  HU: H − K impute_score: 0.1626 against 0.1629, -0.0003 [-0.0007, +0.0002], by seed -0.0000, -0.0004, -0.0004 -> equivalent
+  HU: H − KC mae_num_z: 0.0568 against 0.0580, -0.0012 [-0.0016, -0.0009], by seed -0.0012, -0.0011, -0.0013 -> better
+  HU: H − KC impute_score: 0.1626 against 0.1633, -0.0007 [-0.0013, -0.0001], by seed -0.0005, -0.0012, -0.0004 -> better
+  HU at H − bar (knn5) impute_score: 0.1626 against 0.2416, -0.0789 [-0.0835, -0.0744], by seed -0.0789, -0.0789, -0.0790 -> better
+  HU at H − missForest impute_score: 0.1626 against 0.1998, -0.0371 [-0.0401, -0.0342], by seed -0.0380, -0.0356, -0.0379 -> better
+  HU − SQ masked cells mae_num_z: 0.0575 against 0.0730, -0.0155 [-0.0169, -0.0141], by seed -0.0165, -0.0156, -0.0142 -> better
+  HU − missForest mae_num_z: 0.0568 against 0.0667, -0.0099 [-0.0104, -0.0093], by seed -0.0099, -0.0097, -0.0099 -> better
+  SQ − missForest mae_num_z: 0.0717 against 0.0667, +0.0051 [+0.0038, +0.0064], by seed +0.0062, +0.0054, +0.0036 -> worse
+  SQ: loss checkpoint epoch per fold 257 to 430 (median 371); 1.58 h per run (folds' total_seconds)
+  SQ: induced checkpoint epoch per fold 371 to 435 (median 402); 1.58 h per run (folds' total_seconds)
+  HU: loss checkpoint epoch per fold 380 to 449 (median 419); 1.57 h per run (folds' total_seconds)
+  HU: induced checkpoint epoch per fold 320 to 436 (median 395); 1.57 h per run (folds' total_seconds)
+
+E215 PRIMARY over 3 variants: HU better by mae_num_z on 3, worse by impute_score on 0 -> supported
+  (supported: better on at least 2 of 3 and worse on none; trades: better on at least 2 and worse on 1 or more; refuted: better on none; mixed: better on 1; fold-pair t, seed agreement; margin 1% of K's mean)
+```
+
+</details>

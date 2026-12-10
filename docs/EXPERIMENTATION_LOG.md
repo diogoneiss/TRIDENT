@@ -250,7 +250,7 @@ fails when an entry has no row or a row no entry.
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
-| E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported | HU better than SQ by mae_num_z on 3 of 3 at H, worse by impute_score on none (better at 60nan); a second readout of E212's trainings |
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
@@ -6258,7 +6258,7 @@ fails when an entry has no row or a row no entry.
 
 ### E215 · Does the Huber loss's absolute-error gain on `gas-drift` hold on H, the deployable readout? (pre-registered 2026-12-09 15:25 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-09 15:25 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+- **Status:** done 2026-12-10 (read once 14:35 GMT-3), supported; pre-registered 2026-12-09 15:25 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
   relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1a of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md).
@@ -6320,6 +6320,12 @@ fails when an entry has no row or a row no entry.
   headline on this cell, the comparison the smoke could not test. Peak card memory 22,099 MiB, unchanged.
 - **2026-12-10 00:01 GMT-3, done, gate passed (no score):** 18 cells done, 0 failed (last at 23:56); `--checks` exit 0;
   `--gate` against E212: epochs, K, masked cells and baselines equal on 18 of 18, KC on 12 of 12. Read in the morning.
+- **Results (read once 2026-12-10 14:35 GMT-3 at 2332586, after E220's commit and ticket 106's freeze line;
+  printout unedited in the ticket's Outcome):** HU − SQ at H by `mae_num_z` −0.0105, −0.0111, −0.0149 (20, 40, 60nan),
+  all better; by `impute_score` +0.0049 (none), +0.0009 (none), −0.0053 (better). At K and KC the lines equal E212's.
+- **Conclusion (14:38 GMT-3): supported**, 3 of 3 better, 0 worse. E212's reading holds at H. One experiment read twice,
+  not a replication. "Worse on none" is weak at 20nan (+0.0049 against HU, interval wide). The expectation's "H − K
+  small and positive in both arms" failed for HU. No ADR or default change; a Huber default is the user's.
 
 ### E216 · Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (pre-registered 2026-12-09 15:39 GMT-3)
 
@@ -6515,6 +6521,9 @@ fails when an entry has no row or a row no entry.
   copied to gorgona8 (md5 equal); gorgona8's checks and gate over 48 of 52 cells equal on every line; the 48
   artifacts byte-equal to the checked copies. E220 read 14:26 (not refuted, width not met: no estimated column
   follows, ticket 106 note). Left: `gas-drift` seed 42.
+- **Correction (2026-12-10 14:39 GMT-3):** the line above is stamped 14:40 without the clock; its commit is 14:35:02,
+  so it reads 14:35. E215 was read at 14:35:31, after the freeze line (f969a56, 14:24:47): the nine `SQ` sentinels'
+  y is now seen.
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 
