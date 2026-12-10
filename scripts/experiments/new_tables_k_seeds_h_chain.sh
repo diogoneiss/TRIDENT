@@ -5,8 +5,8 @@
 # The host check (hostname medusa), the source freeze (on a first start HEAD is the launch commit; on a relaunch, to
 # rerun a failed cell, the launch commit is in HEAD's history; always the paths in FROZEN equal it in the working tree,
 # the runner and the frozen E219 runner it imports included), the runner's --selftest, a 20 s GPU memory logger to
-# <state>/gpu_mem.log (stopped by <state>/STOPMEM, also when the chain exits early), then four queues, 1 and 3 on card 0,
-# 2 and 4 on card 1, then the report's --checks and --gate (the cells whose recorded run is on this disk; gorgona8
+# <state>/gpu_mem.log (stopped by <state>/STOPMEM, also when the chain exits early), then eight queues (since the amendment of 2026-12-10), 1, 3, 5 and 7 on card 0,
+# 2, 4, 6 and 8 on card 1, then the report's --checks and --gate (the cells whose recorded run is on this disk; gorgona8
 # checks all 96 after the copy). No smoke beyond --selftest: the lead checks the first finished cells by hand on
 # gorgona8 (ticket 108). No score is read here; no timer. A STOP file in the state directory stops every queue between
 # cells (c15_queue.sh).
@@ -43,8 +43,8 @@ rm -f "$S/STOPMEM"
 trap 'touch "$S/STOPMEM"' EXIT
 
 counts() { echo "$(grep -c 'cell done' "$S/progress.log" 2>/dev/null) done, $(grep -c 'cell FAILED' "$S/progress.log" 2>/dev/null) failed"; }
-log "queues 1 to 4 start, 1 and 3 on card 0, 2 and 4 on card 1"
-for q in 1 2 3 4; do CUDA_VISIBLE_DEVICES=$(( (q + 1) % 2 )) bash $Q $q 4 > /dev/null 2>&1 & done
+log "queues 1 to 8 start, 1, 3, 5 and 7 on card 0, 2, 4, 6 and 8 on card 1"
+for q in 1 2 3 4 5 6 7 8; do CUDA_VISIBLE_DEVICES=$(( (q + 1) % 2 )) bash $Q $q 8 > /dev/null 2>&1 & done
 wait
 log "queues ended: $(counts)"
 CUDA_VISIBLE_DEVICES= $PY $REPORT --checks > "$S/checks.out" 2> "$S/checks.err"

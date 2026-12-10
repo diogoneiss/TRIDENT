@@ -5,7 +5,7 @@ the configuration of its recorded K run (E197, E198 or E200; decode patience 0) 
 trajectory. With E219's 48 cells (ticket 106) they make the 144 K cells of the three studies, measured at H.
 
     QUEUE_STATE=<state> uv run --python 3.11 python -B scripts/experiments/new_tables_k_seeds_h_run.py train default <variant> <seed>
-    QUEUE_STATE=<state> uv run --python 3.11 python -B scripts/experiments/new_tables_k_seeds_h_run.py --todo <queue> 4
+    QUEUE_STATE=<state> uv run --python 3.11 python -B scripts/experiments/new_tables_k_seeds_h_run.py --todo <queue> 8
     QUEUE_STATE=<state> uv run --python 3.11 python -B scripts/experiments/new_tables_k_seeds_h_run.py --units
     QUEUE_STATE=<state> uv run --python 3.11 python -B scripts/experiments/new_tables_k_seeds_h_run.py --selftest
 
@@ -14,7 +14,7 @@ E198's 3362 and 5477, E200's 6391 and 4586). All train on medusa1 (the user's de
 recorded the K run: 33 recorded on medusa1 (``RECORDED_ON_MEDUSA``), 63 on gorgona8, which are not second readouts.
 ``QUEUES`` deals them to four queues by expected medusa1 wall time, longest first to the least-loaded queue, then
 moves ``churn_40nan`` at 4586 (recorded on medusa1) to the front of queue 2 for an early same-machine gate (ticket
-108). ``train`` refuses any host but medusa1 (``hostname`` ``medusa``) and any thread count but two (launch through
+108); since the amendment of 2026-12-10 each deal is split into two queues on its card (``QUEUES``, eight). ``train`` refuses any host but medusa1 (``hostname`` ``medusa``) and any thread count but two (launch through
 ``c15_queue.sh`` with ``QUEUE_RUNNER``, ``QUEUE_STATE`` and ``QUEUE_THREADS=2``). A cell is done when its
 cross-validation summary is written, so relaunching resumes. ``--selftest`` restates the seeds and the recorded hosts
 over the store, asserts the 96 units and their deal, and checks every unit whose recorded run is on this disk (all 96 on
@@ -56,7 +56,7 @@ RECORDED_ON_MEDUSA = frozenset(
 # (a miss there), and on E197's tables, which never ran on medusa1, by its own gorgona8 K wall times 0.644 (medusa1 over
 # gorgona8 on E198's tables). Queues 1 and 3 on card 0, 2 and 4 on card 1. Queue 2 then starts with churn_40nan at 4586,
 # recorded on medusa1 with numerical metrics, so the first-cells smoke gates one cell on its own machine early.
-QUEUES: dict[int, tuple[tuple[str, int], ...]] = {
+DEAL: dict[int, tuple[tuple[str, int], ...]] = {
     1: (("wall-robot-navigation_60nan", 9623), ("wall-robot-navigation_20nan", 5080), ("splice_80nan", 6391),
         ("texture_60nan", 6391), ("churn_60nan", 6391), ("churn_20nan", 6391), ("cmc_60nan", 5477),
         ("mfeat-zernike_20nan", 5477), ("tic-tac-toe_40nan", 9623), ("splice_20nan", 6391),
@@ -88,6 +88,9 @@ QUEUES: dict[int, tuple[tuple[str, int], ...]] = {
         ("wdbc_60nan", 6391), ("wdbc_20nan", 4586), ("steel-plates-fault_80nan", 4586),
         ("steel-plates-fault_60nan", 6391), ("wdbc_40nan", 4586), ("wdbc_80nan", 4586), ("diabetes_80nan", 4586)),
 }
+# Amendment of 2026-12-10 (ticket 108): each of the four deals is split into two queues on its card, its even-placed
+# cells in queue q and its odd-placed ones in queue q + 4, so each card runs four cells at once; done cells are skipped.
+QUEUES: dict[int, tuple[tuple[str, int], ...]] = {q: DEAL[q][0::2] for q in DEAL} | {q + 4: DEAL[q][1::2] for q in DEAL}
 # in the layout E219's report reads: every cell is medusa1's (on gorgona8, under <state>/medusa1/results)
 UNITS: dict[str, list[tuple[str, int]]] = {"gorgona8": [], "medusa1": [unit for q in sorted(QUEUES) for unit in QUEUES[q]]}
 
@@ -146,7 +149,7 @@ def selftest() -> None:
 
     units = UNITS["medusa1"]
     expected = {(f"{t}_{level}nan", s) for t in e219.NEW_TABLES for level in e219.LEVELS for s in SEEDS[e219.study_of(f"{t}_20nan")]}
-    assert len(units) == len(set(units)) == 96 and set(units) == expected and [len(QUEUES[q]) for q in (1, 2, 3, 4)] == [24] * 4
+    assert len(units) == len(set(units)) == 96 and set(units) == expected and [len(QUEUES[q]) for q in range(1, 9)] == [12] * 8
     assert SEEDS == {"E197": (5080, 9623), "E198": (3362, 5477), "E200": (6391, 4586)}
     assert QUEUES[2][0] == ("churn_40nan", 4586) in RECORDED_ON_MEDUSA, "the smoke's early same-machine cell"
     sentinels = {(v, s) for found in e219.UNITS.values() for v, s in found if e219.table_of(v) != "gas-drift"}
@@ -168,7 +171,7 @@ def selftest() -> None:
         assert RECORDED_ON_MEDUSA <= set(checked) and len(checked) == 36, len(checked)
     else:
         assert len(checked) == 96, len(checked)
-    print(f"selftest passed: 96 units on medusa1, 24 in each of 4 queues, queue 2 led by churn_40nan 4586 (recorded on "
+    print(f"selftest passed: 96 units on medusa1, 12 in each of 8 queues (four a card), queue 2 led by churn_40nan 4586 (recorded on "
           f"medusa1); seeds {SEEDS}, E219's {e219.SEED} by the store's "
           f"host tags; with E219's 48 the 144 K cells; recorded on medusa1 33 and on gorgona8 63 by the store's host tags; "
           f"{len(checked)} units' recorded configuration equal to today's but for {', '.join(e219.READOUT)} (and "

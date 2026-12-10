@@ -6661,3 +6661,6 @@ fails when an entry has no row or a row no entry.
   cells: `churn_40nan` 4586 (same machine) gate equal on every line; `wall-robot-navigation_80nan` 5080 (recorded on
   gorgona8) checks passed on gorgona8 with the tuned-bar fold match on its folds, gate differs on every line including
   the baselines (informational). Ticket 108, Notes.
+- **Amendment (2026-12-10 18:19 GMT-3), no score:** on the user's "Os dois (Recomendado)", eight queues instead of four
+  (each deal split in two on its card, four cells a card), relaunched after a STOP between cells; units, rule and read
+  unchanged. Ticket 108.

@@ -392,3 +392,18 @@ reused)".
     other-machine group "1 finished cells of 63", every line equal on 0 of 1 (loss and induced epochs, K, K on the
     masked cells, KC and the baselines differ), as expected off the recorded machine. The baselines differ too, so on
     these cells the bar is medusa1's own computation; the tuned bar is the K study's file (Departure g).
+
+## Amendment (2026-12-10 18:19 GMT-3): eight queues, four cells a card (no score)
+
+- **Why:** medusa1 ran two small cells a card (about 2 GB used of 32 GB, GPU 0 to 28%, 8 of 64 cores). The user,
+  asked at about 18:10 GMT-3, answered "Os dois (Recomendado)": densify this study and run Step 2's first family
+  (`gas-drift` on E190's seeds) beside it.
+- **What changes:** only the queue deal. Each of the four deals above is split in two on its own card: its even-placed
+  cells stay in queue q, its odd-placed cells go to queue q + 4 (`QUEUES` in the runner, from `DEAL`); queues 1, 3, 5
+  and 7 on card 0, 2, 4, 6 and 8 on card 1, still two threads a cell. Cells already done are skipped, so none reruns.
+  The units, the recipe, the configuration, the rule, the checks, the gate and the read are unchanged.
+- **How:** a STOP file at 18:09:54 stopped the four queues between cells; once the chain ended, the new commit is
+  pulled on medusa1 and the chain relaunched with it (its relaunch path: the launch commit in HEAD's history, the frozen
+  paths equal to the new launch commit). The runner's `--selftest` now asserts 12 cells in each of 8 queues and still
+  queue 2 led by `churn_40nan` 4586.
+- No score was read: at the STOP, 9 cells were done, checked and gated only as in the note above.
