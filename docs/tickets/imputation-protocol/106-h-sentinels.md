@@ -544,3 +544,18 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
   changes here: the cells train on, are gated and checked as written, this study is read once and called for the
   record, and its 52 cells are measured H for Step 2 (the disclosed default). The freeze above stays until this
   study's read.
+
+## Note (2026-12-10 14:40 GMT-3): medusa1 done, copied and gated on gorgona8 (no score)
+
+- medusa1's chain: "queues ended: 36 done, 0 failed" at 14:32:34; `--checks` exit 0 ("checks passed: 36 cells … 32
+  with numerical metrics"), `--gate` exit 0 ("36 finished cells of 36", every line equal on 36 of 36, exactly and
+  within 1e-9; KC beside on 27 of 27); "source freeze still holds at the end". GPU memory peak 3,507 MiB a card.
+- Copied with the command above (`rsync -a --ignore-existing … results/ … medusa1/results/`, exit 0): 36 cells,
+  the md5 list of every file equal on both sides.
+- On gorgona8, over 48 finished cells (its 12 and medusa1's 36), into `<state>/manual-after-medusa1/`: `--checks
+  --partial` exit 0, stderr empty, "checks passed: 48 cells ({'gorgona8': 12, 'medusa1': 36}), 40 with numerical
+  metrics; … store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 48"; `--gate`
+  exit 0, "48 finished cells of 52", every line equal on 48 of 48, KC beside on 36 of 36.
+- The read's byte check, run ahead by hand: for each of the store's 48 finished parents under the tag, the artifact's
+  `raw_fold_metrics.csv` has the same sha256 as the copy checked above (48 equal, 0 differ, 0 missing).
+- Left: `gas-drift` seed 42 on gorgona8 (round 1, 20 and 40nan, since 13:38; then 60 and 80nan).
