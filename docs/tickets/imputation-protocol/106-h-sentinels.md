@@ -566,3 +566,10 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
   stamp should read 14:35; the same holds for that note's log line.
 - E215 ([102](102-wide-huber-h.md)) was read at 14:35:31 GMT-3, after this ticket's freeze line (f969a56, 14:24:47):
   the nine `SQ` sentinels' H − K and H − KC are now seen, by variant and by seed. That is the order ticket 106 fixed.
+
+## Correction (2026-12-10 14:40 GMT-3), stamps typed by hand
+
+- "14:25" on the truncation note and on the freeze amendment's heading (this ticket), and on the log's and TASKS'
+  freeze lines, is ahead of the clock: the freeze line's commit f969a56 is 14:24:47 GMT-3, so they read 14:24.
+- "14:39" on the correction above is ahead too: its commit 9ba32a6 is 14:38:15, so it reads 14:38. "14:29" on the
+  E220 note holds (45ce84c, 14:29:12).

@@ -6322,7 +6322,8 @@ fails when an entry has no row or a row no entry.
   `--gate` against E212: epochs, K, masked cells and baselines equal on 18 of 18, KC on 12 of 12. Read in the morning.
 - **Results (read once 2026-12-10 14:35 GMT-3 at 2332586, after E220's commit and ticket 106's freeze line;
   printout unedited in the ticket's Outcome):** HU − SQ at H by `mae_num_z` −0.0105, −0.0111, −0.0149 (20, 40, 60nan),
-  all better; by `impute_score` +0.0049 (none), +0.0009 (none), −0.0053 (better). At K and KC the lines equal E212's.
+  all better; by `impute_score` +0.0049 (none), +0.0009 (none), −0.0053 (better). At K (20nan) and KC (40 and 60nan) the
+  lines equal E212's primary lines, six of six.
 - **Conclusion (14:38 GMT-3): supported**, 3 of 3 better, 0 worse. E212's reading holds at H. One experiment read twice,
   not a replication. "Worse on none" is weak at 20nan (+0.0049 against HU, interval wide). The expectation's "H − K
   small and positive in both arms" failed for HU. No ADR or default change; a Huber default is the user's.
@@ -6524,6 +6525,8 @@ fails when an entry has no row or a row no entry.
 - **Correction (2026-12-10 14:39 GMT-3):** the line above is stamped 14:40 without the clock; its commit is 14:35:02,
   so it reads 14:35. E215 was read at 14:35:31, after the freeze line (f969a56, 14:24:47): the nine `SQ` sentinels'
   y is now seen.
+- **Correction (2026-12-10 14:40 GMT-3):** the 14:25 stamps (freeze lines here, in ticket 106 and TASKS) read 14:24
+  (f969a56, 14:24:47); the 14:39 correction reads 14:38 (9ba32a6, 14:38:15).
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 
