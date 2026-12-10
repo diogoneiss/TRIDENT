@@ -255,7 +255,7 @@ fails when an entry has no row or a row no entry.
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
-| E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 – | in progress | |
+| E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 
 ## Entries
 
@@ -6514,7 +6514,8 @@ fails when an entry has no row or a row no entry.
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 
-- **Status:** in progress, pre-registered 2026-12-10 14:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
+- **Status:** done 2026-12-10 (read once 14:26 GMT-3): both targets not refuted, width not met at any level, no
+  estimated column; pre-registered 2026-12-10 14:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
   tudo, va" to the plan, whose decision 4 accepts pooling the paid pairs) and the user's four decisions of 2026-12-10
   about 13:20 GMT-3 ("Run (Recomendado)"; "Refutado, 5% no conjunto (Recomendado)"; "Meia-largura <=1% do K
   (Recomendado)"; "Duas chamadas (Recomendado)"). T86. Step 0a of the plan
@@ -6560,3 +6561,13 @@ fails when an entry has no row or a row no entry.
   - Already seen: K − H by variant and by level for E34, E35, E43, E44 and E51 in committed tickets and this log,
     which partly shows the spread of y (near zero on most variants, −0.029 to −0.045 on a few at 60 and 80nan); no
     coefficient, residual, half-width, reference mean of the pool or coverage was computed before this entry.
+- **Results (read once 2026-12-10 14:26 GMT-3 at d6b9eaa, blob `ba56183c`, exit 0, stderr empty; printout unedited
+  in the ticket's Outcome):** H from K covered 69/75, 34/39, 76/81, 50/57 (92.0, 87.2, 93.8, 87.7%; Clopper–Pearson
+  lower bounds 0.848, 0.749, 0.875, 0.782), not refuted; H from KC 34/39, 76/81, 51/57 (87.2, 93.8, 89.5%; 0.749,
+  0.875, 0.803), not refuted. Width not met at any level: half-width over its limit 2.04, 2.91, 2.50, 2.54 (K) and
+  2.78, 2.58, 2.78 (KC); not met at twice the limit either (beside, no call).
+- **Conclusion (14:28 GMT-3): not refuted twice, and no estimated column at any level**, by the case written before
+  the read (a target whose width fails gets no column, no fallback). "Not refuted" is weak: every lower bound is under
+  0.90, and the two calls share the same 177 runs from 40nan. The band is two to three times wider than the 1% margin
+  the verdicts use, so an estimate could not separate a win from a tie. Whatever E219 calls, Step 2 gets no estimate
+  from 0a; planning it is the user's. No ADR or default change.

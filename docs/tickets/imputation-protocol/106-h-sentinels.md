@@ -534,3 +534,13 @@ The plan's row 1d is "4 + 12 cells … about 6 h + 1 h … the read prints cover
 Pushed before E215's and E217's reads, while no sentinel's y or x is known.
 
 FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py blob ba56183c945856b3b51ce7037664ca5446fd8d10
+
+## Note (2026-12-10 14:29 GMT-3): E220 read, what follows here
+
+- E220 ([107](107-h-estimator.md)) was read once at 14:26 GMT-3: H from K and H from KC **not refuted**, and the
+  width criterion **not met at any level** (half-width 2.0 to 2.9 times 1% of the mean). By 107's case written before
+  the read, a target whose width fails gives no column. So no estimated H column follows, whatever this study calls.
+- This ticket did not name that case ("0a passes, width fails everywhere"); it follows from both tickets. Nothing
+  changes here: the cells train on, are gated and checked as written, this study is read once and called for the
+  record, and its 52 cells are measured H for Step 2 (the disclosed default). The freeze above stays until this
+  study's read.

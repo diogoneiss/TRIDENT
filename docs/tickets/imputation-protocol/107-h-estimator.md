@@ -457,3 +457,103 @@ read's path once on constants, which E219's read inherits through `pool()`); `--
     `/scratch2/diogoneiss/trident-2026-12-10-h-estimator/disclosure/` (`block.py`, sha256 9a2f03dd991deaa4…;
     `recheck.py`, 1fcafd39506c030d…): equal to the figures above.
   - The script's blob as checked (`git hash-object`): `ba56183c945856b3b51ce7037664ca5446fd8d10`.
+
+## Outcome (read once 2026-12-10 14:26 GMT-3; written 2026-12-10 14:28 GMT-3): both targets not refuted, width not met at any level, no estimated column
+
+Read once at 14:26 GMT-3 at d6b9eaa, `h_estimator_report.py` blob `ba56183c945856b3b51ce7037664ca5446fd8d10` (this
+ticket's commit 7870ebc; `git diff --stat 7870ebc d6b9eaa` empty on the script, `report_common.py`,
+`src/training/config.py` and `src/training/types.py`), after `--checks` at 14:26 (exit 0, stderr empty, 42 lines
+byte-identical to the pre-commit run). Read: exit 0, stderr empty, 60 lines,
+`/scratch2/diogoneiss/trident-2026-12-10-h-estimator/read.out`, copied unedited below.
+
+**Calls, by the rule fixed above:**
+
+| Target | Levels | Covered of runs (percent) | Call | Width (half-width against 1% of the mean) |
+|---|---|---|---|---|
+| H from K | 20 / 40 / 60 / 80nan | 69/75 (92.0), 34/39 (87.2), 76/81 (93.8), 50/57 (87.7) | not refuted | not met at any level |
+| H from KC | 40 / 60 / 80nan | 34/39 (87.2), 76/81 (93.8), 51/57 (89.5) | not refuted | not met at any level |
+
+- **Step 2's column: none at every level.** The case was written before the read: "A target not refuted whose width
+  fails at a level: no column at that level, and no fallback to the other target." So whatever E219 calls, no
+  estimated H column follows from 0a; what Step 2 does without estimates is the user's decision.
+- **"Not refuted" is weak here.** Every one-sided 95% Clopper–Pearson lower bound is under 0.90 (0.749 to 0.875),
+  and 40nan and 80nan sit below 90% observed. The read does not show 90% coverage; it shows no level at or below
+  its threshold.
+- **The two calls are not two confirmations.** From 40nan up they rest on the same 177 runs, the same H and the same
+  x; only the reference readout differs.
+- **Beside, no call (counted by script from the printout):** the half-width over its limit is 2.04, 2.91, 2.50 and
+  2.54 (H from K, 20 to 80nan) and 2.78, 2.58 and 2.78 (H from KC, 40 to 80nan). At twice the limit (the 2% option
+  the user did not choose) the width would also be not met at every level.
+- **The expectation (the lead's guesses):** the calls went as guessed (not refuted about 60 each); the width guess
+  failed (met at 20 and 40nan about 50, at 60 and 80nan about 25; not met anywhere). Its per-table part (a miss on a
+  held-out large table at 60 or 80nan) cannot be checked from the printout and is not computed: per-table coverage
+  would be a second read.
+- Nothing further was run on the pool. No ADR or default change. The freeze of ticket 106 stays until E219's read
+  (E219's half); this ticket's half is released.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+candidates: 909 finished source parents under 22 experiment tags; on an original MCAR file 570; of those on today's default for the variant 372; one per variant and seed 252 (pool sha256 c7fa38a045488bc0)
+  off today's default, by key (a run can count under several): {'LR_DECODE': 93, 'BATCH': 75, 'LR_PRE': 75, 'EPOCHS_DECODE': 75, 'LAYERS': 57, 'DIM_FEED': 57, 'ENCODER_FINAL_NORM': 57, 'DECODE_FREEZE_EPOCHS': 42, 'DECODE_GAP_TOKEN': 36, 'EPOCHS_PRE': 24, 'WEIGHT_DECAY_DECODE': 18, 'PROB_MASCARA': 12, 'PRETRAIN_OBJECTIVE': 12, 'DROPOUT': 6, 'LAMBDA_NUM': 6, 'DECODE_ENCODER_LR_SCALE': 6}
+  keys a default run does not log (runs), taken as the code default of today: {'DECODE_SW_WEIGHT': 372, 'DECODE_HUBER_DELTA': 372, 'TRAIN_ROWS': 372, 'MIN_STEPS_PER_EPOCH': 339, 'EMBEDDING_LOOKUP': 249}
+  DECODE_PATIENCE 0, five folds, both epoch columns, H, K and KC in the expected columns on the same cells: asserted on every one of the 372
+  y and the reference readout's mean finite on every pooled unit, and the read's path run on constants in their place: asserted
+  runs of one variant and seed, consecutive pairs (equalities only):
+    same machine and torch, one H-headline, one K-headline: pairs 72
+    same machine and torch, one H-headline, one K-headline: both epochs equal on five folds 72
+    same machine and torch, one H-headline, one K-headline: H and K equal on five folds 72
+    same machine and torch, same headline: pairs 40
+    same machine and torch, same headline: both epochs equal on five folds 40
+    same machine and torch, same headline: H and K equal on five folds 40
+    other machine or torch, same headline: pairs 8
+    other machine or torch, same headline: both epochs equal on five folds 0
+    other machine or torch, same headline: H and K equal on five folds 0
+  pooled runs by experiment | arm | decode_checkpoint | decode_calibration | H | K | KC (from 40nan) | runs | host | torch
+    adr36-thesis-g8-2026-11-01 | - | induced | none | loss_checkpoint/impute_score | impute_score | calibrated/impute_score | 12 | gorgona8 | 2.11.0+cu128
+    adr37-thesis-pre-2026-11-03 | - | induced | gaps | loss_checkpoint/impute_score | uncalibrated/impute_score | impute_score | 9 | gorgona8 | 2.11.0+cu128
+    default-refresh-2026-10-20 | - | induced | none | loss_checkpoint/impute_score | impute_score | calibrated/impute_score | 21 | gorgona8 | 2.5.1+cu121
+    deployable-calibration-2026-10-18 | - | loss | none | impute_score | induced_checkpoint/impute_score | induced_checkpoint_calibrated/impute_score | 36 | gorgona8 | 2.5.1+cu121
+    deployable-checkpoint-2026-10-17 | - | induced | none | loss_checkpoint/impute_score | impute_score | calibrated/impute_score | 27 | gorgona8 | 2.5.1+cu121
+    large-encoder-2026-10-21 | ALL | induced | gaps | loss_checkpoint/impute_score | uncalibrated/impute_score | impute_score | 3 | gorgona8 | 2.5.1+cu121
+    mcar-draws-2026-10-22 | - | induced | gaps | loss_checkpoint/impute_score | uncalibrated/impute_score | impute_score | 9 | gorgona8 | 2.5.1+cu121
+    mnar-family-2026-10-17 | G | induced | none | loss_checkpoint/impute_score | impute_score | calibrated/impute_score | 9 | gorgona8 | 2.5.1+cu121
+    remask-development-2026-10-25 | - | induced | gaps | loss_checkpoint/impute_score | uncalibrated/impute_score | impute_score | 36 | gorgona8 | 2.5.1+cu121
+    remask-development-2026-10-25 | - | induced | none | loss_checkpoint/impute_score | impute_score | calibrated/impute_score | 21 | gorgona8 | 2.5.1+cu121
+    remask-ensemble-2026-10-24 | - | induced | gaps | loss_checkpoint/impute_score | uncalibrated/impute_score | impute_score | 33 | gorgona8 | 2.5.1+cu121
+    selection-replication-2026-10-04 | - | loss | none | impute_score | induced_checkpoint/impute_score | induced_checkpoint_calibrated/impute_score | 36 | gorgona8 | 2.5.1+cu121
+  H from K: 252 runs
+    20nan: 75 runs, 9 variants, 9 tables; K-headline with H beside 63, H-headline with K beside 12 (before one per variant and seed: 75 and 42); complete three-seed sets 25; residuals behind a band 57 to 66; by table kr-vs-kp 9, spambase 9, credit-g 9, vehicle 9, kc2 9, pendigits 6, letter 6, electricity 9, biodeg 9; refuted at <= 60 of 75 (nominal size at this level 0.0068; all covered gives a Clopper-Pearson lower bound 0.961)
+    40nan: 39 runs, 9 variants, 9 tables; K-headline with H beside 30, H-headline with K beside 9 (before one per variant and seed: 45 and 9); complete three-seed sets 13; residuals behind a band 27 to 36; by table kr-vs-kp 9, spambase 6, credit-g 6, vehicle 3, kc2 3, pendigits 3, letter 3, electricity 3, biodeg 3; refuted at <= 29 of 39 (nominal size at this level 0.0042; all covered gives a Clopper-Pearson lower bound 0.926)
+    60nan: 81 runs, 9 variants, 9 tables; K-headline with H beside 48, H-headline with K beside 33 (before one per variant and seed: 63 and 54); complete three-seed sets 27; residuals behind a band 57 to 69; by table kr-vs-kp 12, spambase 12, credit-g 12, vehicle 12, kc2 12, pendigits 3, letter 3, electricity 3, biodeg 12; refuted at <= 65 of 81 (nominal size at this level 0.0060; all covered gives a Clopper-Pearson lower bound 0.964)
+    80nan: 57 runs, 9 variants, 9 tables; K-headline with H beside 39, H-headline with K beside 18 (before one per variant and seed: 57 and 27); complete three-seed sets 19; residuals behind a band 39 to 51; by table kr-vs-kp 12, spambase 12, credit-g 12, vehicle 3, kc2 3, pendigits 3, letter 3, electricity 3, biodeg 6; refuted at <= 45 of 57 (nominal size at this level 0.0097; all covered gives a Clopper-Pearson lower bound 0.949)
+    the rule, exact 90% band, independent runs (nominal): refuted with probability 0.0265; P(refuted) at true coverage 80% / 70% / 50%: 0.921 / 1.000 / 1.000; the plan's rule (at least 85% at every level) would fail it with probability 0.369
+  H from KC: 177 runs
+    40nan: 39 runs, 9 variants, 9 tables; K-headline with H beside 30, H-headline with K beside 9 (before one per variant and seed: 45 and 9); complete three-seed sets 13; residuals behind a band 27 to 36; by table kr-vs-kp 9, spambase 6, credit-g 6, vehicle 3, kc2 3, pendigits 3, letter 3, electricity 3, biodeg 3; refuted at <= 30 of 39 (nominal size at this level 0.0131; all covered gives a Clopper-Pearson lower bound 0.926)
+    60nan: 81 runs, 9 variants, 9 tables; K-headline with H beside 48, H-headline with K beside 33 (before one per variant and seed: 51 and 54); complete three-seed sets 27; residuals behind a band 57 to 69; by table kr-vs-kp 12, spambase 12, credit-g 12, vehicle 12, kc2 12, pendigits 3, letter 3, electricity 3, biodeg 12; refuted at <= 66 of 81 (nominal size at this level 0.0138; all covered gives a Clopper-Pearson lower bound 0.964)
+    80nan: 57 runs, 9 variants, 9 tables; K-headline with H beside 39, H-headline with K beside 18 (before one per variant and seed: 57 and 27); complete three-seed sets 19; residuals behind a band 39 to 51; by table kr-vs-kp 12, spambase 12, credit-g 12, vehicle 3, kc2 3, pendigits 3, letter 3, electricity 3, biodeg 6; refuted at <= 45 of 57 (nominal size at this level 0.0097; all covered gives a Clopper-Pearson lower bound 0.949)
+    the rule, exact 90% band, independent runs (nominal): refuted with probability 0.0362; P(refuted) at true coverage 80% / 70% / 50%: 0.893 / 1.000 / 1.000; the plan's rule (at least 85% at every level) would fail it with probability 0.323
+  training sides hold no run of ('biodeg',) (ADR 0026); with it they would hold up to {20: 75, 40: 39, 60: 81, 80: 57} runs by level, without it {20: 66, 40: 36, 60: 69, 80: 51}
+  tables: kr-vs-kp development, spambase development, credit-g development, vehicle development, kc2 development, pendigits development, letter development, electricity development, biodeg confirmation
+checks passed
+
+H from K, 90% band, table left out, unit one run -> not refuted
+  20nan: 69 of 75 covered (92.0%); refuted at <= 60; one-sided 95% Clopper-Pearson lower bound 0.848
+  40nan: 34 of 39 covered (87.2%); refuted at <= 29; one-sided 95% Clopper-Pearson lower bound 0.749
+  60nan: 76 of 81 covered (93.8%); refuted at <= 65; one-sided 95% Clopper-Pearson lower bound 0.875
+  80nan: 50 of 57 covered (87.7%); refuted at <= 45; one-sided 95% Clopper-Pearson lower bound 0.782
+  rule: refuted when any level is at or below its threshold (alpha 0.05 / 4 levels); nominal size 0.026; nominal power, P(refuted) at true coverage 80% / 70% / 50%: 0.921 / 1.000 / 1.000
+  width (Step 2's half-width, fitted on every training table, against 1% of the training tables' mean K): 20nan not met, 0.01210 against 0.00594; 40nan not met, 0.02065 against 0.00710; 60nan not met, 0.01973 against 0.00788; 80nan not met, 0.02395 against 0.00942
+
+H from KC, 90% band, table left out, unit one run -> not refuted
+  40nan: 34 of 39 covered (87.2%); refuted at <= 30; one-sided 95% Clopper-Pearson lower bound 0.749
+  60nan: 76 of 81 covered (93.8%); refuted at <= 66; one-sided 95% Clopper-Pearson lower bound 0.875
+  80nan: 51 of 57 covered (89.5%); refuted at <= 45; one-sided 95% Clopper-Pearson lower bound 0.803
+  rule: refuted when any level is at or below its threshold (alpha 0.05 / 3 levels); nominal size 0.036; nominal power, P(refuted) at true coverage 80% / 70% / 50%: 0.893 / 1.000 / 1.000
+  width (Step 2's half-width, fitted on every training table, against 1% of the training tables' mean KC): 40nan not met, 0.01964 against 0.00707; 60nan not met, 0.02018 against 0.00783; 80nan not met, 0.02595 against 0.00935
+
+Step 2's estimated H column on 0a's side only (E219's calls also decide: ticket 107, 'Step 2's column'): 20nan none; 40nan none; 60nan none; 80nan none
+(refuted or not refuted, never passed; an estimate is a labelled column with its band, never a verdict)
+```
+
+</details>

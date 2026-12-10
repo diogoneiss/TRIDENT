@@ -1343,6 +1343,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     width criterion (half-width at most 1% of the mean K or KC) for Step 2's column. The user's decisions of
     2026-12-10 in the plan's "Step 0a decided". This commit adds `h_estimator_report.py`; ticket 106's freeze line
     names it, pushed right after. CPU only, one read.
+    **Done 2026-12-10** (read 14:26 GMT-3): H from K and H from KC not refuted, width not met at any level (half-width
+    2.0 to 2.9 times the 1% limit): no estimated column; Step 2's planning without estimates is the user's.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.
