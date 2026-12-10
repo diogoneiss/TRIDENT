@@ -309,3 +309,15 @@ From tickets 49 and 50, the log, `large_batch.py` and the recorded state directo
   exit 0, stderr empty: one recorded fold table for 72 of 72 cells; loss epoch, induced epoch, K beside, K beside on
   masked cells, baselines and the configuration but for the checkpoint and calibration equal on 6 of 6 (exactly and
   within 1e-9), KC beside on 3 of 3. So the risk named above for gorgona8's cells did not occur on those six.
+- **2026-12-10 05:07 GMT-3, all 72 cells done, checks and gate (no score).** medusa1's four queues ended at 04:54:03 (52
+  cells, 0 failed), gorgona8's two at 05:05:51 (20 cells, 0 failed); both chains ended. medusa1's `results` copied to
+  `<gorgona8 state>/medusa1/results` with `rsync --ignore-existing` (52 cell directories). `--checks` exit 0, stderr
+  empty: "checks passed: 72 runs, five folds each; loss checkpoint, no calibration, DECODE_PATIENCE 0 and the arm's
+  encoder in every run; the 15 columns the read uses present with no null, H, K and KC keys as report_common resolves
+  them, the bar resolved on every run; baselines equal within the pair on 36 of 36; finetune_seconds a fold SMALL 46
+  to 542, BIG 41 to 654; units by machine: gorgona8 10, medusa1 26". `--gate` against E119's and E121's states, exit
+  0, stderr empty: one recorded fold table for 72 of 72 cells, 72 finished of 72; loss epoch, induced epoch, K beside,
+  K beside on masked cells and baselines equal on 72 of 72 (exactly and within 1e-9); KC beside on 36 of 36; the
+  configuration but for the checkpoint and calibration on 20 of 20 (the recorded `hyperparameters.json` exists only for
+  gorgona8's cells; medusa1's copies on gorgona8 hold none). So the H read is a second readout of E119's and E121's
+  trainings. The read, and the cost stop rule from the progress logs, wait for the morning, after the advisor.

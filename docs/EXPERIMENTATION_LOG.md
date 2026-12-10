@@ -6429,3 +6429,6 @@ fails when an entry has no row or a row no entry.
   projected end about 04:00 GMT-3 on 2026-12-10. medusa1's smoke follows E215 there.
 - **2026-12-10 00:20 GMT-3, medusa1 launched (no score):** smoke `--checks` exit 0 at 00:13, four queues started then;
   `--gate` on gorgona8's first 6 cells: epochs, K, masked cells, baselines and configuration equal on 6 of 6, KC 3 of 3.
+- **2026-12-10 05:07 GMT-3, done, gate passed (no score):** 72 cells done, 0 failed (medusa1 04:54, gorgona8 05:05);
+  `--checks` exit 0; `--gate` against E119/E121: epochs, K, masked cells and baselines equal on 72 of 72, KC on 36 of
+  36, configuration on the 20 with a recorded file. Read in the morning.
