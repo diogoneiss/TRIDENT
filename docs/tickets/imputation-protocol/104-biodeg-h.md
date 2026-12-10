@@ -295,3 +295,11 @@ directory and cell directories, with five decode epochs, and its scores are neve
   run, every other recorded hyperparameter E195's (DECODE_PATIENCE 0), a bar and a strong tier in every run, every
   column the read uses with no null, E199's tuned-bar file on each run's folds". The four queues started at 21:32:42
   (first cells `biodeg_20nan` s1123, s5813, s2917 and `biodeg_40nan` s1123). The smoke's scores are never read.
+- **2026-12-09 22:10 GMT-3, all 12 cells done, checks and gate (no score).** The four queues ended at 22:06:02, 12 cells
+  done, 0 failed (33 minutes, against the 2 h projected). `--checks` exit 0, stderr empty: "checks passed: 12 cells,
+  one finished run each, five folds, loss checkpoint and no calibration in every run, every other recorded
+  hyperparameter E195's (DECODE_PATIENCE 0), a bar and a strong tier in every run, every column the read uses with no
+  null, E199's tuned-bar file on each run's folds". `--gate` against `/scratch2/diogoneiss/trident-2026-11-30-biodeg-confirmation`,
+  exit 0, stderr empty: 12 finished cells of 12; loss epoch, induced epoch, K beside, K beside on masked cells and
+  baselines equal on 12 of 12 (exactly and within 1e-9); KC beside (40nan and above) equal on 9 of 9. So the H read is
+  a second readout of E195's trainings. The read waits for the morning, after the advisor.

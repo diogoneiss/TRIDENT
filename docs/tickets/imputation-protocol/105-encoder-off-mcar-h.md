@@ -294,3 +294,7 @@ From tickets 49 and 50, the log, `large_batch.py` and the recorded state directo
   study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
   equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
   queues on its machine; each 10:00 timer process is running.
+- **2026-12-09 22:10 GMT-3, gorgona8's queues started (no score).** E217 ended on gorgona8 at 22:06:02, and the chain
+  started E218's two gorgona8 queues then (no smoke on this machine, as written above); first cells
+  `SMALL_pendigits_marf_40nan_s42` and `SMALL_pendigits_probit_40nan_s42`. Projected end on gorgona8 about 04:00 GMT-3
+  on 2026-12-10, from the recorded wall times. medusa1 still runs E215 (9 cells done, 0 failed); its smoke follows.

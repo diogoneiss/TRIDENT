@@ -6377,6 +6377,8 @@ fails when an entry has no row or a row no entry.
   Never pooled with E195, E199 or E44. Confirmation table (ADR 0026). No default change and no ADR either way.
 - **2026-12-09 21:33 GMT-3, launched (no score):** E215 ended on gorgona8 at 21:27 (4 cells, 0 failed); the smoke's
   `--checks` exited 0 at 21:32 (2 cells, stderr empty) and the chain started the four queues at 21:32:42.
+- **2026-12-09 22:10 GMT-3, done, gate passed (no score):** 12 cells done, 0 failed, at 22:06. `--checks` exit 0; `--gate`
+  against E195: epochs, K, masked cells and baselines equal on 12 of 12, KC on 9 of 9. Read in the morning.
 
 ### E218 · Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 
@@ -6419,3 +6421,5 @@ fails when an entry has no row or a row no entry.
   study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
   equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
   queues on its machine; each 10:00 timer process is running.
+- **2026-12-09 22:10 GMT-3, gorgona8's queues started (no score):** at 22:06 after E217, no smoke on this machine;
+  projected end about 04:00 GMT-3 on 2026-12-10. medusa1's smoke follows E215 there.
