@@ -257,6 +257,7 @@ fails when an entry has no row or a row no entry.
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 – | in progress | |
+| E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – | in progress | |
 
 ## Entries
 
@@ -6664,3 +6665,63 @@ fails when an entry has no row or a row no entry.
 - **Amendment (2026-12-10 18:19 GMT-3), no score:** on the user's "Os dois (Recomendado)", eight queues instead of four
   (each deal split in two on its card, four cells a card), relaunched after a STOP between cells; units, rule and read
   unchanged. Ticket 108.
+- **18:59 GMT-3:** relaunched 18:23:43 at d39f518 with eight queues (13 cells done before, 0 failed); GPU use 99% on
+  both cards. Correction in ticket 108: its Reasons' source is the K − H lines ticket 107 lists, not E220's pool.
+
+### E222 · Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? (pre-registered 2026-12-10 19:38 GMT-3)
+
+- **Status:** in progress, pre-registered 2026-12-10 19:38 GMT-3. On the user's go of 2026-12-09 ("concordo com
+  tudo, va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
+  2026-12-10 about 18:10 GMT-3 ("Os dois (Recomendado)": densify E221 and run Step 2's first family on medusa1 beside
+  it, one `gas-drift` cell a card); placed by seed by the lead under ADR 0035 before the commit (seed 7 on gorgona8,
+  where its recorded run and TabPFN file were made, after E219's chain; seed 13 on medusa1). T86. Step 2, item 1 of
+  the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/109](tickets/imputation-protocol/109-gas-drift-standing-h.md).
+- **Hypothesis:** at H (the loss checkpoint, no calibration) the default keeps both standings on `gas-drift`, the
+  development wide table (ADR 0026): better than the bar's best on all four variants (E190's call on K/KC, supported)
+  and better than TabPFN v2 (ADR 0028) on at least three with none worse (E210's call, decoder ahead). The family was
+  fixed in the plan on 2026-12-09 (674bae0), before any H read of the plan. Expectation (percent, the lead's guesses):
+  against the bar supported about 85, mixed about 15; against TabPFN decoder ahead about 70, mixed about 28, TabPFN
+  ahead about 2.
+- **Scenarios:** arm `default`, every cell with `--decode_checkpoint loss --decode_calibration none
+  --score_induced_checkpoint --score_calibrated` and its recorded K run's configuration otherwise (patience 0), tag
+  `experiment = gas-drift-standing-h-2026-12-10`, threads a cell as the recorded run's. 8 new cells: `gas-drift` at
+  20/40/60/80nan on E190's seeds 7 and 13. With E219's four seed-42 cells (ticket 106, gorgona8) they make E190's 12.
+  - Every cell a second readout on its recorded run's machine and threads, gate expected equal in both groups,
+    baseline cache hit expected. Seed 13 on medusa1 at 8 threads, recorded by E210 there
+    (`wide-table-tabpfn-2026-12-06`): E190 also holds seed-13 runs (gorgona8), but E210 moved seed 13 whole to
+    medusa1 and fitted its TabPFN there, so its pair is read from E210's run. Seed 7 on gorgona8 at 2 threads,
+    recorded by E190 there (2 threads: `c15_queue.sh` hard-coded it until 75642aa, after E190's last cell; the store
+    records no thread count).
+  - E210's 12 TabPFN files reused (present and on their K runs' cells, checked 2026-12-10); every H against TabPFN
+    pair on one machine (ADR 0035 decision 2): 42 and 7 on gorgona8, 13 on medusa1. Machine and threads are
+    confounded with seed, as in E210.
+  - Two chains. medusa1 (`gas_drift_h_chain.sh`): host check, source freeze, runner `--selftest`, memory check (each
+    card at most 16,000 MiB used), GPU memory logger, two queues, one a card, each seed-13 cell on E210's card, then
+    `--checks` and `--gate`; 16 compute threads beside E221's 16. gorgona8 (`gas_drift_h_chain_gorgona8.sh`): refuses
+    until E219's chain log ends with its chain end and the card holds under 2,000 MiB (E219's two-cell rounds peaked at
+    22,099 and 22,103 MiB of 24,564); freeze, `--selftest`, logger, round 1 (20+40nan) then round 2 (60+80nan), the
+    freeze rechecked before each, round 2 only once round 1's two cells are finished and pass `--checks --partial` (as
+    E219 gated its `gas-drift` rounds), then `--checks --partial` and `--gate`. No smoke: the lead checks medusa1's
+    first finished cells by hand on gorgona8. Projected about 3 to 6 h on medusa1 and 5.5 to 8.6 h on gorgona8 after
+    E219 ends (E190's seed-7 walls at a miss, E219's hit ratio); gorgona8 done 2026-12-11 about 01:00 to 06:40 GMT-3
+    if launched as E219 ends (E219 not ended at 19:34), later by the launch's delay. No timer.
+- **Measures and decision rule:** induced `impute_score` at H, per variant over three runs (seeds 42, 7, 13), 15 fold
+  pairs, `report_common.verdict`, margin 1%. E190's rule: H minus the bar's best by run; supported with "better" on all
+  four, refuted with none, mixed otherwise. E210's rule: H minus TabPFN; decoder ahead with "better" on at least 3 and
+  "worse" on none, TabPFN ahead the reverse, mixed otherwise (E210's study rule, chosen by E210's agent, not the
+  user). Two calls, never merged. Beside, no call: H against the
+  strong tier the runs log and against the strong tier with TabPFN; `rmse_num_z` and `mae_num_z` against TabPFN; every
+  imputer's means. K and KC are logged, not read. Never pooled with E215, never differenced against E190's or E210's
+  K/KC. The read waits for E219's read (it refuses until ticket 106 holds an Outcome), because K/KC on these seeds is
+  published and H here would give E219's `gas-drift` sentinels' y by subtraction. A gate prints, as counts and with no
+  score, whether each cell's epochs, K, KC and baselines equal its recorded K run's, by machine; it never blocks. A lost
+  cell reruns unchanged; the read refuses an incomplete set. `gas_drift_h_run.py`, `gas_drift_h_report.py`.
+  - Already seen: K/KC on these seeds against the bar (E190, ticket 79: supported, 4 of 4) and against TabPFN (E210,
+    ticket 97: decoder ahead, 4 of 4), per variant and per seed; H on E212's seeds (E215's `SQ` arm against the bar and
+    missForest, beside in ticket 102); E219's seed-42 cells' checks, not their H; E220's outcome (no estimated
+    column). No H of any of the 12 cells was read. Read before this entry, none on these seeds at H: E220 (14:26),
+    E215 (14:35), E217 (16:42), E218 (16:46); the user's decision came at about 18:10. The expectation was written
+    after E215's read, the closest evidence (`gas-drift` at H against the bar on other seeds), so it is not
+    independent of it.

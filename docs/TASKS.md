@@ -1354,6 +1354,13 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     63 fresh off their recorded machine), with E219's 48 the 144; E197's rule per block against the bar and the K
     studies' tuned-bar files, three calls, each quoted beside E216's, never merged. The
     read waits for E219's read. About 4.5 to 8 h on medusa1.
+  - **E222 pre-registered 2026-12-10 19:38 GMT-3** ([imputation-protocol/109](tickets/imputation-protocol/109-gas-drift-standing-h.md)):
+    Step 2, item 1, `gas-drift` at H on E190's seeds 7 and 13 (the user's "Os dois (Recomendado)", 2026-12-10 about
+    18:10 GMT-3), placed by seed under ADR 0035: seed 13's 4 cells on medusa1, one a card beside E221 (second
+    readouts of E210's medusa1 runs), seed 7's 4 on gorgona8 after E219's chain, two at a time (second readouts of
+    E190's gorgona8 runs, 2 threads); with E219's four seed-42 cells E190's 12; E190's rule against the bar and E210's
+    against TabPFN v2 (its files reused), two calls, never merged. The read waits for E219's read. About 3 to 6 h on
+    medusa1 and 5.5 to 8.6 h on gorgona8.
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

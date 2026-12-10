@@ -210,6 +210,21 @@ rule per block against the bar and the K studies' tuned-bar files, read after E2
 calls; about 4.5 to 8 h on medusa1 instead of about 6 h on both machines. It runs Step 2's second family before the
 first (`gas-drift`), on the user's choice.
 
+## Step 2, item 1 decided (2026-12-10)
+
+Told that medusa1 ran E221's small cells two a card with most of its GPU memory and cores idle, the user answered at
+about 18:10 GMT-3 on 2026-12-10: **"Os dois (Recomendado)".** E221 runs four cells a card (ticket 108's amendment),
+and `gas-drift` on E190's seeds runs beside it on medusa1, one cell a card: seeds 7 and 13 at the four levels, 8 new
+cells at H, which with E219's four seed-42 cells (ticket 106) make the 12 of "`gas-drift` standing and against TabPFN
+on E190's seeds" above. Before the commit the lead placed the seeds under ADR 0035 (split by seed, a pair on one
+machine): seed 13 on medusa1, whose recorded run is E210's medusa1 run, and seed 7 on gorgona8, where E190 recorded it
+and E210 fitted its TabPFN, once E219's chain ends. So all 8 are second readouts and every TabPFN pair sits on one
+machine.
+
+This is **E222**, ticket [imputation-protocol/109](../tickets/imputation-protocol/109-gas-drift-standing-h.md): E190's
+rule against the bar and E210's against TabPFN v2 (E210's files reused), two calls, read after E219's read; about 3 to
+6 h on medusa1 and 5.5 to 8.6 h on gorgona8, at or under the 9 to 17 h above.
+
 ## Costs in one place
 
 - CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.
