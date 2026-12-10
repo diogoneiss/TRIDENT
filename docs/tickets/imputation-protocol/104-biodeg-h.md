@@ -303,3 +303,139 @@ directory and cell directories, with five decode epochs, and its scores are neve
   exit 0, stderr empty: 12 finished cells of 12; loss epoch, induced epoch, K beside, K beside on masked cells and
   baselines equal on 12 of 12 (exactly and within 1e-9); KC beside (40nan and above) equal on 9 of 9. So the H read is
   a second readout of E195's trainings. The read waits for the morning, after the advisor.
+
+## Outcome (read once 2026-12-10 16:42 GMT-3; written 2026-12-10 16:44 GMT-3): E195's rule supported, E199's rule mixed
+
+Read once at 16:42:08 GMT-3 at 3fed83b, `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-09-biodeg-h`,
+`BIODEG_H_SMOKE` unset; `git diff --stat e0f303d 3fed83b` empty on `biodeg_h_report.py`, `biodeg_h_run.py` and
+`report_common.py`, working tree clean on them. Before it: `--checks` exit 0, stderr empty ("checks passed: 12 cells
+… E199's tuned-bar file on each run's folds"); 12 `CELL_DONE` lines; in the store, 12 parents `FINISHED` and active,
+host `gorgona8`, `loss`/`none`, `baseline_cache = on`, none `RUNNING`, 12 mirrors. The read came after E220's
+pre-registration and ticket 106's freeze line (f969a56, 14:24:47), as ticket 106 requires. Exit 0, stderr empty,
+89 lines, `/scratch2/diogoneiss/trident-2026-12-09-biodeg-h/read.out`, copied unedited below.
+
+**Two calls, never merged:**
+
+| Level | H − bar | H − tuned bar | Per variant |
+|---|---|---|---|
+| 20nan | −0.0379 [−0.0600, −0.0159], better | −0.0337 [−0.0551, −0.0123], better | win |
+| 40nan | −0.0538 [−0.0745, −0.0331], better | −0.0532 [−0.0742, −0.0321], better | win |
+| 60nan | −0.0914 [−0.1044, −0.0784], better | −0.0747 [−0.0864, −0.0631], better | win |
+| 80nan | −0.0179 [−0.0277, −0.0081], better | +0.0121 [+0.0029, +0.0214], worse | loss |
+
+- **E195's rule at H: supported** (better 4 of 4). As written before the first cell: on `biodeg`, on these seeds,
+  the default is ahead of the bar at the readout a deployed model uses; E195's reading did not need the oracle
+  epoch or the oracle calibration.
+- **E199's rule at H: mixed** (win 3, loss 1). As written: it holds on some levels, 20, 40 and 60nan; at 80nan it
+  does not. No reading for the table.
+- **A second readout, not a replication.** The gate found every cell's epochs and K equal to E195's runs (12 of 12);
+  by script from this printout, the four "gate expects" lines equal the recorded outcomes in this ticket's table
+  (E195: −0.0480, −0.0771, −0.1025, −0.0506; E199: −0.0438, −0.0764, −0.0858, −0.0206). E199's own call, at the
+  oracle readout, was supported (win 4 of 4); at H its rule gives mixed. The two outcomes stand as recorded, each at
+  its readout; nothing here is a difference between them.
+- **At 80nan, beside and with no cause given:** the bar's best there is the mean fill (1.0000), so "better than the
+  bar" means 1.8% under filling the mean. The loss is against the bar tuned with the oracle signal (ADR 0022);
+  against the weak tier tuned on the validation mask the interval includes zero (+0.0041 [−0.0084, +0.0166]). On the
+  same runs KC is under the tuned bar and H is over it.
+- **H − K and H − KC carry no label in this printout:** by interval, H − K includes zero at 20, 40 and 80nan and is
+  above zero at 60nan (+0.0061 [+0.0011, +0.0110]); H − KC is above zero from 40nan (+0.0233, +0.0111, +0.0327), and
+  at 20nan, where KC is not the default's output, includes zero. None of this is set beside E220's band (E219's read).
+- **The expectation held:** E195's rule supported (about 85); E199's rule mixed (about 95), with three wins at 20 to
+  60nan and a loss at 80nan, as written ("At 80nan I expect a loss or neither … I expect three wins").
+- No ADR or default change. The thesis sentence on `biodeg` is the user's.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+  biodeg_20nan s1123: finetune_seconds per fold 56 to 58
+  biodeg_20nan s5813: finetune_seconds per fold 56 to 58
+  biodeg_20nan s2917: finetune_seconds per fold 56 to 58
+  biodeg_40nan s1123: finetune_seconds per fold 54 to 58
+  biodeg_40nan s5813: finetune_seconds per fold 55 to 58
+  biodeg_40nan s2917: finetune_seconds per fold 55 to 57
+  biodeg_60nan s1123: finetune_seconds per fold 54 to 58
+  biodeg_60nan s5813: finetune_seconds per fold 55 to 56
+  biodeg_60nan s2917: finetune_seconds per fold 56 to 62
+  biodeg_80nan s1123: finetune_seconds per fold 56 to 58
+  biodeg_80nan s5813: finetune_seconds per fold 56 to 58
+  biodeg_80nan s2917: finetune_seconds per fold 57 to 58
+checks passed: 12 cells, one finished run each, five folds, loss checkpoint and no calibration in every run, every other recorded hyperparameter E195's (DECODE_PATIENCE 0), a bar and a strong tier in every run, every column the read uses with no null, E199's tuned-bar file on each run's folds
+
+H (loss checkpoint, no calibration) is the decoder of this block: biodeg_20nan: decoder 0.6036 over 15 folds
+  decoder - bar, best by run ['hgb', 'lgbm'] (0.6416): -0.0379 [-0.0600, -0.0159], by seed -0.0351, -0.0235, -0.0552 -> better
+  decoder - tuned bar (0.6373): -0.0337 [-0.0551, -0.0123], by seed -0.0321, -0.0133, -0.0557 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.6257): -0.0221 [-0.0450, +0.0008], by seed -0.0190, -0.0155, -0.0318 -> none
+  mean impute_score: decoder 0.6036, missforest 0.6257, hgb 0.6418, lgbm 0.6425, ice 0.6486, condexp 0.6975, knn5 0.7200, knn10 0.7429, softimpute 0.7594, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.8951, missforest 0.9206, ice 0.9369, hgb 0.9407, lgbm 0.9414, condexp 0.9934, knn5 1.0278, knn10 1.0517, softimpute 1.0604, mean_mode 1.3289
+  mean mae_num_z: missforest 0.2433, decoder 0.2557, lgbm 0.2770, hgb 0.2775, ice 0.3042, knn5 0.3079, knn10 0.3351, condexp 0.3432, softimpute 0.3717, mean_mode 0.6316
+  -> win
+  beside, no study-level call (the strong tier's label above is new_tables_report's and enters no call):
+    H − the bar tuned on the validation mask: 0.6036 against 0.6367, -0.0331 [-0.0537, -0.0125], by seed -0.0267, -0.0240, -0.0485
+    H − K, same trajectory: 0.6036 against 0.5935, +0.0101 [-0.0158, +0.0360], by seed +0.0230, +0.0044, +0.0029
+    H − KC, same trajectory: 0.6036 against 0.5918, +0.0119 [-0.0144, +0.0382], by seed +0.0241, +0.0052, +0.0063
+    K − bar (the gate expects E195's line): 0.5935 against 0.6416, -0.0480 [-0.0687, -0.0274], by seed -0.0580, -0.0279, -0.0582
+    K − tuned bar (the gate expects E199's line): 0.5935 against 0.6373, -0.0438 [-0.0658, -0.0218], by seed -0.0551, -0.0177, -0.0587
+    loss checkpoint epoch per fold 57 to 368 (median 243)
+    induced checkpoint epoch per fold 134 to 384 (median 281)
+    hours per run (folds' total_seconds): 0.12, 0.12, 0.12
+
+H (loss checkpoint, no calibration) is the decoder of this block: biodeg_40nan: decoder 0.6928 over 15 folds
+  decoder - bar, best by run ['hgb'] (0.7466): -0.0538 [-0.0745, -0.0331], by seed -0.0295, -0.0589, -0.0730 -> better
+  decoder - tuned bar (0.7459): -0.0532 [-0.0742, -0.0321], by seed -0.0278, -0.0619, -0.0698 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.6998): -0.0070 [-0.0261, +0.0121], by seed +0.0196, -0.0153, -0.0254 -> none
+  mean impute_score: decoder 0.6928, missforest 0.6998, ice 0.7442, hgb 0.7466, lgbm 0.7485, knn5 0.8165, condexp 0.8191, knn10 0.8214, softimpute 0.8835, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.8653, missforest 0.8757, ice 0.9173, hgb 0.9255, lgbm 0.9278, condexp 0.9966, knn5 1.0061, knn10 1.0116, softimpute 1.0716, mean_mode 1.2053
+  mean mae_num_z: missforest 0.2922, decoder 0.3081, knn5 0.3689, hgb 0.3691, lgbm 0.3703, knn10 0.3812, ice 0.3888, condexp 0.4443, softimpute 0.4642, mean_mode 0.6129
+  -> win
+  beside, no study-level call (the strong tier's label above is new_tables_report's and enters no call):
+    H − the bar tuned on the validation mask: 0.6928 against 0.7451, -0.0523 [-0.0711, -0.0335], by seed -0.0309, -0.0567, -0.0692
+    H − K, same trajectory: 0.6928 against 0.6754, +0.0174 [-0.0038, +0.0385], by seed +0.0426, +0.0073, +0.0022
+    H − KC, same trajectory: 0.6928 against 0.6695, +0.0233 [+0.0012, +0.0453], by seed +0.0498, +0.0106, +0.0095
+    KC − bar (the gate expects E195's line): 0.6695 against 0.7466, -0.0771 [-0.0984, -0.0557], by seed -0.0792, -0.0695, -0.0825
+    KC − tuned bar (the gate expects E199's line): 0.6695 against 0.7459, -0.0764 [-0.0971, -0.0558], by seed -0.0776, -0.0725, -0.0792
+    loss checkpoint epoch per fold 45 to 391 (median 219)
+    induced checkpoint epoch per fold 115 to 372 (median 244)
+    hours per run (folds' total_seconds): 0.12, 0.12, 0.12
+
+H (loss checkpoint, no calibration) is the decoder of this block: biodeg_60nan: decoder 0.7672 over 15 folds
+  decoder - bar, best by run ['hgb'] (0.8586): -0.0914 [-0.1044, -0.0784], by seed -0.0877, -0.0933, -0.0932 -> better
+  decoder - tuned bar (0.8420): -0.0747 [-0.0864, -0.0631], by seed -0.0709, -0.0770, -0.0763 -> better
+  decoder - strong tier (beside), best by run ['missforest'] (0.7638): +0.0034 [-0.0073, +0.0142], by seed +0.0093, +0.0021, -0.0010 -> none
+  mean impute_score: missforest 0.7638, decoder 0.7672, ice 0.8530, hgb 0.8586, lgbm 0.8610, condexp 0.8652, knn10 0.9300, knn5 0.9769, mean_mode 1.0000, softimpute 1.1392
+  mean rmse_num_z: missforest 0.7705, decoder 0.7743, ice 0.8602, hgb 0.8661, lgbm 0.8684, condexp 0.8722, knn10 0.9386, knn5 0.9854, mean_mode 1.0089, softimpute 1.1493
+  mean mae_num_z: missforest 0.3578, decoder 0.3770, ice 0.4715, condexp 0.4825, hgb 0.4834, lgbm 0.4862, knn10 0.4970, knn5 0.5280, mean_mode 0.5955, softimpute 0.6385
+  -> win
+  beside, no study-level call (the strong tier's label above is new_tables_report's and enters no call):
+    H − the bar tuned on the validation mask: 0.7672 against 0.8485, -0.0813 [-0.0943, -0.0683], by seed -0.0743, -0.0819, -0.0876
+    H − K, same trajectory: 0.7672 against 0.7612, +0.0061 [+0.0011, +0.0110], by seed +0.0052, +0.0120, +0.0010
+    H − KC, same trajectory: 0.7672 against 0.7561, +0.0111 [+0.0050, +0.0172], by seed +0.0112, +0.0117, +0.0103
+    KC − bar (the gate expects E195's line): 0.7561 against 0.8586, -0.1025 [-0.1163, -0.0887], by seed -0.0989, -0.1051, -0.1036
+    KC − tuned bar (the gate expects E199's line): 0.7561 against 0.8420, -0.0858 [-0.0979, -0.0737], by seed -0.0821, -0.0887, -0.0866
+    loss checkpoint epoch per fold 151 to 407 (median 250)
+    induced checkpoint epoch per fold 166 to 421 (median 349)
+    hours per run (folds' total_seconds): 0.12, 0.12, 0.12
+
+H (loss checkpoint, no calibration) is the decoder of this block: biodeg_80nan: decoder 0.9821 over 15 folds
+  decoder - bar, best by run ['mean_mode'] (1.0000): -0.0179 [-0.0277, -0.0081], by seed -0.0148, -0.0199, -0.0189 -> better
+  decoder - tuned bar (0.9700): +0.0121 [+0.0029, +0.0214], by seed +0.0155, +0.0104, +0.0105 -> worse
+  decoder - strong tier (beside), best by run ['missforest'] (0.9264): +0.0557 [+0.0461, +0.0653], by seed +0.0523, +0.0619, +0.0529 -> worse
+  mean impute_score: missforest 0.9264, condexp 0.9456, decoder 0.9821, ice 0.9930, mean_mode 1.0000, softimpute 1.0180, hgb 1.0182, lgbm 1.0200, knn10 1.0252, knn5 1.0760
+  mean rmse_num_z: missforest 0.9630, condexp 0.9827, decoder 1.0204, ice 1.0321, mean_mode 1.0397, softimpute 1.0572, hgb 1.0578, lgbm 1.0596, knn10 1.0654, knn5 1.1179
+  mean mae_num_z: missforest 0.4603, condexp 0.5320, decoder 0.5461, ice 0.5742, mean_mode 0.5837, softimpute 0.5900, knn10 0.5927, hgb 0.6157, lgbm 0.6173, knn5 0.6259
+  -> loss
+  beside, no study-level call (the strong tier's label above is new_tables_report's and enters no call):
+    H − the bar tuned on the validation mask: 0.9821 against 0.9780, +0.0041 [-0.0084, +0.0166], by seed +0.0112, +0.0054, -0.0043
+    H − K, same trajectory: 0.9821 against 0.9777, +0.0045 [-0.0019, +0.0108], by seed +0.0088, +0.0025, +0.0021
+    H − KC, same trajectory: 0.9821 against 0.9494, +0.0327 [+0.0252, +0.0403], by seed +0.0338, +0.0298, +0.0345
+    KC − bar (the gate expects E195's line): 0.9494 against 1.0000, -0.0506 [-0.0579, -0.0433], by seed -0.0487, -0.0498, -0.0534
+    KC − tuned bar (the gate expects E199's line): 0.9494 against 0.9700, -0.0206 [-0.0274, -0.0137], by seed -0.0183, -0.0195, -0.0240
+    loss checkpoint epoch per fold 54 to 276 (median 124)
+    induced checkpoint epoch per fold 62 to 391 (median 171)
+    hours per run (folds' total_seconds): 0.12, 0.12, 0.12
+
+E217, E195's rule at H. AGAINST THE BAR over 4 variants: better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) -> supported
+E217, E199's rule at H. AGAINST THE BAR AND THE TUNED BAR over 4 variants: win 3 / neither 0 / loss 1 -> mixed
+  (per variant by report_common.verdict, margin 1% of the opponent's mean; a win is better than both bars, a loss is worse than either; each call: supported on all four, refuted on none, mixed otherwise; the two calls are never merged)
+```
+
+</details>

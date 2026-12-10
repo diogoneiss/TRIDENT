@@ -1325,7 +1325,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     step 0c, E201's H runs on the new tables against the bar and the tuned bar. **Done 2026-12-10** (read 11:39 GMT-3):
     tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7); T75's sentence is the user's.
   - **E217 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/104](tickets/imputation-protocol/104-biodeg-h.md)): step
-    1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain.
+    1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain. **Done 2026-12-10:** E195's rule
+    at H supported (4 of 4), E199's rule at H mixed (loss to the tuned bar at 80nan).
   - **E218 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md)):
     step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain.
   - **E219 pre-registered 2026-12-10 12:54 GMT-3** ([imputation-protocol/106](tickets/imputation-protocol/106-h-sentinels.md)):

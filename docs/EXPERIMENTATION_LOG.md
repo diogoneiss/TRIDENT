@@ -252,7 +252,7 @@ fails when an entry has no row or a row no entry.
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported | HU better than SQ by mae_num_z on 3 of 3 at H, worse by impute_score on none (better at 60nan); a second readout of E212's trainings |
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
-| E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – | in progress | |
+| E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported / mixed | E195's rule at H supported (better than the bar 4 of 4); E199's rule at H mixed (wins 20 to 60nan, loses to the tuned bar at 80nan); a second readout of E195's trainings |
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – | in progress | |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 – | in progress | |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
@@ -6369,7 +6369,8 @@ fails when an entry has no row or a row no entry.
 
 ### E217 · Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-09 18:43 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
+- **Status:** done 2026-12-10 (read once 16:42 GMT-3): E195's rule supported, E199's rule mixed; pre-registered
+  2026-12-09 18:43 GMT-3 on the user's go of 2026-12-09 ("quero replicar os experimentos
   relevantes anteriores em H", "concordo com tudo, va"). T86. Step 1c of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/104](tickets/imputation-protocol/104-biodeg-h.md).
@@ -6403,6 +6404,14 @@ fails when an entry has no row or a row no entry.
   `--checks` exited 0 at 21:32 (2 cells, stderr empty) and the chain started the four queues at 21:32:42.
 - **2026-12-09 22:10 GMT-3, done, gate passed (no score):** 12 cells done, 0 failed, at 22:06. `--checks` exit 0; `--gate`
   against E195: epochs, K, masked cells and baselines equal on 12 of 12, KC on 9 of 9. Read in the morning.
+- **Results (read once 2026-12-10 16:42 GMT-3 at 3fed83b, after ticket 106's freeze line; printout unedited in the
+  ticket's Outcome):** H − bar −0.0379, −0.0538, −0.0914, −0.0179 (20 to 80nan), all better; H − tuned bar −0.0337,
+  −0.0532, −0.0747 (better) and +0.0121 (worse) at 80nan. The "gate expects" lines equal E195's and E199's recorded
+  outcomes.
+- **Conclusion (16:45 GMT-3): two calls, never merged.** E195's rule at H **supported** (4 of 4); E199's rule at H
+  **mixed** (win 3, loss 1 at 80nan, where the bar's best is the mean fill and the loss is to the oracle-tuned bar).
+  A second readout of E195's trainings. The expectation held. No ADR or default change; the thesis sentence is the
+  user's.
 
 ### E218 · Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 

@@ -573,3 +573,9 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
   freeze lines, is ahead of the clock: the freeze line's commit f969a56 is 14:24:47 GMT-3, so they read 14:24.
 - "14:39" on the correction above is ahead too: its commit 9ba32a6 is 14:38:15, so it reads 14:38. "14:29" on the
   E220 note holds (45ce84c, 14:29:12).
+
+## Note (2026-12-10 16:45 GMT-3): E217 read, the `biodeg` beside line seen
+
+- E217 ([104](104-biodeg-h.md)) was read once at 16:42:08 GMT-3, after the freeze line (f969a56): the twelve `biodeg`
+  runs' H − K and H − KC are now seen by variant and by seed. At this study's read the `biodeg` beside line is "seen",
+  as this ticket said it would be. E215 was read at 14:35:31 (the `SQ` runs, correction above).
