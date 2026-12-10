@@ -6375,6 +6375,8 @@ fails when an entry has no row or a row no entry.
   0.7795 and 0.9775 to 0.9886 at 20 to 80nan); at 80nan every one of them sits above the tuned bar's 0.9700 on these
   folds, so a win there is very unlikely. Expectation: E195's rule supported about 85; E199's rule mixed about 95.
   Never pooled with E195, E199 or E44. Confirmation table (ADR 0026). No default change and no ADR either way.
+- **2026-12-09 21:33 GMT-3, launched (no score):** E215 ended on gorgona8 at 21:27 (4 cells, 0 failed); the smoke's
+  `--checks` exited 0 at 21:32 (2 cells, stderr empty) and the chain started the four queues at 21:32:42.
 
 ### E218 · Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (pre-registered 2026-12-09 18:43 GMT-3)
 

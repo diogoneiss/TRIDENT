@@ -288,3 +288,10 @@ directory and cell directories, with five decode epochs, and its scores are neve
   study and the smoke; `--todo` lists 14, 14, 12 and 12 cells in its four queues; the twelve MAR and MNAR variant files
   equal gorgona8's by md5. Chains started 18:50:55 (gorgona8) and 18:50:57 GMT-3 (medusa1), each waiting for E215's
   queues on its machine; each 10:00 timer process is running.
+- **2026-12-09 21:33 GMT-3, smoke passed, queues launched (no score).** E215's two gorgona8 queues completed at 21:26 and
+  21:27 (4 cells done, 0 failed). The chain ran the smoke (seed 1123, `biodeg_20nan` and `biodeg_40nan`, state
+  `/scratch2/diogoneiss/e217-smoke`) from 21:27:55; `biodeg_h_report.py --checks` on it exited 0 at 21:32:42 with
+  stderr empty: "checks passed: 2 cells, one finished run each, five folds, loss checkpoint and no calibration in every
+  run, every other recorded hyperparameter E195's (DECODE_PATIENCE 0), a bar and a strong tier in every run, every
+  column the read uses with no null, E199's tuned-bar file on each run's folds". The four queues started at 21:32:42
+  (first cells `biodeg_20nan` s1123, s5813, s2917 and `biodeg_40nan` s1123). The smoke's scores are never read.
