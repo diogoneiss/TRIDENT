@@ -298,3 +298,14 @@ From tickets 49 and 50, the log, `large_batch.py` and the recorded state directo
   started E218's two gorgona8 queues then (no smoke on this machine, as written above); first cells
   `SMALL_pendigits_marf_40nan_s42` and `SMALL_pendigits_probit_40nan_s42`. Projected end on gorgona8 about 04:00 GMT-3
   on 2026-12-10, from the recorded wall times. medusa1 still runs E215 (9 cells done, 0 failed); its smoke follows.
+- **2026-12-10 00:20 GMT-3, medusa1's smoke passed, queues launched; gate on gorgona8's first cells (no score).** E215 ended on
+  medusa1 at 23:56:58 (14 cells, 0 failed). The smoke (seed 9903, `pendigits_probit_20nan` and `_60nan`, state
+  `/scratch/diogoneiss/e218-smoke`) ran from 23:56:58; `--checks` exit 0 at 00:13:55, stderr empty: "checks passed: 4
+  runs, five folds each; loss checkpoint, no calibration, DECODE_PATIENCE 0 and the arm's encoder in every run; the 15
+  columns the read uses present with no null, H, K and KC keys as report_common resolves them, the bar resolved on
+  every run; baselines equal within the pair on 2 of 2; finetune_seconds a fold SMALL 27 to 33, BIG 1 to 1; units by
+  machine: gorgona8 0, medusa1 2" (BIG at 1 s: the fold's baselines read from the cache SMALL wrote). The four queues
+  started at 00:13:55. On gorgona8, which ran without a smoke of its own, `--gate` on the 6 cells finished by then,
+  exit 0, stderr empty: one recorded fold table for 72 of 72 cells; loss epoch, induced epoch, K beside, K beside on
+  masked cells, baselines and the configuration but for the checkpoint and calibration equal on 6 of 6 (exactly and
+  within 1e-9), KC beside on 3 of 3. So the risk named above for gorgona8's cells did not occur on those six.

@@ -6427,3 +6427,5 @@ fails when an entry has no row or a row no entry.
   queues on its machine; each 10:00 timer process is running.
 - **2026-12-09 22:10 GMT-3, gorgona8's queues started (no score):** at 22:06 after E217, no smoke on this machine;
   projected end about 04:00 GMT-3 on 2026-12-10. medusa1's smoke follows E215 there.
+- **2026-12-10 00:20 GMT-3, medusa1 launched (no score):** smoke `--checks` exit 0 at 00:13, four queues started then;
+  `--gate` on gorgona8's first 6 cells: epochs, K, masked cells, baselines and configuration equal on 6 of 6, KC 3 of 3.
