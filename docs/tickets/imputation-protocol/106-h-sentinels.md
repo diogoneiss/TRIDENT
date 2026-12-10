@@ -518,3 +518,19 @@ The plan's row 1d is "4 + 12 cells … about 6 h + 1 h … the read prints cover
   So `--checks` run while a queue trains can catch a cell between its parent and its mirror; the chain runs it only
   after queues 1 to 4 end, where this cannot happen. The cache hit on every cell so far: `splice` about 7 minutes a
   cell against 31 to 35 recorded, `wall-robot-navigation` about 24 against 52 to 67.
+- **2026-12-10 13:38 GMT-3, gorgona8's queues 1 to 4 ended (no score).** `chain.log`: "queues 1 to 4 ended: 12 done,
+  0 failed; cells left (or todo failures): 0"; `--gate` exit 0 (`gate_small.out`: "12 finished cells of 52", every
+  line equal on 12 of 12, KC on 9 of 9); "--checks --partial passed on gorgona8's 12 cells; gas-drift starts";
+  queues 5 and 6 (`gas-drift` 20 and 40nan) started 13:38:41. medusa1 at 14:24: 32 of 36 cells done, 0 failed.
+- **2026-12-10 14:25 GMT-3, this ticket truncated and restored.** Commit 87c7a73 (13:32 note) wrote that note over the
+  whole ticket: my edit opened the file for writing before reading it. 5ab2631 put back b03d99f's text unchanged with
+  the note appended; `git diff b03d99f 5ab2631` on this file holds only the note. The chains read nothing of this
+  ticket, and no read ran in between.
+
+## Freeze amendment (2026-12-10 14:25 GMT-3)
+
+0a is E220, ticket [107](107-h-estimator.md), pre-registered at 7870ebc, the one commit that adds
+`scripts/experiments/h_estimator_report.py` (blob from `git rev-parse 7870ebc:scripts/experiments/h_estimator_report.py`).
+Pushed before E215's and E217's reads, while no sentinel's y or x is known.
+
+FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py blob ba56183c945856b3b51ce7037664ca5446fd8d10

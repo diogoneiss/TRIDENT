@@ -6507,6 +6507,10 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 13:32 GMT-3, first cells (no score):** `--checks --partial` and `--gate` by hand on medusa1's first 12
   and gorgona8's first 8 cells: all equal to the recorded runs; gorgona8's checks passed on a rerun after a race between
   a parent and its mirror (ticket 106, Notes). Cache hits so far.
+- **2026-12-10 14:25 GMT-3 (no score):** gorgona8's queues 1 to 4 ended 13:38, 12 done, 0 failed; `--gate` equal on 12
+  of 12, `--checks --partial` passed, `gas-drift` round 1 started 13:38:41; medusa1 32 of 36 done at 14:24. Ticket 106,
+  cut to its 13:32 note by 87c7a73, restored at 5ab2631. **Freeze amendment:** 106's FREEZE line names E220's
+  commit 7870ebc and the blob `ba56183c…` of `h_estimator_report.py`, pushed before E215's and E217's reads.
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 
