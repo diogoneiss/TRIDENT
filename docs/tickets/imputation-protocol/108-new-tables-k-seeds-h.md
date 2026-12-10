@@ -407,3 +407,14 @@ reused)".
   paths equal to the new launch commit). The runner's `--selftest` now asserts 12 cells in each of 8 queues and still
   queue 2 led by `churn_40nan` 4586.
 - No score was read: at the STOP, 9 cells were done, checked and gated only as in the note above.
+
+- **2026-12-10 18:59 GMT-3, relaunched with eight queues (no score).** The four old queues stopped between cells
+  (STOP at 18:09:54; queue 1 at 18:16:03, 4 at 18:16:24, 3 at 18:18:36, 2 at 18:22:54); the old chain ended 18:22:55
+  with "queues ended: 13 done, 0 failed", its `--checks` exit 1 (cells missing, as expected; its output kept as
+  `checks-stopped-1822.*`), `--gate` exit 0, "source freeze still holds at the end". medusa1 pulled to d39f518, the
+  STOP file renamed `STOP.used-1809`; the chain relaunched 18:23:43: "source freeze at d39f518 … and runner
+  --selftest passed", "queues 1 to 8 start, 1, 3, 5 and 7 on card 0, 2, 4, 6 and 8 on card 1". GPU use 99% on both
+  cards at 18:25, about 4.2 GB a card.
+- **Correction (18:59 GMT-3).** "Reasons" cites E220's pool for "H tracks K on most variants and falls behind on a few
+  at 60 and 80nan". E220 printed coverage only; the source is the published K − H lines ticket 107 lists as already
+  seen (E34, E35, E43, E44, E51). The expectation is unchanged.
