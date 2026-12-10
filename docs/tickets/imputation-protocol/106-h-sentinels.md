@@ -579,3 +579,15 @@ FREEZE 0a commit 7870ebc9731c35d9e1e327213090020bbfe7a7b4, h_estimator_report.py
 - E217 ([104](104-biodeg-h.md)) was read once at 16:42:08 GMT-3, after the freeze line (f969a56): the twelve `biodeg`
   runs' H − K and H − KC are now seen by variant and by seed. At this study's read the `biodeg` beside line is "seen",
   as this ticket said it would be. E215 was read at 14:35:31 (the `SQ` runs, correction above).
+
+## Note (2026-12-10 19:59 GMT-3): all 52 cells done, checked and gated (no score)
+
+- gorgona8's chain: "gas-drift queues 7 8 ended: 16 done, 0 failed" and "source freeze still holds at the end" at
+  19:53:52, "chain end". GPU memory peak over the chain 22,103 MiB of 24,564 (round 2, 60 and 80nan).
+- Into `<state>/final/`: `--checks` (full) exit 0, stderr empty: "checks passed: 52 cells ({'gorgona8': 16, 'medusa1':
+  36}), 44 with numerical metrics; … store: one FINISHED parent with its host, none RUNNING, and its mirror, for each
+  of the 52". `--gate` exit 0, stderr empty: "52 finished cells of 52", loss epoch, induced epoch, K beside, K beside
+  on the masked cells and the baselines equal on 52 of 52, exactly and within 1e-9; KC beside on 39 of 39.
+- The read's byte check, run ahead by hand: the store's 52 finished parents under the tag, each artifact's
+  `raw_fold_metrics.csv` sha256-equal to the checked copy (52 equal, 0 differ).
+- No cell is declared lost. gorgona8's card went to E222's seed 7 at 19:57 (ticket 109).

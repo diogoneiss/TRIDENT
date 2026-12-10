@@ -6548,6 +6548,8 @@ fails when an entry has no row or a row no entry.
   y is now seen.
 - **Correction (2026-12-10 14:40 GMT-3):** the 14:25 stamps (freeze lines here, in ticket 106 and TASKS) read 14:24
   (f969a56, 14:24:47); the 14:39 correction reads 14:38 (9ba32a6, 14:38:15).
+- **2026-12-10 19:59 GMT-3 (no score):** all 52 cells done (gorgona8's chain ended 19:53, 0 failed); full `--checks`
+  passed on 52, `--gate` equal on every line on 52 of 52 (KC on 39 of 39), artifacts byte-equal on 52. Ready to read.
 
 ### E220 · Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (pre-registered 2026-12-10 14:24 GMT-3)
 
