@@ -97,3 +97,10 @@ lanes, with E215's trainings on the same machines: about 4 h on gorgona8 and 6 t
   is at f028729, before this ticket's commit: it runs only `baseline_budget_run.py`, which no commit since 43c1a31
   touched, and `src/` stays frozen there for E215. The launch came 93 minutes after the pre-registration commit
   (5169571, 15:39 GMT-3): my session was interrupted in between; no file existed before 17:12.
+- **2026-12-09 23:27 GMT-3, tuned bar complete, checks passed (no score).** Both machines' lanes ended by 23:24: gorgona8
+  48 files (seed 7311), medusa1 96 (seeds 8039 and 7969), 0 failed on either. medusa1's `tuned_bar/{csv,choices}` copied
+  to gorgona8's `tuned_bar` with `rsync --ignore-existing` (no seed overlaps); the 96 copied csv files equal medusa1's by
+  md5. `new_tables_h_report.py --checks` exit 0, stderr empty: "checks passed: 48 variants by 3 seeds, one finished run
+  each, five folds, loss checkpoint and no calibration in every run, every other resolved hyperparameter equal to the K
+  study's run of the variant, a bar and a strong tier in every run; variants by set {'E197': 12, 'E198': 12, 'E200':
+  24}; tuned-bar files on the runs' folds: 144 of 144". The read waits for the morning, after the advisor.
