@@ -373,3 +373,22 @@ reused)".
   "AssertionError: 0" (no recorded run under medusa1's root on gorgona8's disk), and with the recorded root also set
   back to gorgona8's, where all 96 recorded runs sit, its count assert refuses with "AssertionError: 96". The chain is unchanged since
   its stubbed run. `git diff --stat 9dfa575 HEAD` over the frozen paths and the imported report modules is empty.
+
+- **2026-12-10 17:41 GMT-3, launched and first cells checked by hand (no score).** Commit b0d8ff0 pushed; medusa1
+  pulled to it, working tree clean on the frozen paths, both GPUs at 2 MiB; the runner's `--selftest` by hand with a
+  scratch `QUEUE_STATE`: "… 36 units' recorded configuration equal to today's but for DECODE_CHECKPOINT,
+  DECODE_CALIBRATION (and DECODE_HUBER_DELTA 0.0, new since) … DECODE_PATIENCE 0". Chain started 17:24:16 from a login
+  shell: freeze and `--selftest` passed, four queues (1 and 3 on card 0, 2 and 4 on card 1).
+  - `churn_40nan` 4586 (recorded on medusa1) done 17:35:54. On medusa1, into `<state>/manual-first/`: `--checks
+    --partial` exit 0, stderr empty ("checks passed: 1 cells … 1 with numerical metrics"; 60 units not checked there,
+    their recorded run is not on that disk); `--gate` exit 0: same-machine group "1 finished cells of 33", every line
+    equal on 1 of 1, KC beside on 1 of 1.
+  - `wall-robot-navigation_80nan` 5080 (recorded on gorgona8) done 17:38:59. Both finished cells, and only they, copied
+    to gorgona8's `<state>/medusa1/results/` (`rsync -a` per cell directory). On gorgona8: `--checks --partial` exit
+    0, stderr empty: "checks passed: 2 cells ({'gorgona8': 0, 'medusa1': 2}) … store: one FINISHED parent with its
+    host, none RUNNING, and its mirror, for each of the 2"; "tuned-bar files: 144 of 144 present, five folds, on the
+    recorded K runs' folds and on the 2 found H cells' folds by the mean fill's scores". So the K studies' tuned-bar
+    files sit on the folds of an off-machine H cell. `--gate` exit 0: same-machine group equal on 1 of 1; the
+    other-machine group "1 finished cells of 63", every line equal on 0 of 1 (loss and induced epochs, K, K on the
+    masked cells, KC and the baselines differ), as expected off the recorded machine. The baselines differ too, so on
+    these cells the bar is medusa1's own computation; the tuned bar is the K study's file (Departure g).

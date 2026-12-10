@@ -6657,3 +6657,7 @@ fails when an entry has no row or a row no entry.
     2/4/6, 7/5/0, 16/3/5); H on E201's seeds (E216: 1/3/8, 7/4/1, 13/4/7); E219's 48 cells' checks and gate (equal),
     not their H; E220's outcome (no estimated column). No H of any of the 144 cells was read. Read before this entry,
     none on a new table: E220 (14:26), E215 (14:35), E217 (16:42), E218 (16:46); the user's decision came at about 16:40.
+- **2026-12-10 17:41 GMT-3, launched (no score).** Chain on medusa1 at b0d8ff0 from 17:24:16, selftest "36 units"; first
+  cells: `churn_40nan` 4586 (same machine) gate equal on every line; `wall-robot-navigation_80nan` 5080 (recorded on
+  gorgona8) checks passed on gorgona8 with the tuned-bar fold match on its folds, gate differs on every line including
+  the baselines (informational). Ticket 108, Notes.
