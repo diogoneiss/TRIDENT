@@ -243,3 +243,26 @@ supported, E199's mixed), 1d E219 not refuted (for the record). Step 0c E216 don
 bar supported, against TabPFN decoder ahead), item 2 done (E221: E197's tables refuted, E198's supported, E200's mixed).
 E214 (Huber on `nomao`) running. The optional families (sliced loss term, E196, mimic-wide) and the thesis sentences
 are the user's.
+
+## Step 2, sliced loss term decided (2026-12-11)
+
+Asked which optional family runs next, the user answered at about 13:00 GMT-3 on 2026-12-11: **"Termo sliced em H
+(Recomendado)".** The units are E184's 18 and E185's 8 MCAR variants, seeds 101/202/303 (78). The first draft trained
+78 `LH` cells on gorgona8 after E214's chain, each a second readout of its E184/E185 `L` run, against E174's recorded
+H, in about 9.5 to 12 h. Asked about the machine, the user answered at about 14:20 GMT-3: **"medusa1 agora, os dois
+braços"** ("Retrain the H control and the sliced arm on medusa1, 156 cells, four per card. Fresh measurements, no gate
+against the recorded runs. Starts now; time similar, maybe less."). So both arms train fresh on medusa1:
+
+- `CTRL`, the default at H;
+- `LH`, E184's term (weight 0.8) at H, with K and KC beside in both.
+
+That makes 156 cells, a unit's two cells in one queue, eight queues, four a card, in about 7 to 10 h, possibly longer
+(the `CTRL` cells' baseline fits on medusa1 are not in the walls the schedule rests on). That departs from
+the "78 new cells against E174's H" above. E174's H stays beside as published, and the gate against the recorded runs
+is dropped. The calls are E184's rule on its 18 and E185's on its 8, on LH − CTRL `sw_score`, two calls never merged.
+The read prints the default's `sw_score` level at H on this grid from `CTRL` (medusa1). That is not E174's, so step
+0b's sliced draft (on E174's ledgers) stays unregistered whole. Three of E184's 18 variants are `biodeg`'s, a
+confirmation table since ADR 0026 decision 3 (2026-11-30, after this grid was set). The first call keeps all 18, and a
+flag question may cite only a labelled reprint without them.
+
+This is **E223**, ticket [imputation-protocol/110](../tickets/imputation-protocol/110-sliced-loss-h.md).

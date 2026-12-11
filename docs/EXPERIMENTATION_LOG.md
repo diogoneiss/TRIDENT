@@ -259,6 +259,7 @@ fails when an entry has no row or a row no entry.
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
+| E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – | in progress | |
 
 ## Entries
 
@@ -6814,3 +6815,55 @@ fails when an entry has no row or a row no entry.
   2694) started 02:17, 20nan's pair done, 40nan running.
 - **2026-12-11 10:44 GMT-3 (no score):** medusa1's 8 cells copied to gorgona8 (md5 equal), `--checks --partial` passed;
   10 finished parents with mirrors, gorgona8's 40nan SQ running.
+
+### E223 · Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (pre-registered 2026-12-11 15:03 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-11 15:03 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
+  va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and two decisions of the user on
+  2026-12-11. At about 13:00 GMT-3, "Termo sliced em H (Recomendado)": the next Step 2 family in the plan's order. At
+  about 14:20 GMT-3, "medusa1 agora, os dois braços": "Retrain the H control and the sliced arm on medusa1, 156 cells,
+  four per card. Fresh measurements, no gate against the recorded runs. Starts now; time similar, maybe less." T86.
+  Step 2 of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
+  [imputation-protocol/110](tickets/imputation-protocol/110-sliced-loss-h.md).
+- **Hypothesis:** at H (the loss checkpoint, no calibration) the term lowers the output's `sw_score` (the sliced
+  Wasserstein distance between filled and true rows, over the mean/mode fill's), as E184 asked on K and S, where E184
+  (ticket 73) and E185 (ticket 74) were both mixed and the term stayed off. Expectation (percent, the lead's guesses,
+  written under the first draft and left unrevised): E184's 18 variants mixed about 70, refuted about 25, supported
+  about 5; E185's 8 mixed about 65, supported about 15, refuted about 20.
+- **Scenarios:** two arms trained fresh on medusa1. `CTRL` is E219's recipe (`--decode_checkpoint loss
+  --decode_calibration none --score_induced_checkpoint --score_calibrated`) at `DECODE_SW_WEIGHT` 0, today's default at
+  H. `LH` adds `--decode_sw_weight 0.8` (E184's weight). Tag `experiment = sliced-loss-h-2026-12-11`, `arm` `CTRL` or
+  `LH`. On E184's 18 MCAR variants and E185's 8, seeds 101/202/303, five folds: 78 units, 156 cells. A unit's two
+  cells run CTRL then LH in one queue on one card (ADR 0035). Eight queues, four a card, 2 threads a cell for the
+  trainer (16 of 32 physical cores; lightgbm and missForest fit at 8 threads outside that bound, and since the baseline
+  cache key holds the hostname, each CTRL cell likely fits them and its LH cell reads CTRL's entries), dealt longest
+  first by the recorded L walls scaled for medusa1 (E221 against E219: 0.5 on GPU-bound tables, 1.72 on small ones).
+  Loads are 425 to 446 min, so about 7 to 10 h, possibly longer (the CTRL fits are not in the walls; no bound measured). The configurations equal the recorded runs' on gorgona8's disk,
+  configuration only: CTRL's is the E184/E185 K run's and E174's H run's, LH's is the L run's, but for the readout
+  (and the keys added since). The plan said 78 new cells against E174's recorded H on gorgona8; E174's H stays beside
+  as published (ticket 67), with no difference against it. Three of E184's 18 variants are `biodeg`'s, a confirmation
+  table since ADR 0026 decision 3 (2026-11-30, after E184's grid): nothing is chosen on them.
+- **Measures and decision rule:** each arm's test-fold ledgers scored by E182's code (`sw_score`, `dist_score`,
+  `impute_score`) on the output at H, uncalibrated at every level; fold-pair rule with seed agreement, margin 0.01 of
+  CTRL's mean. Two calls, never merged, E184's and E185's rules word for word but for the readout: LH − CTRL on
+  `sw_score` over the variants whose shuffled control (from CTRL's files) reaches 0.10; supported if better on half or
+  more and worse on at most 2 (E184's 18) or 1 (E185's 8); refuted if better on a sixth or fewer; mixed otherwise.
+  Secondary, no rule: `impute_score` and `dist_score`, each arm's kept epochs, each arm against E182's best strong
+  baseline. Beside: E184/E185's published L − K call per variant and how many calls repeat at H. The gate against the
+  recorded runs is dropped: no cell is a second readout, and E86 found that values differ between the machines. The
+  gate is now on one machine (counts only, never blocks): CTRL against LH on every baseline column (LH reads CTRL's
+  cache entries, so this checks the same folds and a cache hit, not a refit) and on the store's pretraining loss
+  series. If it differs on a unit, the calls are printed again without that variant, and the first
+  calls stand. hgb's score against the recorded L run is printed beside, never in a leave-out. A labelled reprint
+  without `biodeg`'s three variants always follows; a flag question goes to the user only if a block is supported in
+  both its first call and that reprint, citing both blocks; blocks that disagree are reported by block; a block whose
+  shuffled control passes on no variant has no call. LH's H selects on the plain validation loss (the term acts only
+  in training). Read once on gorgona8 after the copy (`rsync -a`), while gorgona8 leads the store. A parent a killed
+  cell left RUNNING is ignored only when a dated amendment names it (`KILLED <run id>`). E174's `impute_score` level of H on this grid is published
+  (ticket 67), and E213 (ticket 100) read E174's H on `impute_score` only. No default change and no ADR whatever the
+  result.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket 110; `scripts/experiments/sliced_loss_h_run.py`, `sliced_loss_h_report.py`,
+  `sliced_loss_h_chain.sh`; state `/scratch/diogoneiss/trident-2026-12-11-sliced-loss-h` on medusa1, copied to
+  `/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h/medusa1/results` on gorgona8.

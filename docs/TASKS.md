@@ -1379,6 +1379,15 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     (supported: HU better by `mae_num_z` on both, worse by `impute_score` on none), and a second call never merged
     with it, the default at H against the bar by ticket 80's rule (the plan's H statement on `nomao`, a call as in
     ticket 109). No smoke, no gate. About 10 to 18 h a machine, expected to end on 2026-12-11.
+  - **E223 pre-registered 2026-12-11 15:03 GMT-3** ([imputation-protocol/110](tickets/imputation-protocol/110-sliced-loss-h.md)):
+    Step 2's sliced loss term (the user's "Termo sliced em H (Recomendado)", 2026-12-11 about 13:00 GMT-3), on medusa1
+    by the user's "medusa1 agora, os dois braços" (about 14:20 GMT-3). Two arms trained fresh: `CTRL` (the default at
+    H, K and KC beside) and `LH` (E184's term, weight 0.8). E184's 18 and E185's 8 MCAR variants, seeds 101/202/303:
+    78 units, 156 cells, a unit's two cells in one queue. Eight queues, four a card, 2 threads a cell. No gate against
+    the recorded runs; E174's H stays beside as published. Two calls, E184's rule on its 18 and E185's on its 8, on
+    LH − CTRL `sw_score`, and a labelled reprint without `biodeg` (a confirmation table, ADR 0026) for any flag
+    question. About 7 to 10 h after launch, possibly longer (each `CTRL` cell likely fits its baselines on medusa1,
+    not in the walls the schedule rests on); the read runs on gorgona8 after the copy.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
