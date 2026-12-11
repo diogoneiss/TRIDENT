@@ -6920,3 +6920,5 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** pending.
 - **Sources:** ticket 111; `scripts/experiments/off_mcar_contrast_h_run.py`, `off_mcar_contrast_h_report.py`,
   `off_mcar_contrast_h_chain.sh`; state `/scratch2/diogoneiss/trident-2026-12-11-off-mcar-contrast-h` on gorgona8.
+- **2026-12-11 17:48 GMT-3, launched (no score):** gorgona8 from 17:46 at 44a9d91, four queues on card 0; four RUNNING
+  parents, host gorgona8, `loss`/`none`. Ticket 111.

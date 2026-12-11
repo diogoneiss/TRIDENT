@@ -312,3 +312,8 @@ sentence rests on it)".
     to `report_common.py`, frozen fails; the report un-tracked again (`git rm --cached`), both fail.
   - `tests/unit/test_typing_gate.py` and `tests/unit/test_experimentation_log_index.py`, after the stamps: "3 passed in
     2.84s".
+- **2026-12-11 17:48 GMT-3, launched (no score).** Commit 44a9d91 pushed; card at 1 MiB. Chain started 17:46:42:
+  "source freeze at 44a9d91 against 44a9d91… and runner --selftest passed", "queues 1 2 3 4 start (E196's deal, 18
+  cells each, all on card 0, 2 threads a cell)"; four `cell start` lines (`kr-vs-kp_marf_20nan` seeds 4409, 4673,
+  8243 and `_40nan` 4409). At 17:48 in the store: four `RUNNING` parents under the tag, host `gorgona8`,
+  `loss`/`none`; the card at 2,562 MiB, 100%.
