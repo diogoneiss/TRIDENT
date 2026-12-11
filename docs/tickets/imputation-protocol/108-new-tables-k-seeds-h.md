@@ -418,3 +418,17 @@ reused)".
 - **Correction (18:59 GMT-3).** "Reasons" cites E220's pool for "H tracks K on most variants and falls behind on a few
   at 60 and 80nan". E220 printed coverage only; the source is the published K − H lines ticket 107 lists as already
   seen (E34, E35, E43, E44, E51). The expectation is unchanged.
+
+- **2026-12-10 21:28 GMT-3, all 96 done, copied, checked and gated (no score).** medusa1's chain: "queues ended: 96 done,
+  0 failed" at 21:22:21, `--checks` exit 0 (its 36), `--gate` exit 0, "source freeze still holds at the end", "chain
+  end". medusa1's `results/` copied to gorgona8 with the ticket's `rsync -a --ignore-existing` (exit 0): 96 cell
+  directories, the md5 list of every file equal on both sides. On gorgona8, into `<state>/final/`:
+  - `--checks` (full) exit 0, stderr empty: "checks passed: 96 cells ({'gorgona8': 0, 'medusa1': 96}), 80 with
+    numerical metrics; … store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 96";
+    "tuned-bar files: 144 of 144 present, five folds, on the recorded K runs' folds and on the 96 found H cells' folds
+    by the mean fill's scores".
+  - `--gate` exit 0, stderr empty: recorded on medusa1, "33 finished cells of 33", every line equal on 33 of 33 (KC
+    on 23 of 23); recorded on gorgona8, "63 finished cells of 63", loss epoch equal on 3, induced epoch 0, K 0, K on
+    the masked cells 0, baselines 4, KC 0 of 49 (informational, as expected off the recorded machine).
+  - The store's 96 finished parents under the tag, host `medusa`, each artifact's `raw_fold_metrics.csv` sha256-equal
+    to the checked copy (96 equal, 0 differ).

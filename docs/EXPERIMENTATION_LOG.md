@@ -6678,6 +6678,9 @@ fails when an entry has no row or a row no entry.
   unchanged. Ticket 108.
 - **18:59 GMT-3:** relaunched 18:23:43 at d39f518 with eight queues (13 cells done before, 0 failed); GPU use 99% on
   both cards. Correction in ticket 108: its Reasons' source is the K − H lines ticket 107 lists, not E220's pool.
+- **2026-12-10 21:28 GMT-3 (no score):** 96 of 96 done (21:22, 0 failed); copied to gorgona8 (md5 equal); full
+  `--checks` passed on 96 with the tuned-bar fold match on all; `--gate` equal on 33 of 33 same-machine cells,
+  off-machine 63 differ as expected; artifacts byte-equal on 96. Ready to read.
 
 ### E222 · Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? (pre-registered 2026-12-10 19:38 GMT-3)
 
