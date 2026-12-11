@@ -6812,3 +6812,5 @@ fails when an entry has no row or a row no entry.
   waits for E222's end. Two RUNNING parents with the right tag, arm, host and readout; 8,770 MiB a card. Ticket 101.
 - **2026-12-11 10:41 GMT-3 (no score):** medusa1 done, 8 of 8, 0 failed (10:32), peak 20,694 MiB a card; gorgona8 (seed
   2694) started 02:17, 20nan's pair done, 40nan running.
+- **2026-12-11 10:44 GMT-3 (no score):** medusa1's 8 cells copied to gorgona8 (md5 equal), `--checks --partial` passed;
+  10 finished parents with mirrors, gorgona8's 40nan SQ running.

@@ -447,3 +447,8 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   threads a cell"); `nomao_20nan` SQ done 06:26:55 and HU 09:15:56, 0 failed; 40nan running.
 - **2026-12-11 10:43 GMT-3:** E222 (ticket 109, `gas-drift` at H) was read at 10:43, before this study's read; it
   prints no `nomao` number.
+- **2026-12-11 10:44 GMT-3, medusa1's cells copied and checked (no score).** `rsync -a --ignore-existing` of medusa1's
+  `results/` into gorgona8's `<state>/medusa1/results/` (exit 0): 8 cell directories, the md5 list of every file equal
+  on both sides. On gorgona8, `WIDE_HUBER_TABLE=nomao`, into `<state>/manual-after-medusa1/`: `--checks --partial`
+  exit 0, stderr empty. In the store: 10 finished parents (`medusa` 4 SQ and 4 HU, gorgona8 1 SQ and 1 HU), each with
+  its mirror, `loss`/`none`; one gorgona8 SQ parent `RUNNING` (40nan, training).
