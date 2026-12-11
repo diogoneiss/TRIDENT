@@ -556,3 +556,10 @@ reused)".
   `<state>/manual-after-medusa1/`: `--checks --partial` exit 0, stderr empty ("checks passed: 6 cells ({'gorgona8': 2,
   'medusa1': 4}) …"; the TabPFN fold match on the 6); `--gate` exit 0: seed 13 equal on every line on 4 of 4 (KC 3
   of 3), seed 7 on 2 of 2 (KC 1 of 1).
+- **2026-12-11 10:41 GMT-3, all 8 cells done, checked and gated (no score).** gorgona8's chain: "queues 3 4 ended: 4
+  done, 0 failed" at 02:13:09, `--checks --partial` and `--gate` exit 0, "source freeze still holds at the end",
+  "chain end" (02:13:32); GPU peak 22,103 MiB. (The session was away from about 02:17 to 10:39; nothing waited on
+  it.) On gorgona8, into `<state>/final/`: `--checks` (full) exit 0, stderr empty: "checks passed: 8 cells
+  ({'gorgona8': 4, 'medusa1': 4}) …"; "TabPFN files: 12 of 12 … on the 8 found H cells'". `--gate` exit 0: seed 13
+  equal on every line on 4 of 4 (KC 3 of 3), seed 7 on 4 of 4 (KC 3 of 3). The store's 8 finished parents, each
+  artifact's `raw_fold_metrics.csv` sha256-equal to the checked copy (8 of 8). Ready to read.

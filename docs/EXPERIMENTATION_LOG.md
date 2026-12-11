@@ -6755,6 +6755,8 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 23:02 GMT-3 (no score):** seed 13 done on medusa1 (4 of 4, 22:00, gate equal on every line); gorgona8's
   round 1 done (2 of 2, 23:00), its checks passed, round 2 started 23:02; seed 13's cells copied to gorgona8 (md5
   equal), checks passed on 6 and gate equal on every line on all 6. Ticket 109, Notes.
+- **2026-12-11 10:41 GMT-3 (no score):** all 8 done (seed 7's round 2 ended 02:13, 0 failed); full `--checks` passed on 8
+  with the TabPFN fold match; `--gate` equal on every line on 8 of 8; artifacts byte-equal on 8. Ready to read.
 
 ### E214 · Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (pre-registered 2026-12-10 23:46 GMT-3)
 
@@ -6800,3 +6802,5 @@ fails when an entry has no row or a row no entry.
     3131, off the store). Nothing on these seeds, no H on `nomao`.
 - **2026-12-10 23:57 GMT-3, launched (no score):** medusa1 (seeds 4817 and 9236) from 23:47 at 213da7f; gorgona8's chain
   waits for E222's end. Two RUNNING parents with the right tag, arm, host and readout; 8,770 MiB a card. Ticket 101.
+- **2026-12-11 10:41 GMT-3 (no score):** medusa1 done, 8 of 8, 0 failed (10:32), peak 20,694 MiB a card; gorgona8 (seed
+  2694) started 02:17, 20nan's pair done, 40nan running.

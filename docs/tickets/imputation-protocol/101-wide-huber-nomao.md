@@ -441,3 +441,7 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   waits ("E222's chain on gorgona8 has not ended"). At about 23:56, in the store: two `RUNNING` parents under
   `wide-huber-nomao-2026-12-10`, arm SQ, host `medusa`, `loss`/`none`, `nomao_20nan` seeds 4817 and 9236; medusa1's
   cards at 8,770 MiB each.
+- **2026-12-11 10:41 GMT-3, medusa1 done (no score).** "queues ended: 8 done, 0 failed" at 10:32:10; `--checks --partial`
+  exit 0; "source freeze still holds at the end"; "chain end". GPU peak 20,694 MiB a card (under the 23,500 MiB
+  contingency). gorgona8's chain started 02:17:04 once E222's had ended ("queue 1 starts on card 0 (seed 2694), 16
+  threads a cell"); `nomao_20nan` SQ done 06:26:55 and HU 09:15:56, 0 failed; 40nan running.
