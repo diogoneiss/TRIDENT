@@ -256,7 +256,7 @@ fails when an entry has no row or a row no entry.
 | E218 | Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | holds | BIG better than SMALL at H on 12 of 12: block A (40 and 60nan) and block B (20nan) hold under MAR and MNAR; a second readout of E119's and E121's trainings |
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 | not refuted | all four lines not refuted (new tables 42/48 and 32/36, gas-drift 13/13 and 9/9), for the record: E220's width failed, so no estimated column; the 52 cells are measured H |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
-| E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 – | in progress | |
+| E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – | in progress | |
 
 ## Entries
@@ -6622,7 +6622,8 @@ fails when an entry has no row or a row no entry.
 
 ### E221 · Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? (pre-registered 2026-12-10 17:24 GMT-3)
 
-- **Status:** in progress, pre-registered 2026-12-10 17:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
+- **Status:** done 2026-12-10 (read once 21:30 GMT-3): E197's tables refuted, E198's supported, E200's mixed;
+  pre-registered 2026-12-10 17:24 GMT-3. On the user's go of 2026-12-09 ("concordo com
   tudo, va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
   2026-12-10 about 16:40 GMT-3 ("Tabelas novas, sementes restantes (Recomendado)"). T86. Step 2, item 2 of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
@@ -6681,6 +6682,14 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 21:28 GMT-3 (no score):** 96 of 96 done (21:22, 0 failed); copied to gorgona8 (md5 equal); full
   `--checks` passed on 96 with the tuned-bar fold match on all; `--gate` equal on 33 of 33 same-machine cells,
   off-machine 63 differ as expected; artifacts byte-equal on 96. Ready to read.
+- **Results (read once 2026-12-10 21:30 GMT-3 at 36a0695; printout unedited in the ticket's Outcome):** win /
+  neither / loss against the bar and the K studies' tuned bar: tables of E197 1 / 3 / 8 of 12; of E198 7 / 4 / 1 of
+  12; of E200 11 / 6 / 7 of 24. Beside: 19 / 13 / 16 over the 48.
+- **Conclusion (21:31 GMT-3): three calls, never one.** E197's tables **refuted**, E198's **supported** (at both edges),
+  E200's **mixed** (one loss short of refuted). Each quoted beside E216's on E201's seeds (refuted, supported, mixed),
+  never merged; the same words as the K studies' calls. Second readouts and fresh off-machine cells mixed in every
+  block; seed and machine confounded. The hypothesis failed on E198's tables. No ADR or default change; T75 is the
+  user's.
 
 ### E222 · Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? (pre-registered 2026-12-10 19:38 GMT-3)
 

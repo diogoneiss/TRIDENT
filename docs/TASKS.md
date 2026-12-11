@@ -1358,7 +1358,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     novas, sementes restantes (Recomendado)", 2026-12-10 about 16:40 GMT-3): 96 cells on medusa1 (33 second readouts,
     63 fresh off their recorded machine), with E219's 48 the 144; E197's rule per block against the bar and the K
     studies' tuned-bar files, three calls, each quoted beside E216's, never merged. The
-    read waits for E219's read. About 4.5 to 8 h on medusa1.
+    read waits for E219's read. About 4.5 to 8 h on medusa1. **Done 2026-12-10** (read 21:30 GMT-3): tables of E197
+    refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7); T75's sentence is the user's.
   - **E222 pre-registered 2026-12-10 19:38 GMT-3** ([imputation-protocol/109](tickets/imputation-protocol/109-gas-drift-standing-h.md)):
     Step 2, item 1, `gas-drift` at H on E190's seeds 7 and 13 (the user's "Os dois (Recomendado)", 2026-12-10 about
     18:10 GMT-3), placed by seed under ADR 0035: seed 13's 4 cells on medusa1, one a card beside E221 (second
