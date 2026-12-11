@@ -6867,3 +6867,5 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket 110; `scripts/experiments/sliced_loss_h_run.py`, `sliced_loss_h_report.py`,
   `sliced_loss_h_chain.sh`; state `/scratch/diogoneiss/trident-2026-12-11-sliced-loss-h` on medusa1, copied to
   `/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h/medusa1/results` on gorgona8.
+- **2026-12-11 15:06 GMT-3, launched (no score):** medusa1 from 15:04 at c5680ab, eight queues, four cells a card.
+  Decision times corrected to about 13:00 and 14:20. Ticket 110.

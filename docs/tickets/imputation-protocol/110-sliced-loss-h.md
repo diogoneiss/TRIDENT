@@ -518,3 +518,11 @@ It does not cover `read()` itself, the store checks or E182's scorer. The store 
 
   `git diff --quiet HEAD` holds for `src`, `train.py`, `datasets`, `pyproject.toml`, `uv.lock`, `c15_queue.sh`,
   `wide_huber_run.py`, `wide_huber_report.py`, `report_common.py`, `h_sentinel_run.py` and `h_sentinel_report.py`.
+
+- **2026-12-11 15:06 GMT-3, launched (no score).** The user's decision times corrected before the commit: about 13:00
+  ("Termo sliced em H") and about 14:20 ("medusa1 agora, os dois braços"), from the build scripts' times (13:01:07 and
+  14:20:25). Commit c5680ab pushed; medusa1 pulled to it (cards at 2 MiB); the runner's `--selftest` there by hand
+  passed (no recorded run on that disk; gorgona8's checked all 78). Chain started 15:04:16 from a login shell: "source
+  freeze at c5680ab … and runner --selftest passed; cards 2 2 MiB", "queues 1 to 8 start, 1, 3, 5 and 7 on card 0,
+  2, 4, 6 and 8 on card 1, 2 threads a cell"; the eight first cells are CTRL `electricity` cells. At 15:06, 2,950 MiB
+  and 100% on each card.
