@@ -110,10 +110,15 @@ off-MCAR utility line (E192 to E196) and the new tables on their K seeds (E195, 
   ruled out by ADR 0026. The H statement on `nomao` comes from E214 (below), whose K arm is the default on H on
   fresh seeds.
 
-### E214 (Huber on `nomao`), held
+### E214 decided (2026-12-10)
 
-Runs after 1a, with H as the headline and primary, K and KC beside, delta 0.036. Open with the user: 20 and 40nan
-only (about 14 h) or with 60nan (about 21 h; degenerate there, E191).
+Held until then: "Runs after 1a, with H as the headline and primary, K and KC beside, delta 0.036. Open with the user:
+20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there, E191)." The user answered at about 21:35
+GMT-3 on 2026-12-10: **"E214 Huber no nomao (Recomendado)"**: the default arm (`SQ`) at H and the Huber arm (`HU`),
+delta 0.036, 20 and 40nan, fresh seeds 2694 (gorgona8, once E222 ends there), 4817 and 9236 (medusa1), one cell a
+card. Ticket [imputation-protocol/101](../tickets/imputation-protocol/101-wide-huber-nomao.md) holds E215's rule
+adapted to two variants, a second call for the H statement on `nomao` (the default at H against the bar, ticket
+80's rule, pre-registered as a call as ticket 109 does on `gas-drift`), no smoke and no gate, and a cost of about 10 to 18 h a machine, expected to end on 2026-12-11.
 
 ## Decisions asked of the user
 
@@ -136,7 +141,7 @@ registe como pendencia".
 4. **Pooling the paid pairs to fit the estimator: accepted.**
 5. **ADR 0024 amended**: H headline with calibration none, K and KC beside, for every new imputation study.
 6. **E214 (Huber on `nomao`): deferred by the user, a pending item** (TASKS T86). Its levels were not chosen. The
-   runner's `nomao` mode is committed dormant (`train` refuses).
+   runner's `nomao` mode is committed dormant (`train` refuses). (Decided 2026-12-10, section "E214 decided".)
 
 Numbering: 1a is **E215** (ticket imputation-protocol/102); E214 and ticket 101 stay reserved for `nomao`.
 

@@ -1370,10 +1370,14 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.
-  - **Pending, deferred by the user ("deixamos e214 pra depois, registe como pendencia"):** **E214**, the Huber
-    loss on `nomao` (confirmation table), H as primary, delta 0.036, seeds 2694 (gorgona8), 4817 and 9236
-    (medusa1), one cell per card. Ticket 101 not written; levels not chosen (20 and 40nan about 14 h; with the
-    degenerate 60nan about 21 h). The runner's `nomao` mode is committed dormant: `train` refuses.
+  - **E214 pre-registered 2026-12-10 23:46 GMT-3** ([imputation-protocol/101](tickets/imputation-protocol/101-wide-huber-nomao.md)):
+    deferred on 2026-12-09 ("deixamos e214 pra depois, registe como pendencia"), decided by the user's "E214 Huber
+    no nomao (Recomendado)" (2026-12-10 about 22:59 GMT-3). The Huber loss on `nomao` (confirmation table, ADR
+    0026) at H: arms `SQ` (default) and `HU` (delta 0.036), `nomao_20nan` and `_40nan`, fresh seeds 2694 (gorgona8,
+    after E222's chain there), 4817 and 9236 (medusa1), one cell a card, 12 runs; E215's rule over two variants
+    (supported: HU better by `mae_num_z` on both, worse by `impute_score` on none), and a second call never merged
+    with it, the default at H against the bar by ticket 80's rule (the plan's H statement on `nomao`, a call as in
+    ticket 109). No smoke, no gate. About 10 to 18 h a machine, expected to end on 2026-12-11.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
