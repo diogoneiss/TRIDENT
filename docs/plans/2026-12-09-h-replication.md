@@ -278,3 +278,8 @@ pre-registration come before any cell.
 Correction (2026-12-11 16:42 GMT-3): "ticket 74's" above should read "T74's (ticket
 [imputation-protocol/85](../tickets/imputation-protocol/85-off-mcar-contrast.md))"; E196 was not settled because one
 of its three seeds disagreed in sign and the interval was not within ±0.01, not because it ran one seed.
+
+E196 at H is **E224**, ticket [imputation-protocol/111](../tickets/imputation-protocol/111-off-mcar-contrast-h.md): a
+second readout of E196's 72 cells at H on gorgona8 (`kr-vs-kp`'s four MAR gap draws and controls at 20 to 60nan, seeds
+4409/8243/4673, four cells at a time on card 0), read by E196's rule word for word: about 5.5 to 9 h of GPU and 1 h of
+CPU.

@@ -260,6 +260,7 @@ fails when an entry has no row or a row no entry.
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
 | E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – | in progress | |
+| E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
 
 ## Entries
 
@@ -6884,3 +6885,38 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h/medusa1/results` on gorgona8.
 - **2026-12-11 15:06 GMT-3, launched (no score):** medusa1 from 15:04 at c5680ab, eight queues, four cells a card.
   Decision times corrected to about 13:00 and 14:20. Ticket 110.
+
+### E224 · At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? (pre-registered 2026-12-11 17:46 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-11 17:46 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
+  va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
+  2026-12-11, about 16:38 GMT-3: "E196 em H". T86. Step 2 of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md)
+  (the off-MCAR utility superset E196). Ticket [imputation-protocol/111](tickets/imputation-protocol/111-off-mcar-contrast-h.md).
+- **Hypothesis:** E196's (ticket 85, not settled at K: C = −0.0097 [−0.0183, −0.0011], by seed −0.0137, +0.0024,
+  −0.0178): MAR's effect on the downstream standing of the default's fill is lower on `kr-vs-kp`'s first gap draw than
+  on its three later draws, the fill now being H (the loss checkpoint, no calibration). Expectation (percent, the
+  lead's guess, before the first cell): not settled about 60,
+  confirmed about 20, equivalent about 15, reversed about 5. Not a replication: the same 72 trajectories as E196, whose
+  K read is published; the call is about H only and does not revise E196's.
+- **Scenarios:** a second readout of E196's 72 trainings: its 24 variants (four MAR gap draws `marf`/`marfd<k>` and
+  their controls `marfctl`/`marfctld<k>` at 20, 40 and 60nan) × seeds 4409/8243/4673, each with its recorded
+  configuration (a control pinned to its MAR sibling's) and E219's recipe (`--decode_checkpoint loss
+  --decode_calibration none --score_induced_checkpoint --score_calibrated`), decode patience 0, on gorgona8 card 0,
+  four cells at a time in E196's deal, 2 threads a cell (derived, not recorded). Tag `experiment =
+  off-mcar-contrast-h-2026-12-11`, `arm = default`. Then E196's CPU cells (forest and logistic regression on the H
+  runs' fold ledgers, 4 threads) in the chain after the GPU. About 5.5 to 9 h of GPU (8.6 h at E196's walls) and 1 h
+  of CPU.
+- **Measures and decision rule:** E196's, word for word but for the readout: D = [F1(H) − F1(missing)] under MAR minus
+  the same under the control, per (seed, fold); primary C = D(draw 1) − D(draws 2 to 4), 15 replicates, plain 95% t
+  interval with every seed agreeing, margin 0.01: confirmed / reversed / not confirmed (equivalent) / not settled,
+  "fragile" and "beyond the margin" as E196. Secondary and beside lines as E196 (each draw's D, draws 2 to 4, all four;
+  draw 1 against each later draw, forest means, logistic, the imputation side at H). E196's printed read beside,
+  labelled K at 20 and 40nan and KC at 60nan, never pooled or differenced; never pooled with E192 to E194. Gate: E219's
+  equality counts against E196's recorded runs (epochs, K and KC beside, baselines; KC on the 24 cells at 60nan only),
+  informational, printed by the read, which says "the same trajectories" only when they are all equal; E196's pair
+  gate blocks the CPU cells and the read, as do the full checks, a partial set and a stale cell. No default change and
+  no ADR.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket 111; `scripts/experiments/off_mcar_contrast_h_run.py`, `off_mcar_contrast_h_report.py`,
+  `off_mcar_contrast_h_chain.sh`; state `/scratch2/diogoneiss/trident-2026-12-11-off-mcar-contrast-h` on gorgona8.

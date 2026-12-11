@@ -1391,6 +1391,12 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     LH − CTRL `sw_score`, and a labelled reprint without `biodeg` (a confirmation table, ADR 0026) for any flag
     question. About 7 to 10 h after launch, possibly longer (each `CTRL` cell likely fits its baselines on medusa1,
     not in the walls the schedule rests on); the read runs on gorgona8 after the copy.
+  - **E224 pre-registered 2026-12-11 17:46 GMT-3** ([imputation-protocol/111](tickets/imputation-protocol/111-off-mcar-contrast-h.md)):
+    Step 2's off-MCAR utility superset (the user's "E196 em H", 2026-12-11 about 16:38 GMT-3). A second readout of
+    E196's 72 trainings (`kr-vs-kp`'s four MAR gap draws and controls at 20 to 60nan, seeds 4409/8243/4673) at H on
+    gorgona8, four cells at a time on card 0, 2 threads a cell; then E196's CPU cells on the H fills. E196's rule word
+    for word (C = D(draw 1) − D(draws 2 to 4)); E196's printed read beside, no test; E219's equality gate
+    informational, E196's pair gate blocking. About 5.5 to 9 h of GPU and 1 h of CPU. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
