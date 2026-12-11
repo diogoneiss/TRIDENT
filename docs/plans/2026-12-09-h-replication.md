@@ -275,6 +275,6 @@ E214 (ticket 101, the Huber loss on `nomao` at H) was read once at 16:38 GMT-3: 
 em H"** (E196, ticket 74's `kr-vs-kp` MAR draw contrast, not settled on one seed, redone at H). Its design and
 pre-registration come before any cell.
 
-Correction (2026-12-11 16:44 GMT-3): "ticket 74's" above should read "T74's (ticket
+Correction (2026-12-11 16:42 GMT-3): "ticket 74's" above should read "T74's (ticket
 [imputation-protocol/85](../tickets/imputation-protocol/85-off-mcar-contrast.md))"; E196 was not settled because one
 of its three seeds disagreed in sign and the interval was not within ±0.01, not because it ran one seed.
