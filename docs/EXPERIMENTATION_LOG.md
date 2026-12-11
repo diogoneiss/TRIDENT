@@ -258,7 +258,7 @@ fails when an entry has no row or a row no entry.
 | E219 | Does the H estimator of step 0a hold on tables its pool never saw? | 2026-12-10 | not refuted | all four lines not refuted (new tables 42/48 and 32/36, gas-drift 13/13 and 9/9), for the record: E220's width failed, so no estimated column; the 52 cells are measured H |
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
-| E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – | in progress | |
+| E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
 
 ## Entries
 
@@ -6694,7 +6694,8 @@ fails when an entry has no row or a row no entry.
 
 ### E222 · Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? (pre-registered 2026-12-10 19:38 GMT-3)
 
-- **Status:** in progress, pre-registered 2026-12-10 19:38 GMT-3. On the user's go of 2026-12-09 ("concordo com
+- **Status:** done 2026-12-11 (read once 10:43 GMT-3): against the bar supported, against TabPFN decoder ahead;
+  pre-registered 2026-12-10 19:38 GMT-3. On the user's go of 2026-12-09 ("concordo com
   tudo, va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
   2026-12-10 about 18:10 GMT-3 ("Os dois (Recomendado)": densify E221 and run Step 2's first family on medusa1 beside
   it, one `gas-drift` cell a card); placed by seed by the lead under ADR 0035 before the commit (seed 7 on gorgona8,
@@ -6757,6 +6758,13 @@ fails when an entry has no row or a row no entry.
   equal), checks passed on 6 and gate equal on every line on all 6. Ticket 109, Notes.
 - **2026-12-11 10:41 GMT-3 (no score):** all 8 done (seed 7's round 2 ended 02:13, 0 failed); full `--checks` passed on 8
   with the TabPFN fold match; `--gate` equal on every line on 8 of 8; artifacts byte-equal on 8. Ready to read.
+- **Results (read once 2026-12-11 10:43 GMT-3 at 60d39a1; printout unedited in the ticket's Outcome):** H − bar
+  −0.0240, −0.0523, −0.0791, −0.1851 (20 to 80nan), all better; H − TabPFN v2 −0.0408, −0.0412, −0.0411, −0.0494, all
+  better.
+- **Conclusion (10:43 GMT-3): two calls, never merged.** E190's rule at H **supported** (4 of 4); E210's rule at H
+  **decoder ahead** (4 of 4, none worse): the same words as E190's and E210's. A second readout (seed 13 from E210's
+  medusa1 reruns); seed confounded with machine and threads. The expectation held. No ADR or default change; the
+  thesis sentence is the user's.
 
 ### E214 · Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (pre-registered 2026-12-10 23:46 GMT-3)
 

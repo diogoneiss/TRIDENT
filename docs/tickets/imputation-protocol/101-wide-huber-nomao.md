@@ -445,3 +445,5 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   exit 0; "source freeze still holds at the end"; "chain end". GPU peak 20,694 MiB a card (under the 23,500 MiB
   contingency). gorgona8's chain started 02:17:04 once E222's had ended ("queue 1 starts on card 0 (seed 2694), 16
   threads a cell"); `nomao_20nan` SQ done 06:26:55 and HU 09:15:56, 0 failed; 40nan running.
+- **2026-12-11 10:43 GMT-3:** E222 (ticket 109, `gas-drift` at H) was read at 10:43, before this study's read; it
+  prints no `nomao` number.

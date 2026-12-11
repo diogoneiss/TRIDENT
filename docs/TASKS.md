@@ -1366,7 +1366,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     readouts of E210's medusa1 runs), seed 7's 4 on gorgona8 after E219's chain, two at a time (second readouts of
     E190's gorgona8 runs, 2 threads); with E219's four seed-42 cells E190's 12; E190's rule against the bar and E210's
     against TabPFN v2 (its files reused), two calls, never merged. The read waits for E219's read. About 3 to 6 h on
-    medusa1 and 5.5 to 8.6 h on gorgona8.
+    medusa1 and 5.5 to 8.6 h on gorgona8. **Done 2026-12-11** (read 10:43 GMT-3): against the bar supported
+    (4 of 4), against TabPFN v2 decoder ahead (4 of 4). Step 2's items 1 and 2 are done (E222, E221).
   - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
     already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
     (sentinels). Step 2's optional families are decided after 0a and 1d.

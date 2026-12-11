@@ -235,3 +235,11 @@ rule against the bar and E210's against TabPFN v2 (E210's files reused), two cal
 - CPU only (Step 0): about two days of reads and the 8 to 10 h tuned bar.
 - GPU, Step 1: about 20 h of wall time spread over both machines (1a and 1b first).
 - GPU, Step 2 if everything were measured: about 45 to 55 h more; with the estimator, the user picks.
+
+## Status (2026-12-11 10:44 GMT-3)
+
+Step 0a done (E220: no estimated column). Step 1 done: 1a E215 supported, 1b E218 holds (four calls), 1c E217 (E195's rule
+supported, E199's mixed), 1d E219 not refuted (for the record). Step 0c E216 done. Step 2: item 1 done (E222: against the
+bar supported, against TabPFN decoder ahead), item 2 done (E221: E197's tables refuted, E198's supported, E200's mixed).
+E214 (Huber on `nomao`) running. The optional families (sliced loss term, E196, mimic-wide) and the thesis sentences
+are the user's.

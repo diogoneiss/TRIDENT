@@ -563,3 +563,123 @@ reused)".
   ({'gorgona8': 4, 'medusa1': 4}) …"; "TabPFN files: 12 of 12 … on the 8 found H cells'". `--gate` exit 0: seed 13
   equal on every line on 4 of 4 (KC 3 of 3), seed 7 on 4 of 4 (KC 3 of 3). The store's 8 finished parents, each
   artifact's `raw_fold_metrics.csv` sha256-equal to the checked copy (8 of 8). Ready to read.
+
+## Outcome (read once 2026-12-11 10:43 GMT-3; written 2026-12-11 10:43 GMT-3): against the bar supported, against TabPFN decoder ahead
+
+Read once at 10:43:12 GMT-3 at 60d39a1, `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-10-gas-drift-h`; `git diff
+--stat 4482435 60d39a1` empty on `gas_drift_h_report.py`, `gas_drift_h_run.py` and every module it imports
+(`h_sentinel_report.py`, `h_sentinel_run.py`, `report_common.py`, `wide_table_report.py`, `wide_table_run.py`,
+`wide_tabpfn_report.py`, `wide_tabpfn_run.py`, `tabpfn_report.py`, `backfill_baseline_imputers.py`). The guard found
+E219's Outcome in ticket 106; the read's own checks passed on E219's 4 and this study's 8 cells, and the TabPFN fold
+match held on all 12 (the first run of it on E219's seed-42 cells at 60 and 80nan). Exit 0, stderr empty, 74 lines,
+`/scratch2/diogoneiss/trident-2026-12-10-gas-drift-h/read.out`, copied unedited below. The H of E219's four
+`gas-drift` cells is first printed here.
+
+**Two calls, never merged:**
+
+| Variant | H − bar (`impute_score`) | H − TabPFN v2 (`impute_score`) |
+|---|---|---|
+| `gas-drift_20nan` | −0.0240 [−0.0318, −0.0162], better | −0.0408 [−0.0516, −0.0301], better |
+| `gas-drift_40nan` | −0.0523 [−0.0605, −0.0442], better | −0.0412 [−0.0516, −0.0307], better |
+| `gas-drift_60nan` | −0.0791 [−0.0878, −0.0703], better | −0.0411 [−0.0482, −0.0341], better |
+| `gas-drift_80nan` | −0.1851 [−0.1913, −0.1788], better | −0.0494 [−0.0549, −0.0440], better |
+
+- **E190's rule, H against the bar: supported** (better 4 of 4). As written before the first cell: on `gas-drift`
+  (MCAR), on E190's seeds, the deployable decoder keeps E190's standing against the bar at every level. E190's
+  recorded call, at its readout: supported.
+- **E210's rule, H against TabPFN v2: decoder ahead** (better 4 of 4, worse none). As written: at H the default is
+  better than TabPFN v2 on at least three of the four levels and worse on none. E210's recorded call: decoder ahead.
+  E210's study rule was chosen by its agent, not the user (ticket 97).
+- **A second readout, and of which trainings.** Every cell's epochs, K, KC and baselines equal its recorded run
+  (gate, 8 of 8 here, 4 of 4 in E219). Seeds 42 and 7 re-read E190's gorgona8 trainings; seed 13 re-reads E210's
+  medusa1 reruns, not E190's own seed-13 runs, so the bar call is not a pure re-read of E190's twelve.
+- **Seed is confounded with machine and threads** (42 and 7 on gorgona8 at 2 threads, 13 on medusa1 at 8); no cause
+  is given.
+- **The thinnest line:** against the bar at 20nan, −0.0240, still far past the 1% margin; against TabPFN every level
+  sits near −0.04 to −0.05.
+- **Beside, no call:** H against the strong tier is "none" at 20nan and better from 40nan; H − TabPFN by `mae_num_z` is
+  worse at 20 to 60nan and better at 80nan. Nothing here is set beside E212 or E215.
+- **The expectation:** supported against the bar (about 85) and decoder ahead against TabPFN (about 70) both held; the
+  reasons' worry (H losing ground at 60 and 80nan) did not show in either call.
+- No ADR or default change. The thesis sentence on `gas-drift` at H is the user's.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+  gas-drift_20nan s42: finetune_seconds per fold 1298 to 1306
+  gas-drift_40nan s42: finetune_seconds per fold 1291 to 1308
+  gas-drift_60nan s42: finetune_seconds per fold 1247 to 1330
+  gas-drift_80nan s42: finetune_seconds per fold 997 to 1704
+checks passed: 4 cells ({'gorgona8': 4, 'medusa1': 0}), 4 with numerical metrics; one finished run each, five folds, loss checkpoint and no calibration, every other recorded hyperparameter the recorded run's (DECODE_PATIENCE 0); every column the read and the gate use with no null; H, K and KC keys as report_common resolves them, with equal cell counts; no epochs_trained, no uncalibrated family; store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 4
+  gas-drift_20nan s7: finetune_seconds per fold 1301 to 1312
+  gas-drift_40nan s7: finetune_seconds per fold 1283 to 1316
+  gas-drift_60nan s7: finetune_seconds per fold 1243 to 1323
+  gas-drift_80nan s7: finetune_seconds per fold 966 to 1689
+  gas-drift_20nan s13: finetune_seconds per fold 386 to 512
+  gas-drift_60nan s13: finetune_seconds per fold 370 to 412
+  gas-drift_40nan s13: finetune_seconds per fold 410 to 494
+  gas-drift_80nan s13: finetune_seconds per fold 548 to 573
+checks passed: 8 cells ({'gorgona8': 4, 'medusa1': 4}), 8 with numerical metrics; one finished run each, five folds, loss checkpoint and no calibration, every other recorded hyperparameter the recorded run's (DECODE_PATIENCE 0); every column the read and the gate use with no null; H, K and KC keys as report_common resolves them, with equal cell counts; no epochs_trained, no uncalibrated family; store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 8
+TabPFN files: 12 of 12 (those on this disk) present, five folds, on the recorded K runs' cells and on the 12 found H cells' by the mean fill's rmse_num_z on both populations (within 1e-09); under ['/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn/medusa1/tabpfn', '/scratch2/diogoneiss/trident-2026-12-06-wide-tabpfn/tabpfn']
+
+--- gas-drift_20nan, readout H (each run's headline), seeds [42, 7, 13] ---
+gas-drift_20nan: decoder 0.1405 over 15 folds
+  decoder - bar (0.1645, best by run: ['lgbm']): -0.0240 [-0.0318, -0.0162], by seed -0.0238, -0.0266, -0.0217 -> better
+  decoder - strong_live (0.1476, best by run: ['ice', 'missforest']): -0.0071 [-0.0156, +0.0014], by seed -0.0037, -0.0086, -0.0090 -> none
+  mean impute_score: decoder 0.1405, missforest 0.1487, ice 0.1500, lgbm 0.1645, hgb 0.1671, knn5 0.1879, condexp 0.1882, knn10 0.2092, softimpute 0.3118, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1410, missforest 0.1494, ice 0.1504, lgbm 0.1651, hgb 0.1677, knn5 0.1886, condexp 0.1887, knn10 0.2100, softimpute 0.3126, mean_mode 1.0022
+  mean mae_num_z: missforest 0.0337, ice 0.0493, decoder 0.0505, knn5 0.0521, lgbm 0.0544, hgb 0.0550, knn10 0.0601, condexp 0.0851, softimpute 0.1681, mean_mode 0.7095
+  mean fill's rmse_num_z per fold: 0.9444 to 1.0305
+  TabPFN v2 0.1813, 15 fold pairs
+  PRIMARY (E210's rule) H - TabPFN, impute_score (margin 0.0018): -0.0408 [-0.0516, -0.0301], by seed -0.0387, -0.0448, -0.0390 -> better
+  beside, H - TabPFN, rmse_num_z: -0.0410 [-0.0518, -0.0301], by seed -0.0388, -0.0449, -0.0392 -> better
+  beside, H - TabPFN, mae_num_z: +0.0144 [+0.0120, +0.0168], by seed +0.0158, +0.0130, +0.0144 -> worse
+  beside, H - strong tier with TabPFN (ADR 0028), best by run ['ice', 'missforest']: -0.0071 [-0.0156, +0.0014], by seed -0.0037, -0.0086, -0.0090 -> none
+
+--- gas-drift_40nan, readout H (each run's headline), seeds [42, 7, 13] ---
+gas-drift_40nan: decoder 0.1570 over 15 folds
+  decoder - bar (0.2094, best by run: ['knn5', 'lgbm']): -0.0523 [-0.0605, -0.0442], by seed -0.0476, -0.0550, -0.0544 -> better
+  decoder - strong_live (0.1699, best by run: ['missforest']): -0.0128 [-0.0203, -0.0054], by seed -0.0086, -0.0173, -0.0125 -> better
+  mean impute_score: decoder 0.1570, missforest 0.1699, ice 0.1906, lgbm 0.2119, knn5 0.2122, hgb 0.2135, knn10 0.2390, softimpute 0.2705, condexp 0.3042, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1575, missforest 0.1705, ice 0.1912, lgbm 0.2127, knn5 0.2131, hgb 0.2143, knn10 0.2400, softimpute 0.2714, condexp 0.3051, mean_mode 1.0033
+  mean mae_num_z: missforest 0.0409, decoder 0.0570, knn5 0.0591, knn10 0.0690, ice 0.0723, lgbm 0.0790, hgb 0.0797, softimpute 0.1423, condexp 0.1616, mean_mode 0.7111
+  mean fill's rmse_num_z per fold: 0.9504 to 1.0270
+  TabPFN v2 0.1982, 15 fold pairs
+  PRIMARY (E210's rule) H - TabPFN, impute_score (margin 0.0020): -0.0412 [-0.0516, -0.0307], by seed -0.0414, -0.0429, -0.0392 -> better
+  beside, H - TabPFN, rmse_num_z: -0.0415 [-0.0523, -0.0307], by seed -0.0418, -0.0431, -0.0396 -> better
+  beside, H - TabPFN, mae_num_z: +0.0114 [+0.0096, +0.0131], by seed +0.0117, +0.0100, +0.0123 -> worse
+  beside, H - strong tier with TabPFN (ADR 0028), best by run ['missforest']: -0.0128 [-0.0203, -0.0054], by seed -0.0086, -0.0173, -0.0125 -> better
+
+--- gas-drift_60nan, readout H (each run's headline), seeds [42, 7, 13] ---
+gas-drift_60nan: decoder 0.1660 over 15 folds
+  decoder - bar (0.2451, best by run: ['knn5']): -0.0791 [-0.0878, -0.0703], by seed -0.0735, -0.0849, -0.0788 -> better
+  decoder - strong_live (0.2001, best by run: ['missforest']): -0.0340 [-0.0397, -0.0284], by seed -0.0303, -0.0382, -0.0336 -> better
+  mean impute_score: decoder 0.1660, missforest 0.2001, softimpute 0.2387, knn5 0.2451, ice 0.2665, hgb 0.2715, knn10 0.2721, lgbm 0.2722, condexp 0.3352, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.1662, missforest 0.2003, softimpute 0.2389, knn5 0.2454, ice 0.2668, hgb 0.2718, knn10 0.2725, lgbm 0.2726, condexp 0.3355, mean_mode 1.0009
+  mean mae_num_z: missforest 0.0664, decoder 0.0725, knn5 0.0741, knn10 0.0872, softimpute 0.1192, hgb 0.1216, lgbm 0.1216, ice 0.1296, condexp 0.1868, mean_mode 0.7106
+  mean fill's rmse_num_z per fold: 0.9495 to 1.0246
+  TabPFN v2 0.2072, 15 fold pairs
+  PRIMARY (E210's rule) H - TabPFN, impute_score (margin 0.0021): -0.0411 [-0.0482, -0.0341], by seed -0.0384, -0.0456, -0.0394 -> better
+  beside, H - TabPFN, rmse_num_z: -0.0413 [-0.0486, -0.0340], by seed -0.0386, -0.0457, -0.0397 -> better
+  beside, H - TabPFN, mae_num_z: +0.0090 [+0.0068, +0.0112], by seed +0.0103, +0.0078, +0.0088 -> worse
+  beside, H - strong tier with TabPFN (ADR 0028), best by run ['missforest']: -0.0340 [-0.0397, -0.0284], by seed -0.0303, -0.0382, -0.0336 -> better
+
+--- gas-drift_80nan, readout H (each run's headline), seeds [42, 7, 13] ---
+gas-drift_80nan: decoder 0.2500 over 15 folds
+  decoder - bar (0.4351, best by run: ['hgb', 'lgbm']): -0.1851 [-0.1913, -0.1788], by seed -0.1886, -0.1811, -0.1855 -> better
+  decoder - strong_live (0.3980, best by run: ['condexp']): -0.1480 [-0.1527, -0.1433], by seed -0.1507, -0.1444, -0.1488 -> better
+  mean impute_score: decoder 0.2500, condexp 0.3980, missforest 0.4055, hgb 0.4351, lgbm 0.4353, softimpute 0.5033, knn10 0.5874, knn5 0.6296, ice 0.8016, mean_mode 1.0000
+  mean rmse_num_z: decoder 0.2500, condexp 0.3979, missforest 0.4053, hgb 0.4350, lgbm 0.4352, softimpute 0.5031, knn10 0.5872, knn5 0.6294, ice 0.8009, mean_mode 0.9995
+  mean mae_num_z: decoder 0.1131, missforest 0.1995, lgbm 0.2225, hgb 0.2227, condexp 0.2253, softimpute 0.2876, knn10 0.3063, knn5 0.3372, ice 0.5107, mean_mode 0.7105
+  mean fill's rmse_num_z per fold: 0.9497 to 1.0187
+  TabPFN v2 0.2995, 15 fold pairs
+  PRIMARY (E210's rule) H - TabPFN, impute_score (margin 0.0030): -0.0494 [-0.0549, -0.0440], by seed -0.0527, -0.0460, -0.0496 -> better
+  beside, H - TabPFN, rmse_num_z: -0.0495 [-0.0552, -0.0438], by seed -0.0528, -0.0460, -0.0497 -> better
+  beside, H - TabPFN, mae_num_z: -0.0043 [-0.0064, -0.0021], by seed -0.0054, -0.0027, -0.0047 -> better
+  beside, H - strong tier with TabPFN (ADR 0028), best by run ['tabpfn']: -0.0494 [-0.0549, -0.0440], by seed -0.0527, -0.0460, -0.0496 -> better
+
+E190's RULE, H AGAINST THE BAR over 4 variants: better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) -> supported
+E210's RULE, H AGAINST TabPFN v2 over 4 variants: better 4 / no difference 0 / worse 0 (fold-pair t, seed agreement) -> decoder ahead (margin 1% of TabPFN's mean)
+```
+
+</details>
