@@ -6815,6 +6815,9 @@ fails when an entry has no row or a row no entry.
   2694) started 02:17, 20nan's pair done, 40nan running.
 - **2026-12-11 10:44 GMT-3 (no score):** medusa1's 8 cells copied to gorgona8 (md5 equal), `--checks --partial` passed;
   10 finished parents with mirrors, gorgona8's 40nan SQ running.
+- **2026-12-11 16:27 GMT-3 (no score):** gorgona8 done, 4 of 4, 0 failed (16:24); full `--checks` passed on 12 of 12; in
+  the store 12 finished parents (`medusa` 8, `gorgona8` 4), each with one mirror, artifacts sha256-equal 12 of 12. Ready
+  for the one read.
 
 ### E223 · Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (pre-registered 2026-12-11 15:03 GMT-3)
 

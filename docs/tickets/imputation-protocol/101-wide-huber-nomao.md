@@ -452,3 +452,12 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   on both sides. On gorgona8, `WIDE_HUBER_TABLE=nomao`, into `<state>/manual-after-medusa1/`: `--checks --partial`
   exit 0, stderr empty. In the store: 10 finished parents (`medusa` 4 SQ and 4 HU, gorgona8 1 SQ and 1 HU), each with
   its mirror, `loss`/`none`; one gorgona8 SQ parent `RUNNING` (40nan, training).
+- **2026-12-11 16:27 GMT-3, all 12 cells done and checked, ready to read (no score).** gorgona8's chain: "queue ended:
+  4 done, 0 failed" at 16:24:29 (`nomao_40nan` SQ done 13:36:57, HU 16:24:29), `--checks --partial` exit 0, "source
+  freeze still holds at the end", "chain end". On gorgona8, `WIDE_HUBER_TABLE=nomao --checks` (full), exit 0, stderr
+  empty: "checks passed: 12 runs, five folds each, delta per arm SQ 0.0, HU 0.036; loss checkpoint and no calibration in
+  every run; units by machine: gorgona8 2, medusa1 4; found by machine: gorgona8 4, medusa1 8 of 12 cells", with each
+  cell's median `finetune_seconds` (HU 822 to 1,219, SQ 1,787 to 2,327 a fold). In the store (gorgona8 leading): 12
+  finished source parents under `wide-huber-nomao-2026-12-10` (`medusa` 4 SQ and 4 HU, `gorgona8` 2 SQ and 2 HU, all
+  `loss`/`none`), each with exactly one mirror; each parent's artifact `metrics/raw_fold_metrics.csv` sha256-equal to
+  the checked copy, 12 of 12. No amendment to the second call was asked for. Ready for the one read.
