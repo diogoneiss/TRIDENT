@@ -6798,3 +6798,5 @@ fails when an entry has no row or a row no entry.
   - Already seen: E212's and E215's Outcomes (supported, 3 of 3, on `gas-drift`); E191's Outcome on `nomao` (the
     default better than the bar on all four levels on K and KC; degenerate at 60 and 80nan); E191's cost test (seed
     3131, off the store). Nothing on these seeds, no H on `nomao`.
+- **2026-12-10 23:57 GMT-3, launched (no score):** medusa1 (seeds 4817 and 9236) from 23:47 at 213da7f; gorgona8's chain
+  waits for E222's end. Two RUNNING parents with the right tag, arm, host and readout; 8,770 MiB a card. Ticket 101.

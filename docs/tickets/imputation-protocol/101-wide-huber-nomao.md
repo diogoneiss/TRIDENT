@@ -433,3 +433,11 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   - The second call stays a pre-registered call (E191's rule on the default at H, adapted to two levels as written
     above); the expectation figures are the lead's guess. The user may move the second call beside by a dated
     amendment before the read.
+- **2026-12-10 23:57 GMT-3, launched (no score).** Commit 213da7f pushed; medusa1 pulled to it (cards at 2 MiB); the
+  runner's `--selftest` there by hand with `WIDE_HUBER_TABLE=nomao`: "selftest passed: {'gorgona8': 2, 'medusa1': 4}
+  units; … 4 data hashes equal, label column class; loss checkpoint and no calibration resolved". medusa1's chain
+  started 23:47:04: "E222's chain ended; source freeze at 213da7f … and runner --selftest passed", "queues 1 and 2
+  start, 1 on card 0 (seed 4817), 2 on card 1 (seed 9236), 16 threads a cell". gorgona8's chain started 23:47:04 and
+  waits ("E222's chain on gorgona8 has not ended"). At about 23:56, in the store: two `RUNNING` parents under
+  `wide-huber-nomao-2026-12-10`, arm SQ, host `medusa`, `loss`/`none`, `nomao_20nan` seeds 4817 and 9236; medusa1's
+  cards at 8,770 MiB each.
