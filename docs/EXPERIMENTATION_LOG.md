@@ -6751,3 +6751,6 @@ fails when an entry has no row or a row no entry.
 - **2026-12-10 20:54 GMT-3, launched (no score):** medusa1 (seed 13) from 19:39, gorgona8 (seed 7) from 19:57 after
   E219's chain ended; seed 13's first two cells checked on both machines and gated equal on every line (2 of 2), the
   TabPFN fold match held; medusa1 memory peak 15,159 MiB a card. Ticket 109, Notes.
+- **2026-12-10 23:02 GMT-3 (no score):** seed 13 done on medusa1 (4 of 4, 22:00, gate equal on every line); gorgona8's
+  round 1 done (2 of 2, 23:00), its checks passed, round 2 started 23:02; seed 13's cells copied to gorgona8 (md5
+  equal), checks passed on 6 and gate equal on every line on all 6. Ticket 109, Notes.

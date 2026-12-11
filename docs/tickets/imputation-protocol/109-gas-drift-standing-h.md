@@ -546,3 +546,13 @@ reused)".
     --partial` exit 0, stderr empty: "checks passed: 2 cells ({'gorgona8': 0, 'medusa1': 2}) … store: one FINISHED
     parent with its host, none RUNNING, and its mirror, for each of the 2"; "TabPFN files: 12 of 12 … on the 2 found H
     cells'".
+
+- **2026-12-10 23:02 GMT-3, seed 13 done; gorgona8's round 2 started (no score).** medusa1's chain: "queues ended: 4
+  done, 0 failed" at 22:00:20, `--checks` exit 0, `--gate` exit 0 (seed 13 "4 finished cells of 4", every line equal
+  on 4 of 4, KC on 3 of 3), "source freeze still holds at the end", "chain end". gorgona8: "queues 1 2 ended: 2 done,
+  0 failed" at 23:00:05; "--checks --partial passed on gorgona8's 2 cells; round 2"; queues 3 and 4 (60 and 80nan,
+  seed 7) started 23:02:02. After that decision, medusa1's `results/` copied to gorgona8 with `rsync -a
+  --ignore-existing` (exit 0; 4 cells, the md5 list of every file equal on both sides). On gorgona8, into
+  `<state>/manual-after-medusa1/`: `--checks --partial` exit 0, stderr empty ("checks passed: 6 cells ({'gorgona8': 2,
+  'medusa1': 4}) …"; the TabPFN fold match on the 6); `--gate` exit 0: seed 13 equal on every line on 4 of 4 (KC 3
+  of 3), seed 7 on 2 of 2 (KC 1 of 1).
