@@ -461,3 +461,9 @@ user: 20 and 40nan only (about 14 h) or with 60nan (about 21 h; degenerate there
   finished source parents under `wide-huber-nomao-2026-12-10` (`medusa` 4 SQ and 4 HU, `gorgona8` 2 SQ and 2 HU, all
   `loss`/`none`), each with exactly one mirror; each parent's artifact `metrics/raw_fold_metrics.csv` sha256-equal to
   the checked copy, 12 of 12. No amendment to the second call was asked for. Ready for the one read.
+- **2026-12-11 16:38 GMT-3, the second call put to the user before the read (no score).** The 16:27 note's "No
+  amendment to the second call was asked for" means only that none had been asked; the question was first put now.
+  Asked whether the second call (SQ at H against the bar, E191's rule adapted to two levels) stays a pre-registered call
+  or moves beside, the user answered at about 16:38 GMT-3: **"Manter como chamada (Recomendado)"**. The read prints both
+  calls as written. Before it, no score: `git log 213da7f..HEAD` on `wide_huber_report.py` and `report_common.py`
+  empty and `git diff --quiet` on both exit 0, so the report is the one the selftest passed at launch.
