@@ -266,3 +266,11 @@ confirmation table since ADR 0026 decision 3 (2026-11-30, after this grid was se
 flag question may cite only a labelled reprint without them.
 
 This is **E223**, ticket [imputation-protocol/110](../tickets/imputation-protocol/110-sliced-loss-h.md).
+
+## E214 read; E196 at H decided (2026-12-11)
+
+E214 (ticket 101, the Huber loss on `nomao` at H) was read once at 16:38 GMT-3: primary refuted (HU worse than SQ by
+`mae_num_z` and `impute_score` at 20 and 40nan), second call supported (the default at H better than the bar on 2 of
+2). Asked, before the read, what gorgona8's idle card should run next, the user answered at about 16:38 GMT-3: **"E196
+em H"** (E196, ticket 74's `kr-vs-kp` MAR draw contrast, not settled on one seed, redone at H). Its design and
+pre-registration come before any cell.

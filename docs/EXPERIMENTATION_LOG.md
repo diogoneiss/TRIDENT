@@ -250,7 +250,7 @@ fails when an entry has no row or a row no entry.
 | E211 | Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? | 2026-12-07 – 2026-12-08 | repeats | `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (tic-tac-toe, splice, cmc; only splice_20nan of E201's three), worse than H on none; kr-vs-kp beside 0 worse; ADR 0031 decision 6 untouched |
 | E212 | Does a Huber numerical loss close the decoder's absolute-error gap to missForest on gas-drift? | 2026-12-08 – 2026-12-09 | supported | HU better by mae_num_z at 20/40/60nan (−0.009 to −0.013), impute_score no call at any level (cost not excluded at 20/40nan); still behind missForest at 20/40nan, ahead at 60nan |
 | E213 | Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? | 2026-12-08 | done, descriptive | losses sit where TabPFN is already the best choice on test (headroom −0.0014/−0.0011/−0.0002 against −0.0288/−0.0084/−0.0045 elsewhere); on categorical tables the cost is the categorical pick; the rule's objective is not at fault (b − c 0); noise and bias not separated |
-| E214 | Does the Huber loss's absolute-error gain on gas-drift hold on nomao, the confirmation wide table, at H? | 2026-12-10 – | in progress | |
+| E214 | Does the Huber loss's absolute-error gain on gas-drift hold on nomao, the confirmation wide table, at H? | 2026-12-10 – 2026-12-11 | refuted / supported | HU worse than SQ by mae_num_z and impute_score at 20 and 40nan at H (primary refuted); SQ at H better than the bar on 2 of 2 (second call supported) |
 | E215 | Does the Huber loss's absolute-error gain on gas-drift hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported | HU better than SQ by mae_num_z on 3 of 3 at H, worse by impute_score on none (better at 60nan); a second readout of E212's trainings |
 | E216 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables? | 2026-12-09 – 2026-12-10 | done | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7), against the bar and the tuned bar |
 | E217 | Does the default's standing on biodeg against the bar, tuned or not, hold on H, the deployable readout? | 2026-12-09 – 2026-12-10 | supported / mixed | E195's rule at H supported (better than the bar 4 of 4); E199's rule at H mixed (wins 20 to 60nan, loses to the tuned bar at 80nan); a second readout of E195's trainings |
@@ -6769,7 +6769,7 @@ fails when an entry has no row or a row no entry.
 
 ### E214 · Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (pre-registered 2026-12-10 23:46 GMT-3)
 
-- **Status:** in progress, pre-registered 2026-12-10 23:46 GMT-3. Deferred by the user on 2026-12-09 ("deixamos e214
+- **Status:** done 2026-12-11 (read once 16:38 GMT-3), primary refuted, second call supported; pre-registered 2026-12-10 23:46 GMT-3. Deferred by the user on 2026-12-09 ("deixamos e214
   pra depois, registe como pendencia"), decided on 2026-12-10 about 22:59 GMT-3 ("E214 Huber no nomao (Recomendado)":
   the default arm at H plus the Huber arm, delta 0.036, 20 and 40nan, gorgona8's seed after E222). T86. The plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md), section "E214 decided (2026-12-10)". Ticket
@@ -6820,6 +6820,16 @@ fails when an entry has no row or a row no entry.
   for the one read.
 - **2026-12-11 16:38 GMT-3 (no score):** asked before the read, the user kept the second call as a pre-registered call
   ("Manter como chamada (Recomendado)"); the report unchanged since 213da7f.
+- **Results (read once 2026-12-11 16:38 GMT-3 at 04755f4; ticket 101's Outcome holds the unedited printout):** primary,
+  HU − SQ at H: `nomao_20nan` `mae_num_z` +0.0047 [+0.0036, +0.0058] worse, `impute_score` +0.0443 [+0.0313, +0.0573]
+  worse; `nomao_40nan` `mae_num_z` +0.0063 [+0.0043, +0.0082] worse, `impute_score` +0.0829 [+0.0618, +0.1040] worse.
+  Second call, SQ at H − bar on `impute_score`: 20nan −0.0601 [−0.0811, −0.0392] better, 40nan −0.0926 [−0.1122,
+  −0.0731] better. Beside: categorical error moved by 0.0001 or less, `rmse_num_z` worse (+0.058, +0.111); HU − SQ
+  worse at K and KC too; HU's loss checkpoint earlier and wider than SQ's.
+- **Conclusion (16:39 GMT-3): primary refuted** (HU better by `mae_num_z` on 0 of 2, worse by both measures on 2 of
+  2): E215's Huber gain on `gas-drift` does not carry to `nomao` at H. **Second call supported** (2 of 2): E191's
+  standing of the default against the bar holds at H at 20 and 40nan on fresh seeds. Never merged, never pooled with
+  or differenced against E191, E212 or E215. No ADR or default change.
 
 ### E223 · Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (pre-registered 2026-12-11 15:03 GMT-3)
 

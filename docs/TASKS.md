@@ -1379,6 +1379,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     (supported: HU better by `mae_num_z` on both, worse by `impute_score` on none), and a second call never merged
     with it, the default at H against the bar by ticket 80's rule (the plan's H statement on `nomao`, a call as in
     ticket 109). No smoke, no gate. About 10 to 18 h a machine, expected to end on 2026-12-11.
+    **Done 2026-12-11 (read once 16:38 GMT-3): primary refuted** (HU worse than SQ by `mae_num_z` and
+    `impute_score` at both levels at H), **second call supported** (SQ at H better than the bar on 2 of 2). No default
+    change.
   - **E223 pre-registered 2026-12-11 15:03 GMT-3** ([imputation-protocol/110](tickets/imputation-protocol/110-sliced-loss-h.md)):
     Step 2's sliced loss term (the user's "Termo sliced em H (Recomendado)", 2026-12-11 about 13:00 GMT-3), on medusa1
     by the user's "medusa1 agora, os dois braços" (about 14:20 GMT-3). Two arms trained fresh: `CTRL` (the default at
