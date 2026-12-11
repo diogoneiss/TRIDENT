@@ -6922,3 +6922,6 @@ fails when an entry has no row or a row no entry.
   `off_mcar_contrast_h_chain.sh`; state `/scratch2/diogoneiss/trident-2026-12-11-off-mcar-contrast-h` on gorgona8.
 - **2026-12-11 17:48 GMT-3, launched (no score):** gorgona8 from 17:46 at 44a9d91, four queues on card 0; four RUNNING
   parents, host gorgona8, `loss`/`none`. Ticket 111.
+- **2026-12-11 18:16 GMT-3 (no score):** first four cells done 18:14; `--checks --partial` passed, gate equal on 4 of 4
+  on every line; in 20 of 20 folds the loss and induced epochs differ and the ledger holds a different fill on the same
+  cells and truths, so the CPU cells read H's fill. GPU end about 02:10 on 2026-12-12.

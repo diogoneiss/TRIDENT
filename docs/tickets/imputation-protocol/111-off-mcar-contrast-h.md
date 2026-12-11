@@ -317,3 +317,20 @@ sentence rests on it)".
   cells each, all on card 0, 2 threads a cell)"; four `cell start` lines (`kr-vs-kp_marf_20nan` seeds 4409, 4673,
   8243 and `_40nan` 4409). At 17:48 in the store: four `RUNNING` parents under the tag, host `gorgona8`,
   `loss`/`none`; the card at 2,562 MiB, 100%.
+- **2026-12-11 18:15 GMT-3, first four cells done and checked by hand (no score).** Done at 18:14:28 (about 28 min
+  each, four at a time). Into `<state>/manual-first4/`, `QUEUE_STATE` exported: `--checks --partial` exit 0 ("checks
+  passed: 4 cells … store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 4");
+  `--gate` exit 0, every equality line "equal on 4 of 4" (loss epoch, induced epoch, K beside, K beside on the masked
+  cells, baselines, each exact and within 1e-9), the pair gate 0 failures. Next, by script and printing counts only,
+  before any CPU cell: per fold, whether the loss epoch equals the induced epoch (from `metrics/raw_fold_metrics.csv`,
+  epochs, no score), and whether this run's `imputation_fold_<k>_cells.csv` is byte-equal to the recorded run's. The
+  ledger must equal E196's exactly in the folds whose two epochs agree and differ in the others; at 60nan it must differ
+  in every fold. Otherwise the CPU cells would not be reading H's fill, and the read waits.
+- **2026-12-11 18:16 GMT-3, the ledger check on the first four cells (no score).** By script (scratch
+  `e224_ledger.py` and `e224_ledger2.py`, counts only): in all 20 folds (15 at 20nan, 5 at 40nan) the loss epoch
+  differs from the induced epoch, and this run's `imputation_fold_<k>_cells.csv` differs from the recorded run's; in
+  each of the 20 the cells, their order and their truths (`row`, `column`, `actual`) are the recorded run's, and the
+  `imputed` column differs on some cells (3,666 of 143,363 in all). No fold had equal epochs, so the "equal ledger
+  where the epochs agree" branch is not yet exercised. The ledgers the CPU cells will read are H's fill on the same
+  gaps. At about 28 min a cell, the GPU part ends about 02:10 GMT-3 on 2026-12-12 and the CPU cells about an hour
+  later.
