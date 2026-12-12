@@ -138,3 +138,9 @@ each state's `launch` on the first start; a relaunch, and gorgona8's start, refu
   commit but medusa1's); a failed smoke's cells could be reused after a fix (the smoke state is tied to the launch
   commit). Selftests and mypy pass again. Commit 672d202 went out with the stamp unfilled and without this note;
   this commit fills both (docs only, no frozen path changes).
+- **2026-12-12 11:11 GMT-3, launched on medusa1, smoke passed (no score).** `git pull` to 11b37d1; the chain from a login shell at
+  10:49: "source freeze at 11b37d1 against 11b37d1…, the eight CSVs' md5 and the runner's and report's --selftest
+  passed", cards at 2 MiB. Smoke (seed 9904, five decode epochs, one unit a card) 10:49 to 11:11, 4 done, 0 failed;
+  its `--checks` exit 0: "4 of 4 cells, five folds each; 4 against their recorded configuration but for the readout
+  …; the 15 columns the read uses present with no null, H, K and KC keys as report_common resolves them …; baselines
+  equal within the pair on 2 of 2 complete pairs". Four queues started 11:11 (1 and 3 on card 0, 2 and 4 on card 1).

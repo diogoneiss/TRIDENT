@@ -118,3 +118,8 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   the cell log's "resolved" line printed the configuration without the H recipe (now passed through), and a STOP in
   block b's state could not be written before block b started (the chain now creates both states and stops before
   block b when block a's STOP is there).
+- **2026-12-12 10:20 GMT-3, launched (no score).** Commit 36f2266 pushed; `occlusion_h_chain.sh` from gorgona8 at
+  10:20:53, block a's four queues started 10:20 to 10:21 (first cells `electricity_40nan` 707/808/909 and
+  `letter_40nan` 707); the card at 2,420 MiB and 100%. The store holds 4 RUNNING source parents under
+  `occlusion-h-40nan-2026-12-12`, host gorgona8, `loss`/`none`; the cell log's resolved line shows `DECODE_CHECKPOINT
+  loss`, `DECODE_CALIBRATION none` and, on `letter_40nan`, 4 layers.

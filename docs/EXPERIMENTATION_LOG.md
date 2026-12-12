@@ -7089,6 +7089,8 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
   `run_occlusion_queue.sh`, `occlusion_h_chain.sh`; states `/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a` and
   `-b`.
+- **2026-12-12 10:20 GMT-3 (no score):** chain launched on gorgona8 at 36f2266; four queues of block a; the store holds
+  4 RUNNING parents, host gorgona8, `loss`/`none`; `letter_40nan` resolved with 4 layers (today's default, disclosed).
 
 ### E229 · Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H (pre-registered 2026-12-12 10:48 GMT-3)
 
@@ -7111,4 +7113,5 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-protocol/114; `scripts/experiments/large_tables_h_run.py`, `large_tables_h_report.py`,
   `large_tables_h_chain.sh`; states `/scratch/diogoneiss/trident-2026-12-12-large-tables-h` (medusa1) and
   `/scratch2/diogoneiss/trident-2026-12-12-large-tables-h` (gorgona8).
+- **2026-12-12 11:11 GMT-3 (no score):** medusa1 launched 10:49 at 11b37d1; smoke 4 of 4, `--checks` exit 0; four queues from 11:11.
 
