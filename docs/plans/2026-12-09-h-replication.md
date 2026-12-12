@@ -338,3 +338,12 @@ E174's H ledgers, call 1 pooled F1(H) − F1(missing), call 2 E186's split by ta
 E227 (ticket 113) was read once at 10:00 GMT-3: at H the pooled gain of filling for a forest is not shown (−0.0016
 [−0.0063, +0.0031], no difference), and E186's split by table holds (12 of 14 repeat, none opposite). Step 0b's
 sliced grid is read (E226 and E227); the other 0b blocks stay open.
+
+## GPU work after the plan (2026-12-12)
+
+Asked what the cards run next, the user answered at about 09:59 GMT-3: **"1 na gorgona8, 2 na medusa1
+(Recomendado)"**: the occlusion map on H (**E228**, ticket
+[imputation-interpretability/07](../tickets/imputation-interpretability/07-occlusion-map-h.md)) on gorgona8, and the
+large-table configuration (ADR 0036's P600, ADR 0037's and ADR 0018's bigger encoder) read at H under MCAR on
+medusa1 (**E229**, its own ticket).
+

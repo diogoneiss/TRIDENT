@@ -11,6 +11,10 @@ synthetic table and for faithfulness on nine real ones (imputation-interpretabil
 with the rule applied to each rate on its own.
 ``--study e88`` runs and reads E88 (imputation-interpretability/06): E84's 12 MNAR and MAR variants at
 60nan, with no synthetic table (C is MCAR-only by construction).
+``--study e228a`` and ``--study e228b`` run and read E228 (imputation-interpretability/07): E78's cells and E88's
+cells read on H, the loss checkpoint with no calibration (ADR 0024 as amended 2026-12-09), with K and KC logged
+beside and no ``--score_remask``; each fold also writes ``ledger_fold_<k>.csv``, the mapped model's test fill, and
+``--check-h [--partial]`` shows it equal to the run's own fold ledger (H's fill) cell by cell.
 
 ``train`` runs one cell of today's default imputation configuration, five folds, with
 ``--score_remask`` (its spread kept for a later study, not read here), MLflow tag
@@ -75,6 +79,11 @@ SUPPORT_AT, REFUTE_AT = 7, 4
 # E88 reads K against E84's run of the same cell; the others against the cell's development or confirmation run.
 REFERENCE: str | None = None
 BLOCKS = {"a": ("a1", "a2", "a3", "a4"), "b": ("b1", "b2", "b3", "b4"), "c": ("c1", "c2", "c3", "c4")}
+# The readout the map is read on and its run flags: K for E78 to E88; E228 sets H's recipe.
+READOUT = "K"
+RECIPE: dict[str, Any] = {}
+REMASK = True
+KEEP_LEDGER = False
 
 
 def _use_grid() -> None:
@@ -114,6 +123,17 @@ def _use_mechanisms() -> None:
     SUPPORT_AT, REFUTE_AT, REFERENCE = 10, 5, "spread-mechanisms-2026-10-27"
 
 
+def _use_h(block: str) -> None:
+    """E228's blocks at H: "a" E78's 40nan cells, "b" E88's shifted cells, each with its own rule, tag and state."""
+    global EXPERIMENT, STATE, READOUT, RECIPE, REMASK, KEEP_LEDGER
+    if block == "b":
+        _use_mechanisms()
+    EXPERIMENT = f"occlusion-h-{'40nan' if block == 'a' else 'mechanisms'}-2026-12-12"
+    STATE = Path(f"/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-{block}")
+    READOUT, REMASK, KEEP_LEDGER = "H", False, True
+    RECIPE = {"decode_checkpoint": "loss", "decode_calibration": "none", "score_induced_checkpoint": True, "score_calibrated": True}
+
+
 # --- reading the model in place -------------------------------------------------------------------
 
 class _View:
@@ -133,6 +153,7 @@ class _View:
         self.columns = list(frame.columns)
         self.masker = EpochMasker(embedder, frame, device)
         ledger = _score_induced_missing(model, dataset, frame, complete_sibling, rows, device)
+        self.ledger = ledger
         self.categorical = list(embedder.categorical_columns)
         self.numerical = list(embedder.numerical_columns)
         self.token = {column: 1 + index for index, column in enumerate(self.categorical + self.numerical)}
@@ -277,6 +298,9 @@ def _read_in_place(out: Path, model: Any, dataset: Any, fold: Any, device: torch
         features = dataset.frame.drop(columns=[dataset.label_column])
         views = {split: _View(model, dataset, features.iloc[rows].reset_index(drop=True), complete_sibling, rows, device)
                  for split, rows in (("validation", fold.validation_indices), ("test", fold.test_indices))}
+        if KEEP_LEDGER:  # the mapped model's own test fill, for --check-h against the run's ledger
+            out.mkdir(parents=True, exist_ok=True)
+            views["test"].ledger[["row", "column", "imputed"]].to_csv(out / f"ledger_fold_{fold_ordinal}.csv", index=False)
         validation = _occlusion(views["validation"], "validation", None)
         test = _occlusion(views["test"], "test", _attention(views["test"]))
         out.mkdir(parents=True, exist_ok=True)
@@ -308,13 +332,13 @@ def train(variant: str, seed: int, no_mlflow: bool) -> None:
         return outcome
 
     setattr(runner, "train_and_evaluate_decoder", read_after)
-    resolved, source = load_hyperparameters(Namespace(dataset_name=variant, task="imputation"))
+    resolved, source = load_hyperparameters(Namespace(dataset_name=variant, task="imputation", **RECIPE))
     print("cell", variant, seed, "source", source, "resolved", json.dumps(complete_configuration(resolved, "imputation")), flush=True)
     args = Namespace(
         dataset_name=variant, label_column="class",
         output_dir=str(STATE / "results" / f"{variant}_s{seed}"), metrics_dir=str(STATE / "metrics" / f"{variant}_s{seed}"),
         disable_mlflow=no_mlflow, plot_losses=False, save_model=False, seed=seed, cv_folds=5, task="imputation",
-        score_remask=True,
+        score_remask=REMASK, **RECIPE,
         mlflow_tags={} if no_mlflow else {"experiment": EXPERIMENT},
     )
     metrics = train_main(args, return_metrics=True) or {}
@@ -423,13 +447,13 @@ def tally() -> None:
         if variant.startswith("synthblock"):
             v = common.verdict([np.array([_truth(t, "effect") for t in tests[seed]]) for seed in seeds])
             frames = [common.fold_table(f[0]) for f in found if f]
-            k_score = float(np.mean([common.model(t, f[0], "K").mean() for t, f in zip(frames, found) if f]))
+            k_score = float(np.mean([common.model(t, f[0], READOUT).mean() for t, f in zip(frames, found) if f]))
             naive = float(np.mean([t["impute/induced/baseline/mean_mode/impute_score"].mean() for t in frames]))
-            truth_call = "inconclusive (floor: K not below mean_mode)" if k_score >= naive else _call(v, AUROC_BAR)
+            truth_call = f"inconclusive (floor: {READOUT} not below mean_mode)" if k_score >= naive else _call(v, AUROC_BAR)
             truth_calls[variant] = truth_call
             linear = common.verdict([np.array([_truth(_with_correlation(t, c), "correlation") for t, c in zip(tests[seed], correlation[seed])]) for seed in seeds])
             print(f"  - truth (C): AUROC {v.mean:.3f} [{v.low:.3f}, {v.high:.3f}] seeds {', '.join(f'{s:.3f}' for s in v.seeds)}; "
-                  f"K {k_score:.4f} against mean_mode {naive:.4f} -> recovers the blocks: {truth_call}")
+                  f"{READOUT} {k_score:.4f} against mean_mode {naive:.4f} -> recovers the blocks: {truth_call}")
             print(f"  - descriptive: |Spearman| on the training split, same AUROC (numerical pairs only): {linear.mean:.3f} [{linear.low:.3f}, {linear.high:.3f}]")
         pooled = pd.concat([t for seed in seeds for t in tests[seed]]).groupby(["target", "source"], as_index=False)[["effect", "attention"]].mean()
         by_seed = [pd.concat(tests[seed]).groupby(["target", "source"])["effect"].mean() for seed in seeds]
@@ -454,7 +478,8 @@ def tally() -> None:
                 reproduced.append(float(np.max(np.abs(old - new))))
     print()
     if reproduced:
-        print(f"- K against the earlier run of the same cell, largest fold difference: {max(reproduced):.2e} over {len(reproduced)} cells")
+        print(f"- K against the earlier run of the same cell, largest fold difference: {max(reproduced):.2e} over {len(reproduced)} cells"
+              + (" (informational: H's runs are fresh trainings on torch 2.11.0, the earlier ones on 2.5.1)" if READOUT == "H" else ""))
     rates = sorted({v.split("_")[-1] for v in REAL})
     for rate in rates if any(v.startswith("synthblock") for v in SEEDS) else ():
         synthetic = [v for v in truth_calls if v.endswith(rate)]
@@ -478,6 +503,44 @@ def tally() -> None:
         print(f"\nPrimary (B){label}: faithful on {len(yes)} of {len(real)}, not faithful on {no or 'none'} -> {reading} ({common.RULE}, SESOI {SESOI})")
 
 
+def check_h(partial: bool) -> None:
+    """E228: on every finished cell, each fold's mapped test fill equals the run's own fold ledger (H's fill).
+
+    The ledgers are not MLflow artifacts: they are read from the cell's one finished run directory, shown to be the
+    store parent's run by its fold table, byte for byte."""
+    import filecmp
+
+    runs = common.parents(EXPERIMENT)
+    expected = {(variant, seed) for variant, seeds in SEEDS.items() for seed in seeds}
+    assert set(runs) <= expected, sorted(set(runs) - expected)
+    if not partial:
+        assert set(runs) == expected, f"{len(runs)} of {len(expected)} cells finished: --check-h refuses a partial set"
+    categorical = 0
+    for (variant, seed), found in sorted(runs.items()):
+        assert len(found) == 1, (variant, seed, len(found))
+        assert found[0].decode_checkpoint == "loss", (variant, seed, found[0].decode_checkpoint)
+        stamps = sorted((STATE / "results" / f"{variant}_s{seed}" / variant).glob("*/metrics/cv_summary.json"))
+        assert len(stamps) == 1, (variant, seed, len(stamps))
+        run_dir = stamps[0].parents[1]
+        artifacts = common.artifact_path(found[0].uri)
+        assert filecmp.cmp(artifacts / "metrics" / "raw_fold_metrics.csv", run_dir / "metrics" / "raw_fold_metrics.csv", shallow=False), (variant, seed)
+        for fold in range(1, 6):
+            mine = pd.read_csv(STATE / "attribution" / f"{variant}_s{seed}" / f"ledger_fold_{fold}.csv")
+            theirs = pd.read_csv(run_dir / "imputation" / f"imputation_fold_{fold}_cells.csv",
+                                 usecols=["row", "column", "kind", "population", "imputed"])
+            theirs = theirs[theirs["population"] == "induced"]
+            both = mine.merge(theirs, on=["row", "column"], how="outer", suffixes=("", "_run"), indicator=True)
+            assert len(mine) and (both["_merge"] == "both").all(), (variant, seed, fold, both["_merge"].value_counts().to_dict())
+            numeric = (both["kind"] == "numerical").to_numpy()
+            assert np.allclose(both.loc[numeric, "imputed"].astype(float), both.loc[numeric, "imputed_run"].astype(float), rtol=0, atol=1e-5), (variant, seed, fold)
+            assert (both.loc[~numeric, "imputed"].astype(str) == both.loc[~numeric, "imputed_run"].astype(str)).all(), (variant, seed, fold)
+            categorical += int((~numeric).sum())
+    print(f"check-h: {len(runs)} of {len(expected)} cells of {EXPERIMENT} finished{' (partial)' if partial else ''}; on each, one finished "
+          "run directory whose fold table is the store parent's byte for byte, decode_checkpoint loss, and every fold's mapped test "
+          f"fill equal to the run's induced ledger cell by cell (numbers within 1e-5 in scaled units, {categorical} categorical cells "
+          "exactly): the map is read on H")
+
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
     if argv[:2] == ["--study", "e79"]:
@@ -489,11 +552,16 @@ if __name__ == "__main__":
     elif argv[:2] == ["--study", "e88"]:
         _use_mechanisms()
         argv = argv[2:]
+    elif argv[:2] in (["--study", "e228a"], ["--study", "e228b"]):
+        _use_h(argv[1][-1])
+        argv = argv[2:]
     if argv[:1] == ["train"]:
         train(argv[1], int(argv[2]), "--no-mlflow" in argv)
     elif argv[:1] == ["--todo"]:
         todo(int(argv[1]))
     elif argv[:1] == ["--tally"]:
         tally()
+    elif argv[:1] == ["--check-h"]:
+        check_h("--partial" in argv)
     else:
         sys.exit(__doc__)

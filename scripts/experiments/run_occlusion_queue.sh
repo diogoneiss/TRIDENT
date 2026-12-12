@@ -3,7 +3,7 @@
 # (cells from occlusion_map.py --todo <n>), from the checkout root:
 #   setsid nohup bash scripts/experiments/run_occlusion_queue.sh <n> > /dev/null 2>&1 &
 # Finished cells are skipped, so relaunching resumes. Stop between cells: touch $S/STOP.
-# STUDY=e79 runs E79 (imputation-interpretability/02), STUDY=e85 E85 (05), STUDY=e88 E88 (06), each in its own state directory; DEADLINE (epoch
+# STUDY=e79 runs E79 (imputation-interpretability/02), STUDY=e85 E85 (05), STUDY=e88 E88 (06), STUDY=e228a/e228b E228's blocks (07), each in its own state directory; DEADLINE (epoch
 # seconds) starts no cell after that time.
 set -u
 N=$1
@@ -15,6 +15,8 @@ DEADLINE=${DEADLINE:-0}
 if [ "$STUDY" = e79 ]; then S=/scratch2/diogoneiss/trident-2026-10-27-occlusion-60; ARGS="--study e79"
 elif [ "$STUDY" = e85 ]; then S=/scratch2/diogoneiss/trident-2026-10-27-occlusion-grid; ARGS="--study e85"
 elif [ "$STUDY" = e88 ]; then S=/scratch2/diogoneiss/trident-2026-10-28-occlusion-mechanisms; ARGS="--study e88"
+elif [ "$STUDY" = e228a ]; then S=/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a; ARGS="--study e228a"
+elif [ "$STUDY" = e228b ]; then S=/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-b; ARGS="--study e228b"
 else S=/scratch2/diogoneiss/trident-2026-10-26-occlusion; ARGS=""; fi
 P=$S/progress.log
 mkdir -p $S/logs

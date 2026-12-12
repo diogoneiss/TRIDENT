@@ -1,0 +1,120 @@
+# Is the occlusion map faithful on H, the deployable model? E78's and E88's designs read at H (E228; pre-registered 2026-12-12 10:20 GMT-3)
+
+This ticket was written and committed before the study's first cell. One off-record smoke ran before the commit (two
+cells, Notes). All 66 cells train fresh on gorgona8.
+
+- **Why:** the interpretability results (T38) were all measured on K, the induced checkpoint: E78 (ticket
+  [01](01-occlusion-map.md), 40nan MCAR: faithful on 9 of 9, synthetic AUROC 0.979), E79 (60nan), E85 (20 and 80nan)
+  and E88 (ticket [06](06-occlusion-map-mechanisms.md), MNAR and MAR at 60nan: faithful on 11 of 12). Ticket 01 says
+  "K only… H is not read. A claim from this study says K". ADR 0024 as amended on 2026-12-09 makes H, the loss
+  checkpoint with no calibration, the headline of every claim, and its decision 2 already required H off MCAR, which
+  is E88's case. The H replication plan ([2026-12-09-h-replication](../../plans/2026-12-09-h-replication.md)) had no
+  step for the map.
+- **The user's decision (2026-12-12, about 09:59 GMT-3), label verbatim: "1 na gorgona8, 2 na medusa1
+  (Recomendado)".** Option 1 read: "Mapa de oclusão em H: o capítulo de interpretabilidade (E78/E88 …) foi medido só
+  em K; refazer os blocos do E78 e do E88 em H, 66 células, ~7 h na gorgona8." Option 2 is E229 (its own ticket).
+  E79 and E85 are not in this study.
+- **Task:** T38 (interpretability), T86 (the results on H).
+- **Code:** `scripts/experiments/occlusion_map.py` gains `--study e228a` (E78's cells) and `--study e228b` (E88's
+  cells), each with its own tag and state: the runs take ADR 0024's recipe (`--decode_checkpoint loss
+  --decode_calibration none --score_induced_checkpoint --score_calibrated`, so K and KC are logged beside), drop
+  `--score_remask` (E78's spread, never read), and write each fold's mapped test fill (`ledger_fold_<k>.csv`);
+  `--check-h` shows that fill equal to the run's own fold ledger, H's fill, cell by cell. The tally's synthetic floor
+  reads the study's readout (H here, K for the earlier modes). `run_occlusion_queue.sh` gains the two states;
+  `occlusion_h_chain.sh` (new) runs block a then block b, four queues each. The earlier modes are unchanged:
+  `--tally` in the default and `--study e88` modes prints, line for line, the printouts published in tickets 01 and
+  06 (39 and 38 lines; the only other line is a numpy warning). mypy strict passes. Nothing under `src/`, `train.py`, `datasets/`, `pyproject.toml` or `uv.lock` changes.
+
+## What is already seen (no score of this study was read)
+
+- E78's and E88's printouts on K (tickets 01 and 06), including every variant's D and the synthetic AUROC.
+- **The two smoke cells (Notes) printed their runs' `impute_score` at H, KC, K and K calibrated** (`kc2_40nan`
+  seed 707 and `credit-g_40nan` seed 101, both cells of block a, MLflow off, a scratch directory). Their occlusion
+  and deletion files were not opened. The primary measure here is D, not `impute_score`. The smoke wrote these two
+  cells' baselines to the checkout's baseline cache (`results/baseline_cache/`), so the study's two cells hit it
+  (a cached refit is bit-equal, E218).
+
+## What this study is and is not (disclosures)
+
+- **Fresh trainings, not second readouts.** E78 to E88 ran on torch 2.5.1, before 2026-10-28; these run on 2.11.0
+  with the H recipe. The tally's "K against the earlier run" line is informational.
+- **H against K is not a test here.** The calls are H's counts by the earlier rules; K's counts are printed beside
+  from tickets 01 and 06, never differenced or pooled.
+- **"Today's default" is not E78's configuration on every table.** On `pendigits_40nan` and `letter_40nan` it is
+  now P600 and the bigger encoder (ADR 0036 and ADR 0037, both after E78), so on those two K's counts beside differ
+  in configuration as well as readout and torch, and the map's attention averages over four layers there. Block b's
+  12 variants (`biodeg`, `vehicle`, `kc2`, `spambase`, `credit-g` under probit or `marf`) hold no `pendigits` or
+  `letter` variant.
+- `biodeg` is in block a (E78's set): it is read, as in E78, and nothing is chosen from it (ADR 0026).
+- MCAR at 40nan (block a) and E84's MNAR and MAR variants at 60nan (block b) only. No default and no ADR change.
+
+## Hypothesis and expectation (the lead's guess, written before the first cell)
+
+- Block a: the map is faithful on H at 40nan (supported), and the synthetic gate recovers the blocks. Expectation:
+  supported about 80, mixed 15, refuted 5; gate yes about 85.
+- Block b: the map is faithful on H under MNAR and MAR at 60nan. Expectation: supported about 65, mixed 30, refuted
+  5 (H's earlier epochs and the 60nan level could thin D).
+
+## Design and rule (fixed before the first cell; E78's and E88's, word for word but for the readout)
+
+- **Block a (`occlusion-h-40nan-2026-12-12`, 30 cells):** `synthblock_40nan` and the six confirmation tables'
+  40nan at seeds 707/808/909, `kr-vs-kp`, `spambase`, `credit-g` 40nan at 101/202/303 (E78's `SEEDS`).
+- **Block b (`occlusion-h-mechanisms-2026-12-12`, 36 cells):** E84's
+  12 shifted variants at 60nan (`spread_mechanisms.SHIFTED`), seeds 101/202/303.
+- **Per cell:** today's default imputation configuration, five folds, the H recipe above. After each fold's decode
+  stage the run's own model, H, is read in place (E78's code): the occlusion map on validation and test, deletion of
+  the top 3 (and 1) sources by the validation map against 3 (and 1) drawn at random (20 draws), and the training
+  split's |Spearman|.
+- **B (primary), per real variant:** D = mean over targets of (top-k error − random-k error) / base error, per fold;
+  `report_common.verdict` over the seeds; **faithful** if the 95% t interval lies above the 1% SESOI and every
+  seed's mean is above 0; **not faithful** if it lies below the SESOI; otherwise inconclusive.
+  - Block a: **supported** if faithful on 7 or more of 9 and not faithful on none; **refuted** if faithful on 4 or
+    fewer; **mixed** otherwise (E78's).
+  - Block b: **supported** if faithful on 10 or more of 12 and not faithful on none; **refuted** if faithful on 5
+    or fewer; **mixed** otherwise (E88's).
+- **C (gate, block a only):** on `synthblock_40nan`, the mean over the 12 block columns of the AUROC of the test
+  map for in-block sources; recovers the blocks if its interval lies above 0.8 and every seed is above it;
+  inconclusive if H is not below the mean/mode fill on the synthetic table.
+- **Beside, no call:** D top 1, seed stability, attention and |Spearman| against the map, top sources, K's counts
+  from tickets 01 and 06.
+- **What each call means, written now:**
+  - **Supported:** the thesis can say the occlusion map is faithful to the deployable decoder (H) at 40nan MCAR
+    (block a) or under MNAR and MAR at 60nan (block b); with block a's gate, it also recovers known structure.
+  - **Mixed or refuted:** the map is not used as an explanation of H in that setting; the tables where it fails
+    are named, and K's claim stays K's.
+- **Read once** per block on gorgona8 after its 30 or 36 cells: `--check-h` (all cells, must pass) then `--tally`.
+
+## Checks (no score)
+
+`--check-h`: one finished parent per cell, five folds, and every fold's `ledger_fold_<k>.csv` equal to the run's
+`imputation_fold_<k>_cells.csv` (induced population) on the same (row, column) cells, numbers within 1e-5 in scaled
+units and categories exactly. Each queue logs every cell done or FAILED; a failed cell reruns alone, unchanged.
+
+## Frozen until the chain logs "chain end"
+
+`scripts/experiments/occlusion_map.py`, `run_occlusion_queue.sh`, `occlusion_h_chain.sh`, `report_common.py`,
+`spread_mechanisms.py`, `src/`, `train.py`, `datasets/`, `pyproject.toml`, `uv.lock` and the promoted hyperparameter
+files: no commit touches them while a cell can start. E229's code is new files only.
+
+## Machines and schedule
+
+gorgona8 only (its RTX 3090 Ti), four queues, block a then block b; about 4 to 5 h and 3 h from E78's and E88's
+clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
+
+## Notes
+
+- **2026-12-12 10:05 to 10:17 GMT-3, smoke before the commit (off-record).** `kc2_40nan` seed 707 through `train`
+  with the e228a mode, MLflow off, state `/scratch2/diogoneiss/e228-smoke`: exit 0 in 5 min 16 s; resolved `DECODE_CHECKPOINT loss`,
+  `DECODE_CALIBRATION none`, `DECODE_PATIENCE 0`; the fold table holds the headline and the three readouts beside;
+  on 5 of 5 folds the mapped test fill (856 to 895 cells) equals the run's induced ledger on the same cells (numbers
+  within 1e-5, categories exactly), so the map is read on H. The cell's `CELL_DONE` line printed its four
+  `impute_score` readouts (disclosed above). kc2 has no categorical column, so a second cell, `credit-g_40nan`
+  seed 101 (13 categorical columns), ran the same way: on 5 of 5 folds the mapped fill equals the run's ledger on
+  1577 to 1625 cells, 1025 to 1050 of them categorical, exactly. `check_h` was rewritten after the smoke to read the
+  ledgers from the cell's run directory (they are not MLflow artifacts), shown to be the store parent's run by its
+  fold table byte for byte, and to refuse a partial set unless `--partial`.
+- **Review before the commit.** A review workflow (three dimensions, each finding verified adversarially) found
+  that the model read in place is H and the recipe reaches the run, and confirmed two minor findings, both fixed:
+  the cell log's "resolved" line printed the configuration without the H recipe (now passed through), and a STOP in
+  block b's state could not be written before block b started (the chain now creates both states and stops before
+  block b when block a's STOP is there).

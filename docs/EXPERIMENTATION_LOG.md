@@ -264,6 +264,7 @@ fails when an entry has no row or a row no entry.
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – 2026-12-12 | refuted (rows) | at H too the capped arm's loss is rows: at the full table's steps the 10,000-row decoder is slightly worse (S − C +0.004 natural, +0.002 tmatch, +0.002 mcar), so further from the full one (S − F +0.020, +0.013, +0.016); E180's reading holds at H |
 | E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
 | E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
+| E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – | in progress | |
 
 ## Entries
 
@@ -7065,3 +7066,26 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-12-sliced-utility-h`.
 - **2026-12-12 10:00 GMT-3 (no score):** 78 of 78 fits (09:12 to 09:22), `--checks` exit 0, the checkpoint-free forest rows equal
   E186's on every row, logistic rows equal too. Ticket 113.
+
+### E228 · Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H (pre-registered 2026-12-12 10:20 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-12 10:20 GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
+  gorgona8, 2 na medusa1 (Recomendado)"). T38, T86. Ticket
+  [imputation-interpretability/07](tickets/imputation-interpretability/07-occlusion-map-h.md).
+- **Hypothesis:** the occlusion map is faithful on H: block a (E78's 40nan MCAR cells) and block b (E88's MNAR and
+  MAR cells at 60nan). Expectation: a supported about 80, mixed 15, refuted 5 (gate yes about 85); b supported about
+  65, mixed 30, refuted 5.
+- **Scenarios:** 66 cells trained fresh on gorgona8 with ADR 0024's H recipe (K and KC beside), the map read in
+  place on H after each fold (shown equal to the run's H ledger by `--check-h`). Block a 30 cells (E78's variants
+  and seeds), block b 36 (E84's 12 shifted variants, 101/202/303). Four queues, block a then b, about 7 to 8 h.
+- **Measures and decision rule:** E78's and E88's unchanged but for the readout: per real variant faithful if D's
+  95% t interval lies above the 1% SESOI and every seed above 0, not faithful if below; a supported at 7 or more of 9
+  and none not faithful, refuted at 4 or fewer; b supported at 10 or more of 12 and none not faithful, refuted at 5
+  or fewer; mixed otherwise. Gate C on `synthblock_40nan` (AUROC above 0.8). K's counts beside, never differenced.
+  No default change and no ADR.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
+  `run_occlusion_queue.sh`, `occlusion_h_chain.sh`; states `/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a` and
+  `-b`.
+
