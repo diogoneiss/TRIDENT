@@ -176,7 +176,7 @@ refit held H's row counts.
 
 **Two calls, never merged (rows parsed from the printout by script):**
 
-| Call | Set | Variants the control passes | Tally | Worse on | Call |
+| Contrast | Set | Variants the control passes | Tally | Worse on | Call |
 |---|---|---|---|---|---|
 | Primary 1: H − best strong | all 26 | 26 | better 12 / no difference 5 / worse 9 | ['biodeg_80nan', 'vehicle_80nan', 'credit-g_40nan', 'spambase_20nan', 'electricity_80nan', 'credit-g_60nan', 'credit-g_80nan', 'pendigits_80nan', 'credit-g_20nan'] | **mixed** |
 | Primary 2: H − TabPFN v2 | all 26 | 26 | better 14 / no difference 7 / worse 5 | ['electricity_80nan', 'kc2_40nan', 'vehicle_40nan', 'vehicle_20nan', 'kc2_20nan'] | **supported** |
@@ -196,6 +196,9 @@ fewer), refuted if on half or more (13 or more), mixed otherwise. The control pa
   difference on 7 beside it; two more worse would have made it mixed. Without `biodeg` supported too (5 of 23). As
   written, the call says nothing on the hybrid (ADR 0031), which is not scored here. Beside, as printed: H − TabPFN is
   12 / 8 / 6 on `dist_score` and 8 / 7 / 11 on `impute_score`, where TabPFN is ahead.
+- **TabPFN v2 against the strong tier, secondary, no rule (as printed, all 26):** on `sw_score` better 10 / no
+  difference 6 / worse 10; on `dist_score` 10 / 2 / 14; on `impute_score` better 16 / no difference 7 / equivalent 1 /
+  worse 2. (Correction, 00:59 GMT-3: added; the Outcome first left these lines to the printout.)
 - **The expectation:** Primary 1 came out as guessed (mixed, about 60%; written after seeing E223's line); Primary 2 at
   the outcome guessed least likely (supported, about 15%).
 - **A check after the read, on printed numbers only:** E174's printout (ticket 67) gives per variant H's and TabPFN's
@@ -208,7 +211,8 @@ fewer), refuted if on half or more (13 or more), mixed otherwise. The control pa
     (`letter_20nan`, `electricity_20nan`, `electricity_40nan`), and 1 of the 5 "worse" (`electricity_80nan`). No cause is
     read here.
   - E182's strong refits of `kc2`, `biodeg`, `credit-g`, `spambase`, `letter` and `electricity` are medusa1's, against
-    gorgona8's H: Primary 1 only. Primary 2 is gorgona8's on both sides.
+    gorgona8's H (Primary 1) and gorgona8's TabPFN (the secondary TabPFN − strong lines) on those six tables. Primary 2
+    is gorgona8's on both sides.
   - `ice` is outside E182's gate on the four `kr-vs-kp` variants (as printed), so the best strong baseline there is read
     among the other three.
 - **Scope:** MCAR, E174's 26 variants, seeds 101/202/303, gorgona8's files; no default change, no ADR. The thesis

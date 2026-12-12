@@ -6994,8 +6994,9 @@ fails when an entry has no row or a row no entry.
   `spambase_20nan`, `electricity_80nan`, `pendigits_80nan`. Primary 2, H − TabPFN v2 on `sw_score`: better 14 / no
   difference 7 / worse 5, **supported** (without `biodeg` 13 / 5 / 5 of 23, supported); worse on `kc2_20nan`,
   `kc2_40nan`, `vehicle_20nan`, `vehicle_40nan`, `electricity_80nan`. Beside: H − TabPFN on `dist_score` 12 / 8 / 6,
-  on `impute_score` 8 / 7 / 11. Post-read check: H − TabPFN on `impute_score` equals E174's printed means on all 26.
-- **Conclusion:** at H, TRIDENT's fill stands against the strong tier on the rows' sliced distance as K's did (mixed),
+  on `impute_score` 8 / 7 / 11. Post-read check: H − TabPFN on `impute_score` equals E174's printed means on all 26. TabPFN − strong, secondary: `sw_score` 10 / 6 / 10,
+  `dist_score` 10 / 2 / 14, `impute_score` 16 better / 7 none / 1 equivalent / 2 worse.
+- **Conclusion:** at H, TRIDENT's fill stands against the strong tier on the rows' sliced distance as Kc's did in E182 (mixed),
   and is not behind TabPFN v2's on it on 21 of 26 variants (supported), while TabPFN leads on `impute_score` on 11. No
   default change, no ADR; step 0b's downstream part stays the user's.
 - **Sources:** ticket 112; `scripts/experiments/tabpfn_sliced_report.py`; E174's state
