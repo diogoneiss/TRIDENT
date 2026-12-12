@@ -262,6 +262,7 @@ fails when an entry has no row or a row no entry.
 | E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – 2026-12-11 | refuted / mixed | LH − CTRL sw_score at H: E184's 18 better on 1, worse on 1 (refuted); E185's 8 better on 4, worse on 3 (mixed); stays off at H |
 | E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – | in progress | |
+| E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – | in progress | |
 
 ## Entries
 
@@ -6967,3 +6968,29 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-11-mimic-wide-steps-h/medusa1/results` on gorgona8.
 - **2026-12-11 23:49 GMT-3, launched (no score):** medusa1 from 23:48 at 643ca4b, eight queues, four cells a card; 8
   RUNNING parents, host medusa, `loss`/`none`. Ticket mimic/18.
+
+### E226 · Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (pre-registered 2026-12-12 00:38 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-12 00:38 GMT-3. On the user's request of 2026-12-11 about 23:04 GMT-3
+  ("seria legal tambem ter algo prs rodar as outras metricas como sliced wasserstein no tab pfn") and decision of
+  2026-12-12 about 00:20 GMT-3 ("E174 com H e 0b (Recomendado)"). T86; step 0b's sliced level of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) (not its downstream part). Ticket
+  [imputation-protocol/112](tickets/imputation-protocol/112-tabpfn-sliced-h.md).
+- **Hypothesis:** (1) at H, TRIDENT is not worse than the best strong baseline on `sw_score` (E182's at Kc: mixed);
+  (2) H is not worse than TabPFN v2 on `sw_score`. Expectation: (1) mixed about 60, supported 30, refuted 10; (2)
+  refuted about 50, mixed 35, supported 15. E223's fresh H on medusa1 (worse than the strong tier on 7 of 26) was
+  seen before writing them.
+- **Scenarios:** no training: E174's H ledgers and TabPFN v2 cell files on the 26 MCAR variants, seeds 101/202/303
+  (78 units, gorgona8), scored by E182's `sliced_run.run` unchanged (group `reference`); E182's strong refits read as
+  they are (six tables fitted on medusa1, disclosed).
+- **Measures and decision rule:** E182's: per variant fold-pair rule with seed agreement, margin 0.01 of the
+  opponent's mean; over the variants the shuffled control passes (0.10), supported if H worse on a quarter or fewer,
+  refuted on half or more, mixed otherwise, inconclusive under 13. Two calls never merged; `dist_score`,
+  `impute_score` and TabPFN − strong secondary; E182's Kc call beside; a labelled reprint without `biodeg`. No default
+  change and no ADR.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket 112; `scripts/experiments/tabpfn_sliced_report.py`; E174's state
+  `/scratch/diogoneiss/trident-2026-11-10-hybrid-thesis-seeds`, E182's `/scratch/diogoneiss/trident-2026-11-18-sliced/csv`;
+  scores under `/scratch2/diogoneiss/trident-2026-12-12-tabpfn-sliced-h/csv` on gorgona8.
+

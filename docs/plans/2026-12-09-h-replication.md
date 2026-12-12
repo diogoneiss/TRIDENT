@@ -297,3 +297,11 @@ Asked what runs overnight, the user answered at about 23:04 GMT-3: **"mimic-wide
 [mimic/17](../tickets/mimic/17-wide-table-matched-steps.md)) at H, all 27 cells trained fresh on medusa1. This is
 **E225**, ticket [mimic/18](../tickets/mimic/18-wide-table-matched-steps-h.md).
 
+## Step 0b's sliced level and TabPFN on `sw_score` decided (2026-12-12)
+
+Asked how to score TabPFN on the other metrics (the user's request of 2026-12-11 about 23:04 GMT-3), the user answered
+at about 00:20 GMT-3: **"E174 com H e 0b (Recomendado)"**. This is **E226**, ticket
+[imputation-protocol/112](../tickets/imputation-protocol/112-tabpfn-sliced-h.md): H's and TabPFN v2's `sw_score` on
+E174's files against E182's strong tier. It reads step 0b's sliced level only; the downstream part of 0b's sliced
+draft (E186's cell at H) is not in it and stays the user's.
+

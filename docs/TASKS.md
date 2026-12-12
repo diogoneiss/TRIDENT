@@ -1403,6 +1403,11 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     Step 2's last optional family, mimic-wide's capped arms (the user's "mimic-wide em H", 2026-12-11 about 23:04
     GMT-3). E180's 27 cells (F, C, S on `mimic-wide`'s three variants, seeds 42/7/13) trained fresh at H on medusa1,
     eight queues. E180's rule unchanged but for the readout; E180's readings beside. About 10 to 20 h. No default change.
+  - **E226 pre-registered 2026-12-12 00:38 GMT-3** ([imputation-protocol/112](tickets/imputation-protocol/112-tabpfn-sliced-h.md)):
+    the user's request for TabPFN on the other metrics and "E174 com H e 0b (Recomendado)" (2026-12-12 about 00:20
+    GMT-3). E182's `sw_score` on E174's H ledgers and TabPFN v2 cell files (26 MCAR variants, seeds 101/202/303), CPU
+    on gorgona8. Two calls by E182's rule: H against the strong tier (step 0b's sliced level) and H against TabPFN.
+    The downstream part of 0b's sliced draft stays the user's. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
