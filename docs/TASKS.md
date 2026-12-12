@@ -1391,6 +1391,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     LH − CTRL `sw_score`, and a labelled reprint without `biodeg` (a confirmation table, ADR 0026) for any flag
     question. About 7 to 10 h after launch, possibly longer (each `CTRL` cell likely fits its baselines on medusa1,
     not in the walls the schedule rests on); the read runs on gorgona8 after the copy.
+    **Done 2026-12-11 (read once 22:38 GMT-3): E184's block refuted** (better on 1 of 18, worse on 1), **E185's block
+    mixed** (better on 4 of 8, worse on 3); without `biodeg` refuted on 15. No flag question; the term stays off at H.
   - **E224 pre-registered 2026-12-11 17:46 GMT-3** ([imputation-protocol/111](tickets/imputation-protocol/111-off-mcar-contrast-h.md)):
     Step 2's off-MCAR utility superset (the user's "E196 em H", 2026-12-11 about 16:38 GMT-3). A second readout of
     E196's 72 trainings (`kr-vs-kp`'s four MAR gap draws and controls at 20 to 60nan, seeds 4409/8243/4673) at H on

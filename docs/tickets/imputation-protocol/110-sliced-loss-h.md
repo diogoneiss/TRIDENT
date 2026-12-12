@@ -550,3 +550,511 @@ It does not cover `read()` itself, the store checks or E182's scorer. The store 
   check by a scratch script (read-only, no score): 156 active non-mirror parents under the tag, all `FINISHED`, host
   `medusa`, `loss`/`none` (78 per arm), each with one mirror; each parent's MLflow artifact `raw_fold_metrics.csv`
   has the same sha256 as the checked copy's, 156 of 156. Next: the read once, with no argument.
+
+
+## Outcome (read once 2026-12-11 22:38 to 22:58 GMT-3; written 2026-12-11 23:00 GMT-3): E184's block refuted, E185's block mixed; stays off at H
+
+Read once from 22:38:37 GMT-3 at 427b9e2 on gorgona8 (leader, epoch 5), no argument,
+`QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h`, stdout and stderr apart; `git log c5680ab..HEAD`
+empty on `sliced_loss_h_report.py`, `report_common.py` and `sliced_run.py`, working tree clean on them. Before it
+(note of 22:37): the chain ended with no failed cell, the copy's md5 lists equal, full `--checks` and the gate exit 0,
+the store's 156 parents `FINISHED` with one mirror each, artifacts sha256-equal 156 of 156. Exit 0 at 22:58:13, stderr
+empty, 1,915 lines, 91,484 bytes, sha256 `d069c460cc5fb53e8f8651a3a1720ee0c2fe6443012bbb065268647d4cd488c7`. Lines 1 to 163 are byte-equal to the
+checks' and the gate's outputs (`checks_full.out`, a blank line, `gate.out`) and are not repeated here; lines 164 to
+1,471 are E182's scorer output, 156 `DONE <variant>_s<seed>__reference.csv` lines (both arms) and the data loader's
+messages, no other line. Lines 1,472 to 1,915 are copied unedited below (sha256 of that block
+`ce392ac151d5b15fea6bc7b6f6bb769135769981217efa646419e8e018e84a8f`). The ledger check (each ledger reproduces its run's
+`impute_score` within 1e-9) is an assert at the top of the read's `study()`; it passed, on both prints.
+
+**Two calls, never merged, and the reprint (rows parsed from the printout by script):**
+
+| Block | Print | Variants the control passes | Better | Worse | Call |
+|---|---|---|---|---|---|
+| E184's 18 variants | first call | 18 | 1 | 1 ['biodeg_20nan'] | **refuted** |
+| E185's 8 variants | first call | 8 | 4 | 3 ['pendigits_20nan', 'pendigits_40nan', 'letter_20nan'] | **mixed** |
+| E184's 18 variants less biodeg | reprint without `biodeg` | 15 | 1 | 0  | **refuted** |
+| E185's 8 variants | reprint without `biodeg` | 8 | 4 | 3 ['pendigits_20nan', 'pendigits_40nan', 'letter_20nan'] | **mixed** |
+
+- **E184's 18 variants: refuted** (better on 1, `spambase_20nan`; worse on 1, `biodeg_20nan`; better on a sixth or
+  fewer). As written before the first cell: at H the term lowers the sliced score on a sixth of the variants or fewer;
+  "stays off" holds at H, more firmly than at K. Without `biodeg` the block is refuted as well (better on 1 of 15, worse
+  on 0).
+- **E185's 8 variants: mixed** (better on 4: `pendigits_80nan`, `electricity_20nan`, `electricity_40nan`,
+  `electricity_80nan`; worse on 3: `pendigits_20nan`, `pendigits_40nan`, `letter_20nan`). As written: as at K, "mixed,
+  stays off" holds at H; the per-variant calls are reported as they are, with no table-level sentence.
+- **The two blocks together:** neither block is supported, so no flag question goes to the user. "Stays off" holds at H,
+  E184's block refuted and E185's mixed. The shuffled control passes on all 26 variants (every variant `seen`), so no
+  block is a no read. The gate named no variant, so no leave-out reprint was printed.
+- **The expectation:** E184's block came out refuted (guessed about 25%), E185's mixed (guessed about 65%).
+- **Secondary, no rule (copied):**
+  - Secondary, E184's 18 variants, LH − CTRL on dist_score, all variants: better 1 / no difference 16 / worse 1 (fold-pair t, seed agreement)
+  - Secondary, E184's 18 variants, LH − CTRL on impute_score, all variants: better 1 / no difference 9 / equivalent 1 / worse 7 (fold-pair t, seed agreement)
+  - Beside, E184's 18 variants: the call on sw_score at H is E184/E185's at K on 14 of 18; differs on ['vehicle_40nan (K better, H none)', 'biodeg_40nan (K better, H none)', 'credit-g_20nan (K better, H none)', 'kr-vs-kp_80nan (K worse, H none)']
+  - Secondary, E185's 8 variants, LH − CTRL on dist_score, all variants: better 4 / no difference 1 / worse 3 (fold-pair t, seed agreement)
+  - Secondary, E185's 8 variants, LH − CTRL on impute_score, all variants: better 0 / no difference 1 / worse 7 (fold-pair t, seed agreement)
+  - Beside, E185's 8 variants: the call on sw_score at H is E184/E185's at K on 3 of 8; differs on ['pendigits_40nan (K better, H worse)', 'pendigits_60nan (K better, H none)', 'pendigits_80nan (K none, H better)', 'electricity_40nan (K none, H better)', 'electricity_80nan (K none, H better)']
+  - Secondary, against the best strong baseline (E182's, fitted on gorgona8) on sw_score, all 26: CTRL better 11 / no difference 8 / worse 7 (fold-pair t, seed agreement); LH better 13 / no difference 8 / worse 5 (fold-pair t, seed agreement)
+  - Secondary, against the best strong baseline (E182's, fitted on gorgona8) on impute_score, all 26: CTRL better 16 / no difference 6 / worse 4 (fold-pair t, seed agreement); LH better 9 / no difference 10 / worse 7 (fold-pair t, seed agreement)
+
+  The cost is on `impute_score`: LH worse than CTRL on 7 of E184's 18 and 7 of E185's 8, better on 1 and 0. The pooled
+  26 (better 5, no difference 17, worse 4) is a tally, no call.
+- **Beside, the call at K (E184's and E185's published L − K):** equal at H on 14 of 18 and 3 of 8, the ones that
+  differ named in the printout. Those K calls come from gorgona8's recorded trainings and these from fresh trainings on
+  medusa1, so a difference mixes the readout, the machine and the retraining; nothing here says which, nor why
+  `pendigits_40nan` goes from better at K to worse at H.
+- **Two printout quirks, left as printed** (the reporter is in E224's frozen list, ticket 111, and is not edited while
+  E224 runs): in the reprint without `biodeg`, the per-variant list still shows `biodeg`'s three variants (only the
+  calls drop them), and its Secondary and Beside lines still say "E184's 18 variants" while their counts are over 15
+  (1 + 14 + 0, 1 + 8 + 1 + 5, 12 of 15).
+- **Scope:** development tables, MCAR, seeds 101/202/303, one machine (medusa1), the default against E184's weight 0.8
+  at H. No default change and no ADR. The thesis sentence is the user's.
+
+<details><summary>Printout lines 1,472 to 1,915 (unedited)</summary>
+
+```
+
+# E223 read, 2026-12-11 22:57 GMT-3
+- `kc2_20nan` (seen): mean kept epoch CTRL 239, LH 221; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0015 [-0.0231, +0.0261] none (CTRL 0.4193, LH 0.4208)
+  - LH − CTRL on dist_score +0.0002 [-0.0198, +0.0201] none (CTRL 0.2782, LH 0.2783)
+  - LH − CTRL on impute_score -0.0013 [-0.0394, +0.0368] none (CTRL 0.5484, LH 0.5471)
+  - CTRL − strong (missforest) on sw_score +0.0223 [-0.0382, +0.0828] none
+  - LH − strong (missforest) on sw_score +0.0238 [-0.0336, +0.0812] none
+  - CTRL − strong (softimpute) on impute_score +0.0107 [-0.1129, +0.1343] none
+  - LH − strong (softimpute) on impute_score +0.0094 [-0.0885, +0.1072] none
+- `kc2_40nan` (seen): mean kept epoch CTRL 201, LH 208; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0022 [-0.0155, +0.0110] none (CTRL 0.3772, LH 0.3750)
+  - LH − CTRL on dist_score -0.0040 [-0.0146, +0.0065] none (CTRL 0.2469, LH 0.2429)
+  - LH − CTRL on impute_score -0.0030 [-0.0161, +0.0101] none (CTRL 0.4919, LH 0.4889)
+  - CTRL − strong (missforest) on sw_score +0.0024 [-0.0252, +0.0300] none
+  - LH − strong (missforest) on sw_score +0.0001 [-0.0240, +0.0243] none
+  - CTRL − strong (softimpute) on impute_score -0.0577 [-0.0888, -0.0265] better
+  - LH − strong (softimpute) on impute_score -0.0607 [-0.0984, -0.0229] better
+- `kc2_80nan` (seen): mean kept epoch CTRL 138, LH 148; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0169 [-0.0532, +0.0194] none (CTRL 0.4393, LH 0.4224)
+  - LH − CTRL on dist_score -0.0156 [-0.0508, +0.0195] none (CTRL 0.3355, LH 0.3198)
+  - LH − CTRL on impute_score -0.0055 [-0.0223, +0.0113] none (CTRL 0.7025, LH 0.6970)
+  - CTRL − strong (missforest) on sw_score -0.0304 [-0.0707, +0.0100] none
+  - LH − strong (missforest) on sw_score -0.0473 [-0.0794, -0.0152] better
+  - CTRL − strong (missforest) on impute_score -0.0347 [-0.0621, -0.0072] better
+  - LH − strong (missforest) on impute_score -0.0402 [-0.0662, -0.0141] better
+- `vehicle_20nan` (seen): mean kept epoch CTRL 268, LH 272; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0028 [-0.0109, +0.0053] none (CTRL 0.3648, LH 0.3620)
+  - LH − CTRL on dist_score -0.0059 [-0.0129, +0.0012] none (CTRL 0.2035, LH 0.1977)
+  - LH − CTRL on impute_score +0.0123 [+0.0052, +0.0194] worse (CTRL 0.4158, LH 0.4281)
+  - CTRL − strong (ice) on sw_score -0.0068 [-0.0159, +0.0024] none
+  - LH − strong (ice) on sw_score -0.0096 [-0.0189, -0.0002] none
+  - CTRL − strong (missforest) on impute_score -0.0303 [-0.0582, -0.0024] better
+  - LH − strong (missforest) on impute_score -0.0180 [-0.0446, +0.0087] none
+- `vehicle_40nan` (seen): mean kept epoch CTRL 206, LH 194; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0088 [-0.0203, +0.0028] none (CTRL 0.3583, LH 0.3495)
+  - LH − CTRL on dist_score -0.0031 [-0.0122, +0.0061] none (CTRL 0.2201, LH 0.2170)
+  - LH − CTRL on impute_score +0.0171 [+0.0047, +0.0294] worse (CTRL 0.4965, LH 0.5136)
+  - CTRL − strong (softimpute) on sw_score +0.0059 [-0.0085, +0.0203] none
+  - LH − strong (softimpute) on sw_score -0.0029 [-0.0178, +0.0119] none
+  - CTRL − strong (missforest) on impute_score -0.0226 [-0.0474, +0.0021] none
+  - LH − strong (missforest) on impute_score -0.0056 [-0.0280, +0.0169] none
+- `vehicle_80nan` (seen): mean kept epoch CTRL 54, LH 51; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0131 [-0.0523, +0.0261] none (CTRL 0.4825, LH 0.4694)
+  - LH − CTRL on dist_score -0.0021 [-0.0425, +0.0382] none (CTRL 0.3745, LH 0.3724)
+  - LH − CTRL on impute_score +0.0187 [+0.0130, +0.0245] worse (CTRL 0.8109, LH 0.8297)
+  - CTRL − strong (missforest) on sw_score +0.0205 [-0.0205, +0.0614] none
+  - LH − strong (missforest) on sw_score +0.0074 [-0.0424, +0.0572] none
+  - CTRL − strong (missforest) on impute_score +0.0405 [+0.0234, +0.0575] worse
+  - LH − strong (missforest) on impute_score +0.0592 [+0.0428, +0.0756] worse
+- `biodeg_20nan` (seen): mean kept epoch CTRL 265, LH 287; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0114 [+0.0007, +0.0220] worse (CTRL 0.4898, LH 0.5011)
+  - LH − CTRL on dist_score +0.0316 [+0.0228, +0.0404] worse (CTRL 0.2759, LH 0.3075)
+  - LH − CTRL on impute_score +0.0209 [+0.0042, +0.0376] worse (CTRL 0.5928, LH 0.6137)
+  - CTRL − strong (missforest) on sw_score -0.0502 [-0.0605, -0.0398] better
+  - LH − strong (missforest) on sw_score -0.0388 [-0.0513, -0.0263] better
+  - CTRL − strong (missforest) on impute_score -0.0341 [-0.0528, -0.0155] better
+  - LH − strong (missforest) on impute_score -0.0132 [-0.0336, +0.0072] none
+- `biodeg_40nan` (seen): mean kept epoch CTRL 251, LH 250; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0070 [-0.0175, +0.0036] none (CTRL 0.4248, LH 0.4178)
+  - LH − CTRL on dist_score +0.0096 [-0.0021, +0.0212] none (CTRL 0.2824, LH 0.2920)
+  - LH − CTRL on impute_score +0.0153 [+0.0060, +0.0246] worse (CTRL 0.6588, LH 0.6741)
+  - CTRL − strong (missforest) on sw_score -0.0843 [-0.0969, -0.0716] better
+  - LH − strong (missforest) on sw_score -0.0912 [-0.1034, -0.0791] better
+  - CTRL − strong (missforest) on impute_score -0.0360 [-0.0524, -0.0197] better
+  - LH − strong (missforest) on impute_score -0.0207 [-0.0355, -0.0060] better
+- `biodeg_80nan` (seen): mean kept epoch CTRL 124, LH 133; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0181 [-0.0719, +0.0356] none (CTRL 0.6630, LH 0.6448)
+  - LH − CTRL on dist_score -0.0137 [-0.0780, +0.0506] none (CTRL 0.5719, LH 0.5582)
+  - LH − CTRL on impute_score +0.0100 [-0.0017, +0.0216] none (CTRL 0.9883, LH 0.9982)
+  - CTRL − strong (softimpute) on sw_score +0.0976 [+0.0052, +0.1901] worse
+  - LH − strong (softimpute) on sw_score +0.0795 [-0.0266, +0.1856] none
+  - CTRL − strong (missforest) on impute_score +0.0628 [+0.0496, +0.0759] worse
+  - LH − strong (missforest) on impute_score +0.0727 [+0.0588, +0.0867] worse
+- `credit-g_20nan` (seen): mean kept epoch CTRL 101, LH 86; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0076 [-0.0265, +0.0114] none (CTRL 0.7122, LH 0.7046)
+  - LH − CTRL on dist_score -0.0061 [-0.0394, +0.0273] none (CTRL 0.5047, LH 0.4987)
+  - LH − CTRL on impute_score +0.0225 [+0.0142, +0.0308] worse (CTRL 0.8839, LH 0.9064)
+  - CTRL − strong (ice) on sw_score +0.0524 [+0.0297, +0.0751] worse
+  - LH − strong (ice) on sw_score +0.0448 [+0.0219, +0.0677] worse
+  - CTRL − strong (missforest) on impute_score -0.0068 [-0.0232, +0.0097] none
+  - LH − strong (missforest) on impute_score +0.0157 [-0.0008, +0.0322] none
+- `credit-g_40nan` (seen): mean kept epoch CTRL 66, LH 63; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0051 [-0.0232, +0.0333] none (CTRL 0.6892, LH 0.6943)
+  - LH − CTRL on dist_score +0.0100 [-0.0253, +0.0454] none (CTRL 0.5743, LH 0.5843)
+  - LH − CTRL on impute_score +0.0063 [-0.0053, +0.0179] none (CTRL 0.9318, LH 0.9380)
+  - CTRL − strong (ice) on sw_score +0.2028 [+0.1667, +0.2389] worse
+  - LH − strong (ice) on sw_score +0.2079 [+0.1504, +0.2654] worse
+  - CTRL − strong (missforest) on impute_score +0.0005 [-0.0130, +0.0140] none
+  - LH − strong (missforest) on impute_score +0.0068 [-0.0079, +0.0215] none
+- `credit-g_60nan` (seen): mean kept epoch CTRL 39, LH 42; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0006 [-0.0449, +0.0436] none (CTRL 0.7320, LH 0.7314)
+  - LH − CTRL on dist_score -0.0001 [-0.0580, +0.0578] none (CTRL 0.6671, LH 0.6670)
+  - LH − CTRL on impute_score +0.0045 [-0.0019, +0.0110] none (CTRL 0.9899, LH 0.9944)
+  - CTRL − strong (ice) on sw_score +0.2818 [+0.2248, +0.3388] worse
+  - LH − strong (ice) on sw_score +0.2812 [+0.2137, +0.3487] worse
+  - CTRL − strong (condexp) on impute_score +0.0016 [-0.0094, +0.0125] none
+  - LH − strong (condexp) on impute_score +0.0061 [-0.0027, +0.0149] none
+- `credit-g_80nan` (seen): mean kept epoch CTRL 22, LH 17; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0334 [-0.0135, +0.0803] none (CTRL 0.8704, LH 0.9038)
+  - LH − CTRL on dist_score +0.0347 [-0.0164, +0.0858] none (CTRL 0.8525, LH 0.8872)
+  - LH − CTRL on impute_score -0.0067 [-0.0148, +0.0013] none (CTRL 1.0248, LH 1.0181)
+  - CTRL − strong (ice) on sw_score +0.2948 [+0.2282, +0.3613] worse
+  - LH − strong (ice) on sw_score +0.3282 [+0.2795, +0.3769] worse
+  - CTRL − strong (condexp) on impute_score +0.0267 [+0.0155, +0.0379] worse
+  - LH − strong (condexp) on impute_score +0.0200 [+0.0097, +0.0303] worse
+- `kr-vs-kp_20nan` (seen): mean kept epoch CTRL 252, LH 238; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0000 [-0.0131, +0.0132] none (CTRL 0.3149, LH 0.3150)
+  - LH − CTRL on dist_score -0.0020 [-0.0204, +0.0163] none (CTRL 0.1980, LH 0.1960)
+  - LH − CTRL on impute_score +0.0016 [-0.0105, +0.0137] none (CTRL 0.5930, LH 0.5946)
+  - CTRL − strong (missforest) on sw_score -0.0068 [-0.0218, +0.0082] none
+  - LH − strong (missforest) on sw_score -0.0068 [-0.0199, +0.0064] none
+  - CTRL − strong (missforest) on impute_score -0.0722 [-0.0831, -0.0613] better
+  - LH − strong (missforest) on impute_score -0.0706 [-0.0801, -0.0611] better
+- `kr-vs-kp_40nan` (seen): mean kept epoch CTRL 221, LH 221; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0114 [-0.0256, +0.0029] none (CTRL 0.3367, LH 0.3254)
+  - LH − CTRL on dist_score -0.0090 [-0.0273, +0.0092] none (CTRL 0.2781, LH 0.2690)
+  - LH − CTRL on impute_score +0.0038 [-0.0031, +0.0107] none (CTRL 0.7255, LH 0.7293)
+  - CTRL − strong (missforest) on sw_score -0.0489 [-0.0632, -0.0345] better
+  - LH − strong (missforest) on sw_score -0.0602 [-0.0771, -0.0433] better
+  - CTRL − strong (missforest) on impute_score -0.0780 [-0.0882, -0.0677] better
+  - LH − strong (missforest) on impute_score -0.0742 [-0.0827, -0.0657] better
+- `kr-vs-kp_60nan` (seen): mean kept epoch CTRL 73, LH 72; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0187 [-0.0033, +0.0408] none (CTRL 0.4455, LH 0.4643)
+  - LH − CTRL on dist_score +0.0244 [-0.0042, +0.0529] none (CTRL 0.4228, LH 0.4472)
+  - LH − CTRL on impute_score -0.0034 [-0.0074, +0.0007] equivalent (CTRL 0.8732, LH 0.8698)
+  - CTRL − strong (missforest) on sw_score -0.1159 [-0.1503, -0.0815] better
+  - LH − strong (missforest) on sw_score -0.0971 [-0.1313, -0.0630] better
+  - CTRL − strong (missforest) on impute_score -0.0664 [-0.0805, -0.0522] better
+  - LH − strong (missforest) on impute_score -0.0697 [-0.0821, -0.0574] better
+- `kr-vs-kp_80nan` (seen): mean kept epoch CTRL 26, LH 28; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0014 [-0.0150, +0.0178] none (CTRL 0.6203, LH 0.6217)
+  - LH − CTRL on dist_score +0.0023 [-0.0162, +0.0208] none (CTRL 0.6653, LH 0.6677)
+  - LH − CTRL on impute_score -0.0038 [-0.0062, -0.0013] better (CTRL 1.0117, LH 1.0080)
+  - CTRL − strong (missforest) on sw_score -0.1522 [-0.2099, -0.0945] better
+  - LH − strong (missforest) on sw_score -0.1508 [-0.2147, -0.0868] better
+  - CTRL − strong (condexp) on impute_score +0.0117 [+0.0015, +0.0220] worse
+  - LH − strong (condexp) on impute_score +0.0080 [-0.0029, +0.0189] none
+- `spambase_20nan` (seen): mean kept epoch CTRL 256, LH 204; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.1909 [-0.2087, -0.1732] better (CTRL 0.7441, LH 0.5531)
+  - LH − CTRL on dist_score -0.0427 [-0.0629, -0.0226] better (CTRL 0.5119, LH 0.4691)
+  - LH − CTRL on impute_score +0.0419 [+0.0315, +0.0524] worse (CTRL 0.8488, LH 0.8907)
+  - CTRL − strong (missforest) on sw_score +0.0303 [+0.0115, +0.0491] worse
+  - LH − strong (missforest) on sw_score -0.1606 [-0.1799, -0.1413] better
+  - CTRL − strong (missforest) on impute_score -0.0094 [-0.0170, -0.0018] better
+  - LH − strong (missforest) on impute_score +0.0325 [+0.0211, +0.0439] worse
+- `pendigits_20nan` (seen): mean kept epoch CTRL 482, LH 504; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0884 [+0.0839, +0.0928] worse (CTRL 0.1296, LH 0.2180)
+  - LH − CTRL on dist_score +0.0524 [+0.0497, +0.0551] worse (CTRL 0.0769, LH 0.1293)
+  - LH − CTRL on impute_score +0.0349 [+0.0328, +0.0369] worse (CTRL 0.3026, LH 0.3375)
+  - CTRL − strong (missforest) on sw_score -0.0541 [-0.0580, -0.0501] better
+  - LH − strong (missforest) on sw_score +0.0343 [+0.0271, +0.0415] worse
+  - CTRL − strong (missforest) on impute_score -0.0315 [-0.0369, -0.0260] better
+  - LH − strong (missforest) on impute_score +0.0034 [-0.0024, +0.0092] none
+- `pendigits_40nan` (seen): mean kept epoch CTRL 481, LH 478; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score +0.0536 [+0.0496, +0.0577] worse (CTRL 0.1097, LH 0.1633)
+  - LH − CTRL on dist_score +0.0284 [+0.0257, +0.0311] worse (CTRL 0.0775, LH 0.1059)
+  - LH − CTRL on impute_score +0.0261 [+0.0221, +0.0301] worse (CTRL 0.3912, LH 0.4173)
+  - CTRL − strong (missforest) on sw_score -0.1298 [-0.1360, -0.1237] better
+  - LH − strong (missforest) on sw_score -0.0762 [-0.0827, -0.0698] better
+  - CTRL − strong (missforest) on impute_score -0.1066 [-0.1122, -0.1009] better
+  - LH − strong (missforest) on impute_score -0.0805 [-0.0872, -0.0737] better
+- `pendigits_60nan` (seen): mean kept epoch CTRL 394, LH 338; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0085 [-0.0201, +0.0031] none (CTRL 0.1608, LH 0.1524)
+  - LH − CTRL on dist_score -0.0041 [-0.0128, +0.0046] none (CTRL 0.1188, LH 0.1147)
+  - LH − CTRL on impute_score +0.0282 [+0.0202, +0.0362] worse (CTRL 0.5727, LH 0.6009)
+  - CTRL − strong (softimpute) on sw_score -0.1565 [-0.1668, -0.1462] better
+  - LH − strong (softimpute) on sw_score -0.1650 [-0.1787, -0.1513] better
+  - CTRL − strong (missforest) on impute_score -0.1355 [-0.1448, -0.1262] better
+  - LH − strong (missforest) on impute_score -0.1073 [-0.1201, -0.0945] better
+- `pendigits_80nan` (seen): mean kept epoch CTRL 52, LH 25; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0641 [-0.0966, -0.0316] better (CTRL 0.5377, LH 0.4736)
+  - LH − CTRL on dist_score -0.0544 [-0.0779, -0.0308] better (CTRL 0.4267, LH 0.3723)
+  - LH − CTRL on impute_score +0.0184 [+0.0169, +0.0198] worse (CTRL 0.8336, LH 0.8520)
+  - CTRL − strong (missforest) on sw_score +0.0287 [+0.0037, +0.0537] none
+  - LH − strong (missforest) on sw_score -0.0354 [-0.0610, -0.0099] better
+  - CTRL − strong (condexp) on impute_score -0.0142 [-0.0162, -0.0122] better
+  - LH − strong (condexp) on impute_score +0.0042 [+0.0018, +0.0065] worse
+- `electricity_20nan` (seen): mean kept epoch CTRL 363, LH 367; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0752 [-0.0807, -0.0697] better (CTRL 0.2750, LH 0.1998)
+  - LH − CTRL on dist_score -0.0219 [-0.0273, -0.0166] better (CTRL 0.2492, LH 0.2273)
+  - LH − CTRL on impute_score +0.0183 [+0.0144, +0.0223] worse (CTRL 0.6142, LH 0.6326)
+  - CTRL − strong (missforest) on sw_score -0.0258 [-0.0315, -0.0200] better
+  - LH − strong (missforest) on sw_score -0.1010 [-0.1075, -0.0944] better
+  - CTRL − strong (missforest) on impute_score -0.0050 [-0.0135, +0.0034] none
+  - LH − strong (missforest) on impute_score +0.0133 [+0.0036, +0.0230] worse
+- `electricity_40nan` (seen): mean kept epoch CTRL 317, LH 316; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.1013 [-0.1117, -0.0909] better (CTRL 0.3506, LH 0.2493)
+  - LH − CTRL on dist_score -0.0585 [-0.0669, -0.0501] better (CTRL 0.3118, LH 0.2533)
+  - LH − CTRL on impute_score +0.0112 [-0.0034, +0.0259] none (CTRL 0.7537, LH 0.7650)
+  - CTRL − strong (missforest) on sw_score -0.0267 [-0.0351, -0.0182] better
+  - LH − strong (missforest) on sw_score -0.1280 [-0.1386, -0.1173] better
+  - CTRL − strong (missforest) on impute_score -0.0345 [-0.0684, -0.0007] better
+  - LH − strong (missforest) on impute_score -0.0233 [-0.0559, +0.0093] none
+- `electricity_80nan` (seen): mean kept epoch CTRL 60, LH 49; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0844 [-0.1017, -0.0672] better (CTRL 0.6361, LH 0.5517)
+  - LH − CTRL on dist_score -0.0838 [-0.1023, -0.0653] better (CTRL 0.5764, LH 0.4926)
+  - LH − CTRL on impute_score +0.0100 [+0.0076, +0.0124] worse (CTRL 0.8997, LH 0.9097)
+  - CTRL − strong (missforest) on sw_score +0.0266 [+0.0009, +0.0524] worse
+  - LH − strong (missforest) on sw_score -0.0578 [-0.0862, -0.0294] better
+  - CTRL − strong (condexp) on impute_score -0.0578 [-0.0610, -0.0547] better
+  - LH − strong (condexp) on impute_score -0.0478 [-0.0506, -0.0451] better
+- `letter_20nan` (seen): mean kept epoch CTRL 516, LH 493; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.1536 [+0.1458, +0.1613] worse (CTRL 0.1405, LH 0.2941)
+  - LH − CTRL on dist_score +0.0577 [+0.0545, +0.0610] worse (CTRL 0.1646, LH 0.2223)
+  - LH − CTRL on impute_score +0.0657 [+0.0635, +0.0679] worse (CTRL 0.4211, LH 0.4868)
+  - CTRL − strong (missforest) on sw_score -0.1564 [-0.1602, -0.1526] better
+  - LH − strong (missforest) on sw_score -0.0028 [-0.0135, +0.0079] none
+  - CTRL − strong (missforest) on impute_score -0.0418 [-0.0456, -0.0380] better
+  - LH − strong (missforest) on impute_score +0.0239 [+0.0194, +0.0285] worse
+
+Primary, E184's 18 variants, LH − CTRL on sw_score over the 18 variants the control passes: better on 1, worse on 1 ['biodeg_20nan'] -> refuted
+Secondary, E184's 18 variants, LH − CTRL on dist_score, all variants: better 1 / no difference 16 / worse 1 (fold-pair t, seed agreement)
+Secondary, E184's 18 variants, LH − CTRL on impute_score, all variants: better 1 / no difference 9 / equivalent 1 / worse 7 (fold-pair t, seed agreement)
+Beside, E184's 18 variants: the call on sw_score at H is E184/E185's at K on 14 of 18; differs on ['vehicle_40nan (K better, H none)', 'biodeg_40nan (K better, H none)', 'credit-g_20nan (K better, H none)', 'kr-vs-kp_80nan (K worse, H none)']
+
+Primary, E185's 8 variants, LH − CTRL on sw_score over the 8 variants the control passes: better on 4, worse on 3 ['pendigits_20nan', 'pendigits_40nan', 'letter_20nan'] -> mixed
+Secondary, E185's 8 variants, LH − CTRL on dist_score, all variants: better 4 / no difference 1 / worse 3 (fold-pair t, seed agreement)
+Secondary, E185's 8 variants, LH − CTRL on impute_score, all variants: better 0 / no difference 1 / worse 7 (fold-pair t, seed agreement)
+Beside, E185's 8 variants: the call on sw_score at H is E184/E185's at K on 3 of 8; differs on ['pendigits_40nan (K better, H worse)', 'pendigits_60nan (K better, H none)', 'pendigits_80nan (K none, H better)', 'electricity_40nan (K none, H better)', 'electricity_80nan (K none, H better)']
+Secondary, against the best strong baseline (E182's, fitted on gorgona8) on sw_score, all 26: CTRL better 11 / no difference 8 / worse 7 (fold-pair t, seed agreement); LH better 13 / no difference 8 / worse 5 (fold-pair t, seed agreement)
+Secondary, against the best strong baseline (E182's, fitted on gorgona8) on impute_score, all 26: CTRL better 16 / no difference 6 / worse 4 (fold-pair t, seed agreement); LH better 9 / no difference 10 / worse 7 (fold-pair t, seed agreement)
+Beside, no rule: the 26 variants of both blocks the control passes, LH − CTRL on sw_score: better 5 / no difference 17 / worse 4 (fold-pair t, seed agreement)
+
+For a flag question only (ADR 0026: biodeg is a confirmation table), the calls without biodeg's variants (the first calls above stand):
+- `kc2_20nan` (seen): mean kept epoch CTRL 239, LH 221; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0015 [-0.0231, +0.0261] none (CTRL 0.4193, LH 0.4208)
+  - LH − CTRL on dist_score +0.0002 [-0.0198, +0.0201] none (CTRL 0.2782, LH 0.2783)
+  - LH − CTRL on impute_score -0.0013 [-0.0394, +0.0368] none (CTRL 0.5484, LH 0.5471)
+  - CTRL − strong (missforest) on sw_score +0.0223 [-0.0382, +0.0828] none
+  - LH − strong (missforest) on sw_score +0.0238 [-0.0336, +0.0812] none
+  - CTRL − strong (softimpute) on impute_score +0.0107 [-0.1129, +0.1343] none
+  - LH − strong (softimpute) on impute_score +0.0094 [-0.0885, +0.1072] none
+- `kc2_40nan` (seen): mean kept epoch CTRL 201, LH 208; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0022 [-0.0155, +0.0110] none (CTRL 0.3772, LH 0.3750)
+  - LH − CTRL on dist_score -0.0040 [-0.0146, +0.0065] none (CTRL 0.2469, LH 0.2429)
+  - LH − CTRL on impute_score -0.0030 [-0.0161, +0.0101] none (CTRL 0.4919, LH 0.4889)
+  - CTRL − strong (missforest) on sw_score +0.0024 [-0.0252, +0.0300] none
+  - LH − strong (missforest) on sw_score +0.0001 [-0.0240, +0.0243] none
+  - CTRL − strong (softimpute) on impute_score -0.0577 [-0.0888, -0.0265] better
+  - LH − strong (softimpute) on impute_score -0.0607 [-0.0984, -0.0229] better
+- `kc2_80nan` (seen): mean kept epoch CTRL 138, LH 148; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0169 [-0.0532, +0.0194] none (CTRL 0.4393, LH 0.4224)
+  - LH − CTRL on dist_score -0.0156 [-0.0508, +0.0195] none (CTRL 0.3355, LH 0.3198)
+  - LH − CTRL on impute_score -0.0055 [-0.0223, +0.0113] none (CTRL 0.7025, LH 0.6970)
+  - CTRL − strong (missforest) on sw_score -0.0304 [-0.0707, +0.0100] none
+  - LH − strong (missforest) on sw_score -0.0473 [-0.0794, -0.0152] better
+  - CTRL − strong (missforest) on impute_score -0.0347 [-0.0621, -0.0072] better
+  - LH − strong (missforest) on impute_score -0.0402 [-0.0662, -0.0141] better
+- `vehicle_20nan` (seen): mean kept epoch CTRL 268, LH 272; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0028 [-0.0109, +0.0053] none (CTRL 0.3648, LH 0.3620)
+  - LH − CTRL on dist_score -0.0059 [-0.0129, +0.0012] none (CTRL 0.2035, LH 0.1977)
+  - LH − CTRL on impute_score +0.0123 [+0.0052, +0.0194] worse (CTRL 0.4158, LH 0.4281)
+  - CTRL − strong (ice) on sw_score -0.0068 [-0.0159, +0.0024] none
+  - LH − strong (ice) on sw_score -0.0096 [-0.0189, -0.0002] none
+  - CTRL − strong (missforest) on impute_score -0.0303 [-0.0582, -0.0024] better
+  - LH − strong (missforest) on impute_score -0.0180 [-0.0446, +0.0087] none
+- `vehicle_40nan` (seen): mean kept epoch CTRL 206, LH 194; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0088 [-0.0203, +0.0028] none (CTRL 0.3583, LH 0.3495)
+  - LH − CTRL on dist_score -0.0031 [-0.0122, +0.0061] none (CTRL 0.2201, LH 0.2170)
+  - LH − CTRL on impute_score +0.0171 [+0.0047, +0.0294] worse (CTRL 0.4965, LH 0.5136)
+  - CTRL − strong (softimpute) on sw_score +0.0059 [-0.0085, +0.0203] none
+  - LH − strong (softimpute) on sw_score -0.0029 [-0.0178, +0.0119] none
+  - CTRL − strong (missforest) on impute_score -0.0226 [-0.0474, +0.0021] none
+  - LH − strong (missforest) on impute_score -0.0056 [-0.0280, +0.0169] none
+- `vehicle_80nan` (seen): mean kept epoch CTRL 54, LH 51; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0131 [-0.0523, +0.0261] none (CTRL 0.4825, LH 0.4694)
+  - LH − CTRL on dist_score -0.0021 [-0.0425, +0.0382] none (CTRL 0.3745, LH 0.3724)
+  - LH − CTRL on impute_score +0.0187 [+0.0130, +0.0245] worse (CTRL 0.8109, LH 0.8297)
+  - CTRL − strong (missforest) on sw_score +0.0205 [-0.0205, +0.0614] none
+  - LH − strong (missforest) on sw_score +0.0074 [-0.0424, +0.0572] none
+  - CTRL − strong (missforest) on impute_score +0.0405 [+0.0234, +0.0575] worse
+  - LH − strong (missforest) on impute_score +0.0592 [+0.0428, +0.0756] worse
+- `biodeg_20nan` (seen): mean kept epoch CTRL 265, LH 287; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0114 [+0.0007, +0.0220] worse (CTRL 0.4898, LH 0.5011)
+  - LH − CTRL on dist_score +0.0316 [+0.0228, +0.0404] worse (CTRL 0.2759, LH 0.3075)
+  - LH − CTRL on impute_score +0.0209 [+0.0042, +0.0376] worse (CTRL 0.5928, LH 0.6137)
+  - CTRL − strong (missforest) on sw_score -0.0502 [-0.0605, -0.0398] better
+  - LH − strong (missforest) on sw_score -0.0388 [-0.0513, -0.0263] better
+  - CTRL − strong (missforest) on impute_score -0.0341 [-0.0528, -0.0155] better
+  - LH − strong (missforest) on impute_score -0.0132 [-0.0336, +0.0072] none
+- `biodeg_40nan` (seen): mean kept epoch CTRL 251, LH 250; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0070 [-0.0175, +0.0036] none (CTRL 0.4248, LH 0.4178)
+  - LH − CTRL on dist_score +0.0096 [-0.0021, +0.0212] none (CTRL 0.2824, LH 0.2920)
+  - LH − CTRL on impute_score +0.0153 [+0.0060, +0.0246] worse (CTRL 0.6588, LH 0.6741)
+  - CTRL − strong (missforest) on sw_score -0.0843 [-0.0969, -0.0716] better
+  - LH − strong (missforest) on sw_score -0.0912 [-0.1034, -0.0791] better
+  - CTRL − strong (missforest) on impute_score -0.0360 [-0.0524, -0.0197] better
+  - LH − strong (missforest) on impute_score -0.0207 [-0.0355, -0.0060] better
+- `biodeg_80nan` (seen): mean kept epoch CTRL 124, LH 133; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0181 [-0.0719, +0.0356] none (CTRL 0.6630, LH 0.6448)
+  - LH − CTRL on dist_score -0.0137 [-0.0780, +0.0506] none (CTRL 0.5719, LH 0.5582)
+  - LH − CTRL on impute_score +0.0100 [-0.0017, +0.0216] none (CTRL 0.9883, LH 0.9982)
+  - CTRL − strong (softimpute) on sw_score +0.0976 [+0.0052, +0.1901] worse
+  - LH − strong (softimpute) on sw_score +0.0795 [-0.0266, +0.1856] none
+  - CTRL − strong (missforest) on impute_score +0.0628 [+0.0496, +0.0759] worse
+  - LH − strong (missforest) on impute_score +0.0727 [+0.0588, +0.0867] worse
+- `credit-g_20nan` (seen): mean kept epoch CTRL 101, LH 86; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0076 [-0.0265, +0.0114] none (CTRL 0.7122, LH 0.7046)
+  - LH − CTRL on dist_score -0.0061 [-0.0394, +0.0273] none (CTRL 0.5047, LH 0.4987)
+  - LH − CTRL on impute_score +0.0225 [+0.0142, +0.0308] worse (CTRL 0.8839, LH 0.9064)
+  - CTRL − strong (ice) on sw_score +0.0524 [+0.0297, +0.0751] worse
+  - LH − strong (ice) on sw_score +0.0448 [+0.0219, +0.0677] worse
+  - CTRL − strong (missforest) on impute_score -0.0068 [-0.0232, +0.0097] none
+  - LH − strong (missforest) on impute_score +0.0157 [-0.0008, +0.0322] none
+- `credit-g_40nan` (seen): mean kept epoch CTRL 66, LH 63; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0051 [-0.0232, +0.0333] none (CTRL 0.6892, LH 0.6943)
+  - LH − CTRL on dist_score +0.0100 [-0.0253, +0.0454] none (CTRL 0.5743, LH 0.5843)
+  - LH − CTRL on impute_score +0.0063 [-0.0053, +0.0179] none (CTRL 0.9318, LH 0.9380)
+  - CTRL − strong (ice) on sw_score +0.2028 [+0.1667, +0.2389] worse
+  - LH − strong (ice) on sw_score +0.2079 [+0.1504, +0.2654] worse
+  - CTRL − strong (missforest) on impute_score +0.0005 [-0.0130, +0.0140] none
+  - LH − strong (missforest) on impute_score +0.0068 [-0.0079, +0.0215] none
+- `credit-g_60nan` (seen): mean kept epoch CTRL 39, LH 42; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0006 [-0.0449, +0.0436] none (CTRL 0.7320, LH 0.7314)
+  - LH − CTRL on dist_score -0.0001 [-0.0580, +0.0578] none (CTRL 0.6671, LH 0.6670)
+  - LH − CTRL on impute_score +0.0045 [-0.0019, +0.0110] none (CTRL 0.9899, LH 0.9944)
+  - CTRL − strong (ice) on sw_score +0.2818 [+0.2248, +0.3388] worse
+  - LH − strong (ice) on sw_score +0.2812 [+0.2137, +0.3487] worse
+  - CTRL − strong (condexp) on impute_score +0.0016 [-0.0094, +0.0125] none
+  - LH − strong (condexp) on impute_score +0.0061 [-0.0027, +0.0149] none
+- `credit-g_80nan` (seen): mean kept epoch CTRL 22, LH 17; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0334 [-0.0135, +0.0803] none (CTRL 0.8704, LH 0.9038)
+  - LH − CTRL on dist_score +0.0347 [-0.0164, +0.0858] none (CTRL 0.8525, LH 0.8872)
+  - LH − CTRL on impute_score -0.0067 [-0.0148, +0.0013] none (CTRL 1.0248, LH 1.0181)
+  - CTRL − strong (ice) on sw_score +0.2948 [+0.2282, +0.3613] worse
+  - LH − strong (ice) on sw_score +0.3282 [+0.2795, +0.3769] worse
+  - CTRL − strong (condexp) on impute_score +0.0267 [+0.0155, +0.0379] worse
+  - LH − strong (condexp) on impute_score +0.0200 [+0.0097, +0.0303] worse
+- `kr-vs-kp_20nan` (seen): mean kept epoch CTRL 252, LH 238; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0000 [-0.0131, +0.0132] none (CTRL 0.3149, LH 0.3150)
+  - LH − CTRL on dist_score -0.0020 [-0.0204, +0.0163] none (CTRL 0.1980, LH 0.1960)
+  - LH − CTRL on impute_score +0.0016 [-0.0105, +0.0137] none (CTRL 0.5930, LH 0.5946)
+  - CTRL − strong (missforest) on sw_score -0.0068 [-0.0218, +0.0082] none
+  - LH − strong (missforest) on sw_score -0.0068 [-0.0199, +0.0064] none
+  - CTRL − strong (missforest) on impute_score -0.0722 [-0.0831, -0.0613] better
+  - LH − strong (missforest) on impute_score -0.0706 [-0.0801, -0.0611] better
+- `kr-vs-kp_40nan` (seen): mean kept epoch CTRL 221, LH 221; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0114 [-0.0256, +0.0029] none (CTRL 0.3367, LH 0.3254)
+  - LH − CTRL on dist_score -0.0090 [-0.0273, +0.0092] none (CTRL 0.2781, LH 0.2690)
+  - LH − CTRL on impute_score +0.0038 [-0.0031, +0.0107] none (CTRL 0.7255, LH 0.7293)
+  - CTRL − strong (missforest) on sw_score -0.0489 [-0.0632, -0.0345] better
+  - LH − strong (missforest) on sw_score -0.0602 [-0.0771, -0.0433] better
+  - CTRL − strong (missforest) on impute_score -0.0780 [-0.0882, -0.0677] better
+  - LH − strong (missforest) on impute_score -0.0742 [-0.0827, -0.0657] better
+- `kr-vs-kp_60nan` (seen): mean kept epoch CTRL 73, LH 72; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score +0.0187 [-0.0033, +0.0408] none (CTRL 0.4455, LH 0.4643)
+  - LH − CTRL on dist_score +0.0244 [-0.0042, +0.0529] none (CTRL 0.4228, LH 0.4472)
+  - LH − CTRL on impute_score -0.0034 [-0.0074, +0.0007] equivalent (CTRL 0.8732, LH 0.8698)
+  - CTRL − strong (missforest) on sw_score -0.1159 [-0.1503, -0.0815] better
+  - LH − strong (missforest) on sw_score -0.0971 [-0.1313, -0.0630] better
+  - CTRL − strong (missforest) on impute_score -0.0664 [-0.0805, -0.0522] better
+  - LH − strong (missforest) on impute_score -0.0697 [-0.0821, -0.0574] better
+- `kr-vs-kp_80nan` (seen): mean kept epoch CTRL 26, LH 28; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0014 [-0.0150, +0.0178] none (CTRL 0.6203, LH 0.6217)
+  - LH − CTRL on dist_score +0.0023 [-0.0162, +0.0208] none (CTRL 0.6653, LH 0.6677)
+  - LH − CTRL on impute_score -0.0038 [-0.0062, -0.0013] better (CTRL 1.0117, LH 1.0080)
+  - CTRL − strong (missforest) on sw_score -0.1522 [-0.2099, -0.0945] better
+  - LH − strong (missforest) on sw_score -0.1508 [-0.2147, -0.0868] better
+  - CTRL − strong (condexp) on impute_score +0.0117 [+0.0015, +0.0220] worse
+  - LH − strong (condexp) on impute_score +0.0080 [-0.0029, +0.0189] none
+- `spambase_20nan` (seen): mean kept epoch CTRL 256, LH 204; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.1909 [-0.2087, -0.1732] better (CTRL 0.7441, LH 0.5531)
+  - LH − CTRL on dist_score -0.0427 [-0.0629, -0.0226] better (CTRL 0.5119, LH 0.4691)
+  - LH − CTRL on impute_score +0.0419 [+0.0315, +0.0524] worse (CTRL 0.8488, LH 0.8907)
+  - CTRL − strong (missforest) on sw_score +0.0303 [+0.0115, +0.0491] worse
+  - LH − strong (missforest) on sw_score -0.1606 [-0.1799, -0.1413] better
+  - CTRL − strong (missforest) on impute_score -0.0094 [-0.0170, -0.0018] better
+  - LH − strong (missforest) on impute_score +0.0325 [+0.0211, +0.0439] worse
+- `pendigits_20nan` (seen): mean kept epoch CTRL 482, LH 504; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.0884 [+0.0839, +0.0928] worse (CTRL 0.1296, LH 0.2180)
+  - LH − CTRL on dist_score +0.0524 [+0.0497, +0.0551] worse (CTRL 0.0769, LH 0.1293)
+  - LH − CTRL on impute_score +0.0349 [+0.0328, +0.0369] worse (CTRL 0.3026, LH 0.3375)
+  - CTRL − strong (missforest) on sw_score -0.0541 [-0.0580, -0.0501] better
+  - LH − strong (missforest) on sw_score +0.0343 [+0.0271, +0.0415] worse
+  - CTRL − strong (missforest) on impute_score -0.0315 [-0.0369, -0.0260] better
+  - LH − strong (missforest) on impute_score +0.0034 [-0.0024, +0.0092] none
+- `pendigits_40nan` (seen): mean kept epoch CTRL 481, LH 478; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score +0.0536 [+0.0496, +0.0577] worse (CTRL 0.1097, LH 0.1633)
+  - LH − CTRL on dist_score +0.0284 [+0.0257, +0.0311] worse (CTRL 0.0775, LH 0.1059)
+  - LH − CTRL on impute_score +0.0261 [+0.0221, +0.0301] worse (CTRL 0.3912, LH 0.4173)
+  - CTRL − strong (missforest) on sw_score -0.1298 [-0.1360, -0.1237] better
+  - LH − strong (missforest) on sw_score -0.0762 [-0.0827, -0.0698] better
+  - CTRL − strong (missforest) on impute_score -0.1066 [-0.1122, -0.1009] better
+  - LH − strong (missforest) on impute_score -0.0805 [-0.0872, -0.0737] better
+- `pendigits_60nan` (seen): mean kept epoch CTRL 394, LH 338; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0085 [-0.0201, +0.0031] none (CTRL 0.1608, LH 0.1524)
+  - LH − CTRL on dist_score -0.0041 [-0.0128, +0.0046] none (CTRL 0.1188, LH 0.1147)
+  - LH − CTRL on impute_score +0.0282 [+0.0202, +0.0362] worse (CTRL 0.5727, LH 0.6009)
+  - CTRL − strong (softimpute) on sw_score -0.1565 [-0.1668, -0.1462] better
+  - LH − strong (softimpute) on sw_score -0.1650 [-0.1787, -0.1513] better
+  - CTRL − strong (missforest) on impute_score -0.1355 [-0.1448, -0.1262] better
+  - LH − strong (missforest) on impute_score -0.1073 [-0.1201, -0.0945] better
+- `pendigits_80nan` (seen): mean kept epoch CTRL 52, LH 25; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0641 [-0.0966, -0.0316] better (CTRL 0.5377, LH 0.4736)
+  - LH − CTRL on dist_score -0.0544 [-0.0779, -0.0308] better (CTRL 0.4267, LH 0.3723)
+  - LH − CTRL on impute_score +0.0184 [+0.0169, +0.0198] worse (CTRL 0.8336, LH 0.8520)
+  - CTRL − strong (missforest) on sw_score +0.0287 [+0.0037, +0.0537] none
+  - LH − strong (missforest) on sw_score -0.0354 [-0.0610, -0.0099] better
+  - CTRL − strong (condexp) on impute_score -0.0142 [-0.0162, -0.0122] better
+  - LH − strong (condexp) on impute_score +0.0042 [+0.0018, +0.0065] worse
+- `electricity_20nan` (seen): mean kept epoch CTRL 363, LH 367; at K (E184/E185's L − K on sw_score): better
+  - LH − CTRL on sw_score -0.0752 [-0.0807, -0.0697] better (CTRL 0.2750, LH 0.1998)
+  - LH − CTRL on dist_score -0.0219 [-0.0273, -0.0166] better (CTRL 0.2492, LH 0.2273)
+  - LH − CTRL on impute_score +0.0183 [+0.0144, +0.0223] worse (CTRL 0.6142, LH 0.6326)
+  - CTRL − strong (missforest) on sw_score -0.0258 [-0.0315, -0.0200] better
+  - LH − strong (missforest) on sw_score -0.1010 [-0.1075, -0.0944] better
+  - CTRL − strong (missforest) on impute_score -0.0050 [-0.0135, +0.0034] none
+  - LH − strong (missforest) on impute_score +0.0133 [+0.0036, +0.0230] worse
+- `electricity_40nan` (seen): mean kept epoch CTRL 317, LH 316; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.1013 [-0.1117, -0.0909] better (CTRL 0.3506, LH 0.2493)
+  - LH − CTRL on dist_score -0.0585 [-0.0669, -0.0501] better (CTRL 0.3118, LH 0.2533)
+  - LH − CTRL on impute_score +0.0112 [-0.0034, +0.0259] none (CTRL 0.7537, LH 0.7650)
+  - CTRL − strong (missforest) on sw_score -0.0267 [-0.0351, -0.0182] better
+  - LH − strong (missforest) on sw_score -0.1280 [-0.1386, -0.1173] better
+  - CTRL − strong (missforest) on impute_score -0.0345 [-0.0684, -0.0007] better
+  - LH − strong (missforest) on impute_score -0.0233 [-0.0559, +0.0093] none
+- `electricity_80nan` (seen): mean kept epoch CTRL 60, LH 49; at K (E184/E185's L − K on sw_score): none
+  - LH − CTRL on sw_score -0.0844 [-0.1017, -0.0672] better (CTRL 0.6361, LH 0.5517)
+  - LH − CTRL on dist_score -0.0838 [-0.1023, -0.0653] better (CTRL 0.5764, LH 0.4926)
+  - LH − CTRL on impute_score +0.0100 [+0.0076, +0.0124] worse (CTRL 0.8997, LH 0.9097)
+  - CTRL − strong (missforest) on sw_score +0.0266 [+0.0009, +0.0524] worse
+  - LH − strong (missforest) on sw_score -0.0578 [-0.0862, -0.0294] better
+  - CTRL − strong (condexp) on impute_score -0.0578 [-0.0610, -0.0547] better
+  - LH − strong (condexp) on impute_score -0.0478 [-0.0506, -0.0451] better
+- `letter_20nan` (seen): mean kept epoch CTRL 516, LH 493; at K (E184/E185's L − K on sw_score): worse
+  - LH − CTRL on sw_score +0.1536 [+0.1458, +0.1613] worse (CTRL 0.1405, LH 0.2941)
+  - LH − CTRL on dist_score +0.0577 [+0.0545, +0.0610] worse (CTRL 0.1646, LH 0.2223)
+  - LH − CTRL on impute_score +0.0657 [+0.0635, +0.0679] worse (CTRL 0.4211, LH 0.4868)
+  - CTRL − strong (missforest) on sw_score -0.1564 [-0.1602, -0.1526] better
+  - LH − strong (missforest) on sw_score -0.0028 [-0.0135, +0.0079] none
+  - CTRL − strong (missforest) on impute_score -0.0418 [-0.0456, -0.0380] better
+  - LH − strong (missforest) on impute_score +0.0239 [+0.0194, +0.0285] worse
+
+Primary, E184's 18 variants less ['biodeg_20nan', 'biodeg_40nan', 'biodeg_80nan'], LH − CTRL on sw_score over the 15 variants the control passes: better on 1, worse on 0 [] -> refuted
+Secondary, E184's 18 variants, LH − CTRL on dist_score, all variants: better 1 / no difference 14 / worse 0 (fold-pair t, seed agreement)
+Secondary, E184's 18 variants, LH − CTRL on impute_score, all variants: better 1 / no difference 8 / equivalent 1 / worse 5 (fold-pair t, seed agreement)
+Beside, E184's 18 variants: the call on sw_score at H is E184/E185's at K on 12 of 15; differs on ['vehicle_40nan (K better, H none)', 'credit-g_20nan (K better, H none)', 'kr-vs-kp_80nan (K worse, H none)']
+
+Primary, E185's 8 variants, LH − CTRL on sw_score over the 8 variants the control passes: better on 4, worse on 3 ['pendigits_20nan', 'pendigits_40nan', 'letter_20nan'] -> mixed
+Secondary, E185's 8 variants, LH − CTRL on dist_score, all variants: better 4 / no difference 1 / worse 3 (fold-pair t, seed agreement)
+Secondary, E185's 8 variants, LH − CTRL on impute_score, all variants: better 0 / no difference 1 / worse 7 (fold-pair t, seed agreement)
+Beside, E185's 8 variants: the call on sw_score at H is E184/E185's at K on 3 of 8; differs on ['pendigits_40nan (K better, H worse)', 'pendigits_60nan (K better, H none)', 'pendigits_80nan (K none, H better)', 'electricity_40nan (K none, H better)', 'electricity_80nan (K none, H better)']
+```
+
+</details>

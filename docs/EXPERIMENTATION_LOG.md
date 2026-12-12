@@ -259,7 +259,7 @@ fails when an entry has no row or a row no entry.
 | E220 | Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? | 2026-12-10 | done | H from K and H from KC not refuted (coverage 87 to 94%, every lower bound under 0.90); band half-width 2.0 to 2.9 times the 1% limit at every level: no estimated column |
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
-| E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – | in progress | |
+| E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – 2026-12-11 | refuted / mixed | LH − CTRL sw_score at H: E184's 18 better on 1, worse on 1 (refuted); E185's 8 better on 4, worse on 3 (mixed); stays off at H |
 | E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
 
 ## Entries
@@ -6834,7 +6834,7 @@ fails when an entry has no row or a row no entry.
 
 ### E223 · Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (pre-registered 2026-12-11 15:03 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-11 15:03 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
+- **Status:** done 2026-12-11 (read once 22:38 to 22:58 GMT-3), E184's block refuted, E185's block mixed; pre-registered 2026-12-11 15:03 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
   va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and two decisions of the user on
   2026-12-11. At about 13:00 GMT-3, "Termo sliced em H (Recomendado)": the next Step 2 family in the plan's order. At
   about 14:20 GMT-3, "medusa1 agora, os dois braços": "Retrain the H control and the sliced arm on medusa1, 156 cells,
@@ -6878,8 +6878,16 @@ fails when an entry has no row or a row no entry.
   cell left RUNNING is ignored only when a dated amendment names it (`KILLED <run id>`). E174's `impute_score` level of H on this grid is published
   (ticket 67), and E213 (ticket 100) read E174's H on `impute_score` only. No default change and no ADR whatever the
   result.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once on gorgona8 from 22:38 GMT-3 at 427b9e2, exit 0, sha256 `d069c460cc5f…`; 156 of 156
+  cells, the gate equal on 78 of 78, the shuffled control passing on all 26 variants. LH − CTRL on `sw_score` at H:
+  E184's 18 better on 1 (`spambase_20nan`, −0.191), worse on 1 (`biodeg_20nan`, +0.011), **refuted**; E185's 8 better
+  on 4 (`pendigits_80nan`, `electricity_20/40/80nan`), worse on 3 (`pendigits_20nan`, `pendigits_40nan`,
+  `letter_20nan`), **mixed**. Without `biodeg`: E184's 15 better on 1, worse on 0, refuted; E185's unchanged. Cost on
+  `impute_score`: LH worse on 7 of 18 and 7 of 8. The call at K equal at H on 14 of 18 and 3 of 8 (fresh trainings
+  on another machine, so not the readout alone).
+- **Conclusion:** at H, the deployable output, the term does not lower the sliced score on E184's tables (refuted:
+  "stays off" holds more firmly than at K) and is mixed on E185's, as at K. No flag question; the term stays off. No
+  default change, no ADR. Development tables, MCAR, three seeds, medusa1 only.
 - **Sources:** ticket 110; `scripts/experiments/sliced_loss_h_run.py`, `sliced_loss_h_report.py`,
   `sliced_loss_h_chain.sh`; state `/scratch/diogoneiss/trident-2026-12-11-sliced-loss-h` on medusa1, copied to
   `/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h/medusa1/results` on gorgona8.
@@ -6889,6 +6897,7 @@ fails when an entry has no row or a row no entry.
   failed; copied to gorgona8 (md5 equal, 2,808 files); `--checks` passed on 156 of 156 with the store; the gate equal
   on 78 of 78 on both same-machine lines (no leave-out), hgb beside 78 of 78; artifacts byte-equal 156 of 156. Ticket
   110.
+- **2026-12-11 23:00 GMT-3, read once and Outcome:** E184's block refuted, E185's mixed; stays off at H. Ticket 110.
 
 ### E224 · At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? (pre-registered 2026-12-11 17:46 GMT-3)
 

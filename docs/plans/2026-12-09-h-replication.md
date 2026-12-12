@@ -283,3 +283,11 @@ E196 at H is **E224**, ticket [imputation-protocol/111](../tickets/imputation-pr
 second readout of E196's 72 cells at H on gorgona8 (`kr-vs-kp`'s four MAR gap draws and controls at 20 to 60nan, seeds
 4409/8243/4673, four cells at a time on card 0), read by E196's rule word for word: about 5.5 to 9 h of GPU and 1 h of
 CPU.
+
+## E223 read (2026-12-11)
+
+E223 (ticket [imputation-protocol/110](../tickets/imputation-protocol/110-sliced-loss-h.md), E184's sliced loss term
+at H, medusa1) was read once on gorgona8 from 22:38 GMT-3: E184's 18 variants refuted (LH − CTRL `sw_score` better on
+1, worse on 1), E185's 8 mixed (better on 4, worse on 3), and without `biodeg` refuted on 15. No block is supported,
+so no flag question: the term stays off at H. Written 23:00 GMT-3.
+
