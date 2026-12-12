@@ -377,3 +377,229 @@ sentence rests on it)".
   `impute_score` within 1e-9, so every ledger the CPU cells read is H's fill, the 60nan ones included. That replaces
   the "as the gate's KC line implies" of the note above.
 
+
+## Outcome (read once 2026-12-12 01:32 GMT-3; written 2026-12-12 01:34 GMT-3): confirmed (fragile)
+
+Read once from 01:32:39 GMT-3 at 28159eb on gorgona8, `--tally`, `QUEUE_STATE` set, stdout and stderr apart; `git log
+44a9d91..HEAD` and `git status` empty on the reporter, the runner, `report_common.py`, `h_sentinel_report.py`,
+`off_mcar_contrast.py` and `off_mcar_utility.py`, and the chain logged "source freeze still holds at the end" at
+01:26:24. Exit 0 by 01:32:42 (`tally.exit`'s mtime; the 72 CPU cells were the chain's, read from their CSVs), stderr
+empty, 182 lines, sha256 `59cc293c6cfbb214fb8311ea088d09c72d7185eca7252d55bd44c5147abb4354`, copied whole and unedited below. Lines 1 to 73 are byte-equal to `checks_full.out`,
+line 74 to the last line of `gate_full.out` and lines 76 to 88 to its first 13 (notes of 01:28 and 01:30).
+
+**Primary (E196's rule at H):** C = D(draw 1) − D(draws 2 to 4) = −0.0133 [−0.0206, −0.0059] (corrected interval
+[−0.0302, +0.0036]), by seed −0.0172, −0.0028, −0.0197 → **confirmed (fragile: the corrected interval includes 0)**. Not
+"beyond the margin": that label needs the plain interval wholly outside ±0.01, and its upper end is −0.0059.
+
+- **What it means, as written before the first cell:** "at H, on these four fixed draws, the gap draw changes how MAR
+  moves the deployable fill's standing on this table (draw 1 lower)". It is about H only: not a claim about MAR, and
+  nothing about K. The ticket wrote nothing further for the fragile case; no question goes to the user from it.
+- **Not a replication.** E224 shares every training trajectory and every forest arm with E196 but the fill's: the gate
+  is equal on every line (72 of 72; KC 24 of 24), and the fill-independent forest means (missing, naive, truth,
+  naive+ind, truth+ind) of the eight draw-and-mechanism rows equal E196's printed ones (a check after the read, by
+  script, on the printout). E196's printed call at K/KC is "not settled" (−0.0097, by seed −0.0137, +0.0024, −0.0178);
+  here seed 8243's mean is −0.0028, so every seed agrees. Nothing is differenced or pooled, and E196's call stands as
+  read.
+- **The fills:** H's kept epoch equals K's in 2 of 360 folds: at 20nan (`marfctld2`, seed 4409, fold 4) the ledgers are
+  equal; at 60nan (`marfd3`, seed 4409, fold 5) the recorded ledger is KC's, so the ledger cannot show it. Every H ledger
+  reproduces its run's H headline (360 of 360, note of 01:30).
+- **Secondary and beside, no call (as printed):** draw 1's own D −0.0087, not settled; draws 2 to 4 +0.0046, "MAR raises
+  the fill's standing" (fragile); all four +0.0013, equivalent within 0.01. Logistic regression on the primary's
+  contrast: −0.0052 [−0.0122, +0.0019], not settled. The imputation side: H better than the bar's best on 11 of 12
+  `marf` and 11 of 12 `marfctl` variants, no difference on one each.
+- **The expectation:** confirmed was guessed at about 20% (not settled about 60).
+- **Printout quirks, left as printed:** the three "draw 1 minus draw k" lines carry the primary's label text (E196's
+  printout did the same); "KC beside (40nan and above)" counts the 24 cells at 60nan only (40nan was uncalibrated, note
+  of 01:30); "rmse_num_z at most nan" because `kr-vs-kp` has no numerical column.
+- **Disclosures carried:** the scout saw five K values of one recorded run (ticket's disclosure); 2 threads a cell
+  were derived, not recorded for E196; one machine (gorgona8), one card. Never pooled with E192 to E194 or E196.
+- No default change and no ADR. The thesis sentence is the user's.
+
+<details><summary>Printout (unedited)</summary>
+
+```
+  kr-vs-kp_marf_20nan s4409: finetune_seconds per fold 163 to 167
+  kr-vs-kp_marf_20nan s8243: finetune_seconds per fold 157 to 166
+  kr-vs-kp_marf_20nan s4673: finetune_seconds per fold 163 to 168
+  kr-vs-kp_marfctl_20nan s4409: finetune_seconds per fold 164 to 170
+  kr-vs-kp_marfctl_20nan s8243: finetune_seconds per fold 159 to 163
+  kr-vs-kp_marfctl_20nan s4673: finetune_seconds per fold 161 to 165
+  kr-vs-kp_marf_40nan s4409: finetune_seconds per fold 159 to 166
+  kr-vs-kp_marf_40nan s8243: finetune_seconds per fold 152 to 157
+  kr-vs-kp_marf_40nan s4673: finetune_seconds per fold 153 to 155
+  kr-vs-kp_marfctl_40nan s4409: finetune_seconds per fold 155 to 158
+  kr-vs-kp_marfctl_40nan s8243: finetune_seconds per fold 152 to 157
+  kr-vs-kp_marfctl_40nan s4673: finetune_seconds per fold 158 to 163
+  kr-vs-kp_marf_60nan s4409: finetune_seconds per fold 151 to 153
+  kr-vs-kp_marf_60nan s8243: finetune_seconds per fold 154 to 162
+  kr-vs-kp_marf_60nan s4673: finetune_seconds per fold 151 to 156
+  kr-vs-kp_marfctl_60nan s4409: finetune_seconds per fold 142 to 158
+  kr-vs-kp_marfctl_60nan s8243: finetune_seconds per fold 153 to 160
+  kr-vs-kp_marfctl_60nan s4673: finetune_seconds per fold 152 to 156
+  kr-vs-kp_marfd2_20nan s4409: finetune_seconds per fold 163 to 166
+  kr-vs-kp_marfd2_20nan s8243: finetune_seconds per fold 159 to 160
+  kr-vs-kp_marfd2_20nan s4673: finetune_seconds per fold 158 to 161
+  kr-vs-kp_marfctld2_20nan s4409: finetune_seconds per fold 156 to 162
+  kr-vs-kp_marfctld2_20nan s8243: finetune_seconds per fold 156 to 161
+  kr-vs-kp_marfctld2_20nan s4673: finetune_seconds per fold 155 to 161
+  kr-vs-kp_marfd2_40nan s4409: finetune_seconds per fold 154 to 161
+  kr-vs-kp_marfd2_40nan s8243: finetune_seconds per fold 154 to 162
+  kr-vs-kp_marfd2_40nan s4673: finetune_seconds per fold 154 to 161
+  kr-vs-kp_marfctld2_40nan s4409: finetune_seconds per fold 154 to 159
+  kr-vs-kp_marfctld2_40nan s8243: finetune_seconds per fold 157 to 162
+  kr-vs-kp_marfctld2_40nan s4673: finetune_seconds per fold 160 to 164
+  kr-vs-kp_marfd2_60nan s4409: finetune_seconds per fold 152 to 159
+  kr-vs-kp_marfd2_60nan s8243: finetune_seconds per fold 153 to 155
+  kr-vs-kp_marfd2_60nan s4673: finetune_seconds per fold 153 to 157
+  kr-vs-kp_marfctld2_60nan s4409: finetune_seconds per fold 150 to 153
+  kr-vs-kp_marfctld2_60nan s8243: finetune_seconds per fold 150 to 154
+  kr-vs-kp_marfctld2_60nan s4673: finetune_seconds per fold 149 to 153
+  kr-vs-kp_marfd3_20nan s4409: finetune_seconds per fold 157 to 161
+  kr-vs-kp_marfd3_20nan s8243: finetune_seconds per fold 154 to 165
+  kr-vs-kp_marfd3_20nan s4673: finetune_seconds per fold 157 to 159
+  kr-vs-kp_marfctld3_20nan s4409: finetune_seconds per fold 155 to 160
+  kr-vs-kp_marfctld3_20nan s8243: finetune_seconds per fold 161 to 163
+  kr-vs-kp_marfctld3_20nan s4673: finetune_seconds per fold 160 to 164
+  kr-vs-kp_marfd3_40nan s4409: finetune_seconds per fold 156 to 162
+  kr-vs-kp_marfd3_40nan s8243: finetune_seconds per fold 156 to 161
+  kr-vs-kp_marfd3_40nan s4673: finetune_seconds per fold 156 to 159
+  kr-vs-kp_marfctld3_40nan s4409: finetune_seconds per fold 160 to 164
+  kr-vs-kp_marfctld3_40nan s8243: finetune_seconds per fold 153 to 157
+  kr-vs-kp_marfctld3_40nan s4673: finetune_seconds per fold 160 to 164
+  kr-vs-kp_marfd3_60nan s4409: finetune_seconds per fold 150 to 151
+  kr-vs-kp_marfd3_60nan s8243: finetune_seconds per fold 150 to 151
+  kr-vs-kp_marfd3_60nan s4673: finetune_seconds per fold 149 to 151
+  kr-vs-kp_marfctld3_60nan s4409: finetune_seconds per fold 148 to 151
+  kr-vs-kp_marfctld3_60nan s8243: finetune_seconds per fold 148 to 151
+  kr-vs-kp_marfctld3_60nan s4673: finetune_seconds per fold 149 to 152
+  kr-vs-kp_marfd4_20nan s4409: finetune_seconds per fold 151 to 154
+  kr-vs-kp_marfd4_20nan s8243: finetune_seconds per fold 157 to 163
+  kr-vs-kp_marfd4_20nan s4673: finetune_seconds per fold 159 to 161
+  kr-vs-kp_marfctld4_20nan s4409: finetune_seconds per fold 162 to 163
+  kr-vs-kp_marfctld4_20nan s8243: finetune_seconds per fold 162 to 163
+  kr-vs-kp_marfctld4_20nan s4673: finetune_seconds per fold 162 to 165
+  kr-vs-kp_marfd4_40nan s4409: finetune_seconds per fold 159 to 166
+  kr-vs-kp_marfd4_40nan s8243: finetune_seconds per fold 150 to 158
+  kr-vs-kp_marfd4_40nan s4673: finetune_seconds per fold 157 to 161
+  kr-vs-kp_marfctld4_40nan s4409: finetune_seconds per fold 162 to 164
+  kr-vs-kp_marfctld4_40nan s8243: finetune_seconds per fold 153 to 160
+  kr-vs-kp_marfctld4_40nan s4673: finetune_seconds per fold 152 to 156
+  kr-vs-kp_marfd4_60nan s4409: finetune_seconds per fold 145 to 151
+  kr-vs-kp_marfd4_60nan s8243: finetune_seconds per fold 146 to 151
+  kr-vs-kp_marfd4_60nan s4673: finetune_seconds per fold 145 to 151
+  kr-vs-kp_marfctld4_60nan s4409: finetune_seconds per fold 146 to 152
+  kr-vs-kp_marfctld4_60nan s8243: finetune_seconds per fold 157 to 160
+  kr-vs-kp_marfctld4_60nan s4673: finetune_seconds per fold 146 to 152
+checks passed: 72 cells ({'gorgona8': 72, 'medusa1': 0}), 0 with numerical metrics; one finished run each, five folds, loss checkpoint and no calibration, every other recorded hyperparameter the recorded run's (DECODE_PATIENCE 0); every column the read and the gate use with no null; H, K and KC keys as report_common resolves them, with equal cell counts; no epochs_trained, no uncalibrated family; store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 72
+gate: 72 finished cells with a finished sibling checked, 0 failures
+### The equality gate against E196's recorded runs (counts only, never blocking)
+gate against the recorded K runs under /scratch2/diogoneiss/trident-2026-11-30-off-mcar-contrast: 72 finished cells of 72
+  loss epoch: equal on 72 of 72
+  loss epoch (within 1e-9): equal on 72 of 72
+  induced epoch: equal on 72 of 72
+  induced epoch (within 1e-9): equal on 72 of 72
+  K beside: equal on 72 of 72
+  K beside (within 1e-9): equal on 72 of 72
+  K beside, masked cells: equal on 72 of 72
+  K beside, masked cells (within 1e-9): equal on 72 of 72
+  baselines: equal on 72 of 72
+  baselines (within 1e-9): equal on 72 of 72
+  KC beside (40nan and above): equal on 24 of 24
+  KC beside (40nan and above) (within 1e-9): equal on 24 of 24
+
+## E224, ticket 85's measure and rule at H: macro-F1 of a forest fitted on each table's own rows; 24 variants of kr-vs-kp (four gap draws of marf and its control marfctl at 20/40/60nan), seeds 4409/8243/4673; 72 cells, all on the same test folds per seed
+
+### Primary: D of draw 1 minus D of draws 2 to 4, where D = [F1(H) − F1(missing)] under MAR minus the same under the control, each side the mean over its pairs per (seed, fold); 15 replicates; plain 95% t interval with every seed agreeing in sign, margin 0.01 (NB: corrected)
+- -0.0133 [-0.0206, -0.0059] (NB [-0.0302, +0.0036]), by seed -0.0172, -0.0028, -0.0197 -> confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4 (fragile: the corrected interval includes 0)
+E224: confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4
+
+### Secondary, no study-level call: each draw's own D by the same rule, and the four draws together (twelve pairs)
+- draw 1: -0.0087 [-0.0164, -0.0010] (NB [-0.0264, +0.0090]), by seed -0.0141, +0.0010, -0.0130 -> not settled
+- draw 2: +0.0105 [+0.0027, +0.0183] (NB [-0.0074, +0.0285]), by seed +0.0135, +0.0024, +0.0156 -> MAR raises the fill's standing (fragile: the corrected interval includes 0)
+- draw 3: +0.0005 [-0.0049, +0.0060] (NB [-0.0120, +0.0131]), by seed -0.0014, +0.0046, -0.0017 -> equivalent within 0.01
+- draw 4: +0.0027 [-0.0029, +0.0084] (NB [-0.0103, +0.0157]), by seed -0.0028, +0.0045, +0.0064 -> equivalent within 0.01
+- draws 2 to 4: +0.0046 [+0.0009, +0.0083] (NB [-0.0039, +0.0131]), by seed +0.0031, +0.0039, +0.0068 -> MAR raises the fill's standing (fragile: the corrected interval includes 0)
+- all four draws: +0.0013 [-0.0026, +0.0051] (NB [-0.0076, +0.0102]), by seed -0.0012, +0.0031, +0.0019 -> equivalent within 0.01
+
+### Beside: the contrast of draw 1 against each later draw, the same rule, no study role
+- draw 1 minus draw 2: -0.0192 [-0.0302, -0.0082] (NB [-0.0445, +0.0061]), by seed -0.0276, -0.0014, -0.0286 -> confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4 (fragile: the corrected interval includes 0)
+- draw 1 minus draw 3: -0.0092 [-0.0178, -0.0006] (NB [-0.0290, +0.0106]), by seed -0.0127, -0.0036, -0.0113 -> confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4 (fragile: the corrected interval includes 0)
+- draw 1 minus draw 4: -0.0114 [-0.0184, -0.0044] (NB [-0.0274, +0.0046]), by seed -0.0113, -0.0034, -0.0194 -> confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4 (fragile: the corrected interval includes 0)
+
+### Beside: the forest's mean macro-F1 per draw and mechanism (three levels, three seeds, five folds)
+- draw 1 marf: missing 0.8394, naive 0.8214, H 0.8117, truth 0.9905, naive+ind 0.8325, H+ind 0.8349, truth+ind 0.9714
+- draw 1 marfctl: missing 0.8336, naive 0.8153, H 0.8146, truth 0.9905, naive+ind 0.8264, H+ind 0.8360, truth+ind 0.9722
+- draw 2 marf: missing 0.8265, naive 0.8026, H 0.8100, truth 0.9905, naive+ind 0.8212, H+ind 0.8305, truth+ind 0.9713
+- draw 2 marfctl: missing 0.8362, naive 0.8025, H 0.8092, truth 0.9905, naive+ind 0.8275, H+ind 0.8363, truth+ind 0.9736
+- draw 3 marf: missing 0.8259, naive 0.7960, H 0.7994, truth 0.9905, naive+ind 0.8172, H+ind 0.8268, truth+ind 0.9731
+- draw 3 marfctl: missing 0.8336, naive 0.8038, H 0.8066, truth 0.9905, naive+ind 0.8229, H+ind 0.8316, truth+ind 0.9731
+- draw 4 marf: missing 0.9101, naive 0.9074, H 0.9023, truth 0.9905, naive+ind 0.9065, H+ind 0.9079, truth+ind 0.9692
+- draw 4 marfctl: missing 0.8997, naive 0.8917, H 0.8892, truth 0.9905, naive+ind 0.8954, H+ind 0.8955, truth+ind 0.9728
+
+### Beside: logistic regression fitted on each table's own rows, the primary's contrast, the same rule
+- -0.0052 [-0.0122, +0.0019] (NB [-0.0214, +0.0111]), by seed -0.0046, -0.0035, -0.0074 -> not settled
+
+### Beside, no test against the above: E196's read as printed (ticket 85), the headline of each recorded run as its fill (K at 20 and 40nan, KC at 60nan, the same trajectories as these H runs by the gate); never pooled, never differenced
+## E196: macro-F1 of a forest fitted on each table's own rows; 24 variants of kr-vs-kp (four gap draws of marf and its control marfctl at 20/40/60nan), seeds 4409/8243/4673; 72 cells, all on the same test folds per seed
+
+### Primary: D of draw 1 minus D of draws 2 to 4, where D = [F1(K) − F1(missing)] under MAR minus the same under the control, each side the mean over its pairs per (seed, fold); 15 replicates; plain 95% t interval with every seed agreeing in sign, margin 0.01 (NB: corrected)
+- -0.0097 [-0.0183, -0.0011] (NB [-0.0295, +0.0101]), by seed -0.0137, +0.0024, -0.0178 -> not settled
+E196: not settled
+
+### Secondary, no study-level call: each draw's own D by the same rule, and the four draws together (twelve pairs)
+- draw 1: -0.0051 [-0.0138, +0.0035] (NB [-0.0250, +0.0148]), by seed -0.0093, +0.0046, -0.0108 -> not settled
+- draw 2: +0.0081 [-0.0000, +0.0163] (NB [-0.0106, +0.0268]), by seed +0.0139, -0.0016, +0.0121 -> not settled
+- draw 3: +0.0000 [-0.0055, +0.0056] (NB [-0.0126, +0.0127]), by seed -0.0027, +0.0006, +0.0022 -> equivalent within 0.01
+- draw 4: +0.0055 [+0.0004, +0.0106] (NB [-0.0063, +0.0172]), by seed +0.0022, +0.0074, +0.0067 -> MAR raises the fill's standing (fragile: the corrected interval includes 0)
+- draws 2 to 4: +0.0045 [+0.0016, +0.0075] (NB [-0.0023, +0.0114]), by seed +0.0045, +0.0022, +0.0070 -> MAR raises the fill's standing (fragile: the corrected interval includes 0)
+- all four draws: +0.0021 [-0.0013, +0.0055] (NB [-0.0057, +0.0099]), by seed +0.0010, +0.0028, +0.0026 -> equivalent within 0.01
+
+### Beside: the contrast of draw 1 against each later draw, the same rule, no study role
+- draw 1 minus draw 2: -0.0133 [-0.0265, -0.0000] (NB [-0.0437, +0.0171]), by seed -0.0231, +0.0062, -0.0229 -> not settled
+- draw 1 minus draw 3: -0.0052 [-0.0156, +0.0052] (NB [-0.0291, +0.0187]), by seed -0.0066, +0.0040, -0.0129 -> not settled
+- draw 1 minus draw 4: -0.0106 [-0.0165, -0.0046] (NB [-0.0243, +0.0031]), by seed -0.0114, -0.0028, -0.0175 -> confirmed: MAR's effect on the fill's standing is lower on draw 1 than on draws 2 to 4 (fragile: the corrected interval includes 0)
+
+### Beside: the forest's mean macro-F1 per draw and mechanism (three levels, three seeds, five folds)
+- draw 1 marf: missing 0.8394, naive 0.8214, K 0.8155, truth 0.9905, naive+ind 0.8325, K+ind 0.8376, truth+ind 0.9714
+- draw 1 marfctl: missing 0.8336, naive 0.8153, K 0.8149, truth 0.9905, naive+ind 0.8264, K+ind 0.8354, truth+ind 0.9722
+- draw 2 marf: missing 0.8265, naive 0.8026, K 0.8097, truth 0.9905, naive+ind 0.8212, K+ind 0.8291, truth+ind 0.9713
+- draw 2 marfctl: missing 0.8362, naive 0.8025, K 0.8113, truth 0.9905, naive+ind 0.8275, K+ind 0.8358, truth+ind 0.9736
+- draw 3 marf: missing 0.8259, naive 0.7960, K 0.8026, truth 0.9905, naive+ind 0.8172, K+ind 0.8269, truth+ind 0.9731
+- draw 3 marfctl: missing 0.8336, naive 0.8038, K 0.8103, truth 0.9905, naive+ind 0.8229, K+ind 0.8301, truth+ind 0.9731
+- draw 4 marf: missing 0.9101, naive 0.9074, K 0.9031, truth 0.9905, naive+ind 0.9065, K+ind 0.9075, truth+ind 0.9692
+- draw 4 marfctl: missing 0.8997, naive 0.8917, K 0.8872, truth 0.9905, naive+ind 0.8954, K+ind 0.8954, truth+ind 0.9728
+
+### Beside: logistic regression fitted on each table's own rows, the primary's contrast, the same rule
+- -0.0031 [-0.0126, +0.0065] (NB [-0.0249, +0.0188]), by seed -0.0034, -0.0034, -0.0023 -> not settled
+(end of E196's lines: its fill was K at 20 and 40nan and KC at 60nan; no test against E224's lines)
+
+### Beside, the imputation side: H's induced impute_score minus the bar's best baseline, 15 fold pairs, margin 1% of the bar
+- kr-vs-kp_marf_20nan: decoder 0.5712, bar's best 0.5918 (['hgb', 'lgbm']): -0.0206 [-0.0339, -0.0074], by seed -0.0174, -0.0226, -0.0219 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctl_20nan: decoder 0.5641, bar's best 0.5828 (['hgb', 'lgbm']): -0.0187 [-0.0271, -0.0104], by seed -0.0236, -0.0092, -0.0235 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marf_40nan: decoder 0.6636, bar's best 0.6919 (['lgbm']): -0.0283 [-0.0363, -0.0202], by seed -0.0396, -0.0241, -0.0211 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctl_40nan: decoder 0.6624, bar's best 0.6895 (['lgbm']): -0.0271 [-0.0359, -0.0183], by seed -0.0165, -0.0284, -0.0364 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marf_60nan: decoder 0.7525, bar's best 0.7864 (['hgb', 'lgbm']): -0.0340 [-0.0415, -0.0265], by seed -0.0259, -0.0387, -0.0373 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctl_60nan: decoder 0.7537, bar's best 0.7960 (['hgb', 'lgbm']): -0.0423 [-0.0492, -0.0353], by seed -0.0384, -0.0468, -0.0416 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd2_20nan: decoder 0.6142, bar's best 0.6236 (['hgb', 'lgbm']): -0.0094 [-0.0225, +0.0037], by seed -0.0064, -0.0135, -0.0082 -> none; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld2_20nan: decoder 0.5797, bar's best 0.5984 (['lgbm']): -0.0187 [-0.0278, -0.0095], by seed -0.0224, -0.0126, -0.0211 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd2_40nan: decoder 0.6823, bar's best 0.7024 (['hgb', 'lgbm']): -0.0201 [-0.0308, -0.0093], by seed -0.0209, -0.0179, -0.0215 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld2_40nan: decoder 0.6709, bar's best 0.7109 (['lgbm']): -0.0399 [-0.0493, -0.0306], by seed -0.0408, -0.0314, -0.0476 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd2_60nan: decoder 0.7912, bar's best 0.8177 (['hgb', 'lgbm']): -0.0265 [-0.0331, -0.0199], by seed -0.0282, -0.0255, -0.0257 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld2_60nan: decoder 0.7649, bar's best 0.7992 (['lgbm']): -0.0342 [-0.0445, -0.0239], by seed -0.0359, -0.0243, -0.0424 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd3_20nan: decoder 0.5854, bar's best 0.6005 (['hgb']): -0.0151 [-0.0278, -0.0024], by seed -0.0137, -0.0084, -0.0231 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld3_20nan: decoder 0.6165, bar's best 0.6228 (['hgb', 'lgbm']): -0.0062 [-0.0199, +0.0074], by seed +0.0026, -0.0105, -0.0109 -> none; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd3_40nan: decoder 0.6917, bar's best 0.7169 (['lgbm']): -0.0252 [-0.0378, -0.0125], by seed -0.0335, -0.0199, -0.0221 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld3_40nan: decoder 0.6885, bar's best 0.7179 (['lgbm']): -0.0294 [-0.0392, -0.0196], by seed -0.0275, -0.0279, -0.0328 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd3_60nan: decoder 0.8007, bar's best 0.8205 (['hgb', 'lgbm']): -0.0198 [-0.0276, -0.0120], by seed -0.0192, -0.0238, -0.0163 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld3_60nan: decoder 0.7926, bar's best 0.8217 (['hgb', 'lgbm']): -0.0291 [-0.0378, -0.0204], by seed -0.0333, -0.0262, -0.0277 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd4_20nan: decoder 0.5467, bar's best 0.5724 (['hgb']): -0.0257 [-0.0373, -0.0141], by seed -0.0120, -0.0380, -0.0272 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld4_20nan: decoder 0.5804, bar's best 0.6025 (['hgb', 'lgbm']): -0.0221 [-0.0346, -0.0096], by seed -0.0176, -0.0203, -0.0284 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd4_40nan: decoder 0.6513, bar's best 0.6855 (['hgb', 'lgbm']): -0.0342 [-0.0465, -0.0219], by seed -0.0359, -0.0365, -0.0301 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld4_40nan: decoder 0.6437, bar's best 0.6851 (['lgbm']): -0.0414 [-0.0532, -0.0297], by seed -0.0325, -0.0411, -0.0506 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfd4_60nan: decoder 0.7610, bar's best 0.7828 (['lgbm']): -0.0218 [-0.0343, -0.0094], by seed -0.0215, -0.0112, -0.0328 -> better; mean fill's rmse_num_z at most nan in a fold
+- kr-vs-kp_marfctld4_60nan: decoder 0.7543, bar's best 0.8013 (['lgbm']): -0.0470 [-0.0562, -0.0379], by seed -0.0484, -0.0442, -0.0485 -> better; mean fill's rmse_num_z at most nan in a fold
+marf: better 11 / no difference 1 / worse 0 (fold-pair t, seed agreement)
+marfctl: better 11 / no difference 1 / worse 0 (fold-pair t, seed agreement)
+```
+
+</details>

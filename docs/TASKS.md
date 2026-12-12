@@ -1399,6 +1399,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     gorgona8, four cells at a time on card 0, 2 threads a cell; then E196's CPU cells on the H fills. E196's rule word
     for word (C = D(draw 1) − D(draws 2 to 4)); E196's printed read beside, no test; E219's equality gate
     informational, E196's pair gate blocking. About 5.5 to 9 h of GPU and 1 h of CPU. No default change.
+    **Done 2026-12-12 (read once 01:32 GMT-3): confirmed (fragile):** C at H −0.0133, every seed negative, the corrected
+    interval including 0; E196's K/KC "not settled" stands beside. No default change.
   - **E225 pre-registered 2026-12-11 23:48 GMT-3** ([mimic/18](tickets/mimic/18-wide-table-matched-steps-h.md)):
     Step 2's last optional family, mimic-wide's capped arms (the user's "mimic-wide em H", 2026-12-11 about 23:04
     GMT-3). E180's 27 cells (F, C, S on `mimic-wide`'s three variants, seeds 42/7/13) trained fresh at H on medusa1,

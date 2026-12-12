@@ -260,7 +260,7 @@ fails when an entry has no row or a row no entry.
 | E221 | Does the default decoder at H beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? | 2026-12-10 | refuted / supported / mixed | tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7), against the bar and the tuned bar at H; the same words as E216's and the K studies' |
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
 | E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – 2026-12-11 | refuted / mixed | LH − CTRL sw_score at H: E184's 18 better on 1, worse on 1 (refuted); E185's 8 better on 4, worse on 3 (mixed); stays off at H |
-| E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
+| E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – 2026-12-12 | confirmed (fragile) | C at H −0.0133 [−0.0206, −0.0059], every seed negative, corrected interval includes 0; E196 at K/KC not settled beside |
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – | in progress | |
 | E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
 
@@ -6903,7 +6903,7 @@ fails when an entry has no row or a row no entry.
 
 ### E224 · At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? (pre-registered 2026-12-11 17:46 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-11 17:46 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
+- **Status:** done 2026-12-12 (read once 01:32 GMT-3), confirmed (fragile); pre-registered 2026-12-11 17:46 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
   va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
   2026-12-11, about 16:38 GMT-3: "E196 em H". T86. Step 2 of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md)
   (the off-MCAR utility superset E196). Ticket [imputation-protocol/111](tickets/imputation-protocol/111-off-mcar-contrast-h.md).
@@ -6931,8 +6931,14 @@ fails when an entry has no row or a row no entry.
   informational, printed by the read, which says "the same trajectories" only when they are all equal; E196's pair
   gate blocks the CPU cells and the read, as do the full checks, a partial set and a stale cell. No default change and
   no ADR.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once on gorgona8 at 28159eb, exit 0, sha256 `59cc293c6cfb…`; 72 cells, the gate equal on every line.
+  C = D(draw 1) − D(draws 2 to 4) at H −0.0133 [−0.0206, −0.0059] (corrected [−0.0302, +0.0036]), by seed −0.0172,
+  −0.0028, −0.0197: **confirmed (fragile)**, not beyond the margin. Logistic beside −0.0052, not settled. Draws 2 to 4
+  +0.0046 (MAR raises the fill's standing, fragile); all four +0.0013, equivalent. E196's printed K/KC read beside:
+  −0.0097, not settled (seed 8243 +0.0024). H better than the bar on 11 of 12 per mechanism.
+- **Conclusion:** at H, on `kr-vs-kp`'s four fixed MAR draws, the first draw lowers MAR's effect on the forest's
+  standing of the fill relative to the later draws, with every seed agreeing but the corrected interval including 0.
+  About H only; E196's "not settled" stands as read; nothing is pooled with E192 to E196. No default change, no ADR.
 - **Sources:** ticket 111; `scripts/experiments/off_mcar_contrast_h_run.py`, `off_mcar_contrast_h_report.py`,
   `off_mcar_contrast_h_chain.sh`; state `/scratch2/diogoneiss/trident-2026-12-11-off-mcar-contrast-h` on gorgona8.
 - **2026-12-11 17:48 GMT-3, launched (no score):** gorgona8 from 17:46 at 44a9d91, four queues on card 0; four RUNNING
@@ -6944,6 +6950,7 @@ fails when an entry has no row or a row no entry.
   held (01:26). `--checks` passed on 72 with the store; the gate equal on every line (72 of 72; KC 24 of 24); ledgers
   hold H's fill in 358 of 360 folds, one equal-epoch fold identical and one differing only by the recorded run's
   calibration; artifacts byte-equal 72 of 72. Ticket 111.
+- **2026-12-12 01:34 GMT-3, read once and Outcome:** confirmed (fragile). Ticket 111.
 
 ### E225 · At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? (pre-registered 2026-12-11 23:48 GMT-3)
 

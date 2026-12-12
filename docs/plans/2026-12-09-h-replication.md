@@ -311,3 +311,9 @@ E226 (ticket 112) was read once from 00:38 GMT-3: step 0b's sliced level, H agai
 mixed (worse on 9 of 26); H against TabPFN v2 on `sw_score` supported (worse on 5 of 26). Step 0b's sliced level is
 read; its downstream part (E186's cell at H) is still pending with the user. Written 00:58 GMT-3.
 
+## E224 read (2026-12-12)
+
+E224 (ticket 111, E196's MAR draw contrast as a second readout at H) was read once at 01:32 GMT-3: confirmed (fragile),
+C = −0.0133 with every seed negative and the corrected interval including 0; E196's K/KC read ("not settled") stands
+beside. Step 2's off-MCAR family is read. Written 01:34 GMT-3.
+
