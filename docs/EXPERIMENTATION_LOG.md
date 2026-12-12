@@ -6965,3 +6965,5 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket mimic/18; `scripts/experiments/mimic_wide_steps_h_run.py`, `mimic_wide_steps_h_report.py`,
   `mimic_wide_steps_h_chain.sh`; state `/scratch/diogoneiss/trident-2026-12-11-mimic-wide-steps-h` on medusa1, copied to
   `/scratch2/diogoneiss/trident-2026-12-11-mimic-wide-steps-h/medusa1/results` on gorgona8.
+- **2026-12-11 23:49 GMT-3, launched (no score):** medusa1 from 23:48 at 643ca4b, eight queues, four cells a card; 8
+  RUNNING parents, host medusa, `loss`/`none`. Ticket mimic/18.

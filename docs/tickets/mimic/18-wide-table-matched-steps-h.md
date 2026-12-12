@@ -202,3 +202,9 @@ cover the checks on real files or the store query.
   $ uv run --python 3.11 pytest tests/unit/test_typing_gate.py tests/unit/test_experimentation_log_index.py -q -p no:cacheprovider
   3 passed
   ```
+- **2026-12-11 23:49 GMT-3, launched (no score).** Commit 643ca4b pushed; medusa1's untracked runner copy and smoke
+  script removed, then `git pull` to 643ca4b (cards at 2 MiB). Chain started from a login shell: "source freeze at
+  643ca4b against 643ca4b, the tables match the tracked list, runner --selftest passed; cards 2 2 MiB" and "queues 1
+  to 8 start" at 23:48:16; the eight first cells are the matched-steps arms (`M10kS`, `D10kS`). Both cards at 3,494
+  MiB and 99%. The leader's store holds 8 `RUNNING` source parents under the tag, host `medusa`, `loss`/`none`.
+
