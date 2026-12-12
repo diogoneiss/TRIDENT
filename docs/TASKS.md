@@ -1408,6 +1408,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     GMT-3). E182's `sw_score` on E174's H ledgers and TabPFN v2 cell files (26 MCAR variants, seeds 101/202/303), CPU
     on gorgona8. Two calls by E182's rule: H against the strong tier (step 0b's sliced level) and H against TabPFN.
     The downstream part of 0b's sliced draft stays the user's. No default change.
+    **Done 2026-12-12 (read once 00:38 GMT-3): Primary 1 mixed** (H against the strong tier on `sw_score`, worse on 9 of
+    26), **Primary 2 supported** (H against TabPFN v2 on `sw_score`, worse on 5 of 26; TabPFN ahead on `impute_score` on 11).
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

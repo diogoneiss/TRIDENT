@@ -262,7 +262,7 @@ fails when an entry has no row or a row no entry.
 | E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – 2026-12-11 | refuted / mixed | LH − CTRL sw_score at H: E184's 18 better on 1, worse on 1 (refuted); E185's 8 better on 4, worse on 3 (mixed); stays off at H |
 | E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – | in progress | |
-| E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – | in progress | |
+| E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
 
 ## Entries
 
@@ -6971,7 +6971,7 @@ fails when an entry has no row or a row no entry.
 
 ### E226 · Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (pre-registered 2026-12-12 00:38 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-12 00:38 GMT-3. On the user's request of 2026-12-11 about 23:04 GMT-3
+- **Status:** done 2026-12-12 (read once 00:38 to 00:55 GMT-3), Primary 1 mixed, Primary 2 supported; pre-registered 2026-12-12 00:38 GMT-3. On the user's request of 2026-12-11 about 23:04 GMT-3
   ("seria legal tambem ter algo prs rodar as outras metricas como sliced wasserstein no tab pfn") and decision of
   2026-12-12 about 00:20 GMT-3 ("E174 com H e 0b (Recomendado)"). T86; step 0b's sliced level of the plan
   [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) (not its downstream part). Ticket
@@ -6988,9 +6988,18 @@ fails when an entry has no row or a row no entry.
   refuted on half or more, mixed otherwise, inconclusive under 13. Two calls never merged; `dist_score`,
   `impute_score` and TabPFN − strong secondary; E182's Kc call beside; a labelled reprint without `biodeg`. No default
   change and no ADR.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once on gorgona8 at 8c59257, exit 0, sha256 `00916062d225…`; the control passes on all 26.
+  Primary 1, H − the best strong baseline on `sw_score`: better 12 / no difference 5 / worse 9, **mixed** (without
+  `biodeg` 10 / 5 / 8 of 23, mixed); worse on the four `credit-g` variants, `biodeg_80nan`, `vehicle_80nan`,
+  `spambase_20nan`, `electricity_80nan`, `pendigits_80nan`. Primary 2, H − TabPFN v2 on `sw_score`: better 14 / no
+  difference 7 / worse 5, **supported** (without `biodeg` 13 / 5 / 5 of 23, supported); worse on `kc2_20nan`,
+  `kc2_40nan`, `vehicle_20nan`, `vehicle_40nan`, `electricity_80nan`. Beside: H − TabPFN on `dist_score` 12 / 8 / 6,
+  on `impute_score` 8 / 7 / 11. Post-read check: H − TabPFN on `impute_score` equals E174's printed means on all 26.
+- **Conclusion:** at H, TRIDENT's fill stands against the strong tier on the rows' sliced distance as K's did (mixed),
+  and is not behind TabPFN v2's on it on 21 of 26 variants (supported), while TabPFN leads on `impute_score` on 11. No
+  default change, no ADR; step 0b's downstream part stays the user's.
 - **Sources:** ticket 112; `scripts/experiments/tabpfn_sliced_report.py`; E174's state
   `/scratch/diogoneiss/trident-2026-11-10-hybrid-thesis-seeds`, E182's `/scratch/diogoneiss/trident-2026-11-18-sliced/csv`;
   scores under `/scratch2/diogoneiss/trident-2026-12-12-tabpfn-sliced-h/csv` on gorgona8.
+- **2026-12-12 00:58 GMT-3, read once and Outcome:** Primary 1 mixed, Primary 2 supported. Ticket 112.
 

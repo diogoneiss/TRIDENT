@@ -305,3 +305,9 @@ at about 00:20 GMT-3: **"E174 com H e 0b (Recomendado)"**. This is **E226**, tic
 E174's files against E182's strong tier. It reads step 0b's sliced level only; the downstream part of 0b's sliced
 draft (E186's cell at H) is not in it and stays the user's.
 
+## E226 read (2026-12-12)
+
+E226 (ticket 112) was read once from 00:38 GMT-3: step 0b's sliced level, H against E182's strong tier on `sw_score`,
+mixed (worse on 9 of 26); H against TabPFN v2 on `sw_score` supported (worse on 5 of 26). Step 0b's sliced level is
+read; its downstream part (E186's cell at H) is still pending with the user. Written 00:58 GMT-3.
+
