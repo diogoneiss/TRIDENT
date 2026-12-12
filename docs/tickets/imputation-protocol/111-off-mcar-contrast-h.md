@@ -334,3 +334,38 @@ sentence rests on it)".
   where the epochs agree" branch is not yet exercised. The ledgers the CPU cells will read are H's fill on the same
   gaps. At about 28 min a cell, the GPU part ends about 02:10 GMT-3 on 2026-12-12 and the CPU cells about an hour
   later.
+
+- **2026-12-12 01:28 GMT-3, the chain ended; full checks, gate, ledgers and artifacts (no score).** `chain.log`: "queues 1 2 3
+  4 ended: 72 done, 0 failed" (00:56:24), `--checks --partial` and `--gate` exit 0 (00:56:47, 00:56:54), "CPU cells
+  ended: 72 done, 0 failed; 72 of 72 CSVs present", "source freeze still holds at the end" and "chain end" (01:26:24).
+  Then, with `QUEUE_STATE` set, stdout and stderr apart, both exit 0 with empty stderr:
+
+  ```
+  $ off_mcar_contrast_h_report.py --checks
+  checks passed: 72 cells ({'gorgona8': 72, 'medusa1': 0}), 0 with numerical metrics; one finished run each, five folds, loss checkpoint and no calibration, every other recorded hyperparameter the recorded run's (DECODE_PATIENCE 0); every column the read and the gate use with no null; H, K and KC keys as report_common resolves them, with equal cell counts; no epochs_trained, no uncalibrated family; store: one FINISHED parent with its host, none RUNNING, and its mirror, for each of the 72
+  $ off_mcar_contrast_h_report.py --gate
+  gate against the recorded K runs under /scratch2/diogoneiss/trident-2026-11-30-off-mcar-contrast: 72 finished cells of 72
+    loss epoch: equal on 72 of 72
+    loss epoch (within 1e-9): equal on 72 of 72
+    induced epoch: equal on 72 of 72
+    induced epoch (within 1e-9): equal on 72 of 72
+    K beside: equal on 72 of 72
+    K beside (within 1e-9): equal on 72 of 72
+    K beside, masked cells: equal on 72 of 72
+    K beside, masked cells (within 1e-9): equal on 72 of 72
+    baselines: equal on 72 of 72
+    baselines (within 1e-9): equal on 72 of 72
+    KC beside (40nan and above): equal on 24 of 24
+    KC beside (40nan and above) (within 1e-9): equal on 24 of 24
+  gate: 72 finished cells with a finished sibling checked, 0 failures
+  ```
+
+  - **Ledgers, all 72 cells (scratch script, no score):** 360 folds, every one with the same cells, populations and
+    truths as its recorded K run's. In 358 folds H's loss epoch differs from K's induced epoch and the fills differ
+    on some cells (126,450 of 3,184,865 values in all). Two folds have equal epochs: `kr-vs-kp_marfctld2_20nan` seed
+    4409 fold 4, fills all equal (recorded calibration `none`); `kr-vs-kp_marfd3_60nan` seed 4409 fold 5, fills differing
+    on 245 of 11,142, all induced categorical cells, the recorded run being calibrated (`gaps`, KC in its ledger) and
+    H not. So the CPU cells read H's fill, and the one equal-epoch difference is calibration, as the gate's KC line
+    (equal on 24 of 24) implies.
+  - **Artifacts:** each of the 72 parents' MLflow `raw_fold_metrics.csv` byte-equal to the disk's.
+  - Next: `--tally`, the one read.

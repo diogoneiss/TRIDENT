@@ -6940,6 +6940,10 @@ fails when an entry has no row or a row no entry.
 - **2026-12-11 18:16 GMT-3 (no score):** first four cells done 18:14; `--checks --partial` passed, gate equal on 4 of 4
   on every line; in 20 of 20 folds the loss and induced epochs differ and the ledger holds a different fill on the same
   cells and truths, so the CPU cells read H's fill. GPU end about 02:10 on 2026-12-12.
+- **2026-12-12 01:28 GMT-3, chain ended, full checks (no score):** 72 GPU cells and 72 CPU cells done, none failed, freeze
+  held (01:26). `--checks` passed on 72 with the store; the gate equal on every line (72 of 72; KC 24 of 24); ledgers
+  hold H's fill in 358 of 360 folds, one equal-epoch fold identical and one differing only by the recorded run's
+  calibration; artifacts byte-equal 72 of 72. Ticket 111.
 
 ### E225 · At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? (pre-registered 2026-12-11 23:48 GMT-3)
 
