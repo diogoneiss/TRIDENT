@@ -6968,6 +6968,8 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-11-mimic-wide-steps-h/medusa1/results` on gorgona8.
 - **2026-12-11 23:49 GMT-3, launched (no score):** medusa1 from 23:48 at 643ca4b, eight queues, four cells a card; 8
   RUNNING parents, host medusa, `loss`/`none`. Ticket mimic/18.
+- **2026-12-12 01:20 GMT-3 (no score):** first cell done 01:15 (87 min, a matched-steps cell); copied, `--checks
+  --partial` passed on gorgona8 with the store and E180's configuration and cell counts. Ticket mimic/18.
 
 ### E226 · Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (pre-registered 2026-12-12 00:38 GMT-3)
 

@@ -207,4 +207,10 @@ cover the checks on real files or the store query.
   643ca4b against 643ca4b, the tables match the tracked list, runner --selftest passed; cards 2 2 MiB" and "queues 1
   to 8 start" at 23:48:16; the eight first cells are the matched-steps arms (`M10kS`, `D10kS`). Both cards at 3,494
   MiB and 99%. The leader's store holds 8 `RUNNING` source parents under the tag, host `medusa`, `loss`/`none`.
+- **2026-12-12 01:20 GMT-3, first cell, early check (no score).** The first cell logged done at 01:15:49
+  (`D10kS_mimic-wide-donor_tmatch_20nan_s42`, queue 6, 87 min with seven others on the cards). `rsync -a` of medusa1's
+  `results/` to gorgona8's copy exit 0; `--checks --partial` there exit 0, stderr empty: "checks passed: 1 of 27
+  cells; …; 1 against E180's runs' configuration and cell counts; store: one FINISHED parent per cell with host medusa,
+  tags loss, none and 0, none RUNNING but a KILLED line's, its mirror". The store query and the E180 checks met a
+  real cell for the first time. The checks print the cell's fold walls only (15 to 18 min a fold).
 
