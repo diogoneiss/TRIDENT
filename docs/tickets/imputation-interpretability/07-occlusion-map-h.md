@@ -123,3 +123,8 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   `letter_40nan` 707); the card at 2,420 MiB and 100%. The store holds 4 RUNNING source parents under
   `occlusion-h-40nan-2026-12-12`, host gorgona8, `loss`/`none`; the cell log's resolved line shows `DECODE_CHECKPOINT
   loss`, `DECODE_CALIBRATION none` and, on `letter_40nan`, 4 layers.
+- **2026-12-12 11:48 GMT-3, first cell (no score).** `letter_40nan` seed 707 done 11:46 (86 min, four cells on the card).
+  `--study e228a --check-h --partial` exit 0, stderr empty: "1 of 30 cells … finished (partial); on each, one finished
+  run directory whose fold table is the store parent's byte for byte, decode_checkpoint loss, and every fold's mapped
+  test fill equal to the run's induced ledger cell by cell …: the map is read on H". The queues' `progress.log` lines
+  carry each cell's `CELL_DONE` scores, so it is read only by its first 80 characters until the read.

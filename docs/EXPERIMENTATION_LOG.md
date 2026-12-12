@@ -7091,6 +7091,7 @@ fails when an entry has no row or a row no entry.
   `-b`.
 - **2026-12-12 10:20 GMT-3 (no score):** chain launched on gorgona8 at 36f2266; four queues of block a; the store holds
   4 RUNNING parents, host gorgona8, `loss`/`none`; `letter_40nan` resolved with 4 layers (today's default, disclosed).
+- **2026-12-12 11:48 GMT-3 (no score):** first cell done 11:46 (86 min); `--check-h --partial` passed, the map is read on H.
 
 ### E229 · Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H (pre-registered 2026-12-12 10:48 GMT-3)
 
