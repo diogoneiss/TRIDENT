@@ -558,7 +558,7 @@ Read once from 22:38:37 GMT-3 at 427b9e2 on gorgona8 (leader, epoch 5), no argum
 `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h`, stdout and stderr apart; `git log c5680ab..HEAD`
 empty on `sliced_loss_h_report.py`, `report_common.py` and `sliced_run.py`, working tree clean on them. Before it
 (note of 22:37): the chain ended with no failed cell, the copy's md5 lists equal, full `--checks` and the gate exit 0,
-the store's 156 parents `FINISHED` with one mirror each, artifacts sha256-equal 156 of 156. Exit 0 at 22:58:13, stderr
+the store's 156 parents `FINISHED` with one mirror each, artifacts sha256-equal 156 of 156. Exit 0 by 22:57:54 (`read.exit`'s mtime; the waiter saw it at 22:58:13), stderr
 empty, 1,915 lines, 91,484 bytes, sha256 `d069c460cc5fb53e8f8651a3a1720ee0c2fe6443012bbb065268647d4cd488c7`. Lines 1 to 163 are byte-equal to the
 checks' and the gate's outputs (`checks_full.out`, a blank line, `gate.out`) and are not repeated here; lines 164 to
 1,471 are E182's scorer output, 156 `DONE <variant>_s<seed>__reference.csv` lines (both arms) and the data loader's
