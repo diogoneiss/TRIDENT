@@ -1423,6 +1423,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   - **E228 pre-registered 2026-12-12 10:20 GMT-3** ([imputation-interpretability/07](tickets/imputation-interpretability/07-occlusion-map-h.md)):
     the user's "1 na gorgona8, 2 na medusa1 (Recomendado)" (2026-12-12 about 09:59 GMT-3). T38's occlusion map read on
     H: E78's 30 cells and E88's 36, fresh on gorgona8, E78's and E88's rules. About 7 to 8 h. No default change.
+  - **E229 pre-registered STAMP GMT-3** ([imputation-protocol/114](tickets/imputation-protocol/114-large-tables-h.md)):
+    option 2 of the same answer. ADR 0036's and ADR 0037's evidence (E104, E109, E116) read again at H under MCAR,
+    54 recorded cells retrained on their machines with a gate; medusa1 first, gorgona8 after E228. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught

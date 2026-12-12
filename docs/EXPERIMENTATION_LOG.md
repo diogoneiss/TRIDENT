@@ -265,6 +265,7 @@ fails when an entry has no row or a row no entry.
 | E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
 | E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
 | E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – | in progress | |
+| E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
 
 ## Entries
 
@@ -7088,4 +7089,26 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
   `run_occlusion_queue.sh`, `occlusion_h_chain.sh`; states `/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a` and
   `-b`.
+
+### E229 · Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H (pre-registered STAMP GMT-3)
+
+- **Status:** in progress; pre-registered STAMP GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
+  gorgona8, 2 na medusa1 (Recomendado)"). T86. Ticket
+  [imputation-protocol/114](tickets/imputation-protocol/114-large-tables-h.md).
+- **Hypothesis:** at H, P600 is better than M450 (ADR 0036, block P from E104; block Q from E109) and the bigger
+  encoder better than the small one (ADR 0037, block E from E116), on pendigits and letter under MCAR. Expectation:
+  P holds about 60, partial 30, does not hold 10; E holds 70, partial 25, does not hold 5; Q supported about 60.
+- **Scenarios:** 54 cells, each a recorded cell retrained on its recording machine with its recorded configuration and
+  ADR 0024's H recipe (K and KC beside): block P 24 (seeds 1357 gorgona8, 2468/3579 medusa1), E 24 (6161 gorgona8,
+  7171/8181 medusa1), Q 6 (2121/3232/4343 medusa1). A gate compares K/KC beside and the checkpoint epochs with the
+  record. medusa1 first (about 2 to 3 h), gorgona8 after E228 (about 5 to 6.5 h).
+- **Measures and decision rule:** per variant second arm minus first on induced `impute_score` at H, relative, 15
+  fold pairs, `report_common.verdict`, 1% SESOI; P and E hold if better on 3 or more of 4 and worse on none, do not
+  hold if better on 1 or fewer or worse on any, partial otherwise; Q supported if better. Beside: masked cells, K and
+  KC, H − K, the bar, epochs. Never pooled with E101 to E121 or E218. No default change and no ADR.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket imputation-protocol/114; `scripts/experiments/large_tables_h_run.py`, `large_tables_h_report.py`,
+  `large_tables_h_chain.sh`; states `/scratch/diogoneiss/trident-2026-12-12-large-tables-h` (medusa1) and
+  `/scratch2/diogoneiss/trident-2026-12-12-large-tables-h` (gorgona8).
 
