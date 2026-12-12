@@ -369,3 +369,11 @@ sentence rests on it)".
     (equal on 24 of 24) implies.
   - **Artifacts:** each of the 72 parents' MLflow `raw_fold_metrics.csv` byte-equal to the disk's.
   - Next: `--tally`, the one read.
+- **2026-12-12 01:32 GMT-3, two more checks before the read (counts only).** The recorded K runs' `DECODE_CALIBRATION` by
+  level: `none` on the 24 cells at 20nan and the 24 at 40nan, `gaps` on the 24 at 60nan. So the recorded ledger is K's
+  at 20 and 40nan and KC's at 60nan, and the gate's line "KC beside (40nan and above)" counts the 24 cells at 60nan only
+  (a label quirk of the report, left as printed). A scratch script scored each H run's induced ledger as the run does
+  (`tabpfn_blend._score` on the fold's mean/mode baseline): 360 of 360 folds reproduce the run's logged H headline
+  `impute_score` within 1e-9, so every ledger the CPU cells read is H's fill, the 60nan ones included. That replaces
+  the "as the gate's KC line implies" of the note above.
+
