@@ -385,7 +385,7 @@ Read once from 01:32:39 GMT-3 at 28159eb on gorgona8, `--tally`, `QUEUE_STATE` s
 `off_mcar_contrast.py` and `off_mcar_utility.py`, and the chain logged "source freeze still holds at the end" at
 01:26:24. Exit 0 by 01:32:42 (`tally.exit`'s mtime; the 72 CPU cells were the chain's, read from their CSVs), stderr
 empty, 182 lines, sha256 `59cc293c6cfbb214fb8311ea088d09c72d7185eca7252d55bd44c5147abb4354`, copied whole and unedited below. Lines 1 to 73 are byte-equal to `checks_full.out`,
-line 74 to the last line of `gate_full.out` and lines 76 to 88 to its first 13 (notes of 01:28 and 01:30).
+line 74 to the last line of `gate_full.out` and lines 76 to 88 to its first 13 (notes of 01:28 and 01:32).
 
 **Primary (E196's rule at H):** C = D(draw 1) − D(draws 2 to 4) = −0.0133 [−0.0206, −0.0059] (corrected interval
 [−0.0302, +0.0036]), by seed −0.0172, −0.0028, −0.0197 → **confirmed (fragile: the corrected interval includes 0)**. Not
@@ -402,7 +402,7 @@ line 74 to the last line of `gate_full.out` and lines 76 to 88 to its first 13 (
   read.
 - **The fills:** H's kept epoch equals K's in 2 of 360 folds: at 20nan (`marfctld2`, seed 4409, fold 4) the ledgers are
   equal; at 60nan (`marfd3`, seed 4409, fold 5) the recorded ledger is KC's, so the ledger cannot show it. Every H ledger
-  reproduces its run's H headline (360 of 360, note of 01:30).
+  reproduces its run's H headline (360 of 360, note of 01:32).
 - **Secondary and beside, no call (as printed):** draw 1's own D −0.0087, not settled; draws 2 to 4 +0.0046, "MAR raises
   the fill's standing" (fragile); all four +0.0013, equivalent within 0.01. Logistic regression on the primary's
   contrast: −0.0052 [−0.0122, +0.0019], not settled. The imputation side: H better than the bar's best on 11 of 12
@@ -410,7 +410,7 @@ line 74 to the last line of `gate_full.out` and lines 76 to 88 to its first 13 (
 - **The expectation:** confirmed was guessed at about 20% (not settled about 60).
 - **Printout quirks, left as printed:** the three "draw 1 minus draw k" lines carry the primary's label text (E196's
   printout did the same); "KC beside (40nan and above)" counts the 24 cells at 60nan only (40nan was uncalibrated, note
-  of 01:30); "rmse_num_z at most nan" because `kr-vs-kp` has no numerical column.
+  of 01:32); "rmse_num_z at most nan" because `kr-vs-kp` has no numerical column.
 - **Disclosures carried:** the scout saw five K values of one recorded run (ticket's disclosure); 2 threads a cell
   were derived, not recorded for E196; one machine (gorgona8), one card. Never pooled with E192 to E194 or E196.
 - No default change and no ADR. The thesis sentence is the user's.
