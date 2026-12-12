@@ -261,6 +261,7 @@ fails when an entry has no row or a row no entry.
 | E222 | Does the default decoder at H keep E190's standing on gas-drift against the bar and E210's against TabPFN v2, on E190's seeds? | 2026-12-10 – 2026-12-11 | supported / decoder ahead | H better than the bar on 4 of 4 (−0.024 to −0.185) and than TabPFN v2 on 4 of 4 (−0.041 to −0.049); a second readout of E190's and E210's trainings |
 | E223 | Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? | 2026-12-11 – 2026-12-11 | refuted / mixed | LH − CTRL sw_score at H: E184's 18 better on 1, worse on 1 (refuted); E185's 8 better on 4, worse on 3 (mixed); stays off at H |
 | E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – | in progress | |
+| E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – | in progress | |
 
 ## Entries
 
@@ -6938,3 +6939,29 @@ fails when an entry has no row or a row no entry.
 - **2026-12-11 18:16 GMT-3 (no score):** first four cells done 18:14; `--checks --partial` passed, gate equal on 4 of 4
   on every line; in 20 of 20 folds the loss and induced epochs differ and the ledger holds a different fill on the same
   cells and truths, so the CPU cells read H's fill. GPU end about 02:10 on 2026-12-12.
+
+### E225 · At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? (pre-registered 2026-12-11 23:48 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-11 23:48 GMT-3. On the user's go of 2026-12-09 ("concordo com tudo,
+  va" to the plan, whose decision 5 amended ADR 0024: H headline, K and KC beside) and the user's decision of
+  2026-12-11, about 23:04 GMT-3: "mimic-wide em H". T86. Step 2 of the plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) (mimic-wide's capped arms). Ticket
+  [mimic/18](tickets/mimic/18-wide-table-matched-steps-h.md).
+- **Hypothesis:** E180's (mimic/17, refuted at M and K: "rows" on both primaries), at H: part of the 10,000-row
+  decoder's loss is steps, S better than C on both primaries. Expectation (the lead's guess, before the first cell):
+  refuted about 75, mixed about 20, supported about 5.
+- **Scenarios:** E180's three arms (F the full table, C 10,000 rows, S 10,000 rows at the full table's optimizer
+  steps) on `mimic-wide_natural`, `mimic-wide-donor_tmatch_20nan` and `mimic-wide-donor_mcar_20nan`, seeds 42/7/13: 27
+  cells, all trained fresh on medusa1 with E180's configurations but `--decode_checkpoint loss --decode_calibration
+  none`, M (natural) or K and KC (donor) scored beside on the same trajectory. Eight queues, four a card, 2 threads a
+  cell. Tag `experiment = mimic-wide-steps-h-2026-12-11`. About 10 to 20 h.
+- **Measures and decision rule:** E180's, unchanged but for the readout: per variant C − F, S − C, S − F on
+  `impute_score` at H, fold-pair rule with seed agreement, margin 1% of F's mean, and E180's table of readings;
+  primaries natural and `tmatch`: supported if both read "steps" or "both", refuted if both read "rows", mixed
+  otherwise. Beside: the same at M/K/KC on these cells, E180's printed readings, E178's TabPFN means (not paired).
+  Read once on gorgona8 after the copy. No default change and no ADR.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket mimic/18; `scripts/experiments/mimic_wide_steps_h_run.py`, `mimic_wide_steps_h_report.py`,
+  `mimic_wide_steps_h_chain.sh`; state `/scratch/diogoneiss/trident-2026-12-11-mimic-wide-steps-h` on medusa1, copied to
+  `/scratch2/diogoneiss/trident-2026-12-11-mimic-wide-steps-h/medusa1/results` on gorgona8.

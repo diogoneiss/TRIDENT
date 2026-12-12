@@ -291,3 +291,9 @@ at H, medusa1) was read once on gorgona8 from 22:38 GMT-3: E184's 18 variants re
 1, worse on 1), E185's 8 mixed (better on 4, worse on 3), and without `biodeg` refuted on 15. No block is supported,
 so no flag question: the term stays off at H. Written 23:00 GMT-3.
 
+## mimic-wide's capped arms decided (2026-12-11)
+
+Asked what runs overnight, the user answered at about 23:04 GMT-3: **"mimic-wide em H"**: E180's three arms (ticket
+[mimic/17](../tickets/mimic/17-wide-table-matched-steps.md)) at H, all 27 cells trained fresh on medusa1. This is
+**E225**, ticket [mimic/18](../tickets/mimic/18-wide-table-matched-steps-h.md).
+
