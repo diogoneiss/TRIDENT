@@ -225,3 +225,114 @@ cover the checks on real files or the store query.
   medusa1's disk (`/scratch/diogoneiss/TRIDENT/mlruns/20/...`): their `raw_fold_metrics.csv` sha256, taken there over
   ssh, equal to the copy's on 27 of 27. No dead parent, so no amendment for one. Fold walls 3 to 36 min (the
   matched-steps arms 15 to 36).
+
+## Outcome (2026-12-12 05:05 GMT-3): refuted, at H too the loss is rows
+
+The 27 cells finished on medusa1 between 23:48 GMT-3 on 2026-12-11 and 04:59 GMT-3 on 2026-12-12, none failed; the
+copy, the full checks and the artifacts' sha256 passed on gorgona8 (note of 05:02). Read once on gorgona8 (leader,
+epoch 5), launched 05:04 GMT-3 at `ddc47ad` with `QUEUE_STATE` set to gorgona8's state: exit 0, stderr empty, stdout
+80 lines, sha256 `1fed1b44466a2e60b575abd19f0062dc7662c38f236719947e27dad951c1825e`. The printout, unedited (its hash
+is that of the block below):
+
+```
+  D mimic-wide-donor_mcar_20nan s7: total minutes per fold 12 to 17
+  D10k mimic-wide-donor_mcar_20nan s7: total minutes per fold 4 to 5
+  D10kS mimic-wide-donor_mcar_20nan s7: total minutes per fold 24 to 26
+  D mimic-wide-donor_mcar_20nan s13: total minutes per fold 14 to 16
+  D10k mimic-wide-donor_mcar_20nan s13: total minutes per fold 3 to 6
+  D10kS mimic-wide-donor_mcar_20nan s13: total minutes per fold 24 to 26
+  D mimic-wide-donor_mcar_20nan s42: total minutes per fold 9 to 12
+  D10k mimic-wide-donor_mcar_20nan s42: total minutes per fold 5 to 12
+  D10kS mimic-wide-donor_mcar_20nan s42: total minutes per fold 15 to 26
+  D mimic-wide-donor_tmatch_20nan s7: total minutes per fold 12 to 16
+  D10k mimic-wide-donor_tmatch_20nan s7: total minutes per fold 5 to 6
+  D10kS mimic-wide-donor_tmatch_20nan s7: total minutes per fold 21 to 26
+  D mimic-wide-donor_tmatch_20nan s13: total minutes per fold 13 to 16
+  D10k mimic-wide-donor_tmatch_20nan s13: total minutes per fold 5 to 6
+  D10kS mimic-wide-donor_tmatch_20nan s13: total minutes per fold 21 to 26
+  D mimic-wide-donor_tmatch_20nan s42: total minutes per fold 14 to 17
+  D10k mimic-wide-donor_tmatch_20nan s42: total minutes per fold 4 to 5
+  D10kS mimic-wide-donor_tmatch_20nan s42: total minutes per fold 15 to 18
+  M mimic-wide_natural s7: total minutes per fold 18 to 24
+  M10k mimic-wide_natural s7: total minutes per fold 3 to 5
+  M10kS mimic-wide_natural s7: total minutes per fold 32 to 34
+  M mimic-wide_natural s13: total minutes per fold 20 to 24
+  M10k mimic-wide_natural s13: total minutes per fold 3 to 6
+  M10kS mimic-wide_natural s13: total minutes per fold 30 to 36
+  M mimic-wide_natural s42: total minutes per fold 19 to 22
+  M10k mimic-wide_natural s42: total minutes per fold 4 to 6
+  M10kS mimic-wide_natural s42: total minutes per fold 23 to 24
+checks passed: 27 of 27 cells; one finished run each, five folds, loss checkpoint, no calibration, DECODE_PATIENCE 0; H and the readouts beside with no null; a (variant, seed)'s arms configured as E180's and with equal cell counts per fold; 27 against E180's runs' configuration and cell counts; store: one FINISHED parent per cell with host medusa, tags loss, none and 0, none RUNNING but a KILLED line's, its mirror
+
+# E225 read: E180's arms at H (loss checkpoint, no calibration), medusa1, seeds 42/7/13
+mimic-wide_natural (masked cells, H): full F 0.6654, capped C 0.6818, capped at the full table's steps S 0.6854
+  C - F (E177's contrast): +0.0164 [+0.0157, +0.0171], by seed +0.0172, +0.0156, +0.0164 -> worse
+  S - C (steps, rows fixed): +0.0036 [+0.0026, +0.0047], by seed +0.0024, +0.0051, +0.0033 -> worse
+  S - F (rows, steps fixed): +0.0200 [+0.0192, +0.0209], by seed +0.0197, +0.0208, +0.0197 -> worse
+  share of C - F the steps recover: -22% -> the loss belongs to: rows
+  beside, means only (not fold-paired), against E178's TabPFN v2 on gorgona8: F -0.0990, C -0.0826, S -0.0790
+mimic-wide-donor_tmatch_20nan (induced cells, H): full F 0.9087, capped C 0.9195, capped at the full table's steps S 0.9215
+  C - F (E177's contrast): +0.0108 [+0.0096, +0.0120], by seed +0.0116, +0.0102, +0.0106 -> worse
+  S - C (steps, rows fixed): +0.0019 [+0.0005, +0.0033], by seed +0.0022, +0.0024, +0.0012 -> worse
+  S - F (rows, steps fixed): +0.0127 [+0.0114, +0.0141], by seed +0.0137, +0.0126, +0.0118 -> worse
+  share of C - F the steps recover: -18% -> the loss belongs to: rows
+  beside, means only (not fold-paired), against E178's TabPFN v2 on gorgona8: F -0.0575, C -0.0467, S -0.0447
+mimic-wide-donor_mcar_20nan (induced cells, H): full F 0.7176, capped C 0.7312, capped at the full table's steps S 0.7335
+  C - F (E177's contrast): +0.0136 [+0.0118, +0.0154], by seed +0.0134, +0.0145, +0.0130 -> worse
+  S - C (steps, rows fixed): +0.0023 [+0.0009, +0.0037], by seed +0.0037, +0.0009, +0.0023 -> worse
+  S - F (rows, steps fixed): +0.0159 [+0.0144, +0.0174], by seed +0.0170, +0.0154, +0.0153 -> worse
+  share of C - F the steps recover: -17% -> the loss belongs to: rows
+  beside, means only (not fold-paired), against E178's TabPFN v2 on gorgona8: F -0.0040, C +0.0096, S +0.0119
+PRIMARIES (natural, tmatch) at H: ['rows', 'rows'] -> refuted (fold-pair t, seed agreement, margin 1% of the full arm's mean; supported: both steps or both; refuted: both rows; mixed: otherwise)
+
+Beside, no call: the same contrasts at E180's readout on these cells (M on the natural table, K on the donor variants; KC beside, not an E180 readout)
+mimic-wide_natural (masked cells, M): full F 0.6652, capped C 0.6811, capped at the full table's steps S 0.6839
+  C - F (E177's contrast): +0.0158 [+0.0153, +0.0163], by seed +0.0155, +0.0156, +0.0164 -> worse
+  S - C (steps, rows fixed): +0.0028 [+0.0022, +0.0034], by seed +0.0031, +0.0029, +0.0024 -> worse
+  S - F (rows, steps fixed): +0.0186 [+0.0178, +0.0194], by seed +0.0186, +0.0185, +0.0188 -> worse
+  share of C - F the steps recover: -18% -> the loss belongs to: rows
+  readings at M: {'mimic-wide_natural': 'rows'}
+mimic-wide-donor_tmatch_20nan (induced cells, K): full F 0.9086, capped C 0.9188, capped at the full table's steps S 0.9204
+  C - F (E177's contrast): +0.0103 [+0.0093, +0.0112], by seed +0.0108, +0.0098, +0.0102 -> worse
+  S - C (steps, rows fixed): +0.0016 [+0.0006, +0.0026], by seed +0.0020, +0.0020, +0.0009 -> worse
+  S - F (rows, steps fixed): +0.0119 [+0.0109, +0.0129], by seed +0.0128, +0.0117, +0.0111 -> worse
+  share of C - F the steps recover: -16% -> the loss belongs to: rows
+mimic-wide-donor_mcar_20nan (induced cells, K): full F 0.7171, capped C 0.7303, capped at the full table's steps S 0.7321
+  C - F (E177's contrast): +0.0132 [+0.0120, +0.0143], by seed +0.0137, +0.0125, +0.0133 -> worse
+  S - C (steps, rows fixed): +0.0018 [+0.0005, +0.0032], by seed +0.0015, +0.0024, +0.0016 -> worse
+  S - F (rows, steps fixed): +0.0150 [+0.0138, +0.0162], by seed +0.0152, +0.0149, +0.0149 -> worse
+  share of C - F the steps recover: -14% -> the loss belongs to: rows
+  readings at K: {'mimic-wide-donor_tmatch_20nan': 'rows', 'mimic-wide-donor_mcar_20nan': 'rows'}
+mimic-wide-donor_tmatch_20nan (induced cells, KC): full F 0.9086, capped C 0.9185, capped at the full table's steps S 0.9198
+  C - F (E177's contrast): +0.0100 [+0.0090, +0.0110], by seed +0.0106, +0.0094, +0.0099 -> worse
+  S - C (steps, rows fixed): +0.0013 [+0.0003, +0.0023], by seed +0.0014, +0.0018, +0.0008 -> worse
+  S - F (rows, steps fixed): +0.0113 [+0.0105, +0.0121], by seed +0.0119, +0.0111, +0.0107 -> worse
+  share of C - F the steps recover: -13% -> the loss belongs to: rows
+mimic-wide-donor_mcar_20nan (induced cells, KC): full F 0.7171, capped C 0.7302, capped at the full table's steps S 0.7317
+  C - F (E177's contrast): +0.0130 [+0.0120, +0.0141], by seed +0.0137, +0.0123, +0.0131 -> worse
+  S - C (steps, rows fixed): +0.0015 [+0.0003, +0.0027], by seed +0.0012, +0.0021, +0.0013 -> worse
+  S - F (rows, steps fixed): +0.0146 [+0.0136, +0.0155], by seed +0.0149, +0.0144, +0.0144 -> worse
+  share of C - F the steps recover: -12% -> the loss belongs to: rows
+  readings at KC: {'mimic-wide-donor_tmatch_20nan': 'rows', 'mimic-wide-donor_mcar_20nan': 'rows'}
+Beside, no test: E180's readings at its readout (gorgona8, mimic/17): {'mimic-wide_natural': 'rows', 'mimic-wide-donor_tmatch_20nan': 'rows', 'mimic-wide-donor_mcar_20nan': 'rows'}; at H here: {'mimic-wide_natural': 'rows', 'mimic-wide-donor_tmatch_20nan': 'rows', 'mimic-wide-donor_mcar_20nan': 'rows'}
+```
+
+- **Call: refuted** (expectation written before the first cell: refuted about 75, mixed about 20, supported about 5).
+  Both primaries read "rows" at H. The premise holds on all three variants: the capped arm is worse than the full
+  one at H by +0.0164 (natural), +0.0108 (`tmatch`) and +0.0136 (`mcar`), every seed agreeing. Giving it the full
+  table's optimizer steps recovers none of it: S is slightly worse than C, by +0.0036 (natural) and +0.0019
+  (`tmatch`), every seed agreeing, so it is further from F (+0.0200, +0.0127); the share recovered is −22% and −18%.
+- **Meaning, as written before the first cell:** at H too, the 10,000-row decoder's loss is the rows; E180's
+  sentence holds at the deployable readout. `mimic-wide` only, seeds 42/7/13, one machine (medusa1); no default
+  change and no ADR.
+- **Secondary, no rule:** `mcar` reads "rows" too (S − C +0.0023, share −17%).
+- **Beside, no call:** on these cells the reading is "rows" at every readout printed, M on the natural table and K
+  and KC on the donor variants. These share the cells and the trajectory with H, so they are not independent of it,
+  and they are not ranked against it.
+- **E180's readings beside, no test:** "rows" on all three at its readout. E180's runs carry host `gorgona8` and
+  these `medusa`, so the comparison crosses the machine as well as the readout; the readings are set side by side as
+  the last line prints them, and no number is differenced.
+- **TabPFN v2 beside:** the arms' means minus E178's TabPFN v2 means as printed (gorgona8, not fold-paired, another
+  machine): F −0.0990, C −0.0826, S −0.0790 (natural); −0.0575, −0.0467, −0.0447 (`tmatch`); −0.0040, +0.0096,
+  +0.0119 (`mcar`). No claim is made from them. On `mcar` the capped arms' means sit above TabPFN's at K too (C
+  0.7303 against 0.7216), so that is not an H finding.

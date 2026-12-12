@@ -1405,6 +1405,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     Step 2's last optional family, mimic-wide's capped arms (the user's "mimic-wide em H", 2026-12-11 about 23:04
     GMT-3). E180's 27 cells (F, C, S on `mimic-wide`'s three variants, seeds 42/7/13) trained fresh at H on medusa1,
     eight queues. E180's rule unchanged but for the readout; E180's readings beside. About 10 to 20 h. No default change.
+    **Done 2026-12-12 (read once 05:04 GMT-3): refuted:** "rows" on both primaries at H (S − C +0.0036 natural,
+    +0.0019 `tmatch`, slightly worse); E180's sentence holds at H. No default change.
   - **E226 pre-registered 2026-12-12 00:38 GMT-3** ([imputation-protocol/112](tickets/imputation-protocol/112-tabpfn-sliced-h.md)):
     the user's request for TabPFN on the other metrics and "E174 com H e 0b (Recomendado)" (2026-12-12 about 00:20
     GMT-3). E182's `sw_score` on E174's H ledgers and TabPFN v2 cell files (26 MCAR variants, seeds 101/202/303), CPU
