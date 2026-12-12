@@ -6885,6 +6885,10 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h/medusa1/results` on gorgona8.
 - **2026-12-11 15:06 GMT-3, launched (no score):** medusa1 from 15:04 at c5680ab, eight queues, four cells a card.
   Decision times corrected to about 13:00 and 14:20. Ticket 110.
+- **2026-12-11 22:37 GMT-3, chain ended, copy and full checks (no score):** 156 cells done on medusa1 by 22:26, none
+  failed; copied to gorgona8 (md5 equal, 2,808 files); `--checks` passed on 156 of 156 with the store; the gate equal
+  on 78 of 78 on both same-machine lines (no leave-out), hgb beside 78 of 78; artifacts byte-equal 156 of 156. Ticket
+  110.
 
 ### E224 · At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? (pre-registered 2026-12-11 17:46 GMT-3)
 

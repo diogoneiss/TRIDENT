@@ -526,3 +526,27 @@ It does not cover `read()` itself, the store checks or E182's scorer. The store 
   freeze at c5680ab … and runner --selftest passed; cards 2 2 MiB", "queues 1 to 8 start, 1, 3, 5 and 7 on card 0,
   2, 4, 6 and 8 on card 1, 2 threads a cell"; the eight first cells are CTRL `electricity` cells. At 15:06, 2,950 MiB
   and 100% on each card.
+
+- **2026-12-11 22:37 GMT-3, the chain ended; copy and full checks on gorgona8 (no score).** medusa1's `progress.log`: 156
+  `cell done` lines, the last at 22:26:10, no `FAILED` line; its chain logged `--checks --partial exit 0`, `--gate exit
+  0`, "source freeze still holds at the end" and "chain end" at 22:26:12. No cell was rerun, so no `LOST` or `KILLED`
+  line. On gorgona8 (`sync/role.json`: `leader`, epoch 5): `rsync -a` of medusa1's `results/` exit 0, 156 cell
+  directories; the sorted md5 lists of all files on both sides are byte-equal (2,808 files). Then, with
+  `QUEUE_STATE=/scratch2/diogoneiss/trident-2026-12-11-sliced-loss-h`, stdout and stderr apart, both exit 0 with empty
+  stderr:
+
+  ```
+  $ sliced_loss_h_report.py --checks
+  checks passed: 156 of 156 cells (CTRL 78, LH 78; 78 units with both arms); one finished run each, five folds and five fold ledgers, loss checkpoint, no calibration, DECODE_PATIENCE 0, the arm's DECODE_SW_WEIGHT, a unit's two configurations equal but for it; every column with no null; H, K and KC keys; equal cell counts across a unit's arms; 156 cells against their recorded runs' configuration and cell counts, E182's 312 baseline files present; store: one FINISHED parent per cell and arm with host medusa, none RUNNING but a KILLED line's, tags loss, none and 0, its mirror; term logged on LH, never on CTRL
+  $ sliced_loss_h_report.py --gate
+  gate, one machine (medusa1), 78 units with both arms of 78:
+    baselines, CTRL against LH: equal on 78 of 78
+    pretraining loss series, CTRL against LH: equal on 78 of 78
+    beside, never in the leave-out (another machine, E86): hgb's score per fold equal to the recorded L run's on 78 of 78
+  gate: variants with a unit that differs on a same-machine check: none
+  ```
+
+  The gate's leave-out reprint therefore drops nothing; the reprint without `biodeg` is printed as fixed. A store
+  check by a scratch script (read-only, no score): 156 active non-mirror parents under the tag, all `FINISHED`, host
+  `medusa`, `loss`/`none` (78 per arm), each with one mirror; each parent's MLflow artifact `raw_fold_metrics.csv`
+  has the same sha256 as the checked copy's, 156 of 156. Next: the read once, with no argument.
