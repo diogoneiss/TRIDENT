@@ -326,3 +326,9 @@ worse still (S − C +0.0036, +0.0019), so E180's sentence (the 10,000-row loss 
 readout. `mcar` reads "rows" too. Step 2's third optional family (mimic-wide's capped arms, 27 cells) is read; step 0b's mimic-wide read on E178's runs
 (H minus TabPFN and the bar) is not part of it. No default change.
 
+## Step 0b's downstream part decided (2026-12-12)
+
+Offered "a parte downstream do sliced do passo 0b, que é a célula do E186 em H" (listed by mistake among GPU
+options; it is CPU only), the user answered at about 08:44 GMT-3: **"quero fazer isso"**. This is **E227**, ticket
+[imputation-protocol/113](../tickets/imputation-protocol/113-sliced-utility-h.md): E186's forest and logistic cell on
+E174's H ledgers, call 1 pooled F1(H) − F1(missing), call 2 E186's split by table.

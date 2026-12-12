@@ -1414,6 +1414,10 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     The downstream part of 0b's sliced draft stays the user's. No default change.
     **Done 2026-12-12 (read once 00:38 GMT-3): Primary 1 mixed** (H against the strong tier on `sw_score`, worse on 9 of
     26), **Primary 2 supported** (H against TabPFN v2 on `sw_score`, worse on 5 of 26; TabPFN ahead on `impute_score` on 11).
+  - **E227 pre-registered 2026-12-12 09:12 GMT-3** ([imputation-protocol/113](tickets/imputation-protocol/113-sliced-utility-h.md)):
+    step 0b's downstream part (the user's "quero fazer isso", 2026-12-12 about 08:44 GMT-3). E186's downstream cell
+    with E174's H ledgers in K's place, 26 MCAR variants, seeds 101/202/303, CPU on gorgona8. Call 1 pooled F1(H) −
+    F1(missing) by E186's rule; call 2 E186's by-table split by E187's thresholds. No default change.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
