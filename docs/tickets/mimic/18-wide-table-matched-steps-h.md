@@ -228,7 +228,7 @@ cover the checks on real files or the store query.
 
 ## Outcome (2026-12-12 05:05 GMT-3): refuted, at H too the loss is rows
 
-The 27 cells finished on medusa1 between 23:48 GMT-3 on 2026-12-11 and 04:59 GMT-3 on 2026-12-12, none failed; the
+The 27 cells ran on medusa1 between 23:48 GMT-3 on 2026-12-11 and 04:59 GMT-3 on 2026-12-12, none failed; the
 copy, the full checks and the artifacts' sha256 passed on gorgona8 (note of 05:02). Read once on gorgona8 (leader,
 epoch 5), launched 05:04 GMT-3 at `ddc47ad` with `QUEUE_STATE` set to gorgona8's state: exit 0, stderr empty, stdout
 80 lines, sha256 `1fed1b44466a2e60b575abd19f0062dc7662c38f236719947e27dad951c1825e`. The printout, unedited (its hash
@@ -336,3 +336,5 @@ Beside, no test: E180's readings at its readout (gorgona8, mimic/17): {'mimic-wi
   machine): F −0.0990, C −0.0826, S −0.0790 (natural); −0.0575, −0.0467, −0.0447 (`tmatch`); −0.0040, +0.0096,
   +0.0119 (`mcar`). No claim is made from them. On `mcar` the capped arms' means sit above TabPFN's at K too (C
   0.7303 against 0.7216), so that is not an H finding.
+- **2026-12-12 05:07 GMT-3, after the Outcome (no new score):** the 45 numbers of the log's E225 Results table were
+  checked by script against `read.out`: all present; the Index row's six values are these, rounded to three places.

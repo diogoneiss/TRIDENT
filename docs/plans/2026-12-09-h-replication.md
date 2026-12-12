@@ -323,5 +323,6 @@ E225 (ticket [mimic/18](../tickets/mimic/18-wide-table-matched-steps-h.md), E180
 27 cells on medusa1) was read once on gorgona8 at 05:04 GMT-3: **refuted**, both primaries read "rows". The capped
 arm is worse than the full one at H (+0.0164 natural, +0.0108 `tmatch`), and the full table's steps make it slightly
 worse still (S − C +0.0036, +0.0019), so E180's sentence (the 10,000-row loss is the rows) holds at the deployable
-readout. `mcar` reads "rows" too. Step 2's mimic-wide family is done; no default change.
+readout. `mcar` reads "rows" too. Step 2's third optional family (mimic-wide's capped arms, 27 cells) is read; step 0b's mimic-wide read on E178's runs
+(H minus TabPFN and the bar) is not part of it. No default change.
 
