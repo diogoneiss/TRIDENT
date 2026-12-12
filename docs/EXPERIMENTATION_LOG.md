@@ -263,7 +263,7 @@ fails when an entry has no row or a row no entry.
 | E224 | At H, is MAR's effect on the fill's standing lower on kr-vs-kp's first gap draw than on its later draws? | 2026-12-11 – 2026-12-12 | confirmed (fragile) | C at H −0.0133 [−0.0206, −0.0059], every seed negative, corrected interval includes 0; E196 at K/KC not settled beside |
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – 2026-12-12 | refuted (rows) | at H too the capped arm's loss is rows: at the full table's steps the 10,000-row decoder is slightly worse (S − C +0.004 natural, +0.002 tmatch, +0.002 mcar), so further from the full one (S − F +0.020, +0.013, +0.016); E180's reading holds at H |
 | E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
-| E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 – | in progress | |
+| E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
 
 ## Entries
 
@@ -7035,7 +7035,7 @@ fails when an entry has no row or a row no entry.
 
 ### E227 · Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? (pre-registered 2026-12-12 09:12 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-12 09:12 GMT-3. On the user's decision of 2026-12-12 about 08:44
+- **Status:** done 2026-12-12 (read once 10:00 GMT-3), call 1 no difference, call 2 holds; pre-registered 2026-12-12 09:12 GMT-3. On the user's decision of 2026-12-12 about 08:44
   GMT-3 ("quero fazer isso", to "a parte downstream do sliced do passo 0b, que é a célula do E186 em H"). T86; step
   0b's downstream part of the plan [2026-12-09-h-replication](plans/2026-12-09-h-replication.md). Ticket
   [imputation-protocol/113](tickets/imputation-protocol/113-sliced-utility-h.md).
@@ -7051,8 +7051,15 @@ fails when an entry has no row or a row no entry.
   call 2, of E186's 14 per-variant calls, holds if at least 10 repeat and none is opposite, does not hold if fewer
   than 7 repeat or two or more are opposite, partly otherwise (E187's thresholds). Beside: E186's printout with H,
   per-variant lines, H − K with no call, the lines without `biodeg`. No default change and no ADR.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** read once on gorgona8 at `acb07c9`, exit 0, sha256 `4e5599b0…` (ticket 113's Outcome); the
+  checkpoint-free forest rows equal E186's on every row. Call 1, pooled F1(H) − F1(missing), forest, `own`: −0.0016
+  [−0.0063, +0.0031] (NB [−0.0124, +0.0092]), **no difference** (E186's K beside +0.0033, fragile). Call 2: of E186's
+  14 calls H repeats 12 (3 fragile), opposite 0, no difference 2 (`electricity_40nan`, `credit-g_60nan`), **holds**.
+  Outside the rule: `vehicle_80nan`, `pendigits_80nan` read missing, fragile. Without `biodeg`: pooled −0.0021, 11 of
+  13 repeat. Beside: logistic +0.0330, `complete` forest +0.0428 (both H).
+- **Conclusion:** at H the pooled gain of filling for a forest is not shown, and E186's split by table holds (fill
+  helps on the numerical tables, leaving the gaps on `kr-vs-kp` 40 to 80nan and `credit-g_80nan`). A second readout
+  of E186's trainings, not a replication. No default change, no ADR.
 - **Sources:** ticket 113; `scripts/experiments/sliced_h_report.py`; E174's state
   `/scratch/diogoneiss/trident-2026-11-10-hybrid-thesis-seeds`; files under
   `/scratch2/diogoneiss/trident-2026-12-12-sliced-utility-h`.

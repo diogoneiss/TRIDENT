@@ -332,3 +332,9 @@ Offered "a parte downstream do sliced do passo 0b, que é a célula do E186 em H
 options; it is CPU only), the user answered at about 08:44 GMT-3: **"quero fazer isso"**. This is **E227**, ticket
 [imputation-protocol/113](../tickets/imputation-protocol/113-sliced-utility-h.md): E186's forest and logistic cell on
 E174's H ledgers, call 1 pooled F1(H) − F1(missing), call 2 E186's split by table.
+
+## E227 read (2026-12-12)
+
+E227 (ticket 113) was read once at 10:00 GMT-3: at H the pooled gain of filling for a forest is not shown (−0.0016
+[−0.0063, +0.0031], no difference), and E186's split by table holds (12 of 14 repeat, none opposite). Step 0b's
+sliced grid is read (E226 and E227); the other 0b blocks stay open.

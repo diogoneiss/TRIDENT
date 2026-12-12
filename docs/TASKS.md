@@ -1418,6 +1418,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     step 0b's downstream part (the user's "quero fazer isso", 2026-12-12 about 08:44 GMT-3). E186's downstream cell
     with E174's H ledgers in K's place, 26 MCAR variants, seeds 101/202/303, CPU on gorgona8. Call 1 pooled F1(H) −
     F1(missing) by E186's rule; call 2 E186's by-table split by E187's thresholds. No default change.
+    **Done 2026-12-12 (read once 10:00 GMT-3): call 1 no difference** (−0.0016), **call 2 holds** (12 of 14 repeat,
+    none opposite).
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
