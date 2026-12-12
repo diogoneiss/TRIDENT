@@ -7090,9 +7090,9 @@ fails when an entry has no row or a row no entry.
   `run_occlusion_queue.sh`, `occlusion_h_chain.sh`; states `/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a` and
   `-b`.
 
-### E229 · Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H (pre-registered STAMP GMT-3)
+### E229 · Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H (pre-registered 2026-12-12 10:48 GMT-3)
 
-- **Status:** in progress; pre-registered STAMP GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
+- **Status:** in progress; pre-registered 2026-12-12 10:48 GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
   gorgona8, 2 na medusa1 (Recomendado)"). T86. Ticket
   [imputation-protocol/114](tickets/imputation-protocol/114-large-tables-h.md).
 - **Hypothesis:** at H, P600 is better than M450 (ADR 0036, block P from E104; block Q from E109) and the bigger

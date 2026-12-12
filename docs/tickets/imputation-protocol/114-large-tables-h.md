@@ -1,4 +1,4 @@
-# Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at the deployable readout (E229; pre-registered STAMP GMT-3)
+# Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at the deployable readout (E229; pre-registered 2026-12-12 10:48 GMT-3)
 
 This ticket was written and committed before the study's first cell. The smoke runs inside the chain, after the
 commit, on its own tag and state, and prints no score (Design). Every cell retrains a recorded cell on the machine
@@ -94,7 +94,8 @@ that recorded it.
     narrowed, and whether the promoted files keep P600 or the bigger encoder, is the user's decision.
   - **partial:** the per-variant lines go to the user as they are. Nothing changes without the user.
 - **Read once,** on gorgona8, after all 54 cells, with medusa1's results copied to `<state>/medusa1/results`: the
-  report with no argument, which runs the full checks and refuses a partial set.
+  report with no argument, which runs the full checks and refuses a partial set, and refuses unless medusa1's own
+  last `--checks` (copied to `<state>/medusa1/checks.out`) passed on its 38 cells against their records.
 
 ## Checks (no score)
 
@@ -106,7 +107,9 @@ says, `loss`/`none`, none RUNNING, each with its mirror.
 ## Frozen until both machines' chains end
 
 `src/`, `train.py`, `datasets/`, `pyproject.toml`, `uv.lock`, `c15_queue.sh`, the three new files, `report_common.py`,
-`large_batch.py` and the `scripts` packages' `__init__.py`; the six MCAR CSVs by md5 (equal on both machines).
+`large_batch.py` and the `scripts` packages' `__init__.py`; by md5 (equal on both machines) the six MCAR CSVs and
+their two complete siblings (`pendigits_00nan`, `letter_00nan`, the gaps' truth). The launch commit is written to
+each state's `launch` on the first start; a relaunch, and gorgona8's start, refuse any other.
 
 ## Machines and schedule
 
@@ -120,10 +123,18 @@ says, `loss`/`none`, none RUNNING, each with its mirror.
 
 ## Notes
 
-- **STAMP GMT-3, before the commit (no score).** On gorgona8: the runner's and the report's `--selftest` pass in the
+- **2026-12-12 10:48 GMT-3, before the commit (no score).** On gorgona8: the runner's and the report's `--selftest` pass in the
   normal and the smoke mode (54 cells, units medusa1 19 and gorgona8 8 each once in its machine's queues; gorgona8's 8
   units against their recorded files: the pair differences, the recipe resolved, patience 0, the configuration rule;
   medusa1's 19 structural from the copied fold tables; the rules as truth tables; a made-up full read gives
   holds/holds/supported and does not hold/does not hold/not supported where built to); mypy strict clean; `bash -n`
   on the chain. The builder also ran the runner's selftest as medusa1 on medusa1's 38 recorded `hyperparameters.json`
   copied read-only (19 of 19 units) and found medusa1's six CSV md5s equal to gorgona8's.
+- **Review before the launch (2026-12-12 10:48 GMT-3).** A review workflow (three dimensions, each finding verified adversarially)
+  confirmed four low findings, all fixed before commit 672d202: on gorgona8 medusa1's 38 cells were checked only by
+  the recipe and the pair rule, not against their records (the read now requires medusa1's own passed `--checks`);
+  the freeze did not pin the complete siblings every induced score is computed against (their md5 added, equal on
+  both machines); the launch commit was not recorded (now written on the first start, and gorgona8 refuses any
+  commit but medusa1's); a failed smoke's cells could be reused after a fix (the smoke state is tied to the launch
+  commit). Selftests and mypy pass again. Commit 672d202 went out with the stamp unfilled and without this note;
+  this commit fills both (docs only, no frozen path changes).
