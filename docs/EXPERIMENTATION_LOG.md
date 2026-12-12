@@ -6981,6 +6981,9 @@ fails when an entry has no row or a row no entry.
   RUNNING parents, host medusa, `loss`/`none`. Ticket mimic/18.
 - **2026-12-12 01:20 GMT-3 (no score):** first cell done 01:15 (87 min, a matched-steps cell); copied, `--checks
   --partial` passed on gorgona8 with the store and E180's configuration and cell counts. Ticket mimic/18.
+- **2026-12-12 05:02 GMT-3 (no score):** chain ended 04:59, 27 done, 0 failed, freeze held; copied, md5 lists equal (486
+  files), `--checks` passed on 27 of 27 with the store and E180's runs, artifacts' sha256 equal 27 of 27, no dead
+  parent. Ticket mimic/18.
 
 ### E226 · Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (pre-registered 2026-12-12 00:38 GMT-3)
 

@@ -213,4 +213,15 @@ cover the checks on real files or the store query.
   cells; …; 1 against E180's runs' configuration and cell counts; store: one FINISHED parent per cell with host medusa,
   tags loss, none and 0, none RUNNING but a KILLED line's, its mirror". The store query and the E180 checks met a
   real cell for the first time. The checks print the cell's fold walls only (15 to 18 min a fold).
-
+- **2026-12-12 05:02 GMT-3, chain ended, full checks (no score).** medusa1's chain logged at 04:59: "queues ended: 27
+  done, 0 failed", `--checks --partial` exit 0 there, "source freeze still holds at the end", "chain end". On
+  gorgona8 (leader, epoch 5): `rsync -a` of medusa1's `results/` exit 0; the md5 lists of both sides, 486 files each,
+  equal. `--checks` with `QUEUE_STATE` set to gorgona8's state exit 0, stderr empty: "checks passed: 27 of 27 cells;
+  one finished run each, five folds, loss checkpoint, no calibration, DECODE_PATIENCE 0; H and the readouts beside with
+  no null; a (variant, seed)'s arms configured as E180's and with equal cell counts per fold; 27 against E180's runs'
+  configuration and cell counts; store: one FINISHED parent per cell with host medusa, tags loss, none and 0, none
+  RUNNING but a KILLED line's, its mirror". The store's parents under the tag: 27, all FINISHED, host medusa,
+  `loss`/`none` (M, M10k, M10kS 3 each; D, D10k, D10kS 6 each), each with one mirror. The artifacts live on
+  medusa1's disk (`/scratch/diogoneiss/TRIDENT/mlruns/20/...`): their `raw_fold_metrics.csv` sha256, taken there over
+  ssh, equal to the copy's on 27 of 27. No dead parent, so no amendment for one. Fold walls 3 to 36 min (the
+  matched-steps arms 15 to 36).
