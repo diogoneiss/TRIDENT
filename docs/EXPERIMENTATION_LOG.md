@@ -7056,3 +7056,5 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket 113; `scripts/experiments/sliced_h_report.py`; E174's state
   `/scratch/diogoneiss/trident-2026-11-10-hybrid-thesis-seeds`; files under
   `/scratch2/diogoneiss/trident-2026-12-12-sliced-utility-h`.
+- **2026-12-12 10:00 GMT-3 (no score):** 78 of 78 fits (09:12 to 09:22), `--checks` exit 0, the checkpoint-free forest rows equal
+  E186's on every row, logistic rows equal too. Ticket 113.

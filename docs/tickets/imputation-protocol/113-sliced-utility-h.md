@@ -112,3 +112,8 @@ min. Both GPUs are not used.
   selftest coverage or leftovers: the fragile branch of call 1 never tested, call 2's counting tested on one side
   only, the biodeg-less count and call 1's pooling not tied to E186's tally, the kept-fold check able to pass on
   nothing, dead code; all fixed, and the selftest now asserts call 1's interval against the tally's primary line.
+- **2026-12-12 10:00 GMT-3, fits done, full checks (no score).** First cell `kc2_20nan` seed 101 fitted alone at 09:12 (20 s),
+  then `--checks` exit 0: its forest rows of missing, naive and truth equal E186's on every row, logistic rows that
+  differ 0. The other 77 on six detached lanes (BLAS one thread, forest four), 09:14 to 09:22, 77 exit 0, stderr
+  empty. `--checks` on the 78 exit 0, stderr empty: "78 of 78 fits; their forest rows of missing, naive and truth
+  equal E186's on every row; logistic rows that differ: 0", the other lines as at the commit.
