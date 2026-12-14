@@ -347,3 +347,13 @@ Asked what the cards run next, the user answered at about 09:59 GMT-3: **"1 na g
 large-table configuration (ADR 0036's P600, ADR 0037's and ADR 0018's bigger encoder) read at H under MCAR on
 medusa1 (**E229**, its own ticket).
 
+## The night of 2026-12-14, gorgona8 lost (2026-12-14 04:10 GMT-3)
+
+gorgona8 stopped answering on 2026-12-12 about 12:14 GMT-3 and medusa1 took the lead on 2026-12-13 11:58 (epoch 6).
+Asked what to run next, the user answered at about 00:45 GMT-3: **"ok, faça o 1 a 4. dou o ok para mover o e228 pra
+ca"**. E228 was retrained whole on medusa1 (supported on both blocks); E230 (E203 at H: leads in all three
+mechanisms), E231 (ADR 0018 at 20nan MCAR at H: holds) and E232 (step 0b's confirmation block, missForest half: 10 /
+3 / 2) were pre-registered and read. Still open: step 0b's development table (needs E41's, E42's and E55's files on
+gorgona8 and T72's `biodeg` decision), the confirmation block's tuned-bar half (E42's files), the MIMIC 0b blocks,
+E229's gorgona8 half and its read.
+

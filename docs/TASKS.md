@@ -1426,6 +1426,21 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   - **E229 pre-registered 2026-12-12 10:48 GMT-3** ([imputation-protocol/114](tickets/imputation-protocol/114-large-tables-h.md)):
     option 2 of the same answer. ADR 0036's and ADR 0037's evidence (E104, E109, E116) read again at H under MCAR,
     54 recorded cells retrained on their machines with a gate; medusa1 first, gorgona8 after E228. No default change.
+    **medusa1's half done 2026-12-14 00:33 GMT-3** (38 of 38 cells, checks and gate pass); gorgona8's 16 cells and
+    the read wait for gorgona8 and the reconcile.
+  - **E228 moved to medusa1 2026-12-14 00:48 GMT-3** on the user's go ("dou o ok para mover o e228 pra ca"): all 66
+    cells retrained under new tags, the gorgona8 attempt abandoned. **Done 2026-12-14** (read 02:44 and 03:37 GMT-3):
+    supported on both blocks (8 of 9 at 40nan with the gate passed, 11 of 12 at 60nan off MCAR; `kc2_40nan`
+    inconclusive at H).
+  - **E230 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/115](tickets/imputation-protocol/115-strong-utility-h.md)):
+    E203's comparison at H on E208's fills, CPU. **Done 2026-12-14** (read 01:52 GMT-3): H leads the strong tier by
+    downstream PR AUC under MCAR (4/4), MAR (4/4) and MNAR (3/4, no verdict against missForest).
+  - **E231 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/116](tickets/imputation-protocol/116-encoder-20nan-h.md)):
+    ADR 0018's bigger encoder at 20nan under MCAR at H, 12 fresh cells. **Done 2026-12-14** (read 04:06 GMT-3):
+    holds (−5.1% pendigits, −6.3% letter).
+  - **E232 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/117](tickets/imputation-protocol/117-confirmation-h-missforest.md)):
+    step 0b's confirmation block, missForest half. **Done 2026-12-14** (read 01:24 GMT-3): H − missForest 10 / 3 / 2
+    (K 12 / 1 / 2). The tuned-bar half waits for gorgona8.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
