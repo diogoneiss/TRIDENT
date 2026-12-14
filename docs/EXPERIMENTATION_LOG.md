@@ -266,6 +266,9 @@ fails when an entry has no row or a row no entry.
 | E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
 | E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – | in progress | |
 | E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
+| E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 – | in progress | |
+| E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 – | in progress | |
+| E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | in progress | |
 
 ## Entries
 
@@ -7127,3 +7130,57 @@ fails when an entry has no row or a row no entry.
   `/scratch2/diogoneiss/trident-2026-12-12-large-tables-h` (gorgona8).
 - **2026-12-12 11:11 GMT-3 (no score):** medusa1 launched 10:49 at 11b37d1; smoke 4 of 4, `--checks` exit 0; four queues from 11:11.
 
+### E230 · Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills (pre-registered 2026-12-14 01:23 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45 GMT-3 ("ok, faça o 1 a
+  4. dou o ok para mover o e228 pra ca", item 2). T86. Ticket
+  [imputation-protocol/115](tickets/imputation-protocol/115-strong-utility-h.md).
+- **Hypothesis:** a question. Does E203's lead of TRIDENT's fill (K) over missForest, condexp, SoftImpute and ICE
+  hold at H? Expectation: leads under MCAR about 65, under MAR about 60, under MNAR about 50.
+- **Scenarios:** E208's 66 units (22 variants, seeds 5311/6823/7457, five folds). H's fills are E208's ledgers. The
+  four imputers are refitted per fold on medusa1's CPU as in E203. E146's logistic regression and MLP. No training,
+  no K or KC (E208 was H only).
+- **Measures and decision rule:** E203's. PR AUC (E202), mean of the two learners. Primary: per mechanism and
+  imputer, H − imputer, `complete`, with the project's rule and no margin (12 calls). Per mechanism H leads if higher
+  than 2 or more of 4 and lower than none, trails if lower than 2 or more and higher than none, neither otherwise.
+  Macro-F1 beside; only a reversal carries a meaning. E203's sanity anchor. Lines without `biodeg` beside. Never
+  pooled with E203.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket imputation-protocol/115; `scripts/experiments/strong_utility_h_run.py`; state
+  `/scratch/diogoneiss/trident-2026-12-14-strong-utility-h` (medusa1).
+
+### E231 · Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? (pre-registered 2026-12-14 01:23 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45
+  GMT-3 ("ok, faça o 1 a 4. dou o ok para mover o e228 pra ca", item 3). T86. Ticket
+  [imputation-protocol/116](tickets/imputation-protocol/116-encoder-20nan-h.md).
+- **Hypothesis:** the bigger encoder (4 layers, feed-forward 256, final norm) beats the small one at H (ADR 0024) on
+  pendigits_20nan and letter_20nan under MCAR, on today's promoted configuration (P600, ADR 0036). E38 read it on K
+  at 256/450 and cannot be read again; E229 does not cover 20nan.
+- **Scenarios:** arms SMALL and BIG over each variant's promoted file, ADR 0024's recipe on every cell; seeds 2342,
+  3453, 4564 (fresh); 12 cells on medusa1, card 1, two queues; tag `experiment=encoder-20nan-h-2026-12-14`.
+- **Measures and decision rule:** per variant BIG − SMALL on the induced `impute_score` at H, relative, 15 fold
+  pairs, `report_common.verdict`, 1% SESOI; holds if BIG is better on both and worse on none, does not hold if better
+  on neither or worse on any, partial otherwise (E121's rule). Beside: masked, K and KC, H − K/KC per arm, arm
+  against the bar, epochs, time.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket imputation-protocol/116; `scripts/experiments/encoder_20nan_h_run.py` (runner, checks, read);
+  tag `experiment=encoder-20nan-h-2026-12-14`; state `/scratch/diogoneiss/trident-2026-12-14-encoder-20nan-h`.
+
+### E232 · Does H keep K's standing against missForest on E44's confirmation set? (pre-registered 2026-12-14 01:23 GMT-3)
+
+- **Status:** in progress. Pre-registered before the read on the user's go of 2026-12-14 ("ok, faça o 1 a 4"). T86.
+  Ticket [imputation-protocol/117](tickets/imputation-protocol/117-confirmation-h-missforest.md).
+- **Hypothesis:** H, the deployable readout, keeps K's standing against missForest (12 / 1 / 2) on the 15 confirmation
+  variants. Step 0b's confirmation block, missForest half; the tuned bar's half needs E42's files on gorgona8.
+- **Scenarios:** E44's 45 runs (`confirmation-2026-10-17`, seeds 707/808/909), H beside K on one trajectory
+  (DECODE_PATIENCE 0); missForest live on the same cells. Read from E44's tag only (not the ADR 0037 reruns). No
+  training, CPU only, medusa1.
+- **Measures and decision rule:** per variant, H − missForest on induced `impute_score`, 15 fold pairs, E44's verdict
+  rule (t-interval and seed agreement, ±1% equivalence); the tally stated as is, no study-level threshold; 80nan apart
+  and the across-tables Wilcoxon secondary; K − missForest and changed calls beside. Read once.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** `scripts/experiments/confirmation_h_missforest.py`.
