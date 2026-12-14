@@ -269,6 +269,7 @@ fails when an entry has no row or a row no entry.
 | E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 | leads in all three mechanisms | H − imputer by PR AUC: MCAR 4 of 4 higher, MAR 4 of 4, MNAR 3 of 4 (no verdict against missForest), as E203 at K; no reversal on macro-F1 |
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 | holds | BIG − SMALL at H −5.14% (pendigits_20nan) and −6.34% (letter_20nan), better on both, every seed; K beside −5.07/−6.30% |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
+| E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – | in progress | |
 
 ## Entries
 
@@ -7194,3 +7195,23 @@ fails when an entry has no row or a row no entry.
   K's; stated at H with K beside. Tuned bar's half waits for gorgona8. No default change.
 - **Sources:** ticket imputation-protocol/117; `scripts/experiments/confirmation_h_missforest.py`; printout
   `/scratch/diogoneiss/e232-read.txt`.
+
+### E233 · Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H (pre-registered 2026-12-14 11:55 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-14 11:55 GMT-3. On the user's go of 2026-12-14 ("Ok, rode", then
+  "sim, siga" to pre-registering now and starting when the cards are free). T38, T86. Ticket
+  [imputation-interpretability/08](tickets/imputation-interpretability/08-occlusion-map-grid-h.md).
+- **Hypothesis:** the occlusion map is faithful on H at 20nan, and K's refutation at 80nan repeats on H. Expectation:
+  20nan supported about 75, mixed 20, refuted 5 (gate yes about 85); 80nan refuted about 55, mixed 35, supported 10.
+- **Scenarios:** E85's 60 cells (nine real tables and `synthblock` at 20nan and 80nan, E85's seeds), trained fresh
+  on medusa1 with ADR 0024's H recipe (K and KC beside), the map read in place on H after each fold (shown equal to
+  the run's H ledger by `--check-h`). Eight queues, four a card, started by a watcher once both cards hold no compute
+  process for 10 minutes (another user's job held them at pre-registration); about 3 to 4 h once started.
+- **Measures and decision rule:** E85's unchanged but for the readout, per rate on its own: per real variant
+  faithful if D's 95% t interval lies above the 1% SESOI and every seed above 0, not faithful if below; supported at
+  7 or more of 9 and none not faithful, refuted at 4 or fewer, mixed otherwise. Gate C on `synthblock_<rate>` (AUROC
+  above 0.8). K's counts (E85: 8 of 9 at 20nan, 4 of 9 at 80nan) beside, never differenced. No default change and no
+  ADR.
+- **Sources:** ticket imputation-interpretability/08; `scripts/experiments/occlusion_h_grid.py`,
+  `run_occlusion_h_grid_queue.sh`, `e233_wait_and_launch.sh`; state
+  `/scratch/diogoneiss/trident-2026-12-14-occlusion-h-grid`.

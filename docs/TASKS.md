@@ -1441,6 +1441,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   - **E232 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/117](tickets/imputation-protocol/117-confirmation-h-missforest.md)):
     step 0b's confirmation block, missForest half. **Done 2026-12-14** (read 01:24 GMT-3): H − missForest 10 / 3 / 2
     (K 12 / 1 / 2). The tuned-bar half waits for gorgona8.
+  - **E233 pre-registered 2026-12-14 11:55 GMT-3** ([imputation-interpretability/08](tickets/imputation-interpretability/08-occlusion-map-grid-h.md)):
+    E85's occlusion-map grid (20nan and 80nan, 60 fresh cells) read on H, on medusa1; starts when both cards are free.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
