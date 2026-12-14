@@ -266,7 +266,7 @@ fails when an entry has no row or a row no entry.
 | E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
 | E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – | in progress | |
 | E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
-| E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 – | in progress | |
+| E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 | leads in all three mechanisms | H − imputer by PR AUC: MCAR 4 of 4 higher, MAR 4 of 4, MNAR 3 of 4 (no verdict against missForest), as E203 at K; no reversal on macro-F1 |
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 – | in progress | |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 
@@ -7132,7 +7132,7 @@ fails when an entry has no row or a row no entry.
 
 ### E230 · Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills (pre-registered 2026-12-14 01:23 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45 GMT-3 ("ok, faça o 1 a
+- **Status:** leads in all three mechanisms; read once 2026-12-14 01:52 GMT-3; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45 GMT-3 ("ok, faça o 1 a
   4. dou o ok para mover o e228 pra ca", item 2). T86. Ticket
   [imputation-protocol/115](tickets/imputation-protocol/115-strong-utility-h.md).
 - **Hypothesis:** a question. Does E203's lead of TRIDENT's fill (K) over missForest, condexp, SoftImpute and ICE
@@ -7145,8 +7145,10 @@ fails when an entry has no row or a row no entry.
   than 2 or more of 4 and lower than none, trails if lower than 2 or more and higher than none, neither otherwise.
   Macro-F1 beside; only a reversal carries a meaning. E203's sanity anchor. Lines without `biodeg` beside. Never
   pooled with E203.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** H − imputer by PR AUC higher against all four under MCAR (+0.0043 to +0.0171) and MAR (+0.0061 to
+  +0.0408); under MNAR higher against condexp, SoftImpute and ICE, no verdict against missForest (−0.0049 [−0.0107,
+  +0.0008]). Macro-F1 beside: no reversal; MNAR missForest lower there (−0.0097). E208's rows reproduced exactly.
+- **Conclusion:** E203's lead over the strong tier holds at H with the same pattern. No default change.
 - **Sources:** ticket imputation-protocol/115; `scripts/experiments/strong_utility_h_run.py`; state
   `/scratch/diogoneiss/trident-2026-12-14-strong-utility-h` (medusa1).
 

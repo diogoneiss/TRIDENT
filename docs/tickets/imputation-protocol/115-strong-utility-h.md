@@ -238,6 +238,30 @@ Nothing else changes after the first fit. If medusa1 stops, the study waits with
   E208's naive, H and truth rows is noted and does not stop the read; the expectation is the lead's as written. All
   four are listed for the user's review in the morning report.
 
-## Outcome
+## Outcome (2026-12-14 01:52 GMT-3, read once on medusa1): H leads the strong tier under all three mechanisms
 
-Not read yet.
+66 of 66 units fitted between 01:24 and 01:52 GMT-3 (the first three alone, then eight lanes), every log `DONE`, no
+traceback. `--check` passed (9,240 rows, pairs 180/90/60, host `medusa`, threads 4/4/4; E208's naive, H and truth
+rows reproduced 3,960 of 3,960, largest difference 0.0). `git diff --stat 91ff3ad HEAD` on the frozen paths empty.
+`--tally`, exit 0; the unedited printout is `/scratch/diogoneiss/trident-2026-12-14-strong-utility-h/tally.txt`.
+
+- **Primary, H − imputer by PR AUC (`complete`):**
+
+  | mechanism | missForest | condexp | SoftImpute | ICE | call |
+  |---|---|---|---|---|---|
+  | MCAR (180 pairs) | +0.0043 higher | +0.0048 higher | +0.0171 higher | +0.0166 higher | **leads** (4 of 4) |
+  | MAR (90) | +0.0061 higher | +0.0408 higher | +0.0316 higher | +0.0143 higher | **leads** (4 of 4) |
+  | MNAR (60) | −0.0049 [−0.0107, +0.0008] no verdict | +0.0388 higher | +0.0521 higher | +0.0367 higher | **leads** (3 of 4) |
+
+- **Macro-F1 beside:** no reversal. Two pairs carry a call on one measure only: MCAR missForest (PR AUC higher,
+  macro-F1 no verdict) and MNAR missForest (PR AUC no verdict, macro-F1 lower, −0.0097 [−0.0180, −0.0015]).
+- **`own` learners beside:** MCAR and MAR missForest and MCAR condexp lose their verdict; the rest stay higher.
+- **Without `biodeg` beside:** the same twelve calls.
+- **Levels (PR AUC):** H 0.7589 / 0.8134 / 0.7798, missForest 0.7546 / 0.8073 / 0.7847 (MCAR / MAR / MNAR). E203's
+  anchor holds (truth highest, naive lowest).
+
+**Reading (the rule's "leads").** E203's lead of TRIDENT's fill over the four strong imputers, each separately and
+without TabPFN, is also found at H on E208's trainings and seeds, with the same pattern: 4 of 4 under MCAR and MAR,
+3 of 4 under MNAR with no verdict against missForest. A sentence on H's downstream use against them may be stated
+at H, naming this study. Under MNAR against missForest it stays without a verdict on PR AUC, and macro-F1 there puts
+H lower: a sentence there names its measure. No default and no ADR change.
