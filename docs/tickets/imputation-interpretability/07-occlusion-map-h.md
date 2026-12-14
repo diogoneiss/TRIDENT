@@ -171,3 +171,28 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   four on card 0 (first cells `electricity_40nan` 707/808/909 and `letter_40nan` 707), block b's four on card 1
   (`spambase_marf_60nan` 101/202/303, `spambase_probit_60nan` 101); the store holds 4 RUNNING parents under each new
   tag. The amendment's stamp was first written as 01:10, ahead of the clock, and is corrected to 00:48.
+
+## Outcome, block b (2026-12-14 02:47 GMT-3, read once on medusa1): supported
+
+Block b's 36 cells finished between 00:49 and 02:43 GMT-3 on card 1, none failed. The frozen paths are unchanged
+since 3fe40fa. `occlusion_h_medusa.py b --check-h` exit 0: "36 of 36 cells of occlusion-h-mechanisms-2026-12-14
+finished; on each, one finished run directory whose fold table is the store parent's byte for byte, decode_checkpoint
+loss, and every fold's mapped test fill equal to the run's induced ledger cell by cell (numbers within 1e-5 in scaled
+units, 18000 categorical cells exactly): the map is read on H". Then `--tally`, exit 0; the unedited printout is
+`/scratch/diogoneiss/trident-2026-12-14-occlusion-h-b/tally.txt`.
+
+- **Primary (B): faithful on 11 of 12, not faithful on none → supported** (E88's rule: 10 or more and none not
+  faithful).
+  - Faithful, D top 3: `vehicle_marf` +0.437, `biodeg_marf` +0.294, `vehicle_probit` +0.275, `biodeg_probit0p25`
+    +0.124, `biodeg_probit` +0.098, `biodeg_probit1p0` +0.084, `biodeg_probit2p0` +0.062, `kc2_marf` +0.060,
+    `spambase_marf` +0.040, `spambase_probit` +0.023, `credit-g_marf` +0.023 (all at 60nan).
+  - Inconclusive: `kc2_probit_60nan`, −0.001 [−0.020, +0.018], seeds of both signs (D top 1 not faithful, −0.004).
+- **Beside:** on `biodeg`'s probit family D falls with the slope (+0.124, +0.098, +0.084, +0.062 for slopes 0.25,
+  0.5 (`probit`), 1.0, 2.0), and MAR's D is above its table's probit D on `biodeg`, `vehicle`, `kc2` and `spambase`;
+  seed stability 0.68 to 0.92. K's counts (E88, ticket 06): faithful on 11 of 12, `kc2_probit` inconclusive, the same
+  pattern. The informational K line: largest fold difference 8.26e-02 over 36 cells (fresh trainings, other GPU model
+  and torch).
+
+**Reading.** The occlusion map is faithful to the deployable decoder (H) under MNAR and MAR at 60nan on 11 of the 12
+shifted variants, as it was to K; the thesis can say so for block b's setting. `kc2_probit_60nan` stays
+inconclusive at H as at K. Block a is still training (card 0); the study's Outcome closes after its read.
