@@ -187,8 +187,8 @@ units, 18000 categorical cells exactly): the map is read on H". Then `--tally`, 
     +0.124, `biodeg_probit` +0.098, `biodeg_probit1p0` +0.084, `biodeg_probit2p0` +0.062, `kc2_marf` +0.060,
     `spambase_marf` +0.040, `spambase_probit` +0.023, `credit-g_marf` +0.023 (all at 60nan).
   - Inconclusive: `kc2_probit_60nan`, −0.001 [−0.020, +0.018], seeds of both signs (D top 1 not faithful, −0.004).
-- **Beside:** on `biodeg`'s probit family D falls with the slope (+0.124, +0.098, +0.084, +0.062 for slopes 0.25,
-  0.5 (`probit`), 1.0, 2.0), and MAR's D is above its table's probit D on `biodeg`, `vehicle`, `kc2` and `spambase`;
+- **Beside:** on `biodeg`'s probit family D is +0.124 at slope 0.25, +0.084 at 1.0 and +0.062 at 2.0 (`probit`, the
+  default slope, +0.098), falling with the slope as at K; and MAR's D is above its table's probit D on `biodeg`, `vehicle`, `kc2` and `spambase`;
   seed stability 0.68 to 0.92. K's counts (E88, ticket 06): faithful on 11 of 12, `kc2_probit` inconclusive, the same
   pattern. The informational K line: largest fold difference 8.26e-02 over 36 cells (fresh trainings, other GPU model
   and torch).
