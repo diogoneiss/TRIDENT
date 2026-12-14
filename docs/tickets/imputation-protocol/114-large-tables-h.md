@@ -144,3 +144,14 @@ each state's `launch` on the first start; a relaunch, and gorgona8's start, refu
   its `--checks` exit 0: "4 of 4 cells, five folds each; 4 against their recorded configuration but for the readout
   …; the 15 columns the read uses present with no null, H, K and KC keys as report_common resolves them …; baselines
   equal within the pair on 2 of 2 complete pairs". Four queues started 11:11 (1 and 3 on card 0, 2 and 4 on card 1).
+- **Amendment (2026-12-13 21:25 GMT-3): gorgona8 lost, medusa1's 32 failed cells relaunched (no score read).**
+  gorgona8 stopped answering on 2026-12-12 at about 12:14 GMT-3 (the leader's last good copy is of 11:57; since then
+  `No route to host`). medusa1's trainings logged to gorgona8's store through the tunnel, so from 12:32 every cell
+  failed on `ConnectionError` to `127.0.0.1:47731` (the chain ended at 13:16 with 6 done and 32 failed). The 4 cells
+  done between 12:11 and 12:27 (`M450_letter_20nan` 2468 and 3579, `BIG_letter_60nan` 7171 and 8181) have their
+  files here; their MLflow parents finished only in gorgona8's store, and reach this one at `reconcile`. medusa1
+  promoted itself to leader on 2026-12-13 11:58 GMT-3 (epoch 6, after 24 h without contact). On the user's order
+  ("ok, relance, nao vamos desperdiçar tempo de gpu") the four queues were relaunched by hand at 21:21 GMT-3 as
+  designed (1 and 3 on card 0, 2 and 4 on card 1, four threads a cell, the same launch commit 11b37d1, the freeze
+  intact), logging to this store; the 32 failed cells rerun unchanged and the 6 done are kept. gorgona8's 8 units
+  wait for it. No change to design, seeds or rule.

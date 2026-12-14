@@ -7084,6 +7084,8 @@ fails when an entry has no row or a row no entry.
   and none not faithful, refuted at 4 or fewer; b supported at 10 or more of 12 and none not faithful, refuted at 5
   or fewer; mixed otherwise. Gate C on `synthblock_40nan` (AUROC above 0.8). K's counts beside, never differenced.
   No default change and no ADR.
+- **Amendment (2026-12-13 21:25 GMT-3):** gorgona8 lost on 2026-12-12 at about 12:14 GMT-3; in the leader's last
+  copy (11:57) 1 of block a's 30 cells had finished and 4 were training. State on gorgona8 only; not relaunched.
 - **Results:** pending.
 - **Conclusion:** pending.
 - **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
@@ -7109,6 +7111,9 @@ fails when an entry has no row or a row no entry.
   fold pairs, `report_common.verdict`, 1% SESOI; P and E hold if better on 3 or more of 4 and worse on none, do not
   hold if better on 1 or fewer or worse on any, partial otherwise; Q supported if better. Beside: masked cells, K and
   KC, H − K, the bar, epochs. Never pooled with E101 to E121 or E218. No default change and no ADR.
+- **Amendment (2026-12-13 21:25 GMT-3):** gorgona8 lost on 2026-12-12 at about 12:14 GMT-3; medusa1's cells logged
+  through it and failed from 12:32 (6 done, 32 failed). medusa1 leads since 2026-12-13 11:58 (epoch 6). The 32 cells
+  were relaunched at 21:21 on the user's order, as designed; gorgona8's 8 units wait. No change to design or rule.
 - **Results:** pending.
 - **Conclusion:** pending.
 - **Sources:** ticket imputation-protocol/114; `scripts/experiments/large_tables_h_run.py`, `large_tables_h_report.py`,

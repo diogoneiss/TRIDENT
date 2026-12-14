@@ -128,3 +128,9 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   run directory whose fold table is the store parent's byte for byte, decode_checkpoint loss, and every fold's mapped
   test fill equal to the run's induced ledger cell by cell …: the map is read on H". The queues' `progress.log` lines
   carry each cell's `CELL_DONE` scores, so it is read only by its first 80 characters until the read.
+- **Amendment (2026-12-13 21:25 GMT-3): gorgona8 lost mid-block a (no score read).** gorgona8 stopped answering on
+  2026-12-12 at about 12:14 GMT-3. In the leader's last copy (11:57 GMT-3) one cell of block a had finished
+  (`letter_40nan` seed 707, 11:36) and four were training (`electricity_40nan` seeds 707, 808, 909 since 10:21;
+  `letter_40nan` seed 808 since 11:48). The study's state and ledgers live on gorgona8's disk only, so what happened
+  after 11:57 is unknown until it answers. medusa1 now leads (epoch 6). The cells cannot move to medusa1 (another GPU
+  model than the recording one). Not relaunched; no change to design, seeds or rule.
