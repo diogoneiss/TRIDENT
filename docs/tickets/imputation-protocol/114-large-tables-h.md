@@ -155,3 +155,9 @@ each state's `launch` on the first start; a relaunch, and gorgona8's start, refu
   designed (1 and 3 on card 0, 2 and 4 on card 1, four threads a cell, the same launch commit 11b37d1, the freeze
   intact), logging to this store; the 32 failed cells rerun unchanged and the 6 done are kept. gorgona8's 8 units
   wait for it. No change to design, seeds or rule.
+- **2026-12-14 00:40 GMT-3, medusa1's half done (no score).** The 32 relaunched cells finished between 21:49 and
+  00:33 GMT-3, none failed: 38 of 38 medusa1 cells are in. `--checks --partial` exit 0 (38 of 54, five folds each,
+  against their recorded configuration but for the readout, baselines equal within the pair on 19 of 19) and `--gate`
+  exit 0 (K beside equal on 38 of 38, KC on 30 of 30, baselines and configuration equal on 38 of 38); stderr empty.
+  Its "store: left to gorgona8's checks (this store is a replica)" is stale: medusa1 leads since 2026-12-13. The read
+  waits for gorgona8's 16 cells and the reconcile (four parents finished only in gorgona8's store).
