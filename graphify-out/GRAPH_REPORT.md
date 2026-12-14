@@ -1,71 +1,70 @@
-# Graph Report - TRIDENT  (2026-11-18)
+# Graph Report - TRIDENT  (2026-12-14)
 
 ## Corpus Check
-- 772 files · ~1,630,081 words
+- 911 files · ~2,103,064 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 7777 nodes · 15124 edges · 533 communities (476 shown, 41 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 451 edges (avg confidence: 0.92)
+- 10012 nodes · 19778 edges · 585 communities (526 shown, 43 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 538 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e92dbc55`
+- Built from commit: `90c19ca6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- MultiHeadAttention
+- transformer.py
 - test_opt_search_space.py
-- 0005-reduced-optuna-search-for-imputation.md
-- Hyperparameters
+- resolve_training_request
 - Answer
 - test_mirroring.py
-- TRIDENT Experiment Tracking Context (CONTEXT.md)
+- encoder_20nan_h_run.py
 - 3. Design and methodology critiques judged sound
 - TRIDENT Architecture
 - Answer
 - generate_splits.py
-- StoreError
+- SyncError
 - Answer
 - selection_replication_report.py
 - trident
 - tabpfn_seed_sets_report.py
-- Which columns does the decoder fill each column from? (E78; pre-registered 2026-10-26)
-- imputation_metrics.py
-- test_training_schedulers.py
-- TRIDENT Backlog: Bugs, Pendencies and Improvements
-- mean_mode_baselines
-- test_training_tracking.py
-- test_c15_inputs.py
+- 2026-10-22-results-consolidated.md
+- fold_table
 - decoding.py
-- linear_baselines.py
+- TRIDENT Backlog: Bugs, Pendencies and Improvements
+- score_baselines
+- test_training_tracking.py
+- strong_utility_h_run.py
+- fit_calibration
+- imputation_baselines.py
 - backfill
 - Findings
 - backfill_lr_scheduler_tag.py
 - Reduced Optuna Search for Imputation: Implementation Plan
 - preprocess_table
 - test_training_decoding.py
-- mirror_run_tree
-- interval
+- mlflow_utils.py
+- c1_report.py
 - test_prune_cache.py
 - spread_mechanisms.py
 - run_hyperparameter_optimization
 - backfill_baseline_imputers.py
 - Imputation Decoder Task Implementation Plan
 - Resolution
-- imputation_baselines.py
+- tuned_baselines.py
 - Answer
 - 05. Third-party stubs for sklearn and scipy
 - complete_configuration
-- test_lightgbm_baseline.py
+- interval
 - Findings
 - 02. Request, hyperparameters and command line
 - Reduce the imputation search to the knobs that move it, score it on the validation split, and promote its result explicitly
 - column_wise_report.py
 - 03. Imputation metrics as pure functions
-- Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow
-- ArtifactWriter
+- wide_tabpfn_report.py
+- categorical_strata.py
 - 06. The decode stage
 - 07. Imputation artifacts
 - 08. Runner, MLflow identity, batch summary
@@ -75,19 +74,19 @@
 - Map: Imputation decoder task
 - summarize_cross_validation
 - conformal_row_gaps.py
-- occlusion_map.py
+- _View
 - DatasetSpec
 - 10. Record the design: ADR and implementation plan
 - model
-- test_backfill_decode_checkpoint_tag.py
-- PreparedDataset
-- test_backfill_decode_calibration_tag.py
-- T29's test: is the boosters' lead on electricity carried by `date` as a key? (E54; pre-registered 2026-10-20)
-- leadership.py
+- backfill_decode_checkpoint_tag.py
+- summary.py
+- backfill_decode_calibration_tag.py
+- h_estimator_report.py
+- StoreError
 - architecture_report.py
-- CLAUDE.md
+- TRIDENT README
 - backfill_encoder_final_norm_tag.py
-- confirmatory_report.py
+- Counter
 - pretrain_gap_token_report.py
 - 01. Search-space profiles
 - Findings
@@ -98,26 +97,26 @@
 - 06. The comparison and the documentation
 - Verdicts
 - Verdicts
-- as_category_strings
+- MacodeImputer
 - test_imputation_artifacts.py
 - MissForestImputer
 - run_confirmatory_queue.sh
 - sync_remote.py
 - gap_token_replication_report.py
-- Make the learning-rate schedule selectable, keep the legacy one as default, and tag it in MLflow
+- sliced_loss_h_report.py
 - impprobe_arms.py
 - pretrain_probe.py
 - mimic_report.py
 - test_sync_remote.py
-- types.py
+- off_mcar_contrast_h_report.py
 - 03. Task-keyed lookup and explicit promotion
 - Research: third-party stub strategy for sklearn and scipy
 - Keep missForest outside the baseline bar, and put a single-pass LightGBM in it
-- train_and_evaluate_decoder
+- EmaTargetPretrainer
 - 06. The hyperparameter JSON schema and the three naming layers
 - 07. Enforcing the constants convention beyond what the checker catches
 - 09. Record the design: ADR 0006 and the implementation plan
-- _ValidationGapScore
+- test_decode_sliced_loss.py
 - Map: Typing and naming standard for TRIDENT
 - Addendum — the Optuna results, 2026-09-15
 - 2. Confirmed defects
@@ -146,12 +145,12 @@
 - Fidelity audit of `CONSOLIDATED.md`
 - test_backfill_baseline_imputers.py
 - §8 — Experiments run 2026-09-17
-- Training Refactor Implementation Plan
+- TRIDENT Experiment Tracking Context (CONTEXT.md)
 - Consolidated report — the imputation work on `feat/imputation-task`
 - 4. What the experiments can and cannot support
 - Appendix: every reader's summary lines (`results_digest.py`, unedited)
-- 0014-gaps-shown-as-mask-in-the-decode-stage.md
-- test_backfill_pretrain_gap_token_tag.py
+- Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow
+- sliced_fresh_read.py
 - Entries
 - RsyncTransport
 - build_fold_result
@@ -159,61 +158,61 @@
 - batched_heads_report.py
 - Transport
 - gap_token_report.py
-- summary.py
+- NDArray
 - pretrain_decode_budget_report.py
-- sliced_run.py
-- Counter
+- test_baseline_cache.py
+- selection_report.py
 - 2026-10-23-classification-step-zero.md
 - ADR 0037: The bigger encoder on pendigits and letter at 40 and 60nan
-- not_miwae.py
+- _FillView
 - Overnight on gorgona8, 2026-09-29/30
 - 8. The configuration for ticket 08
-- tally
+- deployable_hybrid.py
 - test_embedder.py
 - _MetricClock
-- 0004-imputation-decoder-task.md
+- 01. Research: how do imputation papers score mixed-type tabular imputation?
 - backfill_search_objective_tag.py
 - What does pre-training contribute to imputation? (pre-registered 2026-09-29)
 - decode_patience_batch_report.py
 - test_leadership.py
 - Mirror every run into one derived MLflow experiment per task
-- backfill_lgbm_baseline.py
+- sliced_loss_h_run.py
 - pretrain_objective_report.py
 - start_mlflow.sh script
-- Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30)
-- cls_stage1_bar.py
+- Apply the decoder's per-column heads in batched operations by default
+- stage4_gbdt.py
 - TASKS.md
 - main
 - The deployable hybrid on `mimic-wide`: safe and still a gain where TabPFN alone is weak? (E178, T57; pre-registered 2026-11-13 08:28 GMT-3)
-- setup_mlflow
-- baseline_cache.py
+- mirror_run_tree
+- new_tables_k_seeds_h_report.py
 - joint_draws.py
 - mnar_family.py
-- mlflow_utils.py
-- test_training_tasks.py
+- runtime_environment_tags
+- h_sentinel_report.py
 - TabPFNImputer
 - _DisabledMlflow
 - test_training_pretraining.py
 - run_pretrain_decode_budget_queue.sh
 - Next up, in the recommended order
-- TRIDENT README
+- wide_tabpfn_run.py
 - run_decode_patience_batch_queue.sh
-- backfill_decode_patience_tag.py
+- test_backfill_decode_patience_tag.py
 - backfill_decoder_heads_tag.py
-- remasker.py
+- test_remasker.py
 - run_pretrain_objective_queue.sh
 - calibration-as-imputation-output.md
 - propensity_weights
-- Do decode masks that follow the missingness help under MAR? A propensity-mask arm (E65; pre-registered 2026-10-22)
-- _cells
-- ADR 0038: Label-scarce fine-tuning as a documented regime for classification
+- c15_run.py
+- tally
+- 09-scarce-confirmation.md
 - TabularEmbedder
 - run_gap_token_queue.sh
 - run_column_wise_queue.sh
-- 0013-imputation-defaults-from-the-confirmatory-study.md
+- Does the candidate configuration hold on all 21 imputation variants? (pre-registered 2026-10-01)
 - Rascunho: TRIDENT como imputador — fundamentação, metodologia, resultados e direções
-- BaselineImputer
-- stage4_gbdt.py
+- _per_column
+- new_tables_hybrid.py
 - run_selection_queue.sh
 - run_batched_heads_queue.sh
 - large_batch.py
@@ -224,38 +223,38 @@
 - Does ADR 0037's bigger encoder help off MCAR? (E119; pre-registered 2026-11-03)
 - deployable_calibration_report.py
 - mnar_family_report.py
-- parents
+- remask_ensemble.py
 - remasker_offmcar_report.py
-- impprobe_arms_v1_preregistered.py
+- MeanModeImputer
 - fold_metrics
 - run_gap_token_replication_queue.sh
 - confirmation_report.py
-- backfill_strong_tier.py
+- tabpfn_sliced_report.py
 - meeting_figures.py
 - store_merge.py
 - test_backfill_lgbm_baseline.py
-- test_missforest.py
+- EncodedTable
 - run_selection_replication_queue.sh
 - generate_mar_family.py
 - ADR 0036: A large batch and a longer decode on pendigits and letter at 20 and 40nan
-- backfill_decode_calibration_tag.py
+- new_tables_report.py
 - retune_report.py
 - run_architecture_queue.sh
-- model_for
+- as_category_strings
 - mar_family_report.py
-- The decode stage's levers against washing out the encoder (E50; pre-registered 2026-10-19)
+- 2026-10-19-t28-why-pretraining-adds-little.md
 - build_mimic.py
 - 02-equivalence.md
-- run_from_namespace
+- test_end_to_end_flags.py
 - deep_baselines.py
 - report_common.py
-- 08-deep-baselines.md
+- Was E99's TabNet undertrained? Its tuned configuration with a bigger budget (E106; pre-registered 2026-11-01 11:26 GMT-3)
 - architecture_size_report.py
 - decode_metric_run.py
 - mnar_bias_report.py
 - Does ADR 0018's bigger encoder help off MCAR at 20nan? (E121; pre-registered 2026-11-03)
-- Choosing the decode checkpoint by a distributional score (E145; pre-registered 2026-11-05)
-- 62-hybrid-fresh-seeds.md
+- 51-decode-metric.md
+- E163 on fresh seeds (E166, T55; pre-registered 2026-11-09 00:57 GMT-3)
 - c15_stage0.py
 - checkpoint_report.py
 - 3. Hypotheses
@@ -266,36 +265,36 @@
 - occlusion_spread.py
 - mcar_draws_report.py
 - mimic_mortality.py
-- distribution_scores
+- _ValidationGapScore
 - tabpfn_report.py
 - electricity_report.py
 - make_mimic_variants.py
 - cross_machine.py
 - stage4_trident.py
-- backfill_host_tag.py
+- Stating the imputation results on H, the deployable readout (plan, 2026-12-09 13:27 GMT-3)
 - Plan: improve the imputation experiment protocol and baselines (2026-10-17)
 - calibration_report.py
 - mar_smoke_report.py
 - test_backfill_strong_tier.py
 - test_report_common.py
-- categorical_deficit.py
-- mnar_smoke_report.py
+- mimic_wide_steps_h_run.py
+- parents
 - backfill_decode_mask_weighting_tag.py
 - backfill_embedding_lookup_tag.py
 - Does pre-training help classification under the upstream code's defaults? (E118; pre-registered 2026-11-03)
 - TRIDENT on 10,000 rows of `mimic-wide` at the full table's optimizer steps: is the capped arm's loss rows or steps? (E180, T57; pre-registered 2026-11-14 19:39 GMT-3)
 - mar_tuned_bar_report.py
-- BACKLOG.md
+- Ticket 0003: Training Loop Performance (Behavior-Preserving)
 - TRIDENT against MLP and SAINT under MAR and MNAR at 60nan (E115, descriptive; pre-registered 2026-11-03 00:53 GMT-3)
 - An equal, validation-only tuning budget for the baselines (E42; pre-registered 2026-10-16)
 - Confirmation on the 15 unused variants (E44; pre-registered 2026-10-16)
 - stage4_tally.py
-- backfill_decode_checkpoint_tag.py
+- sliced_loss_run.py
 - backfill_pretrain_gap_token_tag.py
-- C15 Stage 2: MICE without an indicator (A4), the complete and MAR tables, H2-c2, H2.2 and H2b on development (E125; pre-registered 2026-11-04)
+- indicator_utility.py
 - Does pre-training help classification with ten folds and five seeds? (E87; pre-registered 2026-10-28)
-- Fills and gap patterns judged by a mortality classifier (E150; pre-registered 2026-11-05 as E152)
-- electricity_split.py
+- off_mcar_contrast.py
+- readout_key
 - barcheck_verdicts.py
 - Linear baselines and the missing per-fold baselines, on the decoder's cells (E41; pre-registered 2026-10-16)
 - The full MNAR family: spambase, the 20nan rung and biodeg's tilt dial (E46; pre-registered 2026-10-17)
@@ -304,32 +303,33 @@
 - What the imputation studies support, as of 2026-11-05 (consolidated)
 - collapse_probes_report.py
 - Services
-- 0028-tabpfn-joins-the-strong-tier-as-an-offline-member.md
+- 2026-10-17-experiment-improvements.md
 - test_backfill_decode_encoder_tags.py
 - A deployable calibration: fitted on the validation mask, read with H (E47; pre-registered 2026-10-18)
 - An MNAR smoke family: value-dependent missingness at the MCAR counts (E45; pre-registered 2026-10-17)
-- test_backfill_decode_mask_weighting_tag.py
+- backfill_decode_huber_delta_tag.py
 - run_retune_queue.sh
 - steps_rule.py
-- test_backfill_embedding_lookup_tag.py
-- Path
-- Let an imputation study rank its trials by the validation split's induced gaps
-- test_backfill_encoder_final_norm_tag.py
+- backfill_decode_sw_weight_tag.py
+- biodeg_h_report.py
+- h_sentinel_run.py
+- off_mcar_contrast_h_run.py
 - A deployable decode checkpoint (E43; pre-registered 2026-10-16)
 - Does the re-masking spread still rank errors under MNAR and MAR? (E84; pre-registered 2026-10-27)
 - ReMasker as an external deep baseline (E157, T53; pre-registered 2026-11-06)
 - ADR 0031 decision 6's hybrid on the MIMIC-IV tables with natural gaps (E173, T55; pre-registered 2026-11-10 16:45 GMT-3)
 - decode_curves_report.py
 - 05. Data support for evaluation
-- 03-primary.md
+- 03-stage1.md
 - barcheck_tally.py
-- H2 behind an external gate: A1 against A2 on fresh seeds, on P's fresh draws and on MIMIC-IV's natural tables (E155, T51; pre-registered 2026-11-06)
-- Does A1 close on A2 where the gap depends on the outcome, not on the value? MIMIC-IV complete tables with known mechanisms (E156, T52; pre-registered 2026-11-06)
+- 11-h2-external-gate.md
+- prauc_classification.py
 - TabPFN v2's classifier on E87's ten folds, plain and class-balanced (E92; pre-registered 2026-10-28)
 - Deep baselines for classification: does TRIDENT generally beat MLP, SAINT and TabNet? (E99; pre-registered 2026-10-31 21:34 GMT-3)
 - Does an EMA target make classification pre-training help? (E112, T13; pre-registered 2026-11-02 10:17 GMT-3)
+- uncalibrated_utility_read.py
 - backfill_pretrain_objective_tag.py
-- 2. Workstreams
+- mimic_wide_steps_h_report.py
 - ReMasker on letter, the paper's rule (E159, T53; pre-registered 2026-11-07 21:43 GMT-3)
 - ReMasker off MCAR: the MAR and MNAR families (E160, T53; pre-registered 2026-11-07 21:46 GMT-3)
 - ADR 0031 decision 6's hybrid at the thesis seeds, on the 26 MCAR variants (E174, T54; pre-registered 2026-11-10 16:40 GMT-3)
@@ -370,21 +370,21 @@
 - make_mimic_numeric.py
 - Remove the promoted imputation files that lose to the defaults
 - Hand the tracking store to a remote server whole, one writer at a time
-- An offline secondary metric panel; impute_score stays the only primary
-- C15: `[NULL]` tokens against imputation + indicator under informative missingness (plan, 2026-11-03)
+- report
+- Does ADR 0031's deployable hybrid hold on the twelve tables of the draw? (E201, T79; pre-registered 2026-12-01 21:36 GMT-3)
 - Quick wins and methodology review, 2026-10-16
 - stats_reanalyse.py
-- C15 Stage 1: gate G1 on the positive controls, and A1 against A2 on the development set (E124; pre-registered 2026-11-04)
+- encoder_off_mcar_h_report.py
 - Thesis table with TabPFN v2 in the strong tier (built by script, 2026-10-21, 17:18 GMT-3)
 - Does a value target or a normalised embedding target make pre-training useful? (pre-registered 2026-09-30)
-- A test-time re-masking ensemble: does averaging passes help, and does their spread rank the errors? (E75; pre-registered 2026-10-24)
+- 0030-an-opt-in-per-cell-uncertainty-signal-from-re-masking.md
 - A steps-aware training batch on the small tables (E100, T14; pre-registered 2026-10-30 17:31 GMT-3)
-- The thesis tables' cells that ADR 0036 changed, rerun on today's default (2026-11-01 16:44 GMT-3)
-- Intervals calibrated per bin of a row's gaps (E151, T43; pre-registered 2026-11-06)
-- test_backfill_decode_metric_tag.py
-- Datasets read from outside the checkout (T50, stage 0; written 2026-11-05)
-- Two tables from the kg-impute cohort (T50, stage 0; written 2026-11-05)
-- ReMasker on the MIMIC-IV tables with natural gaps (E161, T53; pre-registered 2026-11-08 10:50 GMT-3)
+- off_mcar_reseed.py
+- wide_huber_report.py
+- Does the default's standing hold on the six tables left in the draw? (E200, T78; pre-registered 2026-12-01 17:04 GMT-3)
+- gas_drift_h_run.py
+- _position
+- imputer_prauc.py
 - ADR 0031: An opt-in offline hybrid output: KC and TabPFN, per column
 - c15_queue.sh
 - metric_panel_report.py
@@ -400,28 +400,28 @@
 - run_spread_mechanisms_queue.sh
 - run_steps_rule_queue.sh
 - run_tabpfn_tenfold_queue.sh
-- ADR 0030: An opt-in per-cell uncertainty signal from re-masking passes
+- off_mcar_draws.py
 - Score baseline imputers on exactly the cells the decoder is scored on
 - build.py
 - fair_probe_verdicts.py
 - Ticket 0005: Batched MLflow Metric Writes (Behavior-Preserving)
 - meansonlyskeptic_probe.py
-- C15 Stage 0: the driving columns and gate G2, which variants carry informative missingness? (E122; pre-registered 2026-11-03)
-- Does the occlusion map hold at 20nan and 80nan? (E85; pre-registered 2026-10-27)
+- Does the H estimator of step 0a hold on tables its pool never saw? (E219; pre-registered 2026-12-10 12:54 GMT-3)
+- Does the forest lose on a filled table because it cannot tell a filled cell from an observed one? (E189, T66; pre-registered 2026-11-24 02:03 GMT-3)
 - 04-channel-probe.md
 - The EMA target at 40 and 60nan on fresh seeds (E114; pre-registered 2026-11-02 22:37 GMT-3)
 - Does stopping the decode stage on a validation plateau lose anything? (pre-registered 2026-09-30)
 - Does the occlusion map hold under MNAR and MAR? (E88; pre-registered 2026-10-28)
 - Does a larger batch with a scaled learning rate keep M's scores? (pre-registered 2026-09-30)
 - Does showing the gaps as [MASK] to pre-training help too? (pre-registered 2026-10-05)
-- Does the re-masking spread make intervals narrower at the same coverage? (E77; pre-registered 2026-10-25)
-- null_gaps_report.py
-- evaluation_mask
-- Does the re-masking spread still rank errors under MNAR and MAR at 40nan? (E105; pre-registered 2026-10-31 10:16 GMT-3)
-- Does the re-masking spread still rank errors under MNAR and MAR at 20nan? (E110; pre-registered 2026-11-01 23:59 GMT-3)
+- logged_hyperparameters
+- occlusion_map.py
+- off_mcar_utility_run.py
+- Does the default's standing hold on the next three tables never run? (E198, T76; pre-registered 2026-12-01 13:00 GMT-3)
+- mechanism_split.py
 - TRIDENT against its baselines on `impute_score_classcond`, the score measured against the class-conditional fill (E181, T58; pre-registered 2026-11-17 14:35 GMT-3)
-- Real gap patterns transplanted onto complete rows (E149; pre-registered 2026-11-05 as E151)
-- C15's positive-control gate on the SOFA table's natural gaps (E152; pre-registered 2026-11-06)
+- Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? (E221; pre-registered 2026-12-10 17:24 GMT-3)
+- Does E147's downstream picture of TRIDENT's fill against the strong imputers change under PR AUC? (E203; pre-registered 2026-12-04 20:34 GMT-3)
 - credit-g_80nan ranked by the induced validation gaps (pre-registered 2026-09-28)
 - Overnight full-profile studies against the baseline bar (pre-registered 2026-09-28)
 - The induced validation objective on the other six variants (pre-registered 2026-09-28)
@@ -432,27 +432,27 @@
 - budgetskeptic_ci.py
 - dupskeptic_twinsplit.py
 - metricskeptic_e35.py
-- C15 Stage 0, second gate: G2 read out of fold over every training and validation row (E123; pre-registered 2026-11-03)
+- Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? A descriptive read by class, cardinality and determinedness (E209; pre-registered 2026-12-06 12:46 GMT-3)
 - TabPFN v2 as an external foundation-model baseline (E55; pre-registered 2026-10-20)
-- C15 Stage 3: confirmation, read once: A1 against A2 on fresh draws of P and of its MCAR siblings (E126; pre-registered 2026-11-04)
-- C15's gate G1 again: A2 against A3 in decision mode (E128; pre-registered 2026-11-04)
-- plan_run
+- On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (E210, T67/T68 follow-up; pre-registered 2026-12-06 12:46 GMT-3)
+- encoder_off_mcar_h_run.py
+- covered_flags
 - Let pre-training regress a masked cell onto its value, or onto a normalised embedding
-- Two tiers of baseline imputers, every one logged, each tier with its own best
+- Does the default decoder at H, the deployable readout, keep E190's standing on `gas-drift` against the bar and E210's against TabPFN v2, on E190's seeds? (E222; pre-registered 2026-12-10 19:38 GMT-3)
 - 01. Per-task fold-ranking contract
-- 11. Regression fixture and documentation
-- Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR? (E81; pre-registered 2026-10-27)
+- At H, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E224; pre-registered 2026-12-11 17:46 GMT-3)
+- By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (E208; pre-registered 2026-12-06 12:46 GMT-3)
 - Today's default on fresh seeds at 20nan (E51; pre-registered 2026-10-19)
-- The strong tier with TabPFN on the seed sets E55 did not cover (E58; pre-registered 2026-10-21)
-- frozen_encoder_run.py
-- Read every imputation comparison one way: verdict tallies per opponent, the test named
-- A validation-only tuning budget for the baselines, co-reported offline
-- Thesis table on the development set (built by script, 2026-10-17; regenerated 2026-10-18 23:09 GMT-3)
-- Observed cells hidden on tables with natural gaps (E148; pre-registered 2026-11-05 as E150)
-- C15 Stage 4 (optional, secondary): A4 on the dial, the sign arm, A3 and the null model A5 (E127; pre-registered 2026-11-04)
-- ADR 0030's binned interval under real gap patterns (E153; pre-registered 2026-11-06)
-- ADR 0030's binned interval on the natural gaps' rows (E154; pre-registered 2026-11-06)
-- ADR 0018's bigger encoder on the large tables at 40–80nan (E59; pre-registered 2026-10-21)
+- mfreplay_passes.py
+- biodeg_h_run.py
+- _rule_selftest
+- imputer_prauc_mnar.py
+- new_tables_h_report.py
+- prauc_tabpfn.py
+- Is the occlusion map faithful on H, the deployable model? E78's and E88's designs read at H (E228; pre-registered 2026-12-12 10:20 GMT-3)
+- Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (E214; pre-registered 2026-12-10 23:46 GMT-3)
+- Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (E220; pre-registered 2026-12-10 14:24 GMT-3)
+- Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (E223; pre-registered 2026-12-11 15:03 GMT-3)
 - Map: Reduced Optuna search for the imputation task
 - imputer_utility_levels.py
 - run_mimic_chain.sh
@@ -463,7 +463,7 @@
 - v1.build.py
 - cvdepskeptic_mixed.py
 - mfreplay_report.py
-- Where does K lose to TabPFN on kr-vs-kp and credit-g? A per-column read (E61; pre-registered 2026-10-22)
+- 16-categorical-deficit.md
 - c15_chain.sh
 - results_digest.py
 - run_macode_lanes.py
@@ -480,19 +480,19 @@
 - experiments/__init__.py
 - run_architecture_size_queue.sh
 - mlflow_backend
-- Fresh MCAR draws: is a result tied to one missingness pattern? (E62; pre-registered 2026-10-22)
-- The gaps as `[NULL]` in the decode stage, alone: does the token help under MNAR? (E67; pre-registered 2026-10-23)
-- The tuned bar on the MAR folds: D4 under MAR (E68; pre-registered 2026-10-23)
+- Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills (E230; pre-registered 2026-12-14 01:23 GMT-3)
+- macode_report.py
+- strong_tier_overview.py
 - 02. Research: how do tabular masked-modeling transformers decode a masked cell back to a value?
-- Per-column weights for the K + TabPFN blend, cross-fitted: do they reach past TabPFN where the equal blend could not? (E69; pre-registered 2026-10-23)
-- Does the spread grow when a cell's top sources are missing? (E80; pre-registered 2026-10-27)
+- On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E196, T74; pre-registered 2026-11-30 22:34 GMT-3)
+- _pr_auc
 - Reduced Optuna search for imputation: implementation tickets
 - An imputer that models the mechanism: does not-MIWAE shrink the MNAR bias? (E72; pre-registered 2026-10-24)
-- not-MIWAE with a mean-based fill: does modelling the mechanism shrink the MNAR bias on biodeg and spambase? (E73; pre-registered 2026-10-24)
-- Does the re-masking spread rank cells on the development variants? (E76; pre-registered 2026-10-25)
+- wide_huber_nomao_chain.sh
+- wide_huber_nomao_chain_gorgona8.sh
 - Can the hybrid's weights be chosen without the complete table? (E82; pre-registered 2026-10-27)
-- 36-hybrid-20nan.md
-- Does the cross-fit pick remove the hybrid's weakness off MCAR? (E170, T54; pre-registered 2026-11-09 19:59 GMT-3)
+- Does the deployable `table` hybrid hold at 20nan? (E95; pre-registered 2026-10-29)
+- test_backfill_search_objective_tag.py
 - 04. Decoder architecture and the stage that trains it
 - The deployable hybrid on the MIMIC-IV transplant variants (E163, T55; pre-registered 2026-11-08 21:08 GMT-3)
 - 06. How are imputation runs identified in MLflow?
@@ -500,9 +500,9 @@
 - 08. CLI flag and hyperparameter schema for the imputation task
 - 09. How does the training package branch per task without touching classification?
 - TRIDENT on 10,000 rows of `mimic-wide`: does the lead over TabPFN v2 need the other rows? (E177, T57; pre-registered 2026-11-13 08:28 GMT-3)
-- T29 · Why the boosters win on electricity
-- TabPFN v2 under informative missingness: native and explicit-mask arms beside A1 (E137, T44; pre-registered 2026-11-04)
-- H2 under outcome-dependent MNAR: TabPFN and A1 on F3 against same-seed MCAR siblings (E139; pre-registered 2026-11-04)
+- Does ADR 0018's bigger encoder at 20nan under MCAR hold at H? SMALL against BIG on fresh seeds (E231, T86; pre-registered 2026-12-14 01:23 GMT-3)
+- Where does the imputation default stand on a wide table? (E190, T67; pre-registered 2026-11-25 13:35 GMT-3)
+- By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? (E205; pre-registered 2026-12-05 11:58 GMT-3)
 - 01. The held set and the ranges
 - 02. The search objective is scored on the validation split
 - 03. Study protocol: datasets, variants, budget, schedule, seed
@@ -510,52 +510,104 @@
 - 05. The search-space profile flag and its record
 - 06. Checking the reduction and proving the tuning helped
 - 07. Task: repair the imputation Optuna path and prove it with a two-trial study
-- Does pre-training open a channel when labels are scarce? S, T and B on a tenth and a quarter of the training labels (E136; pre-registered 2026-11-04)
-- The quarter-label channel on fresh seeds, with the validation split scarce too (E138; pre-registered 2026-11-04)
-- log_param_importances
-- The selector × seeds squares: is the scarce-validation selector what opens a tenth? (E144; pre-registered 2026-11-05)
-- Imputation decoder task: implementation tickets
-- The default output against TabPFN: KC and H (E57; pre-registered 2026-10-21)
-- Are TRIDENT's and TabPFN's errors complementary? A blend of their fills (E60; pre-registered 2026-10-21)
-- A MAR smoke against matched MCAR controls (E63; pre-registered 2026-10-22)
-- The MAR family: does MAR cost the model ground against the strong tier? (E64; pre-registered 2026-10-22)
-- Does E60's complementarity hold on other tables and seeds? The blend on E40's set (E66; pre-registered 2026-10-23)
+- Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? (E207; pre-registered 2026-12-05 17:48 GMT-3)
+- c1_run.py
+- opt.py
+- mimic_wide_steps_h_chain.sh
+- imputation-decoder/map.md
+- Path
+- off_mcar_contrast_h_chain.sh
+- Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC? (E202; pre-registered 2026-12-04 19:49 GMT-3)
+- Does TabPFN v2 still lead TRIDENT's classification when scored by PR AUC, on E202's folds? (E204; pre-registered 2026-12-05 11:58 GMT-3)
+- Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (E218; pre-registered 2026-12-09 18:43 GMT-3)
 - Can fewer or better-fed choices close the deployable hybrid's gap to TabPFN? (E89; pre-registered 2026-10-28)
 - Does the deployable hybrid's `table` rule hold on fresh seeds, and where it is not needed? (E90, E91; pre-registered 2026-10-28)
 - Does the deployable `table` hybrid hold under MNAR and MAR? (E93; pre-registered 2026-10-29)
 - Which score orders imputers as a classifier does, across TRIDENT, the strong baselines and three mechanisms? (E147, a pilot; pre-registered 2026-11-05 as E149)
-- The cross-fit side pick on E93's off-MCAR variants, fresh seeds (E172, T54; pre-registered 2026-11-09 21:18 GMT-3)
-- task_defaults
-- The label-fraction curve under a scarce validation split: a tenth and a half, fresh seeds (E140; pre-registered 2026-11-05)
-- Stage 2: the quarter-label channel on the 21 confirmatory variants, five seeds (E141; pre-registered 2026-11-05)
-- The quarter-label channel at 20, 40 and 80% missingness (E143; pre-registered 2026-11-05)
-- Which fills serve a downstream classifier: the checkpoint by `impute_score` or by `dist_score`? (E146, a pilot; pre-registered 2026-11-05)
-- _BudgetSpent
-- _matrix
+- Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (E226; pre-registered 2026-12-12 00:38 GMT-3)
+- Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? (E227; pre-registered 2026-12-12 09:12 GMT-3)
+- Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at the deployable readout (E229; pre-registered 2026-12-12 10:48 GMT-3)
+- H against missForest on E44's confirmation set, the half of step 0b's confirmation block that is on this disk (E232, T86; pre-registered 2026-12-14 01:23 GMT-3)
+- 83 · E194: does E192's `kr-vs-kp` call repeat on its own gap draw under E193's seeds?
+- Does the default's standing on `biodeg` hold against the tuned bar? (E199, T77; pre-registered 2026-12-01 13:00 GMT-3)
+- Does the by-table split of E186 and E187 (fill or leave the gaps) hold when scored by PR AUC? (E206; pre-registered 2026-12-05 14:49 GMT-3)
+- Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? (E211; pre-registered 2026-12-07 21:56 GMT-3)
+- At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? E180's three arms read at the deployable readout (E225; pre-registered 2026-12-11 23:48 GMT-3)
+- gas_drift_h_chain.sh
+- gas_drift_h_chain_gorgona8.sh
+- h_sentinel_chain.sh
+- new_tables_k_seeds_h_chain.sh
+- sliced_loss_h_chain.sh
+- wide_huber_run.py
+- Add missForest, with random forests and with LightGBM, to the baseline imputers
+- Ticket 0004: Exact original units in the imputation preview
+- Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (E217; pre-registered 2026-12-09 18:43 GMT-3)
+- ReMasker with the paper's re-mask count (E158, T53; pre-registered 2026-11-07 08:15 GMT-3)
+- Does the default's standing hold on tables never run? (E197, T75; pre-registered 2026-11-30 22:37 GMT-3)
+- large_tables_h_chain.sh
+- Use a bigger encoder for imputation on pendigits_20nan and letter_20nan
+- Does a deeper, wider or normed encoder impute better? A screening (pre-registered 2026-10-05)
+- Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30)
+- Does the default's standing on a wide table repeat on `nomao`? (E191, T68; pre-registered 2026-11-27 00:25 GMT-3)
+- Keep gorgona8's store on its SSD, copied to its hard disk every ten minutes
+- The deep baselines at 00 and 20nan, descriptive (E107; pre-registered 2026-11-01 09:22 GMT-3)
+- E99 on fresh seeds: TRIDENT against MLP and SAINT at 40–80nan (E111; pre-registered 2026-11-02 00:01 GMT-3)
+- Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (E213; pre-registered 2026-12-08 17:26 GMT-3)
+- Does the Huber loss's absolute-error gain on `gas-drift` hold on H, the deployable readout? (E215; pre-registered 2026-12-09 15:25 GMT-3)
+- Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (E216; pre-registered 2026-12-09 15:39 GMT-3)
+- run_occlusion_h_medusa_queue.sh
+- directions
+- pendigits at batch 1024 with the learning rates x4, and a longer decode (E101, T11; pre-registered 2026-10-30 20:31 GMT-3)
+- pendigits' large batch and longer decode on fresh seeds (E102; pre-registered 2026-10-30 23:14 GMT-3)
+- The large batch and longer decode on letter and electricity (E103; pre-registered 2026-10-31 00:17 GMT-3)
+- The large batch where it helped: pendigits and letter at 20 and 40nan, on fresh seeds (E104; pre-registered 2026-10-31 10:14 GMT-3)
+- The large batch on pendigits_60nan, on fresh seeds (E109; pre-registered 2026-11-01 22:16 GMT-3)
+- The bigger encoder on pendigits and letter at 40 and 60nan, on today's defaults (E113, T32; pre-registered 2026-11-02 17:22 GMT-3)
+- The bigger encoder on pendigits and letter at 40–60nan, on fresh seeds (E116; pre-registered 2026-11-03 01:45 GMT-3)
+- 48-bigger-encoder-80nan.md
+- The deployable hybrid with missForest where TRIDENT trails it (E162, T54; pre-registered 2026-11-08 11:01 GMT-3)
+- The cross-fit side pick on the other 26 variants (E169, T54; pre-registered 2026-11-09 19:17 GMT-3)
+- K and S on fresh seeds: does E186's downstream reading repeat? (E187, T64; pre-registered 2026-11-22 17:27 GMT-3)
+- Does the default's standing against the bar hold on `biodeg`, the confirmation table, on fresh seeds? (E195, T73; pre-registered 2026-11-30 22:29 GMT-3)
+- 03. What is the imputation ground truth, and on which cells is error scored?
+- 05. Loss, error metrics and the imputation fold-ranking metric
+- 11. Multi-rate evaluation: across runs or within one run?
+- 12. Should the [NULL] path be scored as a diagnostic?
+- 13-optuna-for-imputation.md
+- 14. A regression fixture for the imputation task
+- h_overnight_chain.sh
+- A cross-fit side pick (E168, T54; pre-registered 2026-11-09 00:57 GMT-3)
+- Outcome
+- Outcome
+- A three-way downstream classification: gaps left missing, the default fills, the fills chosen by `sw_score` (E186, T63; pre-registered 2026-11-22 14:38 GMT-3)
+- The cross-fit side pick on the MIMIC-IV transplant variants (E171, T55; pre-registered 2026-11-09 21:18 GMT-3)
+- 08. Record the design: ADR 0005 and the implementation plan
+- _sanitize
+- occlusion_h_chain.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `Entries` - 184 edges
-2. `main()` - 111 edges
-3. `DatasetSpec` - 74 edges
-4. `build_folds()` - 70 edges
-5. `mirror_run_tree()` - 70 edges
-6. `Hyperparameters` - 70 edges
-7. `mean_mode_baselines()` - 66 edges
-8. `prepare_dataset()` - 64 edges
-9. `resolve_training_request()` - 63 edges
-10. `PreparedDataset` - 60 edges
+1. `Entries` - 233 edges
+2. `main()` - 140 edges
+3. `DatasetSpec` - 92 edges
+4. `build_folds()` - 86 edges
+5. `prepare_dataset()` - 81 edges
+6. `resolve_training_request()` - 79 edges
+7. `mirror_run_tree()` - 78 edges
+8. `complete_configuration()` - 76 edges
+9. `mean_mode_baselines()` - 76 edges
+10. `Hyperparameters` - 74 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `TRIDENT README` --conceptually_related_to--> `src/training Package`  [AMBIGUOUS]
-  README.md → AGENTS.md
 - `compute_cv_summary()` --semantically_similar_to--> `CrossValidationSummary`  [INFERRED] [semantically similar]
   README.md → docs/superpowers/plans/2026-08-03-curated-mlflow-cross-validation.md
 - `TRIDENT README` --conceptually_related_to--> `kr-vs-kp Categorical Columns`  [AMBIGUOUS]
   README.md → datasets/categorical_columns/kr-vs-kp.txt
 - `hourly()` --calls--> `events()`  [INFERRED]
   datasets/build_mimic.py → tests/unit/test_leadership.py
-- `_NumericFill` --uses--> `MeanModeImputer`  [INFERRED]
-  docs/reviews/2026-10-16-quick-wins/scripts/impprobe_arms.py → src/training/imputation_baselines.py
+- `test_the_normalised_objective_cannot_be_met_by_rescaling_the_embeddings()` --calls--> `raw()`  [INFERRED]
+  tests/unit/test_training_pretraining.py → datasets/build_wide_tables.py
+- `make()` --uses--> `GradientBoostingImputer`  [INFERRED]
+  docs/reviews/2026-10-16-quick-wins/scripts/budgetskeptic_hgb2.py → src/training/imputation_baselines.py
 
 ## Import Cycles
 - None detected.
@@ -565,23 +617,19 @@
 - **Training Refactor Documentation Trail** — docs_tickets_0001_training_refactor, docs_superpowers_specs_2026_08_02_training_refactor_design, docs_superpowers_plans_2026_08_02_training_refactor, docs_adr_0001_training_package_with_compatibility_facade, _superpowers_sdd_2026_08_02_training_refactor_task_3_report [INFERRED 0.85]
 - **TRIDENT Model Architecture Pipeline** — readme_tabularembedder, readme_tabulartransformerencoder, readme_tridentpretrainer, readme_tridentclassifier [INFERRED 0.85]
 
-## Communities (533 total, 41 thin omitted)
+## Communities (585 total, 43 thin omitted)
 
-### Community 0 - "MultiHeadAttention"
-Cohesion: 0.17
+### Community 0 - "transformer.py"
+Cohesion: 0.18
 Nodes (8): EncoderLayer, FeedForwardNetwork, initialize_weight(), MultiHeadAttention, Simple feed-forward network with two linear layers and ReLU activation, Multi-head attention layer for transformers, Initializes the weight of a layer using Xavier uniform for weights and zeros…, Transformer encoder layer with self-attention and feed-forward
 
 ### Community 1 - "test_opt_search_space.py"
-Cohesion: 0.08
-Nodes (30): build_parser(), define_search_space(), ObjectiveFunctionWrapper, ArgumentParser, Path, Wrapper class for the Optuna objective function to maintain state, Save the best parameters found so far, inside the study's own directory. The…, The training parser, so a study launched here accepts every flag main.py… (+22 more)
+Cohesion: 0.12
+Nodes (22): build_parser(), define_search_space(), ArgumentParser, The training parser, so a study launched here accepts every flag main.py…, Define the hyperparameter search space for Optuna. ``profile`` is the search-…, Optuna's search space and failure handling, per task (ADR 0004, decision 13)., A trial that could lower the evaluation mask rate would win by hiding less., Attention splits the model width across heads, so the width must divide evenly.… (+14 more)
 
-### Community 2 - "0005-reduced-optuna-search-for-imputation.md"
-Cohesion: 0.23
-Nodes (4): 08. Record the design: ADR 0005 and the implementation plan, Answer, Comments, Question
-
-### Community 3 - "Hyperparameters"
-Cohesion: 0.03
-Nodes (146): ADR 0036's thesis cells: today's default on the four variants it changed, at…, train(), C15 Stage 1's readers (docs/tickets/c15-mnar-prediction/03-stage1.md): gate G1…, cell_dir(), done(), machine(), Path, C15 Stage 1 cells (docs/tickets/c15-mnar-prediction/03-stage1.md), MLflow off,… (+138 more)
+### Community 3 - "resolve_training_request"
+Cohesion: 0.05
+Nodes (82): build_training_parser(), ArgumentParser, Namespace, Path, Post-parse validation for mutually exclusive and dependent flags., resolve_training_request(), validate_parsed_args(), Any (+74 more)
 
 ### Community 4 - "Answer"
 Cohesion: 0.22
@@ -591,9 +639,9 @@ Nodes (8): 02. The checker, the strictness ramp and the gate, Answer, Checker: m
 Cohesion: 0.14
 Nodes (34): _artifact_paths(), _bare_run(), _dataset(), _history(), fixture, MlflowClient, Path, Run (+26 more)
 
-### Community 6 - "TRIDENT Experiment Tracking Context (CONTEXT.md)"
-Cohesion: 0.26
-Nodes (14): TRIDENT Experiment Tracking Context (CONTEXT.md), Component-Ablation Benchmark, CV Summary, Dataset Provenance, Diagnostic Fold Run, Experiment Family, Fold-Ranking Metric, Full-Factorial Ablation (+6 more)
+### Community 6 - "encoder_20nan_h_run.py"
+Cohesion: 0.05
+Nodes (81): cell_dir(), checks(), expected(), _guard(), Cell, DataFrame, Namespace, Path (+73 more)
 
 ### Community 7 - "3. Design and methodology critiques judged sound"
 Cohesion: 0.17
@@ -608,12 +656,12 @@ Cohesion: 0.25
 Nodes (8): 01. The Python floor moves to 3.11, Acceptance for the bump, Answer, Question, What 3.11 buys, concretely, What was verified, and what was not, Why not further, Why the floor mattered more than it looks
 
 ### Community 10 - "generate_splits.py"
-Cohesion: 0.12
-Nodes (23): main(), DataFrame, Fresh MCAR draws of a variant, from its complete table, with the shipped…, The frame as a reader of its CSV sees it, so it compares with a shipped file., _roundtrip(), _same(), seed_of(), _create_split_dict() (+15 more)
+Cohesion: 0.07
+Nodes (37): DataFrame, Path, The two wide tables, added on a reviewer's request for a table over 100 columns…, raw(), variants(), main(), DataFrame, Fresh MCAR draws of a variant, from its complete table, with the shipped… (+29 more)
 
-### Community 11 - "StoreError"
-Cohesion: 0.11
-Nodes (45): Run a step of this script in the peer's checkout: yield, backup, rejoin., adopt(), copy_store(), default_master(), find_rsync(), journal_mode(), main(), open_store() (+37 more)
+### Community 11 - "SyncError"
+Cohesion: 0.10
+Nodes (46): adopt(), copy_store(), default_master(), find_rsync(), journal_mode(), main(), open_store(), Connection (+38 more)
 
 ### Community 12 - "Answer"
 Cohesion: 0.25
@@ -627,41 +675,41 @@ Nodes (14): _best_baseline(), folds(), integrity(), interval(), _path(), DataFra
 Cohesion: 0.33
 Nodes (11): cells(), main(), _merge(), mnar(), per_seed(), DataFrame, ndarray, Path (+3 more)
 
-### Community 17 - "Which columns does the decoder fill each column from? (E78; pre-registered 2026-10-26)"
-Cohesion: 0.17
-Nodes (10): Design (fixed before the first cell), Limits fixed now, Measures and reading, fixed now (`occlusion_map.py --tally`), Outcome (2026-10-27, 03:14 GMT-3): supported, The method, Which columns does the decoder fill each column from? (E78; pre-registered 2026-10-26), Design (fixed before the first cell), Does the occlusion map hold at 60nan? (E79; pre-registered 2026-10-26) (+2 more)
+### Community 17 - "2026-10-22-results-consolidated.md"
+Cohesion: 0.02
+Nodes (105): In five lines, Printout, Reading the per-column tables, T29 · Why the boosters win on electricity, Design (fixed before the first fit), Outcome (2026-11-04, 23:22 GMT-3; 69 of 69 pairs, gorgona8 10 done 23:09 GMT-3, medusa1 59 done before 23:15 GMT-3), Rule, fixed now, TabPFN v2 under informative missingness: native and explicit-mask arms beside A1 (E137, T44; pre-registered 2026-11-04) (+97 more)
 
-### Community 18 - "imputation_metrics.py"
-Cohesion: 0.09
-Nodes (36): _class_conditional_scores(), ``<owner>/impute_score_classcond`` for the model scored under ``prefix`` and…, class_conditional_score(), class_mean_mode_baselines(), class_naive_errors(), _error_metrics(), DataFrame, Imputation error, and the score that ranks folds by it. Pure functions over a… (+28 more)
+### Community 18 - "fold_table"
+Cohesion: 0.08
+Nodes (40): _bar(), _contrast(), _ledger(), DataFrame, Path, E54, T29's test: is the boosters' lead on electricity carried by ``date`` as a…, _score(), split() (+32 more)
 
-### Community 19 - "test_training_schedulers.py"
-Cohesion: 0.09
-Nodes (25): Optimizer, The rows a stage's model trains on: the fold's training rows, or a fixed-seed…, Linear warmup to the base rate, then cosine decay to zero, measured in steps.…, One training stage's learning-rate schedule behind a uniform hook interface., StageScheduler, training_rows(), validate_lr_scheduler_name(), WarmupCosineMultiplier (+17 more)
+### Community 19 - "decoding.py"
+Cohesion: 0.03
+Nodes (113): Optimizer, train(), train(), DecodedCells, What the decoder would fill every cell of a batch with. ``categorical_ids`` are…, blocked_position(), fold_dataset(), has_indicator() (+105 more)
 
 ### Community 20 - "TRIDENT Backlog: Bugs, Pendencies and Improvements"
 Cohesion: 0.07
 Nodes (27): B1. The learning-rate schedule completes a full cosine cycle — protected, B2. `--cv_folds 1` crashes, B3. Optuna proposes head counts that crash, and scores them as 0.0, B4. Optuna with MLflow enabled scored every trial 0.0, Bugs, C1. Scaler and encoders are fit before splitting — protected, C2. `"nan"` is a real category next to `[NULL]` — protected, C3. `LABELS` is logged but never used (+19 more)
 
-### Community 21 - "mean_mode_baselines"
-Cohesion: 0.08
-Nodes (55): KnnImputer, The stronger baseline: each hidden cell filled from its nearest training rows.…, Each baseline imputer's error on the scored cells, keyed…, score_baselines(), mean_mode_baselines(), What a naive imputer would fill each column's cells with. The mean of a…, _cells(), _dependent_frame() (+47 more)
+### Community 21 - "score_baselines"
+Cohesion: 0.07
+Nodes (57): GradientBoostingImputer, KnnImputer, The stronger baseline: each hidden cell filled from its nearest training rows.…, A learned baseline: one gradient-boosting model per column, in a single pass.…, Each baseline imputer's error on the scored cells, keyed…, score_baselines(), _cells(), _dependent_frame() (+49 more)
 
 ### Community 22 - "test_training_tracking.py"
-Cohesion: 0.12
-Nodes (50): get_or_create_experiment(), mirror_experiment_name(), Return the experiment_id for the given dataset, creating it if absent.…, The mirror experiment for a task, e.g. ``TRIDENT/mirror/imputation``., create_tracker(), Return an MLflow-backed tracker only when tracking has been requested., Disabled tracking must keep every MLflow API completely untouched., test_disabled_tracker_never_calls_mlflow_apis() (+42 more)
+Cohesion: 0.10
+Nodes (56): _experiment_id(), get_or_create_experiment(), get_or_create_mirror_experiment(), mirror_experiment_name(), Return the experiment_id for the given dataset, creating it if absent.…, The id of the experiment of this name, created if absent., The mirror experiment for a task, e.g. ``TRIDENT/mirror/imputation``., Return the experiment_id of the task's mirror experiment, creating it if… (+48 more)
 
-### Community 23 - "test_c15_inputs.py"
-Cohesion: 0.27
-Nodes (14): blocked_position(), fold_dataset(), has_indicator(), C15's arms (docs/plans/2026-11-03-c15-mnar-prediction.md): what a…, A5's blocked sequence position: 1 for [CLS] plus the column's token index; None…, ``dataset`` as this fold's arm shows it: A1 unchanged, the others filled from…, _dataset(), _fold() (+6 more)
+### Community 23 - "strong_utility_h_run.py"
+Cohesion: 0.05
+Nodes (73): Fitter, _aside(), celled(), cells(), finished(), mechanism(), _parents(), Path (+65 more)
 
-### Community 24 - "decoding.py"
-Cohesion: 0.13
-Nodes (28): apply_calibration(), Calibration, fit_calibration(), DataFrame, Calibrating the decoder's guesses on the validation split's own gaps. A…, Per column: the shrinking factor of a numerical one, the confidence threshold…, The same cells with calibrated guesses; a column the calibration never saw is…, _threshold() (+20 more)
+### Community 24 - "fit_calibration"
+Cohesion: 0.17
+Nodes (21): apply_calibration(), Calibration, fit_calibration(), DataFrame, Calibrating the decoder's guesses on the validation split's own gaps. A…, Per column: the shrinking factor of a numerical one, the confidence threshold…, The same cells with calibrated guesses; a column the calibration never saw is…, _threshold() (+13 more)
 
-### Community 25 - "linear_baselines.py"
-Cohesion: 0.06
-Nodes (49): _factory(), main(), E41's offline pass: every baseline, the linear arms included, on one variant's…, ConditionalExpectationImputer, fit_linear_imputers(), IceImputer, _Labels, _NumericalFill (+41 more)
+### Community 25 - "imputation_baselines.py"
+Cohesion: 0.04
+Nodes (92): FoldScorerFactory, Every current baseline's metrics on each fold's populations, as the run scored…, recompute_folds(), _score_with(), _fitter(), _factory(), main(), E41's offline pass: every baseline, the linear arms included, on one variant's… (+84 more)
 
 ### Community 26 - "backfill"
 Cohesion: 0.12
@@ -680,36 +728,36 @@ Cohesion: 0.22
 Nodes (9): File structure, Global Constraints, Reduced Optuna Search for Imputation: Implementation Plan, Task 1: Search-space profiles, Task 2: The search objective on the validation split, Task 3: Task-keyed lookup and explicit promotion, Task 4: The importance artifact, Task 5: The launcher and the six studies (+1 more)
 
 ### Community 30 - "preprocess_table"
-Cohesion: 0.08
-Nodes (32): EpochMasker, ndarray, The frame with these cells hidden, as ``draw`` hides the cells it draws.…, Reduce a column name to a valid ModuleDict/ParameterDict key., An epoch's fresh mask over a frame encoded once, without going back through…, _sanitize(), create_pretrain_datasets(), draw_dynamic_mask() (+24 more)
+Cohesion: 0.06
+Nodes (49): EpochMasker, ndarray, The frame with these cells hidden, as ``draw`` hides the cells it draws.…, An epoch's fresh mask over a frame encoded once, without going back through…, Unified model for the classification task: 1) Generates tabular embeddings…, data : pd.DataFrame or EncodedTable Input rows (possibly masked/null, but in…, TridentModel, evaluation_mask() (+41 more)
 
 ### Community 31 - "test_training_decoding.py"
 Cohesion: 0.06
-Nodes (81): _complete_frame(), _dataset(), _encoder_state(), _fold(), _hyperparameters(), _pretrained(), DataFrame, parametrize (+73 more)
+Nodes (81): _complete_frame(), _dataset(), _encoder_state(), _fold(), _hyperparameters(), DataFrame, parametrize, The decode stage: training a decoder and scoring what it reconstructs. (+73 more)
 
-### Community 32 - "mirror_run_tree"
-Cohesion: 0.14
-Nodes (26): describe(), main(), Mirror every run in every experiment family into ``TRIDENT/mirror/<task>`` (ADR…, is_mirror_experiment(), Whether an experiment holds mirror runs, so it is never mirrored itself., children_of(), iter_runs(), metric() (+18 more)
-
-### Community 33 - "interval"
+### Community 32 - "mlflow_utils.py"
 Cohesion: 0.06
-Nodes (71): interval(), ndarray, Per fold, (macro-F1, unweighted log loss) of the test rows., scores(), tally(), anchor(), arms_against_s(), budget() (+63 more)
+Nodes (53): _Entry, RunTag, backfill(), main(), MlflowClient, Stamp the ``host`` tag on runs recorded before it, from their ``gpu_name`` (ADR…, describe(), main() (+45 more)
+
+### Community 33 - "c1_report.py"
+Cohesion: 0.11
+Nodes (33): anchor(), arms_against_s(), budget(), channel(), confirm(), cosine(), cosines(), fix() (+25 more)
 
 ### Community 34 - "test_prune_cache.py"
 Cohesion: 0.19
 Nodes (12): main(), prune(), PruneReport, Path, Keep a result cache under a size limit, dropping the entries used longest ago.…, _entry(), Path, Keeping a result cache under its size limit by dropping what was used longest… (+4 more)
 
 ### Community 35 - "spread_mechanisms.py"
-Cohesion: 0.14
-Nodes (20): _ledger_path(), _per_seed(), ndarray, Path, E105: does the re-masking spread still rank errors under MNAR and MAR at 40nan?…, Largest tables first, each cell to the least-loaded queue, as E84 dealt them., tally(), todo() (+12 more)
+Cohesion: 0.16
+Nodes (18): _ledger_path(), _per_seed(), ndarray, Path, E105: does the re-masking spread still rank errors under MNAR and MAR at 40nan?…, Largest tables first, each cell to the least-loaded queue, as E84 dealt them., tally(), todo() (+10 more)
 
 ### Community 36 - "run_hyperparameter_optimization"
-Cohesion: 0.12
-Nodes (47): Namespace, Run hyperparameter optimization with Optuna Annotated ahead of the rest of this…, run_hyperparameter_optimization(), _optuna_args(), MlflowClient, Namespace, Run, MLflow structure of an Optuna study: one study run, one light run per trial. (+39 more)
+Cohesion: 0.10
+Nodes (56): Namespace, Run hyperparameter optimization with Optuna Annotated ahead of the rest of this…, run_hyperparameter_optimization(), _optuna_args(), MlflowClient, Namespace, Path, Run (+48 more)
 
 ### Community 37 - "backfill_baseline_imputers.py"
-Cohesion: 0.13
-Nodes (29): FoldMetrics, apply_plan(), _arguments(), candidate_runs(), _children(), _dataset_bytes(), _fold_rows(), _fold_value() (+21 more)
+Cohesion: 0.04
+Nodes (86): Pattern, apply_plan(), _arguments(), _baseline_populations(), best_statistics(), _BudgetSpent, candidate_runs(), _children() (+78 more)
 
 ### Community 38 - "Imputation Decoder Task Implementation Plan"
 Cohesion: 0.14
@@ -719,9 +767,9 @@ Nodes (14): File structure, Global Constraints, Imputation Decoder Task Implemen
 Cohesion: 0.14
 Nodes (14): 08. Configure the checker and make it green, Acceptance, Acceptance, Left for ticket 09, Notes, Question, Resolution, The bump: verified, not assumed (+6 more)
 
-### Community 41 - "imputation_baselines.py"
-Cohesion: 0.07
-Nodes (45): make(), _Constant, GradientBoostingImputer, Baseline imputers, scored on exactly the cells the decoder is scored on. Four…, A column with nothing to learn from: every fill is the same value., A learned baseline: one gradient-boosting model per column, in a single pass.…, LightGbmImputer, bool_ (+37 more)
+### Community 41 - "tuned_baselines.py"
+Cohesion: 0.06
+Nodes (52): _Constant, A column with nothing to learn from: every fill is the same value., Typed configuration and training workflow modules for TRIDENT., fit_lightgbm_imputers(), LightGbmImputer, bool_, _ColumnModel, DataFrame (+44 more)
 
 ### Community 42 - "Answer"
 Cohesion: 0.29
@@ -733,11 +781,11 @@ Nodes (7): 05. Third-party stubs for sklearn and scipy, Notes, Question, Resolut
 
 ### Community 44 - "complete_configuration"
 Cohesion: 0.07
-Nodes (40): promote_best_configuration(), Publish a study's winning configuration where the task's runs will find it. The…, main(), One cell of the calibration confirmation at 40% missing and above (imputation-…, main(), One cell of the deployable-checkpoint study (imputation-protocol/03, E43). uv…, T06 feasibility: a short real run, eager against ``torch.compile``, timed…, main() (+32 more)
+Nodes (37): main(), One cell of the calibration confirmation at 40% missing and above (imputation-…, check(), E201's check over the 12 confirmation variants (one configuration from…, main(), One cell of the deployable-checkpoint study (imputation-protocol/03, E43). uv…, main(), One cell of the confirmation on the 15 unused variants (imputation-protocol/04,… (+29 more)
 
-### Community 45 - "test_lightgbm_baseline.py"
-Cohesion: 0.24
-Nodes (14): _imputer(), DataFrame, The single-pass LightGBM baseline, ``lgbm``: the hgb recipe with LightGBM (ADR…, ``level`` jumps from -3 to 3 where ``x`` passes 10, and ``side`` follows the…, The hgb test, with LightGBM. Worked by hand: at ``x = 2`` the rule says ``level…, The cache keys an entry on the machine, not its cores: two fits of one fold…, The check missForest's threaded forests failed (ADR 0017): on a noisy target…, _step_frame() (+6 more)
+### Community 45 - "interval"
+Cohesion: 0.06
+Nodes (65): interval(), curve(), _gate(), _holm_lines(), levels(), Per-file lines of a − b over the seeds and files, returning the pooled per-…, E140 (ticket 10): S − B at a tenth and a half of the labels, validation scarce,…, E141 (ticket 11): S25V − B25V on the 21 confirmatory variants, five seeds;… (+57 more)
 
 ### Community 46 - "Findings"
 Cohesion: 0.13
@@ -759,13 +807,13 @@ Nodes (14): _best_baseline(), folds(), _folds(), integrity(), interval(), _path(
 Cohesion: 0.29
 Nodes (6): 03. Imputation metrics as pure functions, Acceptance criteria, Comments, Constraints, Goal, Seams under test
 
-### Community 52 - "Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow"
-Cohesion: 0.29
-Nodes (7): Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow, Consequences, Considered options, Context, Decision, How to compare, Status
+### Community 52 - "wide_tabpfn_report.py"
+Cohesion: 0.07
+Nodes (59): Hosts, Recompute, bind(), checks(), found(), gate(), here(), DataFrame (+51 more)
 
-### Community 53 - "ArtifactWriter"
+### Community 53 - "categorical_strata.py"
 Cohesion: 0.10
-Nodes (25): ArtifactWriter, _partition(), Any, DataFrame, Path, StandardScaler, Filesystem artifacts emitted by a training runtime., Write prepared-dataset lineage for a parent training run. (+17 more)
+Nodes (50): _at(), calibration(), _cells(), check(), class_rows(), determined(), _entropy(), _error() (+42 more)
 
 ### Community 54 - "06. The decode stage"
 Cohesion: 0.29
@@ -789,71 +837,71 @@ Nodes (6): 10. Optuna for the imputation task, Acceptance criteria, Comments, Co
 
 ### Community 59 - "gap_reliance.py"
 Cohesion: 0.23
-Nodes (11): _fills(), Any, DataFrame, device, ndarray, Path, E81: does a decoder that can tell a real gap from its own masks read the gap…, _read_in_place() (+3 more)
+Nodes (12): _above(), _fills(), Any, DataFrame, device, ndarray, Path, E81: does a decoder that can tell a real gap from its own masks read the gap… (+4 more)
 
 ### Community 60 - "Map: Imputation decoder task"
 Cohesion: 0.33
 Nodes (6): Decisions so far, Destination, Map: Imputation decoder task, Not yet specified, Notes, Out of scope
 
 ### Community 61 - "summarize_cross_validation"
-Cohesion: 0.14
-Nodes (34): Build the per-fold timing events from the two measured stage durations., Aggregate completed CV folds into comparable final and loss statistics.…, stage_timing_metrics(), summarize_cross_validation(), FoldResult, LoggedMetric, A run may skip pre-training (zero epochs) to measure what it contributes. No…, Folds that disagree about whether a stage ran are not comparable, as before. (+26 more)
+Cohesion: 0.08
+Nodes (60): Build the per-fold timing events from the two measured stage durations., Aggregate completed CV folds into comparable final and loss statistics.…, stage_timing_metrics(), summarize_cross_validation(), FoldResult, LoggedMetric, Return the ranking contract for a task name, rejecting unknown names., task_spec() (+52 more)
 
 ### Community 62 - "conformal_row_gaps.py"
 Cohesion: 0.08
 Nodes (40): Ledger, cells(), main(), DataFrame, ndarray, E154 (docs/tickets/mimic/08-conformal-natural-gaps.md): ADR 0030 decision 8's…, A fold's masked numerical cells with error and b, the row's natural gaps plus…, The bin (0 the fewest gaps) with the largest under-coverage of 0.90. (+32 more)
 
-### Community 63 - "occlusion_map.py"
-Cohesion: 0.10
-Nodes (30): _attention(), _auroc(), _block_of(), _change(), _deletion(), _faithfulness(), _occlusion(), Any (+22 more)
+### Community 63 - "_View"
+Cohesion: 0.17
+Nodes (15): _attention(), _change(), _deletion(), _occlusion(), Any, DataFrame, device, ndarray (+7 more)
 
 ### Community 64 - "DatasetSpec"
-Cohesion: 0.04
-Nodes (98): main(), Scoring-only: induced impute_score of the hgb recipe at a few booster settings,…, Read-only: induced impute_score of KNN baselines at k in {5,10,20,50} on each…, Read-only: model vs knn5/knn10 on twin / no-twin induced cells, from current-…, MiceImputer, main(), h2b_fold(), differences() (+90 more)
+Cohesion: 0.03
+Nodes (169): main(), make(), Scoring-only: induced impute_score of the hgb recipe at a few booster settings,…, Read-only: induced impute_score of KNN baselines at k in {5,10,20,50} on each…, Read-only: model vs knn5/knn10 on twin / no-twin induced cells, from current-…, Loaded, RuntimeError, main() (+161 more)
 
 ### Community 65 - "10. Record the design: ADR and implementation plan"
 Cohesion: 0.40
 Nodes (4): 10. Record the design: ADR and implementation plan, Answer, Comments, Question
 
 ### Community 66 - "model"
-Cohesion: 0.07
-Nodes (50): cells(), contrast(), _line(), Run, Pre-registered analysis of E51, today's imputation default on fresh seeds at…, ``readout`` (K, H, M or KC) minus ``opponent`` (an opponent of…, report(), _runs() (+42 more)
+Cohesion: 0.10
+Nodes (33): cells(), contrast(), _decode_minimum(), integrity(), line(), Run, Pre-registered analysis of E50, the decode stage's levers against washing out…, G must reproduce the development runs of today's default on the same seeds (K… (+25 more)
 
-### Community 67 - "test_backfill_decode_checkpoint_tag.py"
-Cohesion: 0.30
-Nodes (11): client(), fixture, MlflowClient, Stamping the decode checkpoint criterion on imputation runs recorded before it…, Every imputation run before the flag kept the epoch of the lowest validation…, The fast path: a stamped run that already has a mirror gets the two tags on…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+3 more)
-
-### Community 68 - "PreparedDataset"
-Cohesion: 0.06
-Nodes (38): _Entry, build_fold_tags(), build_run_tags(), parse_missingness_percent(), Return the normalized percentage encoded by a ``_<n>nan`` suffix., Build a flat dict of MLflow tags for a training run. Parameters ----------…, Build tags for a per-fold child run. Parameters ---------- fold_idx: Zero-based…, chunks() (+30 more)
-
-### Community 69 - "test_backfill_decode_calibration_tag.py"
-Cohesion: 0.30
-Nodes (11): client(), fixture, MlflowClient, Stamping the decode calibration on imputation runs recorded before ADR 0027…, Every imputation run before ADR 0027 scored its output uncalibrated. A parent…, The fast path: a stamped run that already has a mirror gets the two tags on…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+3 more)
-
-### Community 70 - "T29's test: is the boosters' lead on electricity carried by `date` as a key? (E54; pre-registered 2026-10-20)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first subset), Launch, Outcome (2026-10-20, 23:16 GMT-3), Reading, fixed now, T29's test: is the boosters' lead on electricity carried by `date` as a key? (E54; pre-registered 2026-10-20)
-
-### Community 71 - "leadership.py"
+### Community 67 - "backfill_decode_checkpoint_tag.py"
 Cohesion: 0.14
-Nodes (43): compiled_init(), checked_backup(), deposed_tick(), follower_tick(), guard_roots(), init(), leader_tick(), live_store() (+35 more)
+Nodes (21): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_checkpoint`` tag on imputation runs recorded before it… (+13 more)
+
+### Community 68 - "summary.py"
+Cohesion: 0.04
+Nodes (75): ArtifactWriter, _partition(), Any, DataFrame, Path, StandardScaler, Filesystem artifacts emitted by a training runtime., Write prepared-dataset lineage for a parent training run. (+67 more)
+
+### Community 69 - "backfill_decode_calibration_tag.py"
+Cohesion: 0.14
+Nodes (21): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_calibration`` tag on imputation runs recorded before it… (+13 more)
+
+### Community 70 - "h_estimator_report.py"
+Cohesion: 0.11
+Nodes (44): Result, band(), call(), column(), coverage(), design(), fit(), held_out() (+36 more)
+
+### Community 71 - "StoreError"
+Cohesion: 0.13
+Nodes (46): compiled_init(), checked_backup(), deposed_tick(), follower_tick(), guard_roots(), init(), leader_tick(), live_store() (+38 more)
 
 ### Community 72 - "architecture_report.py"
 Cohesion: 0.25
 Nodes (13): _best_baseline(), folds(), integrity(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the architecture screening (imputation-… (+5 more)
 
-### Community 73 - "CLAUDE.md"
-Cohesion: 0.07
-Nodes (27): TRIDENT Agent Guide (AGENTS.md), PyArrow <24 Pin Constraint, Background & full reference, Experimentation log, gorgona8: the store lives on the SSD, graphify, MLflow run analysis, Times (+19 more)
+### Community 73 - "TRIDENT README"
+Cohesion: 0.02
+Nodes (93): TRIDENT Agent Guide (AGENTS.md), PyArrow <24 Pin Constraint, src/training Package, Background & full reference, Experimentation log, gorgona8: the store lives on the SSD, graphify, MLflow run analysis (+85 more)
 
 ### Community 74 - "backfill_encoder_final_norm_tag.py"
-Cohesion: 0.27
-Nodes (10): backfill(), BackfillReport, main(), _mirrors_by_source(), _pretraining_runs(), MlflowClient, Run, Every active mirror run, by the run it mirrors. (+2 more)
+Cohesion: 0.15
+Nodes (20): backfill(), BackfillReport, main(), _mirrors_by_source(), _pretraining_runs(), MlflowClient, Run, Every active mirror run, by the run it mirrors. (+12 more)
 
-### Community 75 - "confirmatory_report.py"
-Cohesion: 0.24
-Nodes (9): folds(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the confirmatory study on 21 variants (imputation-…, How many variants each primary comparison calls each way., report() (+1 more)
+### Community 75 - "Counter"
+Cohesion: 0.22
+Nodes (10): Counter, folds(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the confirmatory study on 21 variants (imputation-…, How many variants each primary comparison calls each way. (+2 more)
 
 ### Community 76 - "pretrain_gap_token_report.py"
 Cohesion: 0.28
@@ -880,7 +928,7 @@ Cohesion: 0.29
 Nodes (6): 04. The importance artifact, Acceptance criteria, Comments, Constraints, Goal, Seams under test
 
 ### Community 83 - "05. The launcher and the six studies"
-Cohesion: 0.29
+Cohesion: 0.33
 Nodes (6): 05. The launcher and the six studies, Acceptance criteria, Comments, Constraints, Goal, What the script runs
 
 ### Community 84 - "06. The comparison and the documentation"
@@ -895,49 +943,49 @@ Nodes (13): 08 - Experimental design of the launchers: verdicts, F-08-10 - Backu
 Cohesion: 0.14
 Nodes (13): 09 - Test adequacy for the imputation task: verdicts, F-09-10 - Tests that restate the implementation and could go, F-09-1 - The `[NULL]`-path diagnostic builds its cell selection in frame order and it is read in embedder order, and the only guard asserts a count, F-09-2 - No test pins `realised_rate`, and the number it would pin shows `EVAL_MASK_RATE` is nearly inert at high missingness, F-09-3 - Nothing asserts the decoder ever beats the naive baseline, so a decoder wired to the wrong truth passes the whole suite, F-09-4 - The fixture's stated reason for choosing `credit-g_20nan` is false, and the variant it wrongly excluded is the one whose induced path crashes, F-09-5 - The fixture pins six pooled averages and no structural invariant, F-09-6 - `test_imputation_summary_carries_the_decode_stage_timing` fabricates a metric key no producer writes (+5 more)
 
-### Community 88 - "as_category_strings"
-Cohesion: 0.06
-Nodes (43): values(), The stock impute's column assembly, verbatim., QuantileTransformer, as_category_strings(), Stringify a categorical column with every kind of missing value collapsed to…, _position(), bool_, _ColumnModel (+35 more)
+### Community 88 - "MacodeImputer"
+Cohesion: 0.08
+Nodes (34): QuantileTransformer, main(), DataFrame, FoldScorer, E48's offline pass: MaCoDE on one variant's folds (imputation-protocol/07). uv…, _scorer(), fit_macode_imputers(), MacodeImputer (+26 more)
 
 ### Community 89 - "test_imputation_artifacts.py"
 Cohesion: 0.12
 Nodes (27): _identity_scaler(), DataFrame, StandardScaler, The files an imputation run leaves behind (ADR 0004, decision 8)., A row can have a dozen cells filled in, and one table that wide reads as noise.…, Fitted so a scaled value and its original unit are the same number. Keeps a…, Two rows' worth of scored cells, one of each kind and each population., Ticket 0004: `1.144e-09` reads as a real measurement when it means zero.… (+19 more)
 
 ### Community 90 - "MissForestImputer"
-Cohesion: 0.10
-Nodes (21): _count(), PassCounting, The stock impute's loop, verbatim, from a given starting fill., MissForestImputer, bool_, _ColumnModel, DataFrame, float64 (+13 more)
+Cohesion: 0.08
+Nodes (42): MissForestImputer, bool_, _ColumnModel, DataFrame, float64, intp, NDArray, The column's training mean, or its commonest category's index (ties to the… (+34 more)
 
 ### Community 92 - "sync_remote.py"
-Cohesion: 0.08
-Nodes (46): artifact_prefix(), _backup(), branch_tips(), code_files(), _columns_holding(), copy_replica(), delete_pushed_files(), _foreign_roots() (+38 more)
+Cohesion: 0.07
+Nodes (57): artifact_prefix(), _backup(), branch_tips(), _branches(), code_files(), _columns_holding(), copy_replica(), delete_pushed_files() (+49 more)
 
 ### Community 93 - "gap_token_replication_report.py"
 Cohesion: 0.29
 Nodes (11): _best_baseline(), folds(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the gap-token replication on fresh seeds…, _read() (+3 more)
 
-### Community 94 - "Make the learning-rate schedule selectable, keep the legacy one as default, and tag it in MLflow"
-Cohesion: 0.29
-Nodes (7): Consequences, Considered options, Context, Decision, How to compare, Make the learning-rate schedule selectable, keep the legacy one as default, and tag it in MLflow, Status
+### Community 94 - "sliced_loss_h_report.py"
+Cohesion: 0.09
+Nodes (44): at_k(), cells(), checks(), finished_parent(), gate(), killed(), leader(), level() (+36 more)
 
 ### Community 95 - "impprobe_arms.py"
 Cohesion: 0.06
 Nodes (25): _ClipEnd, _Clipped, CondExpImputer, main(), make_factory(), MiceImputer, MiceSeqClipImputer, MiceSeqImputer (+17 more)
 
 ### Community 96 - "pretrain_probe.py"
-Cohesion: 0.12
-Nodes (38): Float, _cells(), _centred(), _cka(), _collapse(), _config(), _diagnostics(), drift() (+30 more)
+Cohesion: 0.08
+Nodes (55): Float, Population, _cells(), _frame_values(), DataFrame, ndarray, The scored-cell table the decode stage builds, without the model's guesses.…, _fold() (+47 more)
 
 ### Community 97 - "mimic_report.py"
-Cohesion: 0.07
-Nodes (38): by_row_gaps(), folds(), line(), loss_belongs_to(), main(), DataFrame, Floats, Path (+30 more)
+Cohesion: 0.09
+Nodes (31): by_row_gaps(), folds(), line(), main(), DataFrame, Floats, Path, T50's scored studies, read from their state directories (docs/tickets/mimic/03,… (+23 more)
 
 ### Community 98 - "test_sync_remote.py"
-Cohesion: 0.12
-Nodes (64): _branches(), _local_time(), _mode(), _names(), pull(), push(), push_code(), Rewrite every artifact root under ``source_prefix`` to ``target_prefix``, in… (+56 more)
+Cohesion: 0.17
+Nodes (50): pull(), push(), Rewrite every artifact root under ``source_prefix`` to ``target_prefix``, in…, Send code, outputs and the store; the server's store becomes this checkout's., Fetch outputs and the store; this checkout's store becomes the server's. With…, SyncState, translate_store(), Workspace (+42 more)
 
-### Community 99 - "types.py"
-Cohesion: 0.05
-Nodes (79): _Fold, _request(), parse_args(), Compatibility entry points for command-line and programmatic training., labelled_rows(), device, Classifier fine-tuning and fold metric calculation., Fine-tune and evaluate the classifier using the legacy optimization loop. (+71 more)
+### Community 99 - "off_mcar_contrast_h_report.py"
+Cohesion: 0.10
+Nodes (37): BaseException, finished(), The cell's run directories that reached the cross-validation summary; a run…, todo(), bind(), cell(), csv(), downstream() (+29 more)
 
 ### Community 100 - "03. Task-keyed lookup and explicit promotion"
 Cohesion: 0.29
@@ -948,12 +996,12 @@ Cohesion: 0.08
 Nodes (24): 10. Out of scope, but found, 11. What could not be verified, 12. Sources, 1. Answer, 2.1 typeshed — no, for either library, 2.2 scipy — `scipy-stubs` is official and current, 2.3 sklearn — nothing credible exists, 2. Does a maintained stub package exist? (+16 more)
 
 ### Community 102 - "Keep missForest outside the baseline bar, and put a single-pass LightGBM in it"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Consequences, Considered options, Context, Decision, Keep missForest outside the baseline bar, and put a single-pass LightGBM in it, Outcome, Status
 
-### Community 103 - "train_and_evaluate_decoder"
-Cohesion: 0.10
-Nodes (29): train(), DecodedCells, What the decoder would fill every cell of a batch with. ``categorical_ids`` are…, Fill every cell of the batch, in the column's own vocabulary., _already_missing(), _clean(), _decode_parameters(), _exact() (+21 more)
+### Community 103 - "EmaTargetPretrainer"
+Cohesion: 0.08
+Nodes (18): dtype, EmaTargetPretrainer, Module, no_grad, Tensor, The normalised objective with an EMA teacher as the target (T13; data2vec,…, Stack per-column tensors feature-major, keeping the shape when there are none., sqrt(width) times the sliced 1-Wasserstein distance between the rows holding a… (+10 more)
 
 ### Community 104 - "06. The hyperparameter JSON schema and the three naming layers"
 Cohesion: 0.25
@@ -967,9 +1015,9 @@ Nodes (8): 07. Enforcing the constants convention beyond what the checker catche
 Cohesion: 0.33
 Nodes (5): 09. Record the design: ADR 0006 and the implementation plan, Acceptance, Notes, Question, The work
 
-### Community 107 - "_ValidationGapScore"
+### Community 107 - "test_decode_sliced_loss.py"
 Cohesion: 0.11
-Nodes (19): SimpleNamespace, The fixed validation mask's ``impute_score`` of the model's current weights,…, The rows ``sw_score`` compares, one vector each: the numbers as they are…, The validation rows' induced ``impute_score`` of the model's current weights,…, What ``dist_score`` needs beside the cells, fixed for the fold: each numerical…, What ``sw_score`` needs, fixed for the fold (imputation-protocol/72): the rows…, ``impute_score_classcond``: the same errors over the class-conditional fill's,…, _sliced_rows() (+11 more)
+Nodes (37): slice, The rows ``sw_score`` compares, one vector each: the numbers as they are…, _sliced_rows(), _batch(), _fixed_fills(), _frame(), _pair(), _parts() (+29 more)
 
 ### Community 108 - "Map: Typing and naming standard for TRIDENT"
 Cohesion: 0.33
@@ -1079,9 +1127,9 @@ Nodes (21): client(), _folds(), _gap_rows(), fixture, MlflowClient, Backfilling 
 Cohesion: 0.13
 Nodes (15): 8.10 The one separation in twelve, replicated: it does not hold, 8.11 The committed `credit-g_20nan` promoted file loses to the defaults; `credit-g_40nan` leans the same way, 8.12 The sign of tuned-versus-defaults follows the winner's rank, 8.13 Verification record for §8, 8.14 The control: what the best trial is worth once it is scored the way the comparison is, 8.1 The typing refactor preserved imputation behaviour exactly, 8.2 The noise floor N-1 asked for, 8.3 Mis-selection on the study's own split — and, in §8.14, how little of it survives five-fold (+7 more)
 
-### Community 137 - "Training Refactor Implementation Plan"
-Cohesion: 0.14
-Nodes (21): Task 3 Report: Runtime Adapters and Regression Baseline, src/training Package, train.main(args, return_metrics=False) Compatibility Facade, vehicle_00nan Regression Fixture, ADR 0001: Training Package with Compatibility Facade, Compatibility Facade Pattern, Plan: Add --all CLI Flag for Batch Dataset Training, discover_datasets() (+13 more)
+### Community 137 - "TRIDENT Experiment Tracking Context (CONTEXT.md)"
+Cohesion: 0.08
+Nodes (40): Task 3 Report: Runtime Adapters and Regression Baseline, train.main(args, return_metrics=False) Compatibility Facade, vehicle_00nan Regression Fixture, TRIDENT Experiment Tracking Context (CONTEXT.md), Component-Ablation Benchmark, CV Summary, Dataset Provenance, Diagnostic Fold Run (+32 more)
 
 ### Community 138 - "Consolidated report — the imputation work on `feat/imputation-task`"
 Cohesion: 0.29
@@ -1095,29 +1143,29 @@ Nodes (6): 4. What the experiments can and cannot support, Cross-ladder reads (`
 Cohesion: 0.05
 Nodes (44): Appendix: every reader's summary lines (`results_digest.py`, unedited), E118: classification, the paper's pre-training gain under the upstream defaults (classification-step-zero/15), E119: ADR 0037's encoder under MAR and MNAR (imputation-protocol/49), E120: classification, TRIDENT against MLP under MNAR on fresh seeds (classification-step-zero/16), E121: ADR 0018's encoder under MAR and MNAR at 20nan (imputation-protocol/50), E136: classification, S/T/B at a tenth and a quarter of the labels (c1-split/08), E137: TabPFN v2 under informative missingness (c15-mnar-prediction/08), E138: the quarter-label channel on fresh seeds, validation scarce (c1-split/09) (+36 more)
 
-### Community 141 - "0014-gaps-shown-as-mask-in-the-decode-stage.md"
-Cohesion: 0.07
-Nodes (26): Consequences, Context, Decision, Show the real gaps as [MASK] in the imputation decode stage by default, Status, Verification, Design (fixed before launch), Does asking the gaps one column at a time, the rest as [NULL], score better? (pre-registered 2026-10-01) (+18 more)
+### Community 141 - "Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow"
+Cohesion: 0.04
+Nodes (42): Add an imputation task with a value decoder, keep classification the default, and tag it in MLflow, Consequences, Considered options, Context, Decision, How to compare, Status, Consequences (+34 more)
 
-### Community 142 - "test_backfill_pretrain_gap_token_tag.py"
-Cohesion: 0.35
-Nodes (10): client(), fixture, MlflowClient, Stamping the pre-training gap token on runs recorded before it could be chosen., Every run before the choice showed its gaps to pre-training as [NULL],…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing(), test_an_existing_mirror_is_stamped_in_place_and_never_duplicated() (+2 more)
+### Community 142 - "sliced_fresh_read.py"
+Cohesion: 0.11
+Nodes (34): _call(), jobs(), manipulation(), _own_forest(), predictions(), DataFrame, float64, NDArray (+26 more)
 
 ### Community 143 - "Entries"
 Cohesion: 0.01
-Nodes (184): E01 · `[MASK]` vs `[NULL]` token path for induced cells (2026-09-10; re-checked 2026-09-11), E02 · Reduced Optuna search: six studies under cosine (2026-09-11), E03 · Promoted configuration vs defaults, cosine, seed 42 (2026-09-11 – 2026-09-12), E04 · Does the pre-training loss drop mean learning? (critique probe, 2026-09-11), E05 · Pre-training epochs 300 vs 2 (critique ablation, 2026-09-11), E06 · Decode checkpoint criterion vs ranking metric (critique probe, 2026-09-11), E07 · Plateau halvings driven by pre-training's re-rolled validation mask (critique read, 2026-09-11), E08 · Resolution and fidelity of the masked search objective (critique reads, 2026-09-11) (+176 more)
+Nodes (233): E01 · `[MASK]` vs `[NULL]` token path for induced cells (2026-09-10; re-checked 2026-09-11), E02 · Reduced Optuna search: six studies under cosine (2026-09-11), E03 · Promoted configuration vs defaults, cosine, seed 42 (2026-09-11 – 2026-09-12), E04 · Does the pre-training loss drop mean learning? (critique probe, 2026-09-11), E05 · Pre-training epochs 300 vs 2 (critique ablation, 2026-09-11), E06 · Decode checkpoint criterion vs ranking metric (critique probe, 2026-09-11), E07 · Plateau halvings driven by pre-training's re-rolled validation mask (critique read, 2026-09-11), E08 · Resolution and fidelity of the masked search objective (critique reads, 2026-09-11) (+225 more)
 
 ### Community 144 - "RsyncTransport"
 Cohesion: 0.37
 Nodes (3): CompletedProcess, rsync and ssh; through WSL on Windows, where their keys and known_hosts live., RsyncTransport
 
 ### Community 145 - "build_fold_result"
-Cohesion: 0.22
-Nodes (12): build_fold_result(), ndarray, Build the legacy per-fold classification metric set., compute_cv_summary(), DataFrame, Path, Return the legacy mean, sample standard deviation, and display string., test_build_fold_result_keeps_binary_confusion_fields_for_single_class_fold() (+4 more)
+Cohesion: 0.11
+Nodes (23): build_fold_result(), labelled_rows(), macro_average_precision(), ndarray, PR AUC: one-vs-rest average precision of each class present in ``labels``,…, Build the legacy per-fold classification metric set; with ``probabilities``…, E136: the sorted positions of the training rows whose labels fine-tuning sees.…, compute_cv_summary() (+15 more)
 
 ### Community 146 - "DirectoryServer"
-Cohesion: 0.24
-Nodes (4): _copy(), _copy_tree(), DirectoryServer, The server as a directory on this machine: copies stand in for rsync and the…
+Cohesion: 0.19
+Nodes (5): _copy(), _copy_tree(), DirectoryServer, _make_writable_and_retry(), The server as a directory on this machine: copies stand in for rsync and the…
 
 ### Community 147 - "batched_heads_report.py"
 Cohesion: 0.27
@@ -1131,33 +1179,33 @@ Nodes (3): Protocol, How files and commands reach the server. Paths are relative
 Cohesion: 0.29
 Nodes (10): _best_baseline(), folds(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the gaps-as-mask training study (imputation-token-…, report() (+2 more)
 
-### Community 150 - "summary.py"
+### Community 150 - "NDArray"
 Cohesion: 0.12
-Nodes (29): _best_baseline_copies(), best_baseline_gaps(), _best_baselines(), best_strong_baseline_gaps(), _best_strong_baselines(), _diagnostic_roles(), external_baseline_gaps(), fold_timings_for_tracking() (+21 more)
+Nodes (15): _Labels, _NumericalFill, _pairwise_covariance(), _Predicts, bool_, DataFrame, float64, LogisticRegression (+7 more)
 
 ### Community 151 - "pretrain_decode_budget_report.py"
 Cohesion: 0.25
 Nodes (8): folds(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the decode-budget study, read from the store read-…, report(), source_of()
 
-### Community 152 - "sliced_run.py"
-Cohesion: 0.08
-Nodes (49): _fitter(), _pooled(), DataFrame, A per-(variant, seed, fold) quantity averaged over the variants, one value a…, directions(), _fitter(), jobs(), _ledger() (+41 more)
+### Community 152 - "test_baseline_cache.py"
+Cohesion: 0.20
+Nodes (23): _cells(), _direct(), _edited(), _frame(), _hits(), DataFrame, parametrize, Path (+15 more)
 
-### Community 153 - "Counter"
-Cohesion: 0.24
-Nodes (15): Counter, _best_baseline(), folds(), integrity(), interval(), _path(), DataFrame, ndarray (+7 more)
+### Community 153 - "selection_report.py"
+Cohesion: 0.27
+Nodes (14): _best_baseline(), folds(), integrity(), interval(), _path(), DataFrame, ndarray, Pre-registered analysis of the checkpoint and calibration study (imputation-… (+6 more)
 
 ### Community 154 - "2026-10-23-classification-step-zero.md"
 Cohesion: 0.05
 Nodes (33): ADR 0029: Classification search ranked on validation macro-F1, Consequences, Context, Decision, Open for the user, ADR 0032: TabPFN v2 as a separate strong tier for classification, Consequences, Context (+25 more)
 
 ### Community 155 - "ADR 0037: The bigger encoder on pendigits and letter at 40 and 60nan"
-Cohesion: 0.09
-Nodes (20): ADR 0037: The bigger encoder on pendigits and letter at 40 and 60nan, Consequences, Context, Decision, Verification (2026-11-03 10:43 GMT-3), Verification of decision 3 (2026-11-03 20:46 GMT-3), Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e113 --tally`) (+12 more)
+Cohesion: 0.33
+Nodes (6): ADR 0037: The bigger encoder on pendigits and letter at 40 and 60nan, Consequences, Context, Decision, Verification (2026-11-03 10:43 GMT-3), Verification of decision 3 (2026-11-03 20:46 GMT-3)
 
-### Community 156 - "not_miwae.py"
-Cohesion: 0.11
-Nodes (19): _FillView, fit_notmiwae_fills(), fit_vae_imputers(), _mlp(), _Model, _normal_log(), bool_, DataFrame (+11 more)
+### Community 156 - "_FillView"
+Cohesion: 0.13
+Nodes (12): _FillView, _mlp(), _Model, _normal_log(), bool_, DataFrame, NDArray, no_grad (+4 more)
 
 ### Community 157 - "Overnight on gorgona8, 2026-09-29/30"
 Cohesion: 0.18
@@ -1167,9 +1215,9 @@ Nodes (11): 1. Pre-training ablation (E24), 2. What changed in the code, 3. Pre-
 Cohesion: 0.40
 Nodes (5): 8.1 `pyproject.toml`, 8.2 Where the stubs live, 8.3 Resolver impact — verified against copies of the real `pyproject.toml` + `uv.lock`, 8.4 Honest cost to ticket 08, 8. The configuration for ticket 08
 
-### Community 159 - "tally"
-Cohesion: 0.05
-Nodes (82): RuntimeError, apply(), choose(), collect(), DataFrame, ndarray, Path, E69: per-column weights for the K + TabPFN blend, cross-fitted, offline… (+74 more)
+### Community 159 - "deployable_hybrid.py"
+Cohesion: 0.04
+Nodes (91): apply(), choose(), DataFrame, ndarray, Path, Cross-fit the weights fold by fold and write the scores, the weights and the…, Descriptive: the share of TabPFN's weight per variant and kind, and how often a…, The model's weight per column, from the other folds' cells (columns model,… (+83 more)
 
 ### Community 160 - "test_embedder.py"
 Cohesion: 0.31
@@ -1179,13 +1227,13 @@ Nodes (8): _embedder(), _mixed_frame(), DataFrame, Behaviour of the shared Tabul
 Cohesion: 0.40
 Nodes (3): _MetricClock, Hand out metric timestamps that only ever increase within this process. A flush…, Claim ``count`` consecutive milliseconds; return the first.
 
-### Community 162 - "0004-imputation-decoder-task.md"
-Cohesion: 0.06
-Nodes (28): 01. Research: how do imputation papers score mixed-type tabular imputation?, Answer, Comments, Question, 03. What is the imputation ground truth, and on which cells is error scored?, Answer, Comments, Question (+20 more)
+### Community 162 - "01. Research: how do imputation papers score mixed-type tabular imputation?"
+Cohesion: 0.40
+Nodes (4): 01. Research: how do imputation papers score mixed-type tabular imputation?, Answer, Comments, Question
 
 ### Community 163 - "backfill_search_objective_tag.py"
-Cohesion: 0.14
-Nodes (20): backfill(), BackfillReport, default_objective(), main(), _optuna_runs(), MlflowClient, Run, Stamp the ``search_objective`` tag on Optuna runs recorded before ADR 0008.… (+12 more)
+Cohesion: 0.20
+Nodes (13): backfill(), BackfillReport, default_objective(), main(), _optuna_runs(), MlflowClient, Run, Stamp the ``search_objective`` tag on Optuna runs recorded before ADR 0008.… (+5 more)
 
 ### Community 164 - "What does pre-training contribute to imputation? (pre-registered 2026-09-29)"
 Cohesion: 0.22
@@ -1203,137 +1251,133 @@ Nodes (29): load_role(), client_for(), events(), FakeServices, follow(), LocalPe
 Cohesion: 0.25
 Nodes (8): Consequences, Considered options, Context, Decision, How to compare, Mirror every run into one derived MLflow experiment per task, Outcome (2026-09-17), Status
 
-### Community 168 - "backfill_lgbm_baseline.py"
+### Community 168 - "sliced_loss_h_run.py"
 Cohesion: 0.11
-Nodes (28): Pattern, _baseline_populations(), plan_gap(), The gap-to-best-baseline statistics a run lacks, or why it will not get them.…, apply_lgbm_plan(), _as_planned_from(), _kept(), main() (+20 more)
+Nodes (33): fabricate(), Path, Both arms' cells, the recorded K and L runs and E174's H configurations, with…, arguments(), block_of(), cell_dir(), check_configuration(), control_run() (+25 more)
 
 ### Community 169 - "pretrain_objective_report.py"
 Cohesion: 0.22
 Nodes (11): folds(), interval(), _path(), DataFrame, ndarray, queue(), Pre-registered analysis of the pre-training objective study, read from the…, The pre-registered order of each of the two concurrent queues. (+3 more)
 
-### Community 171 - "Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30)"
-Cohesion: 0.14
-Nodes (12): Apply the decoder's per-column heads in batched operations by default, Consequences, Context, Decision, Status, Arms (fixed before launch), Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30), Known limits, stated in advance (+4 more)
+### Community 171 - "Apply the decoder's per-column heads in batched operations by default"
+Cohesion: 0.29
+Nodes (5): Apply the decoder's per-column heads in batched operations by default, Consequences, Context, Decision, Status
 
-### Community 173 - "cls_stage1_bar.py"
-Cohesion: 0.16
-Nodes (22): _balanced(), _codes(), _impute(), _interval(), _learn(), _out(), Any, bool_ (+14 more)
-
-### Community 174 - "TASKS.md"
-Cohesion: 0.05
-Nodes (10): H2's fresh-draw confirmation: odds 3 at seed 4848 against its MCAR siblings, confirmation seeds (E142; pre-registered 2026-11-05), Outcome (2026-11-05, 01:24 GMT-3; condition met by E139 at 00:34; 18 of 18 A1 cells and 18 TabPFN pairs on medusa1, done by 01:20 GMT-3, 0 failed), Design (fixed before the first cell), Measures and reading, fixed now (`hybrid_blend.py --tally`), Outcome (2026-10-24, 17:15 GMT-3), The per-column KC + TabPFN hybrid as an output: does E69's result hold on fresh seeds, over today's default? (E74; pre-registered 2026-10-24), Outcome, TRIDENT against its baselines on a distributional score that is not marginal: the sliced Wasserstein distance between filled and true rows (E182, T59; pre-registered 2026-11-18 13:00 GMT-3) (+2 more)
+### Community 173 - "stage4_gbdt.py"
+Cohesion: 0.09
+Nodes (40): HistGradientBoostingClassifier, _balanced(), _codes(), _impute(), _interval(), _learn(), _out(), Any (+32 more)
 
 ### Community 175 - "main"
 Cohesion: 0.06
-Nodes (43): main(), One cell of the architecture screening (imputation-architecture/01, task T03).…, configuration(), main(), One cell of the batched-heads check (imputation-pretraining/06). uv run…, E132's diagnostic: S and B on the four MNAR files, seed 42, MLflow ON (leader),…, main(), One cell of the column-wise scoring study (imputation-token-shape/01, task T02… (+35 more)
+Nodes (53): main(), One cell of the architecture screening (imputation-architecture/01, task T03).…, configuration(), main(), One cell of the batched-heads check (imputation-pretraining/06). uv run…, main(), One cell of the column-wise scoring study (imputation-token-shape/01, task T02…, T06 feasibility: a short real run, eager against ``torch.compile``, timed… (+45 more)
 
 ### Community 176 - "The deployable hybrid on `mimic-wide`: safe and still a gain where TabPFN alone is weak? (E178, T57; pre-registered 2026-11-13 08:28 GMT-3)"
 Cohesion: 0.29
 Nodes (7): Amendment (2026-11-13 11:33 GMT-3): medusa1's GPU 0 fell off the bus, the rest runs on GPU 1, Amendment (2026-11-13 19:09 GMT-3): GPU 1 was not usable either; the study is paused, nothing read, Amendment (2026-11-13 20:17 GMT-3): the rest runs on gorgona8, on the user's call; a departure from ADR 0035, Design, Measures and rule (fixed now), Outcome (2026-11-14 14:32 GMT-3; read once 2026-11-14 14:30 GMT-3, on gorgona8 at 48b6cbe, all 9 runs and their cells in), The deployable hybrid on `mimic-wide`: safe and still a gain where TabPFN alone is weak? (E178, T57; pre-registered 2026-11-13 08:28 GMT-3)
 
-### Community 177 - "setup_mlflow"
-Cohesion: 0.15
-Nodes (25): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_freeze_epochs`` and ``decode_encoder_lr_scale`` tags on… (+17 more)
+### Community 177 - "mirror_run_tree"
+Cohesion: 0.07
+Nodes (49): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_freeze_epochs`` and ``decode_encoder_lr_scale`` tags on… (+41 more)
 
-### Community 178 - "baseline_cache.py"
-Cohesion: 0.14
-Nodes (20): main(), DataFrame, FoldScorer, Fill the baseline cache for cells a study will run, before its GPU pass (plan…, _scorer(), BaselineScorer, _environment_digest(), _Family (+12 more)
+### Community 178 - "new_tables_k_seeds_h_report.py"
+Cohesion: 0.12
+Nodes (32): NamedTuple, bind(), block(), checks(), every_unit(), found(), frames_of(), gate() (+24 more)
 
 ### Community 179 - "joint_draws.py"
-Cohesion: 0.09
-Nodes (30): between(), check(), correlation(), joint_residual_draws(), measures(), model_draws(), Any, bool_ (+22 more)
+Cohesion: 0.05
+Nodes (59): MiceImputer, between(), cells(), check(), correlation(), joint_residual_draws(), measures(), model_draws() (+51 more)
 
 ### Community 180 - "mnar_family.py"
 Cohesion: 0.11
 Nodes (32): dial(), hide(), labels(), main(), mcar(), noise(), outcome(), probit() (+24 more)
 
-### Community 181 - "mlflow_utils.py"
-Cohesion: 0.10
-Nodes (22): build_hyperparams_dict(), _experiment_id(), get_or_create_mirror_experiment(), src/mlflow_utils.py ------------------- Centralised MLflow utilities for…, The id of the experiment of this name, created if absent., Return the experiment_id of the task's mirror experiment, creating it if…, Build a flat dict of all TRIDENT hyperparameters suitable for…, device (+14 more)
+### Community 181 - "runtime_environment_tags"
+Cohesion: 0.36
+Nodes (6): device, Hardware and library descriptors recorded as MLflow tags., Describe where a run trains so its timings are comparable across machines.…, runtime_environment_tags(), test_cpu_environment_tags_keep_every_key(), test_cuda_environment_tags_record_the_gpu()
 
-### Community 182 - "test_training_tasks.py"
+### Community 182 - "h_sentinel_report.py"
 Cohesion: 0.12
-Nodes (26): Return the ranking contract for a task name, rejecting unknown names., task_spec(), The per-task fold-ranking contract (ADR 0004, decisions 6 and 12)., One metric to read beside the model's: per population, the baseline whose mean…, How far the model is from the bar, as a number to sort and minimise: per fold,…, A search ranks its trials by its own objective, which need not be the fold-…, missForest is an external comparison (ADR 0017): it would set the bar on most…, ADR 0021: missForest and the linear arms form the strong tier. The bar (the… (+18 more)
+Nodes (32): cells(), checks(), committed_ticket(), expected_units(), fold_table(), _freeze_selftest(), frozen(), gate() (+24 more)
 
 ### Community 183 - "TabPFNImputer"
-Cohesion: 0.10
-Nodes (27): Factory, _Column, Any, bool_, DataFrame, float64, int64, NDArray (+19 more)
+Cohesion: 0.11
+Nodes (26): Factory, _Column, Any, bool_, DataFrame, float64, int64, NDArray (+18 more)
 
 ### Community 184 - "_DisabledMlflow"
 Cohesion: 0.18
 Nodes (4): _DisabledMlflow, info, Drop-in no-op used when an Optuna invocation disables tracking., _Run
 
 ### Community 185 - "test_training_pretraining.py"
-Cohesion: 0.12
-Nodes (28): device, Train the masked reconstruction model using the legacy optimization loop., train_pretrainer(), The training batch: ``batch_size``, shrunk so an epoch over ``row_count`` rows…, training_batch_size(), BufferedFoldTracker, Collect one fold's MLflow events until its diagnostic role is known., T14: off keeps BATCH; on, a small table gets floor(rows / N) and so at least N… (+20 more)
+Cohesion: 0.16
+Nodes (21): BufferedFoldTracker, Collect one fold's MLflow events until its diagnostic role is known., _fold(), _hyperparameters(), _learnable_dataset(), _mapping(), The pre-training stage and the objectives it can regress a masked cell onto…, A run asking for the normalised objective must not silently train the raw one. (+13 more)
 
 ### Community 187 - "Next up, in the recommended order"
 Cohesion: 0.12
 Nodes (16): Backlog, Done (2026-09-30), Later baselines and classification (plan 2026-10-17), Model selection, Next up, in the recommended order, Process, Specific follow-ups, Speed (+8 more)
 
-### Community 188 - "TRIDENT README"
-Cohesion: 0.13
-Nodes (21): credit-g Categorical Columns, electricity Categorical Columns, kr-vs-kp Categorical Columns, ADR 0002: Curated Cross-Validation MLflow Runs, ADR 0034: A host tag on every run, Consequences, Context, Decision (+13 more)
+### Community 188 - "wide_tabpfn_run.py"
+Cohesion: 0.14
+Nodes (31): ModuleType, cells_runner(), _commit(), _fabricated_root(), fold_path(), _Killed, lane_pairs(), main() (+23 more)
 
-### Community 190 - "backfill_decode_patience_tag.py"
-Cohesion: 0.16
-Nodes (17): backfill(), BackfillReport, main(), MlflowClient, Run, Stamp the ``decode_patience`` tag on imputation runs recorded before it…, Active parent and trial runs in the experiment families, never in the mirrors., _training_runs() (+9 more)
+### Community 190 - "test_backfill_decode_patience_tag.py"
+Cohesion: 0.36
+Nodes (9): client(), fixture, MlflowClient, Stamping the decode patience on imputation runs recorded before it existed., Every imputation run before the flag trained every decode epoch. A parent and…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing(), test_every_imputation_run_gets_patience_zero_and_nothing_else_is_touched() (+1 more)
 
 ### Community 191 - "backfill_decoder_heads_tag.py"
 Cohesion: 0.16
 Nodes (17): backfill(), BackfillReport, main(), MlflowClient, Run, Stamp the ``decoder_heads`` tag on imputation runs recorded before it existed.…, Active parent and trial runs in the experiment families, never in the mirrors., _training_runs() (+9 more)
 
-### Community 192 - "remasker.py"
+### Community 192 - "test_remasker.py"
 Cohesion: 0.10
-Nodes (26): ModuleList, _blocks(), _learning_rate(), _Model, _positions(), bool_, DataFrame, device (+18 more)
+Nodes (25): ModuleList, _blocks(), _learning_rate(), _Model, _positions(), bool_, DataFrame, device (+17 more)
 
 ### Community 194 - "calibration-as-imputation-output.md"
 Cohesion: 0.08
 Nodes (24): Evidence, Proposal: the calibration as the imputation output at 40% missing and above, Sources, The idea, What adopting it takes, Design (fixed before launch), Does the calibration help at 40% missing and above? (pre-registered 2026-10-16), Known limits, stated in advance (+16 more)
 
 ### Community 195 - "propensity_weights"
-Cohesion: 0.16
-Nodes (20): _blocks(), propensity_weights(), DataFrame, ndarray, Where a training fold's own gaps fall, so the decode stage's masks can follow…, Each column's features for the other columns' models, in frame order., (rows, columns) weights in ``frame``'s column order; 1 where a column has no…, draw_weighted_mask() (+12 more)
+Cohesion: 0.14
+Nodes (22): _blocks(), propensity_weights(), DataFrame, ndarray, Where a training fold's own gaps fall, so the decode stage's masks can follow…, Each column's features for the other columns' models, in frame order., (rows, columns) weights in ``frame``'s column order; 1 where a column has no…, draw_dynamic_mask() (+14 more)
 
-### Community 196 - "Do decode masks that follow the missingness help under MAR? A propensity-mask arm (E65; pre-registered 2026-10-22)"
-Cohesion: 0.33
-Nodes (6): Before the ticket (disclosed), Design (fixed before the first cell), Do decode masks that follow the missingness help under MAR? A propensity-mask arm (E65; pre-registered 2026-10-22), Measures and reading, fixed now (`mar_propensity_report.py --tally`), Outcome (2026-10-23, 05:43 GMT-3), The tag backfill (2026-10-23)
+### Community 196 - "c15_run.py"
+Cohesion: 0.11
+Nodes (28): h2(), noninferiority(), Ticket 05's per-variant call on per-seed fold differences (A1 − A2 macro-F1,…, Ticket 05's rule: per-variant calls over P's fresh draws, then the pooled D_c,…, cell_dir(), done(), machine(), Path (+20 more)
 
-### Community 197 - "_cells"
+### Community 197 - "tally"
+Cohesion: 0.09
+Nodes (40): contrast(), _defaults_kept(), main(), _masked_selection_bar(), missforest(), Cells, DataFrame, ndarray (+32 more)
+
+### Community 198 - "09-scarce-confirmation.md"
 Cohesion: 0.07
-Nodes (48): contrast(), _defaults_kept(), main(), _masked_selection_bar(), missforest(), Cells, DataFrame, ndarray (+40 more)
-
-### Community 198 - "ADR 0038: Label-scarce fine-tuning as a documented regime for classification"
-Cohesion: 0.40
-Nodes (5): ADR 0038: Label-scarce fine-tuning as a documented regime for classification, Consequences, Context, Decision, What this does not decide
+Nodes (23): ADR 0038: Label-scarce fine-tuning as a documented regime for classification, Consequences, Context, Decision, What this does not decide, Design (fixed before the first cell), Does pre-training open a channel when labels are scarce? S, T and B on a tenth and a quarter of the training labels (E136; pre-registered 2026-11-04), Outcome (2026-11-04, 23:24 GMT-3; medusa1 120 cells done 23:15 GMT-3, gorgona8 24 done 23:20 GMT-3, 0 failed) (+15 more)
 
 ### Community 199 - "TabularEmbedder"
-Cohesion: 0.04
-Nodes (63): dtype, EncodedTable, Tensor, Class that encapsulates the creation of embeddings for tabular data: -…, Per device, the (``[NULL]``, ``[MASK]``) ids of every categorical column, as…, The same table with every real gap shown as its column's ``[MASK]``. ADR 0004…, C1's arm T: the same table with every pre-training hole shown as its column's…, C15's A2: the feature columns with each filled cell back to NaN, the gap… (+55 more)
+Cohesion: 0.08
+Nodes (41): Class that encapsulates the creation of embeddings for tabular data: -…, C15's A2: the feature columns with each filled cell back to NaN, the gap…, TabularEmbedder, NormalizedEmbeddingPretrainer, Reconstructs actual cell values from the encoder's output at each column. One…, Given a masked DataFrame, asks the Transformer to reconstruct, only at [MASK]…, What the sliced term needs, fixed for the run and never saved: ``sw_score``'s…, Parameters ---------- embedder : TabularEmbedder Responsible for generating… (+33 more)
 
-### Community 202 - "0013-imputation-defaults-from-the-confirmatory-study.md"
-Cohesion: 0.06
-Nodes (30): Consequences, Context, Decision, Give the imputation task the configuration the confirmatory study chose, Status, Verification, Choose the imputation decode checkpoint on the validation rows' own gaps by default, Consequences (+22 more)
+### Community 202 - "Does the candidate configuration hold on all 21 imputation variants? (pre-registered 2026-10-01)"
+Cohesion: 0.25
+Nodes (7): Arms (fixed before launch), Does the candidate configuration hold on all 21 imputation variants? (pre-registered 2026-10-01), Known limits, stated in advance, Measures, Outcome (2026-10-01, 13:20 GMT-3), Running notes, Why
 
 ### Community 203 - "Rascunho: TRIDENT como imputador — fundamentação, metodologia, resultados e direções"
 Cohesion: 0.07
 Nodes (28): 0. Abertura `[entra]`, 10. Trabalho futuro e decisões `[entra]`, com opções neutras, 1.1 Motivação, 1.2 RQs e cobertura, 1.3 Posicionamento: os parentes e o que cada um faz `[entra]`, 1. A tese `[entra]`, 2.1 O que o fork mudou em relação ao TRIDENT do artigo `[entra]`, 2.2 Dados e variantes (+20 more)
 
-### Community 204 - "BaselineImputer"
-Cohesion: 0.05
-Nodes (54): main(), make_factory(), Add-on to mfreplay_arms.py: stock test-pass counts per fold, and arm C.…, Population, _cells(), _frame_values(), DataFrame, FoldScorerFactory (+46 more)
+### Community 204 - "_per_column"
+Cohesion: 0.40
+Nodes (5): _per_column(), bool_, DataFrame, NDArray, Series
 
-### Community 205 - "stage4_gbdt.py"
-Cohesion: 0.21
-Nodes (19): HistGradientBoostingClassifier, _atomic(), _csv(), _fit(), Fold, _folds(), _json(), Any (+11 more)
+### Community 205 - "new_tables_hybrid.py"
+Cohesion: 0.12
+Nodes (29): E211 (docs/tickets/imputation-protocol/98-categorical-hybrid.md): do E201's…, The study's rule on the 12 confirmation variants (the agent's, written before…, reading(), selftest(), summary(), calls(), cells(), _count() (+21 more)
 
 ### Community 208 - "large_batch.py"
 Cohesion: 0.08
-Nodes (27): cell_dir(), folds(), DataFrame, Path, E101: pendigits at batch 1024 with the learning rates x4, and a longer decode…, E117: the bigger encoder at 80nan, where ADR 0037's proposal stops, split by…, E119: ADR 0037's encoder off MCAR, on new MAR and MNAR variants, split by seed…, E121: ADR 0018's encoder off MCAR at 20nan, as E119 at 40-60nan, split by seed… (+19 more)
+Nodes (28): cell_dir(), folds(), DataFrame, Path, E101: pendigits at batch 1024 with the learning rates x4, and a longer decode…, E117: the bigger encoder at 80nan, where ADR 0037's proposal stops, split by…, E119: ADR 0037's encoder off MCAR, on new MAR and MNAR variants, split by seed…, E121: ADR 0018's encoder off MCAR at 20nan, as E119 at 40-60nan, split by seed… (+20 more)
 
 ### Community 210 - "Does a bigger encoder help the large tables? (pre-registered 2026-10-06)"
-Cohesion: 0.08
-Nodes (22): Consequences, Context, Decision, Status, Use a bigger encoder for imputation on pendigits_20nan and letter_20nan, Verification, Verification of decision 4 (2026-11-03 23:05 GMT-3), Design (fixed before launch) (+14 more)
+Cohesion: 0.25
+Nodes (8): Design (fixed before launch), Does a bigger encoder help the large tables? (pre-registered 2026-10-06), Known limits, stated in advance, Measures, Outcome, complete (2026-10-07, 07:30 GMT-3), Outcome, primary (2026-10-06, 21:30 GMT-3), Running notes, Why
 
 ### Community 211 - "04. The decoder model"
 Cohesion: 0.29
@@ -1355,29 +1399,29 @@ Nodes (12): cells(), contrast(), integrity(), line(), DataFrame, ndarray, Run, P
 Cohesion: 0.17
 Nodes (26): cells(), contrasts(), design(), dial(), gaps(), integrity(), line(), mcar() (+18 more)
 
-### Community 216 - "parents"
-Cohesion: 0.11
-Nodes (31): todo(), conformal(), development_primary(), _dispersion(), _interval(), _intervals(), _ledger(), _numerical() (+23 more)
+### Community 216 - "remask_ensemble.py"
+Cohesion: 0.13
+Nodes (26): conformal(), development_primary(), _dispersion(), _interval(), _intervals(), _ledger(), _numerical(), DataFrame (+18 more)
 
 ### Community 217 - "remasker_offmcar_report.py"
 Cohesion: 0.13
 Nodes (25): gaps(), main(), mar_cells(), mar_pairs(), mnar_cells(), mnar_pairs(), Cells, DataFrame (+17 more)
 
-### Community 218 - "impprobe_arms_v1_preregistered.py"
-Cohesion: 0.12
-Nodes (15): CondExpImputer, main(), make_factory(), MiceImputer, _NumericFill, _pairwise_cov(), DataFrame, ndarray (+7 more)
+### Community 218 - "MeanModeImputer"
+Cohesion: 0.08
+Nodes (22): CondExpImputer, main(), make_factory(), MiceImputer, _NumericFill, _pairwise_cov(), DataFrame, ndarray (+14 more)
 
 ### Community 219 - "fold_metrics"
-Cohesion: 0.09
-Nodes (41): compare(), Path, Classification step zero, Stage 0: reproduce an old sweep run's fold macro-F1…, The sweep's run of ``variant``: its id and its artifact directory., run(), sweep_run(), _cell(), _contrast() (+33 more)
+Cohesion: 0.10
+Nodes (38): compare(), Path, Classification step zero, Stage 0: reproduce an old sweep run's fold macro-F1…, The sweep's run of ``variant``: its id and its artifact directory., run(), sweep_run(), _cell(), _contrast() (+30 more)
 
 ### Community 221 - "confirmation_report.py"
-Cohesion: 0.13
-Nodes (23): cell(), cells(), contrast(), DataFrame, Run, Pre-registered analysis of the confirmation on the 15 unused variants…, ``readout`` (K, H, M, KC) minus ``opponent`` (an opponent of ``report_common``,…, report() (+15 more)
+Cohesion: 0.12
+Nodes (28): cells(), check_run(), checks(), contrast(), DataFrame, Run, E232's one read (docs/tickets/imputation-protocol/117-confirmation-h-…, Every parent of the tag finished, one mirror each, tags and parameters as the… (+20 more)
 
-### Community 222 - "backfill_strong_tier.py"
-Cohesion: 0.16
-Nodes (19): apply_strong_tier_plan(), _as_planned_from(), main(), _offline_mismatch(), _pending(), Plan, plan_strong_tier(), FoldScorerFactory (+11 more)
+### Community 222 - "tabpfn_sliced_report.py"
+Cohesion: 0.14
+Nodes (30): _ledger(), DataFrame, Path, assemble(), cells_file(), checks(), e182_call(), folds_of() (+22 more)
 
 ### Community 223 - "meeting_figures.py"
 Cohesion: 0.20
@@ -1391,37 +1435,37 @@ Nodes (24): Say, _change_experiment(), _change_run(), columns(), connect(), _ids
 Cohesion: 0.13
 Nodes (24): client(), _logged(), _plan(), fixture, MlflowClient, Backfilling ADR 0017 onto runs recorded before it: ``lgbm`` joins the bar,…, ADR 0016 logged missForest from forests that predicted on several threads,…, Runs recorded on the Windows PC carry KNN and hgb numbers this machine… (+16 more)
 
-### Community 226 - "test_missforest.py"
-Cohesion: 0.15
-Nodes (24): _gappy(), _imputer(), DataFrame, The missForest baseline imputer, an external comparison outside the bar (ADRs…, Where a third of every training column is missing, the rounds have gaps to fill…, The scored frame still holds the truth under every hidden cell. A fill that…, The cache keys an entry on the machine, not on its cores, and gorgona8 and the…, A forest that predicts on several threads sums its trees in whatever order they… (+16 more)
+### Community 226 - "EncodedTable"
+Cohesion: 0.08
+Nodes (22): EncodedTable, Tensor, Per device, the (``[NULL]``, ``[MASK]``) ids of every categorical column, as…, The same table with every real gap shown as its column's ``[MASK]``. ADR 0004…, C1's arm T: the same table with every pre-training hole shown as its column's…, Convert a whole DataFrame into the tensors ``forward`` consumes. Doing this…, A whole DataFrame converted to tensors once, then sliced per batch. The per-…, For each row, generates the resulting embedding: 1) Transforms each categorical… (+14 more)
 
 ### Community 228 - "generate_mar_family.py"
-Cohesion: 0.16
-Nodes (22): _categorical(), family(), main(), DataFrame, ndarray, Path, The MAR family: E63's mechanism on more tables and rates, with a slope dial…, _roundtrip() (+14 more)
+Cohesion: 0.13
+Nodes (23): _categorical(), More draws of the MAR family on one table (E193): ``generate_mar_family.py``'s…, family(), main(), DataFrame, ndarray, Path, The MAR family: E63's mechanism on more tables and rates, with a slope dial… (+15 more)
 
 ### Community 229 - "ADR 0036: A large batch and a longer decode on pendigits and letter at 20 and 40nan"
-Cohesion: 0.06
-Nodes (31): ADR 0036: A large batch and a longer decode on pendigits and letter at 20 and 40nan, Consequences, Considered options, Context, Decision, Verification (2026-10-31 18:23 GMT-3), Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --tally`) (+23 more)
+Cohesion: 0.33
+Nodes (6): ADR 0036: A large batch and a longer decode on pendigits and letter at 20 and 40nan, Consequences, Considered options, Context, Decision, Verification (2026-10-31 18:23 GMT-3)
 
-### Community 230 - "backfill_decode_calibration_tag.py"
-Cohesion: 0.27
-Nodes (10): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_calibration`` tag on imputation runs recorded before it… (+2 more)
+### Community 230 - "new_tables_report.py"
+Cohesion: 0.13
+Nodes (28): main(), E199's one read (docs/tickets/imputation-protocol/88-biodeg-tuned-bar.md):…, Ticket 84's counts over the four levels, on the outcome against both bars., selftest(), study(), summary(), main(), against() (+20 more)
 
 ### Community 231 - "retune_report.py"
 Cohesion: 0.17
 Nodes (21): _best_baseline(), _cells(), folds(), integrity(), interval(), _minutes(), _path(), _promoted() (+13 more)
 
-### Community 233 - "model_for"
-Cohesion: 0.09
-Nodes (35): column_contrasts(), _draws(), h22(), h2b(), Any, DataFrame, ndarray, random_effects() (+27 more)
+### Community 233 - "as_category_strings"
+Cohesion: 0.06
+Nodes (59): values(), column_contrasts(), _draws(), h22(), h2b(), h2b_fold(), Any, DataFrame (+51 more)
 
 ### Community 234 - "mar_family_report.py"
 Cohesion: 0.18
 Nodes (20): cells(), effect(), gaps(), _merge(), name(), DataFrame, ndarray, Path (+12 more)
 
-### Community 235 - "The decode stage's levers against washing out the encoder (E50; pre-registered 2026-10-19)"
-Cohesion: 0.07
-Nodes (24): D1: the decode curves, pre-trained against not, from the store (E49; pre-registered 2026-10-19), Data, fixed now, Measures, fixed now, Outcome (2026-10-19, 19:39 GMT-3), Question, Reading, fixed now, Design (fixed before the first cell), Launch (+16 more)
+### Community 235 - "2026-10-19-t28-why-pretraining-adds-little.md"
+Cohesion: 0.10
+Nodes (17): D1: the decode curves, pre-trained against not, from the store (E49; pre-registered 2026-10-19), Data, fixed now, Measures, fixed now, Outcome (2026-10-19, 19:39 GMT-3), Question, Reading, fixed now, Design (fixed before the first cell), Launch (+9 more)
 
 ### Community 236 - "build_mimic.py"
 Cohesion: 0.21
@@ -1431,21 +1475,21 @@ Nodes (20): cardio(), compare_with_cardio(), describe(), hourly(), main(), DataF
 Cohesion: 0.10
 Nodes (17): ADR 0035: A study may split its cells between the servers by seed, Consequences, Context, Decision, Design (fixed now), Do gorgona8 and medusa1 give the same fold scores for the same cell? (E86; pre-registered 2026-10-28), Launch and tally, Measures and rule (`cross_machine.py --tally`) (+9 more)
 
-### Community 238 - "run_from_namespace"
-Cohesion: 0.17
-Nodes (14): _format_duration(), main(), Namespace, Return a human-readable duration string., Command-line entry point for TRIDENT., Run training sequentially on every discovered dataset., run_all(), Namespace (+6 more)
+### Community 238 - "test_end_to_end_flags.py"
+Cohesion: 0.08
+Nodes (34): _format_duration(), main(), Namespace, Return a human-readable duration string., Command-line entry point for TRIDENT., Run training sequentially on every discovered dataset., run_all(), parse_args() (+26 more)
 
 ### Community 239 - "deep_baselines.py"
 Cohesion: 0.17
-Nodes (20): _atomic(), _dataset(), deal(), _fit(), _folds(), probe(), Any, DataFrame (+12 more)
+Nodes (21): _atomic(), _dataset(), deal(), _fit(), _folds(), probe(), Any, DataFrame (+13 more)
 
 ### Community 240 - "report_common.py"
-Cohesion: 0.25
-Nodes (16): baselines_in(), _best(), _excluded(), kind_ratios(), opponent(), per_type_bar(), DataFrame, float64 (+8 more)
+Cohesion: 0.13
+Nodes (27): cells(), contrast(), earlier(), _line(), Run, Pre-registered analysis of E51, today's imputation default on fresh seeds at…, ``readout`` (K, H, M or KC) minus ``opponent`` (an opponent of…, The K − ``opponent`` call on each earlier seed set that ran today's default. (+19 more)
 
-### Community 241 - "08-deep-baselines.md"
-Cohesion: 0.10
-Nodes (16): Design (fixed before the first cell), Measures and rule, fixed now (`deep_baselines.py --study e106 --tally`), Outcome, TabNet-B − TabNet (E99), same folds (descriptive, scripted, 2026-11-01 14:39 GMT-3), The tally, unedited (`deep_baselines.py --study e106 --tally`, 2026-11-01 14:39 GMT-3), Was E99's TabNet undertrained? Its tuned configuration with a bigger budget (E106; pre-registered 2026-11-01 11:26 GMT-3), Design (fixed before the first cell), Measures (`deep_baselines.py --study e107 --tally`) (+8 more)
+### Community 241 - "Was E99's TabNet undertrained? Its tuned configuration with a bigger budget (E106; pre-registered 2026-11-01 11:26 GMT-3)"
+Cohesion: 0.33
+Nodes (6): Design (fixed before the first cell), Measures and rule, fixed now (`deep_baselines.py --study e106 --tally`), Outcome, TabNet-B − TabNet (E99), same folds (descriptive, scripted, 2026-11-01 14:39 GMT-3), The tally, unedited (`deep_baselines.py --study e106 --tally`, 2026-11-01 14:39 GMT-3), Was E99's TabNet undertrained? Its tuned configuration with a bigger budget (E106; pre-registered 2026-11-01 11:26 GMT-3)
 
 ### Community 242 - "architecture_size_report.py"
 Cohesion: 0.23
@@ -1463,13 +1507,13 @@ Nodes (17): _load(), main(), _per_seed(), DataFrame, ndarray, Path, E45's and E4
 Cohesion: 0.33
 Nodes (6): Amendment 2026-11-03 22:03 GMT-3 (the user's decision, "sim"), Data (generated before the first cell; the data directory is gitignored, the scripts are the record), Design (fixed before the first cell), Does ADR 0018's bigger encoder help off MCAR at 20nan? (E121; pre-registered 2026-11-03), Measures and rule, fixed now (`large_batch.py --study e121 --tally`), Outcome (2026-11-03 22:47 GMT-3): holds under MAR and under MNAR
 
-### Community 246 - "Choosing the decode checkpoint by a distributional score (E145; pre-registered 2026-11-05)"
-Cohesion: 0.40
-Nodes (5): Amendment (2026-11-05, 19:29 GMT-3), Choosing the decode checkpoint by a distributional score (E145; pre-registered 2026-11-05), Design and rule (fixed before the first cell), Outcome (2026-11-05, 20:22 GMT-3; 72 of 72 cells on medusa1, 0 failed, the last queue done 20:12 GMT-3), The tag's backfill (2026-11-05, applied 18:53 to 19:54 GMT-3, verified 20:03 GMT-3)
+### Community 246 - "51-decode-metric.md"
+Cohesion: 0.20
+Nodes (8): Amendment (2026-11-05, 19:29 GMT-3), Choosing the decode checkpoint by a distributional score (E145; pre-registered 2026-11-05), Design and rule (fixed before the first cell), Outcome (2026-11-05, 20:22 GMT-3; 72 of 72 cells on medusa1, 0 failed, the last queue done 20:12 GMT-3), The tag's backfill (2026-11-05, applied 18:53 to 19:54 GMT-3, verified 20:03 GMT-3), Design and rule (fixed before the first fit), Outcome (2026-11-05, 21:12 GMT-3; 36 of 36 (variant, seed) files, run on medusa1's CPUs at 21:11 GMT-3), Which fills serve a downstream classifier: the checkpoint by `impute_score` or by `dist_score`? (E146, a pilot; pre-registered 2026-11-05)
 
-### Community 247 - "62-hybrid-fresh-seeds.md"
-Cohesion: 0.05
-Nodes (37): Design, Measures and rule (fixed now), Outcome (2026-11-08 11:46 GMT-3), Printout (unedited), The deployable hybrid with missForest where TRIDENT trails it (E162, T54; pre-registered 2026-11-08 11:01 GMT-3), Design, Measures and rule (fixed now), Outcome (2026-11-08 22:05 GMT-3) (+29 more)
+### Community 247 - "E163 on fresh seeds (E166, T55; pre-registered 2026-11-09 00:57 GMT-3)"
+Cohesion: 0.06
+Nodes (28): Design, Measures and rule (fixed now), Outcome (2026-11-08 22:05 GMT-3), The missForest-side hybrid on every variant with T39's cell tables (E164, T54; pre-registered 2026-11-08 21:14 GMT-3), A deployable rule that picks the hybrid's other side, TabPFN or missForest (E165, T54; pre-registered 2026-11-08 21:14 GMT-3), Design, Measures and rule (fixed now), Outcome (2026-11-08 22:05 GMT-3) (+20 more)
 
 ### Community 248 - "c15_stage0.py"
 Cohesion: 0.21
@@ -1484,8 +1528,8 @@ Cohesion: 0.12
 Nodes (17): 1. The evidence, 2. What pre-training optimises now, 3. Hypotheses, 4. What the literature offers, 5. Recommended order, H1 · The objective collapses onto the column-constant part of its target, H2 · The target is in the wrong space, so what the encoder learns does not transfer, H3 · The decode stage repeats the pretext and washes the encoder out (+9 more)
 
 ### Community 251 - "classcond_run.py"
-Cohesion: 0.13
-Nodes (25): _best(), cell_dir(), cells(), folds(), on_class_scale(), DataFrame, ndarray, Path (+17 more)
+Cohesion: 0.09
+Nodes (34): _best(), cell_dir(), cells(), folds(), on_class_scale(), DataFrame, ndarray, Path (+26 more)
 
 ### Community 252 - "test_generate_mnar.py"
 Cohesion: 0.17
@@ -1496,12 +1540,12 @@ Cohesion: 0.13
 Nodes (13): Design proposed, Proposal: multiple imputation with draws joint across a row's gaps (would be E179, T56; drafted 2026-11-13 20:24 GMT-3), Risks said now, The user's calls, Why, Design (fixed now), Measures and rule (fixed now), Multiple imputation from H's fills: do Rubin's intervals cover? (E175, T56; pre-registered 2026-11-12 23:13 GMT-3) (+5 more)
 
 ### Community 254 - "mfreplay_arms.py"
-Cohesion: 0.09
-Nodes (13): main(), make_factory(), MissForestSeqImputer, _missing_of(), DataFrame, ndarray, Probe: replay vs sequential test-time fill for the fork's real missForest…, A frame to be filled sequentially during the fit. (+5 more)
+Cohesion: 0.08
+Nodes (14): main(), make_factory(), MissForestSeqImputer, _missing_of(), DataFrame, ndarray, Probe: replay vs sequential test-time fill for the fork's real missForest…, A frame to be filled sequentially during the fit. (+6 more)
 
 ### Community 255 - "occlusion_spread.py"
-Cohesion: 0.15
-Nodes (18): _files(), Path, E88's cells: E84's 12 shifted variants at 60nan, at E84's seeds; 10 and 5 of 12…, E85's cells: the ten tables at 20nan and 80nan, each at the seed set its…, E79's cells: the ten tables at 60nan, each at the seed set whose earlier runs K…, _use_grid(), _use_mechanisms(), _use_sixty() (+10 more)
+Cohesion: 0.23
+Nodes (13): _files(), E79's cells: the ten tables at 60nan, each at the seed set whose earlier runs K…, _use_sixty(), check(), fold_values(), _ledger(), _mean(), DataFrame (+5 more)
 
 ### Community 256 - "mcar_draws_report.py"
 Cohesion: 0.19
@@ -1511,17 +1555,17 @@ Nodes (17): cells(), contrast(), draw_name(), gate(), _merge(), pattern(), DataF
 Cohesion: 0.20
 Nodes (14): inputs(), DataFrame, ndarray, E150: fills and gap patterns judged by a mortality classifier…, The four tables a fold's classifier reads: numerical columns standardised,…, The ticket's classifier, fitted on the training rows and scored on the test…, run(), score() (+6 more)
 
-### Community 258 - "distribution_scores"
-Cohesion: 0.22
-Nodes (14): distribution_scores(), naive_distances(), DataFrame, A distributional score for imputed cells, read beside ``impute_score``…, The mean/mode fill's own distances, averaged over the columns of each kind: a…, ``wd_num_z``, ``tv_cat`` and ``dist_score`` of scored cells carrying ``actual``…, _cells(), DataFrame (+6 more)
+### Community 258 - "_ValidationGapScore"
+Cohesion: 0.10
+Nodes (22): Tensor, The validation rows' induced ``impute_score`` of the model's current weights,…, What ``dist_score`` needs beside the cells, fixed for the fold: each numerical…, What ``sw_score`` needs, fixed for the fold (imputation-protocol/72): the rows…, ``impute_score_classcond``: the same errors over the class-conditional fill's,…, _ValidationGapScore, distribution_scores(), naive_distances() (+14 more)
 
 ### Community 259 - "tabpfn_report.py"
 Cohesion: 0.23
 Nodes (15): contrast(), _has_kc(), main(), Cells, DataFrame, ndarray, Path, Run (+7 more)
 
 ### Community 260 - "electricity_report.py"
-Cohesion: 0.22
-Nodes (14): common_cells, _cells(), columns_table(), main(), _per_column(), profile(), DataFrame, Series (+6 more)
+Cohesion: 0.27
+Nodes (12): common_cells, _cells(), columns_table(), main(), _per_column(), profile(), DataFrame, Series (+4 more)
 
 ### Community 261 - "make_mimic_variants.py"
 Cohesion: 0.18
@@ -1535,13 +1579,13 @@ Nodes (14): cell_dir(), _diff(), folds(), DataFrame, ndarray, Path, E86: do gorg
 Cohesion: 0.26
 Nodes (14): E115 (descriptive): per mechanism, TRIDENT − baseline pooled over its variants,…, tally_e115(), best_config(), claim(), eval_dir(), evaluate(), Path, E98: step zero Stage 4, the TRIDENT arm tuned on validation (classification-… (+6 more)
 
-### Community 264 - "backfill_host_tag.py"
-Cohesion: 0.21
-Nodes (11): RunTag, backfill(), main(), MlflowClient, Stamp the ``host`` tag on runs recorded before it, from their ``gpu_name`` (ADR…, _tag(), client(), fixture (+3 more)
+### Community 264 - "Stating the imputation results on H, the deployable readout (plan, 2026-12-09 13:27 GMT-3)"
+Cohesion: 0.07
+Nodes (29): Costs in one place, Decisions asked of the user, E214 decided (2026-12-10), E214 read; E196 at H decided (2026-12-11), E223 read (2026-12-11), E224 read (2026-12-12), E225 read (2026-12-12), E226 read (2026-12-12) (+21 more)
 
 ### Community 265 - "Plan: improve the imputation experiment protocol and baselines (2026-10-17)"
-Cohesion: 0.14
-Nodes (14): 0. What this plan rests on, 1. Where E40 changes or overlaps the review, 3. Experiment drafts (one ticket each), 4. ADRs this needs, 5. Schedule (two weeks from Saturday 2026-10-17, GMT-3), 6. Risks and traps, 7. Decisions only the user can make, 8. What this plan does not do (+6 more)
+Cohesion: 0.09
+Nodes (23): 0. What this plan rests on, 1. Where E40 changes or overlaps the review, 2. Workstreams, 2a · Reporting: one shared helper and the thesis table (T21), 2b · New baselines: condexp, inductive SoftImpute, ICE (T22), 2c · Fairness: a baseline tuning budget and a deployable checkpoint (T23), 2d · Metrics: the per-kind panel and the per-type bar (T24), 2e · Confirmation on the 15 unused variants (T25) (+15 more)
 
 ### Community 266 - "calibration_report.py"
 Cohesion: 0.29
@@ -1559,37 +1603,37 @@ Nodes (13): client(), _logged(), _plan(), fixture, Backfilling ADR 0021 onto run
 Cohesion: 0.21
 Nodes (10): _frame(), DataFrame, The shared report reading (T21): which column is K, what the bar is, and the…, E34/E35 kept the loss's epoch, so their headline is H and K sits in…, ADR 0027 makes the calibrated output the headline at 40% missing and above.…, _run(), test_k_is_the_induced_checkpoint_family_on_a_loss_run_and_the_headline_on_an_induced_one(), test_on_a_calibrated_run_k_is_the_uncalibrated_family_and_kc_the_headline() (+2 more)
 
-### Community 270 - "categorical_deficit.py"
-Cohesion: 0.28
-Nodes (12): _entropy(), _errors(), _ledger(), _parts(), DataFrame, ndarray, Path, E61: where does K lose to TabPFN on kr-vs-kp and credit-g? A per-column read,… (+4 more)
+### Community 270 - "mimic_wide_steps_h_run.py"
+Cohesion: 0.13
+Nodes (28): config_of(), arguments(), cell_dir(), check_configuration(), deal(), expected(), finished(), flags() (+20 more)
 
-### Community 271 - "mnar_smoke_report.py"
-Cohesion: 0.29
-Nodes (11): cells(), gap(), integrity(), DataFrame, ndarray, Run, Pre-registered analysis of the MNAR smoke family (imputation-protocol/05, E45).…, G on the MCAR variants must reproduce E35's cells: its K is E35's… (+3 more)
+### Community 271 - "parents"
+Cohesion: 0.10
+Nodes (29): todo(), todo(), todo(), todo(), cells(), gap(), integrity(), DataFrame (+21 more)
 
 ### Community 272 - "backfill_decode_mask_weighting_tag.py"
-Cohesion: 0.27
-Nodes (11): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_mask_weighting`` tag on imputation runs recorded before it… (+3 more)
+Cohesion: 0.14
+Nodes (22): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_mask_weighting`` tag on imputation runs recorded before it… (+14 more)
 
 ### Community 273 - "backfill_embedding_lookup_tag.py"
-Cohesion: 0.27
-Nodes (11): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``embedding_lookup`` tag on imputation runs recorded before it (T06).… (+3 more)
+Cohesion: 0.14
+Nodes (22): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``embedding_lookup`` tag on imputation runs recorded before it (T06).… (+14 more)
 
 ### Community 274 - "Does pre-training help classification under the upstream code's defaults? (E118; pre-registered 2026-11-03)"
 Cohesion: 0.40
 Nodes (5): Design (fixed before the first cell), Does pre-training help classification under the upstream code's defaults? (E118; pre-registered 2026-11-03), Measures and rule, fixed now (`cls_tenfold.py --study e118 --tally`), Outcome, The tally, unedited (`cls_tenfold.py --study e118 --tally`, medusa1, 2026-11-03 14:26 GMT-3)
 
 ### Community 275 - "TRIDENT on 10,000 rows of `mimic-wide` at the full table's optimizer steps: is the capped arm's loss rows or steps? (E180, T57; pre-registered 2026-11-14 19:39 GMT-3)"
-Cohesion: 0.40
-Nodes (5): Amendment (2026-11-15 21:20 GMT-3): the leader left the network, four cells failed, the queues wait for it; nothing read, Amendment (2026-11-18 11:27 GMT-3): the resume script died with gorgona8's reboots; restarted, still 11 of 27, nothing read, Design, Measures and rule (fixed now), TRIDENT on 10,000 rows of `mimic-wide` at the full table's optimizer steps: is the capped arm's loss rows or steps? (E180, T57; pre-registered 2026-11-14 19:39 GMT-3)
+Cohesion: 0.25
+Nodes (8): Amendment (2026-11-15 21:20 GMT-3): the leader left the network, four cells failed, the queues wait for it; nothing read, Amendment (2026-11-18 11:27 GMT-3): the resume script died with gorgona8's reboots; restarted, still 11 of 27, nothing read, Amendment (2026-11-18 18:47 GMT-3): medusa1 fell again after three cells; 14 of 27, queues ended, nothing relaunched, Amendment (2026-11-18 19:38 GMT-3): gorgona8 leads, on the user's call; the third amendment's cause corrected; 13 cells relaunched, Design, Measures and rule (fixed now), Outcome (2026-11-19 14:43 GMT-3): refuted, the loss is rows, TRIDENT on 10,000 rows of `mimic-wide` at the full table's optimizer steps: is the capped arm's loss rows or steps? (E180, T57; pre-registered 2026-11-14 19:39 GMT-3)
 
 ### Community 276 - "mar_tuned_bar_report.py"
 Cohesion: 0.22
 Nodes (12): cells(), gaps(), _merge(), pairs(), DataFrame, ndarray, Path, Run (+4 more)
 
-### Community 277 - "BACKLOG.md"
-Cohesion: 0.05
-Nodes (36): Add missForest, with random forests and with LightGBM, to the baseline imputers, Bias, Consequences, Considered options, Context, Decision, Outcome, Status (+28 more)
+### Community 277 - "Ticket 0003: Training Loop Performance (Behavior-Preserving)"
+Cohesion: 0.22
+Nodes (8): Exactness standard and result, Fixes included, Found and deliberately NOT fixed, Measured speedup, Problem, Status, Ticket 0003: Training Loop Performance (Behavior-Preserving), What changed
 
 ### Community 278 - "TRIDENT against MLP and SAINT under MAR and MNAR at 60nan (E115, descriptive; pre-registered 2026-11-03 00:53 GMT-3)"
 Cohesion: 0.17
@@ -1600,36 +1644,36 @@ Cohesion: 0.17
 Nodes (12): An equal, validation-only tuning budget for the baselines (E42; pre-registered 2026-10-16), Cells, Design (fixed before the first score), Grids, Known limits, stated in advance, Measures, Note 2026-10-16, about 23:15 GMT-3: the output contract E44 reads, Note 2026-10-16, about 23:45 GMT-3: the driver, and two passes instead of one (+4 more)
 
 ### Community 280 - "Confirmation on the 15 unused variants (E44; pre-registered 2026-10-16)"
-Cohesion: 0.17
-Nodes (12): Cells, splits and runs, Configuration, Confirmation on the 15 unused variants (E44; pre-registered 2026-10-16), Design (fixed before launch), Known limits, stated in advance, Launch (2026-10-17, 01:51 GMT-3), Measures, Offline readings (added 2026-10-17, 15:45 GMT-3) (+4 more)
+Cohesion: 0.15
+Nodes (13): Amendment (2026-11-30 15:21 GMT-3): `biodeg` is a confirmation table, whole (the user's decision), Cells, splits and runs, Configuration, Confirmation on the 15 unused variants (E44; pre-registered 2026-10-16), Design (fixed before launch), Known limits, stated in advance, Launch (2026-10-17, 01:51 GMT-3), Measures (+5 more)
 
 ### Community 281 - "stage4_tally.py"
 Cohesion: 0.30
 Nodes (11): E99's rule: per level and baseline, TRIDENT − baseline test macro-F1 over 270…, tally(), _f1(), fork(), gbdt(), main(), DataFrame, ndarray (+3 more)
 
-### Community 282 - "backfill_decode_checkpoint_tag.py"
-Cohesion: 0.27
-Nodes (10): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_checkpoint`` tag on imputation runs recorded before it… (+2 more)
+### Community 282 - "sliced_loss_run.py"
+Cohesion: 0.11
+Nodes (24): E187: the default run (K) and the run whose checkpoint is chosen by…, E185: E184's sliced Wasserstein decode-loss term (``--decode_sw_weight 0.8``)…, E184's rule with its worse allowance scaled from 2 of 18 to 1 of 8 (ticket 74)., _rule(), flags(), gate(), _logged_sliced(), pairing() (+16 more)
 
 ### Community 283 - "backfill_pretrain_gap_token_tag.py"
-Cohesion: 0.27
-Nodes (10): backfill(), BackfillReport, main(), _mirrors_by_source(), _pretraining_runs(), MlflowClient, Run, Every active mirror run, by the run it mirrors. (+2 more)
+Cohesion: 0.15
+Nodes (20): backfill(), BackfillReport, main(), _mirrors_by_source(), _pretraining_runs(), MlflowClient, Run, Every active mirror run, by the run it mirrors. (+12 more)
 
-### Community 284 - "C15 Stage 2: MICE without an indicator (A4), the complete and MAR tables, H2-c2, H2.2 and H2b on development (E125; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): C15 Stage 2: MICE without an indicator (A4), the complete and MAR tables, H2-c2, H2.2 and H2b on development (E125; pre-registered 2026-11-04), Design (fixed before the first cell), Measures and rules, fixed now (the protocol's, on development; all descriptive except as stated), Withdrawn unrun (2026-11-04 01:16 GMT-3)
+### Community 284 - "indicator_utility.py"
+Cohesion: 0.14
+Nodes (26): check(), _fill(), _gap(), _levels(), _pairs(), _pooled(), DataFrame, float64 (+18 more)
 
 ### Community 285 - "Does pre-training help classification with ten folds and five seeds? (E87; pre-registered 2026-10-28)"
 Cohesion: 0.50
 Nodes (4): Design (fixed before the first cell), Does pre-training help classification with ten folds and five seeds? (E87; pre-registered 2026-10-28), Measures and rule, fixed now (`cls_tenfold.py --tally`), Outcome
 
-### Community 286 - "Fills and gap patterns judged by a mortality classifier (E150; pre-registered 2026-11-05 as E152)"
-Cohesion: 0.50
-Nodes (4): Design and rule (fixed before the first cell), Fills and gap patterns judged by a mortality classifier (E150; pre-registered 2026-11-05 as E152), Implementation (2026-11-06, before any cell), Outcome (2026-11-06 10:27 GMT-3)
+### Community 286 - "off_mcar_contrast.py"
+Cohesion: 0.13
+Nodes (24): _call(), _d(), _fabricated(), _ledgers(), _of(), prior(), DataFrame, Series (+16 more)
 
-### Community 287 - "electricity_split.py"
-Cohesion: 0.30
-Nodes (11): _bar(), _contrast(), _ledger(), DataFrame, Path, E54, T29's test: is the boosters' lead on electricity carried by ``date`` as a…, _score(), split() (+3 more)
+### Community 287 - "readout_key"
+Cohesion: 0.19
+Nodes (12): loss_belongs_to(), E180's reading of one variant from its three calls (mimic/17): the capped arm…, arms(), contrasts(), E180's reading per variant at ``readout`` (None: H); prints mimic/17's lines.…, E180's arm names of a variant by role: F full, C capped, S capped at the full…, selftest(), The column holding the model's ``readout`` (K, H, M or KC) of ``metric`` on… (+4 more)
 
 ### Community 288 - "barcheck_verdicts.py"
 Cohesion: 0.20
@@ -1663,25 +1707,25 @@ Nodes (9): _collapse_call(), main(), _probe(), DataFrame, ndarray, Path, Pre-reg
 Cohesion: 0.30
 Nodes (3): The MLflow server and the tunnel, both bound to 127.0.0.1:<port>; never both on…, Stop the whole process group: uv, mlflow and its uvicorn workers (ADR 0009)., Services
 
-### Community 297 - "0028-tabpfn-joins-the-strong-tier-as-an-offline-member.md"
-Cohesion: 0.17
-Nodes (10): Consequences, Considered options, Context, Decision, Status, TabPFN v2 joins the strong tier as an offline member, ADR 0025's panel on K against TabPFN, confirmation set (E56; pre-registered 2026-10-21), Design (fixed before the first cell) (+2 more)
+### Community 297 - "2026-10-17-experiment-improvements.md"
+Cohesion: 0.04
+Nodes (46): Consequences, Context, Decision, Read every imputation comparison one way: verdict tallies per opponent, the test named, Status, Consequences, Considered options, Context (+38 more)
 
 ### Community 298 - "test_backfill_decode_encoder_tags.py"
 Cohesion: 0.30
 Nodes (11): client(), fixture, MlflowClient, Stamping the decode stage's encoder levers on imputation runs recorded before…, Every imputation run before E50 trained every parameter from the start. A…, The fast path: a stamped run that already has a mirror gets the two tags on…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+3 more)
 
 ### Community 299 - "A deployable calibration: fitted on the validation mask, read with H (E47; pre-registered 2026-10-18)"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (9): A deployable calibration: fitted on the validation mask, read with H (E47; pre-registered 2026-10-18), Cells, Design (fixed before launch), Known limits (note added 2026-10-18, about 23:20 GMT-3, before any score was read), Launch, Measures, Outcome (2026-10-19, 01:39 GMT-3), Reading, fixed now (+1 more)
 
 ### Community 300 - "An MNAR smoke family: value-dependent missingness at the MCAR counts (E45; pre-registered 2026-10-17)"
 Cohesion: 0.22
 Nodes (9): An MNAR smoke family: value-dependent missingness at the MCAR counts (E45; pre-registered 2026-10-17), Arms (runner `scripts/experiments/mnar_smoke_run.py`, tag `experiment=mnar-smoke-2026-10-17` plus `arm`), Cells, seeds and runs, Data (`datasets/generate_mnar.py`, seed 1060), Design (fixed before launch), Launch, Measures, Outcome (2026-10-17, 12:24 GMT-3) (+1 more)
 
-### Community 301 - "test_backfill_decode_mask_weighting_tag.py"
-Cohesion: 0.30
-Nodes (11): client(), fixture, MlflowClient, Stamping the decode mask weighting on imputation runs recorded before E65 (none…, Every imputation run before E65 hid its decode training cells uniformly. A…, The fast path: a stamped run that already has a mirror gets the tags on that…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+3 more)
+### Community 301 - "backfill_decode_huber_delta_tag.py"
+Cohesion: 0.14
+Nodes (22): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_huber_delta`` tag on imputation runs recorded before it… (+14 more)
 
 ### Community 302 - "run_retune_queue.sh"
 Cohesion: 0.28
@@ -1691,24 +1735,24 @@ Nodes (7): best_of(), MKL_NUM_THREADS, OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, pi
 Cohesion: 0.36
 Nodes (8): cell_dir(), folds(), DataFrame, Path, E100: does a steps-aware training batch help the small tables? (imputation-…, tally(), todo(), train()
 
-### Community 304 - "test_backfill_embedding_lookup_tag.py"
-Cohesion: 0.30
-Nodes (11): client(), fixture, MlflowClient, Stamping the embedding lookup on imputation runs recorded before T06 (none…, Every imputation run before T06 read its categorical tables one column at a…, The fast path: a stamped run that already has a mirror gets the tags on that…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+3 more)
+### Community 304 - "backfill_decode_sw_weight_tag.py"
+Cohesion: 0.14
+Nodes (22): backfill(), BackfillReport, main(), _mirrors_by_source(), MlflowClient, Run, Every active mirror run, by the run it mirrors., Stamp the ``decode_sw_weight`` tag on imputation runs recorded before it… (+14 more)
 
-### Community 305 - "Path"
-Cohesion: 0.22
-Nodes (9): Path, Both tasks read datasets/hiperparams/<base>/<dataset>.json, and it names no…, Backlog I2: the study used to overwrite…, Classification's promoted file would be the shared ``<dataset>.json``…, A variant with gaps beside the fixture's complete table, so an induced study…, test_a_classification_study_no_longer_writes_the_shared_file_on_its_own(), test_a_finished_imputation_study_leaves_the_shared_config_alone(), test_promotion_is_refused_for_classification_before_any_trial() (+1 more)
+### Community 305 - "biodeg_h_report.py"
+Cohesion: 0.13
+Nodes (24): block(), cells(), checks(), contrast(), fabricate(), gate(), main(), masked_bar() (+16 more)
 
-### Community 306 - "Let an imputation study rank its trials by the validation split's induced gaps"
-Cohesion: 0.20
-Nodes (7): Consequences, Considered options, Context, Decision, Let an imputation study rank its trials by the validation split's induced gaps, Status, Verification
+### Community 306 - "h_sentinel_run.py"
+Cohesion: 0.15
+Nodes (23): fabricate(), Recorded K runs and H runs with made-up numbers; tables with no numerical…, check_configuration(), level_of(), Path, E219 (docs/tickets/imputation-protocol/106-h-sentinels.md; plan…, The recorded K run of the cell (E190, E197, E198 or E200): its one run…, ``mine`` is the recorded configuration of the cell but for the readout; the… (+15 more)
 
-### Community 307 - "test_backfill_encoder_final_norm_tag.py"
-Cohesion: 0.35
-Nodes (10): client(), fixture, MlflowClient, Stamping the encoder's final norm on runs recorded before it could be chosen., Every run before the choice ended its encoder without a final norm, whichever…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing(), test_an_existing_mirror_is_stamped_in_place_and_never_duplicated() (+2 more)
+### Community 307 - "off_mcar_contrast_h_run.py"
+Cohesion: 0.13
+Nodes (24): bind(), check_configuration(), deal(), e196_deal(), flags(), Path, E224 (docs/tickets/imputation-protocol/111-off-mcar-contrast-h.md; plan…, Point E192's runner (state, arm, tag) and E219's runner (state, tag, units,… (+16 more)
 
 ### Community 308 - "A deployable decode checkpoint (E43; pre-registered 2026-10-16)"
-Cohesion: 0.22
+Cohesion: 0.25
 Nodes (8): A deployable decode checkpoint (E43; pre-registered 2026-10-16), Checks before launch, on credit-g_60nan at seed 404 (an E40 cell), with `--no-mlflow`, Design (fixed before launch), Known limits, stated in advance, Measures, Outcome (2026-10-17, 02:00 GMT-3), The code (landed with this ticket), Why
 
 ### Community 309 - "Does the re-masking spread still rank errors under MNAR and MAR? (E84; pre-registered 2026-10-27)"
@@ -1731,21 +1775,21 @@ Nodes (6): Curve, _curves(), main(), D1 of T28 (E49): the decode curves, pre-tra
 Cohesion: 0.29
 Nodes (6): 05. Data support for evaluation, Acceptance criteria, Comments, Constraints, Goal, Seams under test
 
-### Community 314 - "03-primary.md"
-Cohesion: 0.10
-Nodes (17): Arms (the code), C1: does the `[NULL]`/`[MASK]` split earn its place? (plan, 2026-11-04), Constraints, Cuts, Decisions, The claim, What is reused (the store checked first), C1 cut 1: gate G1, the indicators-only probe (E129; pre-registered 2026-11-04) (+9 more)
+### Community 314 - "03-stage1.md"
+Cohesion: 0.03
+Nodes (55): C15: `[NULL]` tokens against imputation + indicator under informative missingness (plan, 2026-11-03), Constraints, Decisions, Fork changes, in the order the stages need them, Stages, The claim, Arms (the code), C1: does the `[NULL]`/`[MASK]` split earn its place? (plan, 2026-11-04) (+47 more)
 
 ### Community 315 - "barcheck_tally.py"
 Cohesion: 0.38
 Nodes (5): lvl(), Tally verdicts by missing level and by table from barcheck_out.txt (stdlib…, recs: list of (variant, pop, outcome)., show(), tbl()
 
-### Community 316 - "H2 behind an external gate: A1 against A2 on fresh seeds, on P's fresh draws and on MIMIC-IV's natural tables (E155, T51; pre-registered 2026-11-06)"
-Cohesion: 0.29
-Nodes (7): A deviation, named, Design (fixed now), Disclosure (what is known before the first cell), H2 behind an external gate: A1 against A2 on fresh seeds, on P's fresh draws and on MIMIC-IV's natural tables (E155, T51; pre-registered 2026-11-06), Launch note (2026-11-06 18:21 GMT-3, before any cell ended), Outcome (2026-11-06 21:48 GMT-3): inconclusive on both primaries; the secondary reads *gains*, Rule, fixed now
+### Community 316 - "11-h2-external-gate.md"
+Cohesion: 0.04
+Nodes (50): A deviation, named, Design (fixed now), Disclosure (what is known before the first cell), H2 behind an external gate: A1 against A2 on fresh seeds, on P's fresh draws and on MIMIC-IV's natural tables (E155, T51; pre-registered 2026-11-06), Launch note (2026-11-06 18:21 GMT-3, before any cell ended), Outcome (2026-11-06 21:48 GMT-3): inconclusive on both primaries; the secondary reads *gains*, Rule, fixed now, Data (written 2026-11-06, before this ticket's commit; the scripts are the record) (+42 more)
 
-### Community 317 - "Does A1 close on A2 where the gap depends on the outcome, not on the value? MIMIC-IV complete tables with known mechanisms (E156, T52; pre-registered 2026-11-06)"
-Cohesion: 0.29
-Nodes (7): Data (written 2026-11-06, before this ticket's commit; the scripts are the record), Design (fixed now), Disclosure (what is known before the first cell), Does A1 close on A2 where the gap depends on the outcome, not on the value? MIMIC-IV complete tables with known mechanisms (E156, T52; pre-registered 2026-11-06), Limits, stated now, Outcome (2026-11-07 03:53 GMT-3): not confirmed; every call is *no verdict*, and A1 does not trail A2 under MCAR on these tables, Rule, fixed now
+### Community 317 - "prauc_classification.py"
+Cohesion: 0.15
+Nodes (23): baseline_file(), _calls(), check(), config(), load(), minority_ap(), pr_auc(), Any (+15 more)
 
 ### Community 318 - "TabPFN v2's classifier on E87's ten folds, plain and class-balanced (E92; pre-registered 2026-10-28)"
 Cohesion: 0.33
@@ -1759,13 +1803,17 @@ Nodes (7): Before the ticket (disclosed), Cost probe (medusa1, 2026-10-30 17:15�
 Cohesion: 0.29
 Nodes (7): Amendment (2026-11-02 11:28 GMT-3): a NaN bug, fixed, and a relaunch, Design (fixed before the first cell), Does an EMA target make classification pre-training help? (E112, T13; pre-registered 2026-11-02 10:17 GMT-3), Measures and rule, fixed now (`cls_ema.py --tally`), Outcome, Second amendment (2026-11-02 14:31 GMT-3, before any reading): seed 202 moves to medusa1, The tally, unedited (`cls_ema.py --tally`, 2026-11-02 22:34 GMT-3)
 
+### Community 321 - "uncalibrated_utility_read.py"
+Cohesion: 0.18
+Nodes (23): cause(), _cells(), _fill(), gate(), jobs(), _ledgers(), mechanism(), _out() (+15 more)
+
 ### Community 322 - "backfill_pretrain_objective_tag.py"
 Cohesion: 0.16
 Nodes (17): backfill(), BackfillReport, main(), _pretraining_runs(), MlflowClient, Run, Stamp the ``pretrain_objective`` tag on runs recorded before ADR 0011. Every…, Active runs that pre-trained, in the experiment families, never in the mirrors. (+9 more)
 
-### Community 323 - "2. Workstreams"
-Cohesion: 0.22
-Nodes (9): 2. Workstreams, 2a · Reporting: one shared helper and the thesis table (T21), 2b · New baselines: condexp, inductive SoftImpute, ICE (T22), 2c · Fairness: a baseline tuning budget and a deployable checkpoint (T23), 2d · Metrics: the per-kind panel and the per-type bar (T24), 2e · Confirmation on the 15 unused variants (T25), 2f · MNAR: a smoke family and the t2 readout (T26), 2g · Later: MaCoDE, TabPFN v2 and classification step zero (T27) (+1 more)
+### Community 323 - "mimic_wide_steps_h_report.py"
+Cohesion: 0.15
+Nodes (22): check_cells(), checks(), committed_ticket(), counts(), finished_parent(), frame_of(), keys(), leads() (+14 more)
 
 ### Community 324 - "ReMasker on letter, the paper's rule (E159, T53; pre-registered 2026-11-07 21:43 GMT-3)"
 Cohesion: 0.33
@@ -1927,21 +1975,21 @@ Nodes (6): Consequences, Context, Decision, Remove the promoted imputation files
 Cohesion: 0.25
 Nodes (8): Consequences, Context, Decision, Hand the tracking store to a remote server whole, one writer at a time, How to use, Outcome (2026-09-29, rehearsal), Outcome (2026-10-16, decision 8), Status
 
-### Community 364 - "An offline secondary metric panel; impute_score stays the only primary"
-Cohesion: 0.33
-Nodes (5): An offline secondary metric panel; impute_score stays the only primary, Consequences, Context, Decision, Status
+### Community 364 - "report"
+Cohesion: 0.16
+Nodes (23): The read's downstream part on the 18 cells' rows; returns the primary's call., report(), _call(), _did(), _fill(), _gain(), _pair_line(), primary() (+15 more)
 
-### Community 365 - "C15: `[NULL]` tokens against imputation + indicator under informative missingness (plan, 2026-11-03)"
-Cohesion: 0.33
-Nodes (6): C15: `[NULL]` tokens against imputation + indicator under informative missingness (plan, 2026-11-03), Constraints, Decisions, Fork changes, in the order the stages need them, Stages, The claim
+### Community 365 - "Does ADR 0031's deployable hybrid hold on the twelve tables of the draw? (E201, T79; pre-registered 2026-12-01 21:36 GMT-3)"
+Cohesion: 0.09
+Nodes (22): Before the first cell (by script), Beside, the untuned bar as the runs score it, no call, Corrections and additions after the Outcome (2026-12-02 06:02 GMT-3; the call and every number of the read stand), Design and rule (fixed before the first cell), Deviations from the pre-registration, in one place, Does ADR 0031's deployable hybrid hold on the twelve tables of the draw? (E201, T79; pre-registered 2026-12-01 21:36 GMT-3), Machines (fixed before the first cell), Note (2026-12-01 21:40 GMT-3): launch (+14 more)
 
 ### Community 366 - "Quick wins and methodology review, 2026-10-16"
 Cohesion: 0.33
 Nodes (5): Caveats, Digests, Quick wins and methodology review, 2026-10-16, Scripts, Workflow results
 
-### Community 368 - "C15 Stage 1: gate G1 on the positive controls, and A1 against A2 on the development set (E124; pre-registered 2026-11-04)"
-Cohesion: 0.33
-Nodes (6): Amendment 2026-11-04 01:10 GMT-3 (machines only; the user's "utilize as gpus o melhor possivel"), C15 Stage 1: gate G1 on the positive controls, and A1 against A2 on the development set (E124; pre-registered 2026-11-04), Design (fixed before the first cell), G1's reading (2026-11-04 01:16 GMT-3): fails, 1 of 3; by the rule, C15 stops before Stage 2, Outcome (2026-11-04 01:34 GMT-3): G1 failed (above); Stage 1b, descriptive, Rules, fixed now
+### Community 368 - "encoder_off_mcar_h_report.py"
+Cohesion: 0.18
+Nodes (21): absolute(), checks(), gate(), main(), Cell, DataFrame, Path, Values (+13 more)
 
 ### Community 369 - "Thesis table with TabPFN v2 in the strong tier (built by script, 2026-10-21, 17:18 GMT-3)"
 Cohesion: 0.22
@@ -1951,37 +1999,37 @@ Nodes (9): Confirmation set (E44, seeds 707/808/909): summary, Development set a
 Cohesion: 0.22
 Nodes (9): Arms (fixed before launch), Checked before launch, Does a value target or a normalised embedding target make pre-training useful? (pre-registered 2026-09-30), Known limits, stated in advance, Measures, Operational note, 2026-09-30 01:40 GMT-3: CPU thread limit, Outcome (2026-09-30, 04:28 GMT-3), Question (+1 more)
 
-### Community 371 - "A test-time re-masking ensemble: does averaging passes help, and does their spread rank the errors? (E75; pre-registered 2026-10-24)"
-Cohesion: 0.33
-Nodes (6): A test-time re-masking ensemble: does averaging passes help, and does their spread rank the errors? (E75; pre-registered 2026-10-24), Design (fixed before the first cell), Launch checks (2026-10-24, before the first cell), Measures and reading, fixed now (`remask_ensemble.py --tally`), Outcome (2026-10-25, 02:38 GMT-3), Post hoc: cells or columns? (2026-10-25, 09:37 GMT-3; not pre-registered)
+### Community 371 - "0030-an-opt-in-per-cell-uncertainty-signal-from-re-masking.md"
+Cohesion: 0.04
+Nodes (48): ADR 0030: An opt-in per-cell uncertainty signal from re-masking passes, Consequences, Considered options, Context, Decision, Design (fixed before the reading), Does the spread grow when a cell's top sources are missing? (E80; pre-registered 2026-10-27), Measure and rule, fixed now (`occlusion_spread.py`) (+40 more)
 
 ### Community 372 - "A steps-aware training batch on the small tables (E100, T14; pre-registered 2026-10-30 17:31 GMT-3)"
-Cohesion: 0.40
+Cohesion: 0.33
 Nodes (5): A steps-aware training batch on the small tables (E100, T14; pre-registered 2026-10-30 17:31 GMT-3), Design (fixed before the first cell), Measures and rule, fixed now (`steps_rule.py --tally`), Outcome, The tally, unedited (`steps_rule.py --tally`, 2026-10-30 18:41 GMT-3)
 
-### Community 373 - "The thesis tables' cells that ADR 0036 changed, rerun on today's default (2026-11-01 16:44 GMT-3)"
-Cohesion: 0.40
-Nodes (5): Amendment (2026-11-01, 19:09 GMT-3): every cell on gorgona8, Before → after, unedited (`diff` of the scripts' outputs, 2026-11-02 02:49 GMT-3), Outcome, Second amendment (2026-11-01, 23:53 GMT-3): pendigits_60nan joins, The thesis tables' cells that ADR 0036 changed, rerun on today's default (2026-11-01 16:44 GMT-3)
+### Community 373 - "off_mcar_reseed.py"
+Cohesion: 0.15
+Nodes (20): across(), _d(), _fabricated(), _ledgers(), _load(), _plain(), prior(), DataFrame (+12 more)
 
-### Community 374 - "Intervals calibrated per bin of a row's gaps (E151, T43; pre-registered 2026-11-06)"
-Cohesion: 0.33
-Nodes (6): ADR 0030 amended (2026-11-06 16:55 GMT-3), Design (fixed now), Intervals calibrated per bin of a row's gaps (E151, T43; pre-registered 2026-11-06), Measures, Outcome (2026-11-06, 13:05 GMT-3), Reading, fixed now (on the primary 15, under K)
+### Community 374 - "wide_huber_report.py"
+Cohesion: 0.16
+Nodes (21): block(), call(), checks(), contrast(), gate(), main(), DataFrame, float64 (+13 more)
 
-### Community 375 - "test_backfill_decode_metric_tag.py"
-Cohesion: 0.36
-Nodes (8): client(), fixture, MlflowClient, Stamping ``decode_metric`` on imputation runs recorded before the flag (all…, A parent and an Optuna trial each chose a checkpoint, so they get the stamp,…, _seed_runs(), test_an_existing_mirror_is_stamped_in_place_and_a_missing_one_is_made(), test_every_imputation_run_gets_impute_score_and_nothing_else_is_touched()
+### Community 375 - "Does the default's standing hold on the six tables left in the draw? (E200, T78; pre-registered 2026-12-01 17:04 GMT-3)"
+Cohesion: 0.10
+Nodes (21): Addition (2026-12-01 20:47 GMT-3): the twelve tables listed, beside, no call, Addition (2026-12-01 21:40 GMT-3): the twin split for `splice`, beside, no call, Amendment (2026-12-01 17:15 GMT-3): more of the work moves to medusa1, on the user's instruction, Before the first cell (by script), Beside, no call, Design and rule (fixed before the first cell; E197's, scaled to 24 variants), Deviations and disclosures, in one place, Does the default's standing hold on the six tables left in the draw? (E200, T78; pre-registered 2026-12-01 17:04 GMT-3) (+13 more)
 
-### Community 376 - "Datasets read from outside the checkout (T50, stage 0; written 2026-11-05)"
-Cohesion: 0.33
-Nodes (6): Datasets read from outside the checkout (T50, stage 0; written 2026-11-05), Done when, The change, The toy problem, When, Where things live
+### Community 376 - "gas_drift_h_run.py"
+Cohesion: 0.14
+Nodes (19): e210_queues(), on_disk(), Path, E222 (docs/tickets/imputation-protocol/109-gas-drift-standing-h.md; plan…, E210's medusa1 deal from its ``progress.log``: each queue's seed-13 cells in…, The store's host tag of every finished non-mirror arm-K parent of E190 and…, The cell's recorded K run: E210's medusa1 run for seed 13, E190's run for 42…, Whether the cell's recorded K run is on this machine's disk (gorgona8: all;… (+11 more)
 
-### Community 377 - "Two tables from the kg-impute cohort (T50, stage 0; written 2026-11-05)"
-Cohesion: 0.33
-Nodes (6): Donor tables, for E149, Limits, `mimic-cardio`, `mimic-sofa`, Names and files, Two tables from the kg-impute cohort (T50, stage 0; written 2026-11-05)
+### Community 377 - "_position"
+Cohesion: 0.20
+Nodes (10): _position(), bool_, _ColumnModel, DataFrame, float64, NDArray, Numerical columns, then one one-hot block per categorical column; NaN where…, Numerical columns, then categorical ones as vocabulary indices; NaN where… (+2 more)
 
-### Community 378 - "ReMasker on the MIMIC-IV tables with natural gaps (E161, T53; pre-registered 2026-11-08 10:50 GMT-3)"
-Cohesion: 0.33
-Nodes (6): Design, Diagnostic after the read (2026-11-08 20:24 GMT-3), Measures and rule (fixed now), Outcome (2026-11-08 13:46 GMT-3), ReMasker on the MIMIC-IV tables with natural gaps (E161, T53; pre-registered 2026-11-08 10:50 GMT-3), The thesis sentence (accepted 2026-11-08 20:24 GMT-3)
+### Community 378 - "imputer_prauc.py"
+Cohesion: 0.20
+Nodes (19): check(), check_tabpfn(), _e205_files(), e205_units(), _files(), load(), load_tabpfn(), mechanism() (+11 more)
 
 ### Community 379 - "ADR 0031: An opt-in offline hybrid output: KC and TabPFN, per column"
 Cohesion: 0.40
@@ -2043,9 +2091,9 @@ Nodes (5): MKL_NUM_THREADS, OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, run_steps_rul
 Cohesion: 0.33
 Nodes (5): MKL_NUM_THREADS, OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, run_tabpfn_tenfold_queue.sh script, TZ
 
-### Community 394 - "ADR 0030: An opt-in per-cell uncertainty signal from re-masking passes"
-Cohesion: 0.40
-Nodes (5): ADR 0030: An opt-in per-cell uncertainty signal from re-masking passes, Consequences, Considered options, Context, Decision
+### Community 394 - "off_mcar_draws.py"
+Cohesion: 0.19
+Nodes (19): _did(), _gain(), _ledgers(), primary(), DataFrame, Series, E193 (docs/tickets/imputation-protocol/82): does E192's call on ``kr-vs-kp``…, When the run's last fold ledger was written: a cell computed earlier did not… (+11 more)
 
 ### Community 395 - "Score baseline imputers on exactly the cells the decoder is scored on"
 Cohesion: 0.25
@@ -2056,16 +2104,16 @@ Cohesion: 0.50
 Nodes (4): main(), Path, Build docs/reports/2026-11-15-reuniao-pesquisadores.html (page) and…, render()
 
 ### Community 398 - "Ticket 0005: Batched MLflow Metric Writes (Behavior-Preserving)"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Exactness standard and result, Measured speedup, Problem, Status, Tests, Ticket 0005: Batched MLflow Metric Writes (Behavior-Preserving), What changed
 
-### Community 400 - "C15 Stage 0: the driving columns and gate G2, which variants carry informative missingness? (E122; pre-registered 2026-11-03)"
-Cohesion: 0.40
-Nodes (5): C15 Stage 0: the driving columns and gate G2, which variants carry informative missingness? (E122; pre-registered 2026-11-03), Data (generated before the first cell; the data directory is gitignored, the scripts are the record), Design (fixed before the first cell), Outcome (2026-11-03 23:45 GMT-3): G2 invalid, two of the three positive controls fail; by the rule, C15 stops here, Rule, fixed now (`c15_stage0.py --tally`)
+### Community 400 - "Does the H estimator of step 0a hold on tables its pool never saw? (E219; pre-registered 2026-12-10 12:54 GMT-3)"
+Cohesion: 0.11
+Nodes (19): Checks (no score), Correction (2026-12-10 14:39 GMT-3), Correction (2026-12-10 14:40 GMT-3), stamps typed by hand, Departures from the plan, Design and rule (fixed before the first cell), Does the H estimator of step 0a hold on tables its pool never saw? (E219; pre-registered 2026-12-10 12:54 GMT-3), Freeze amendment (2026-12-10 14:25 GMT-3), Gate (no score, before the read) (+11 more)
 
-### Community 401 - "Does the occlusion map hold at 20nan and 80nan? (E85; pre-registered 2026-10-27)"
-Cohesion: 0.25
-Nodes (8): Amendment (2026-10-27, 20:44 GMT-3): deferred before any cell, Design (fixed before the first cell), Does the occlusion map hold at 20nan and 80nan? (E85; pre-registered 2026-10-27), Measures and reading, Outcome (2026-10-28, 09:14 GMT-3): 80nan refuted; 20nan partial, no verdict, Outcome on all 60 cells (2026-10-28, 11:47 GMT-3): 20nan supported, 80nan refuted, Second amendment (2026-10-28, 00:30 GMT-3): running, 80nan first, on torch 2.11.0, deadline 08:30, Third amendment (2026-10-28, 10:00 GMT-3): the 20nan rate's remaining 20 cells run
+### Community 401 - "Does the forest lose on a filled table because it cannot tell a filled cell from an observed one? (E189, T66; pre-registered 2026-11-24 02:03 GMT-3)"
+Cohesion: 0.09
+Nodes (18): Design and rule (fixed before the first cell), Disclosures, Does the forest lose on a filled table because it cannot tell a filled cell from an observed one? (E189, T66; pre-registered 2026-11-24 02:03 GMT-3), Outcome (2026-11-24 02:38 GMT-3): no read on the core as pooled; on `kr-vs-kp` flags account for the loss; on `credit-g` the design cannot test it, What was seen before the first cell, Why, Design and rule (fixed before the first cell), Does the fill's downstream standing against the gaps left missing change off MCAR? (E192, T69; pre-registered 2026-11-29 12:28 GMT-3) (+10 more)
 
 ### Community 402 - "04-channel-probe.md"
 Cohesion: 0.10
@@ -2088,40 +2136,40 @@ Cohesion: 0.25
 Nodes (7): Arms (fixed before launch), Does a larger batch with a scaled learning rate keep M's scores? (pre-registered 2026-09-30), Known limits, stated in advance, Measures, Outcome (2026-09-30, 15:27 GMT-3), Question, Why
 
 ### Community 407 - "Does showing the gaps as [MASK] to pre-training help too? (pre-registered 2026-10-05)"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Design (fixed before launch), Does showing the gaps as [MASK] to pre-training help too? (pre-registered 2026-10-05), Known limits, stated in advance, Measures, Outcome (2026-10-05, 06:20 GMT-3), Running notes, Why
 
-### Community 408 - "Does the re-masking spread make intervals narrower at the same coverage? (E77; pre-registered 2026-10-25)"
-Cohesion: 0.40
-Nodes (5): Amendment (2026-10-25, about 09:58 GMT-3, before any result was read), Design (fixed now), Does the re-masking spread make intervals narrower at the same coverage? (E77; pre-registered 2026-10-25), Outcome (2026-10-25, 09:59 GMT-3), Reading, fixed now (`remask_ensemble.py --conformal`)
+### Community 408 - "logged_hyperparameters"
+Cohesion: 0.15
+Nodes (15): ADR 0036's thesis cells: today's default on the four variants it changed, at…, train(), E132's diagnostic: S and B on the four MNAR files, seed 42, MLflow ON (leader),…, configuration(), The variant's promoted file resolved today with the arm's encoder; the recipe…, cell_dir(), check(), finished() (+7 more)
 
-### Community 409 - "null_gaps_report.py"
-Cohesion: 0.39
-Nodes (7): arm_gap(), cells(), ndarray, queue(), Pre-registered analysis of E67: the gaps as ``[NULL]`` in the decode stage,…, tally(), variants()
+### Community 409 - "occlusion_map.py"
+Cohesion: 0.18
+Nodes (17): _auroc(), _block_of(), _call(), check_h(), _faithfulness(), Series, E78: which columns does the decoder fill each column from? An occlusion map,…, One fold's D: the mean over targets of (top-k error - random-k error) / base… (+9 more)
 
-### Community 410 - "evaluation_mask"
-Cohesion: 0.29
-Nodes (8): evaluation_mask(), Hide cells for scoring, the same way every time this fold is scored. Training…, _maskable(), DataFrame, Which cells a fold is scored on is fixed, so its numbers can be compared at…, Evaluation must not consume randomness training was going to use. Every seeded…, test_drawing_an_evaluation_mask_leaves_the_training_draws_alone(), test_scoring_the_same_fold_twice_asks_the_same_question()
+### Community 410 - "off_mcar_utility_run.py"
+Cohesion: 0.18
+Nodes (15): check(), first_draw(), gate(), E193: E192's run (the imputation task's default, arm ``K``) on three new gap…, The MAR variant of the pair: the variant itself, or a control's sibling of the…, E192's MAR variant at the same level., sibling(), check() (+7 more)
 
-### Community 411 - "Does the re-masking spread still rank errors under MNAR and MAR at 40nan? (E105; pre-registered 2026-10-31 10:16 GMT-3)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first cell), Does the re-masking spread still rank errors under MNAR and MAR at 40nan? (E105; pre-registered 2026-10-31 10:16 GMT-3), Measures and rule, fixed now (`spread_40nan.py --tally`), E84's, Outcome, The tally, unedited (`spread_40nan.py --tally`, 2026-10-31 12:11 GMT-3)
+### Community 411 - "Does the default's standing hold on the next three tables never run? (E198, T76; pre-registered 2026-12-01 13:00 GMT-3)"
+Cohesion: 0.12
+Nodes (16): Addition (2026-12-01 16:10 GMT-3): the twin split for `segment` and `cmc`, beside, no call, Before the first cell (by script), Beside, no call, Design and rule (fixed before the first cell; E197's, unchanged), Does the default's standing hold on the next three tables never run? (E198, T76; pre-registered 2026-12-01 13:00 GMT-3), Machines (fixed before the first cell), Note (2026-12-01 13:36 GMT-3): launch, and medusa1's second queue, Note (2026-12-01 14:49 GMT-3): the 36 runs are done; no fallback was needed (+8 more)
 
-### Community 412 - "Does the re-masking spread still rank errors under MNAR and MAR at 20nan? (E110; pre-registered 2026-11-01 23:59 GMT-3)"
-Cohesion: 0.50
-Nodes (4): Design, measures and rule (fixed now): E105's at 20nan, Does the re-masking spread still rank errors under MNAR and MAR at 20nan? (E110; pre-registered 2026-11-01 23:59 GMT-3), Outcome, The tally, unedited (`spread_40nan.py --level 20 --tally`, 2026-11-02 05:04 GMT-3)
+### Community 412 - "mechanism_split.py"
+Cohesion: 0.15
+Nodes (14): call(), differences(), g2(), g2_calls(), ndarray, E156 (docs/tickets/c15-mnar-prediction/12-mechanism-split.md): A1 against A2 on…, A1 − A2 per (seed, fold), seeds in order: macro-F1 and test log loss., Gains / loses / holds within ±0.01 / no verdict, on the Nadeau–Bengio corrected… (+6 more)
 
 ### Community 413 - "TRIDENT against its baselines on `impute_score_classcond`, the score measured against the class-conditional fill (E181, T58; pre-registered 2026-11-17 14:35 GMT-3)"
-Cohesion: 0.40
+Cohesion: 0.33
 Nodes (5): Amendments, Design, Measures and rule (fixed now), Outcome, TRIDENT against its baselines on `impute_score_classcond`, the score measured against the class-conditional fill (E181, T58; pre-registered 2026-11-17 14:35 GMT-3)
 
-### Community 414 - "Real gap patterns transplanted onto complete rows (E149; pre-registered 2026-11-05 as E151)"
-Cohesion: 0.40
-Nodes (5): Design and rule (fixed before the first cell), Implementation (2026-11-06, before any cell), Outcome (2026-11-06 15:14 GMT-3), Real gap patterns transplanted onto complete rows (E149; pre-registered 2026-11-05 as E151), Run
+### Community 414 - "Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? (E221; pre-registered 2026-12-10 17:24 GMT-3)"
+Cohesion: 0.13
+Nodes (15): Amendment (2026-12-10 18:19 GMT-3): eight queues, four cells a card (no score), Checks (no score), Cost, Departures from the plan, Design and rule (fixed before the first cell), Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables, on the K studies' own seeds? (E221; pre-registered 2026-12-10 17:24 GMT-3), Gate (no score, never blocks), Hypothesis and expectation (the lead's guess, written before the first cell) (+7 more)
 
-### Community 415 - "C15's positive-control gate on the SOFA table's natural gaps (E152; pre-registered 2026-11-06)"
-Cohesion: 0.40
-Nodes (5): C15's positive-control gate on the SOFA table's natural gaps (E152; pre-registered 2026-11-06), Design (fixed before the first cell), Launch note (2026-11-06 13:19 GMT-3, before the first cell), Outcome (2026-11-06 16:34 GMT-3): G1 fails, Rule, fixed now (E128's, one table)
+### Community 415 - "Does E147's downstream picture of TRIDENT's fill against the strong imputers change under PR AUC? (E203; pre-registered 2026-12-04 20:34 GMT-3)"
+Cohesion: 0.13
+Nodes (15): Corrections after the Outcome, Design (fixed before the first unit), Deviations, in one place, Does E147's downstream picture of TRIDENT's fill against the strong imputers change under PR AUC? (E203; pre-registered 2026-12-04 20:34 GMT-3), Fallback, Measures and rule, fixed now (`imputer_prauc.py --tally`), Notes, Outcome (+7 more)
 
 ### Community 416 - "credit-g_80nan ranked by the induced validation gaps (pre-registered 2026-09-28)"
 Cohesion: 0.29
@@ -2132,7 +2180,7 @@ Cohesion: 0.29
 Nodes (7): Design (fixed before launch), Known limits, stated in advance, Measures, Outcome (2026-09-28; the queue completed at 20:10), Overnight full-profile studies against the baseline bar (pre-registered 2026-09-28), Question, Why
 
 ### Community 418 - "The induced validation objective on the other six variants (pre-registered 2026-09-28)"
-Cohesion: 0.29
+Cohesion: 0.22
 Nodes (7): Design (fixed before launch), Known limits, stated in advance, Measures (per variant, as in 02), Outcome (2026-09-29; stopped before the last variant), Question, The induced validation objective on the other six variants (pre-registered 2026-09-28), Why
 
 ### Community 419 - "Does normalised-target pre-training still help once the decoder gets 450 epochs? (pre-registered 2026-09-30)"
@@ -2155,89 +2203,89 @@ Nodes (4): progress(), say(), run_imputer_utility_chain.sh script, TZ
 Cohesion: 0.83
 Nodes (3): call(), parts(), run()
 
-### Community 427 - "C15 Stage 0, second gate: G2 read out of fold over every training and validation row (E123; pre-registered 2026-11-03)"
-Cohesion: 0.50
-Nodes (4): C15 Stage 0, second gate: G2 read out of fold over every training and validation row (E123; pre-registered 2026-11-03), Design (fixed before the first cell), Outcome (2026-11-04 00:12 GMT-3): G2 valid; P holds 5 variants, Rule, fixed now (unchanged from E122)
+### Community 427 - "Where on categorical columns does the default decoder lose, on kr-vs-kp and credit-g? A descriptive read by class, cardinality and determinedness (E209; pre-registered 2026-12-06 12:46 GMT-3)"
+Cohesion: 0.13
+Nodes (15): Checks before the read (`--check`, no score), Correction (2026-12-06 18:09 GMT-3), Cost and its basis, Decision (2026-12-07 21:24 GMT-3), Design (fixed before the first unit), Fallback, Integrity (each unit records it; `--check` reads it, no score), Machines, lanes and threads (+7 more)
 
 ### Community 428 - "TabPFN v2 as an external foundation-model baseline (E55; pre-registered 2026-10-20)"
 Cohesion: 0.29
 Nodes (7): Design (fixed before the first scored cell), Launch, Measures, Outcome (2026-10-21, 03:51 GMT-3), Reading, fixed now (E48's), TabPFN v2 as an external foundation-model baseline (E55; pre-registered 2026-10-20), The code (landed with this ticket)
 
-### Community 429 - "C15 Stage 3: confirmation, read once: A1 against A2 on fresh draws of P and of its MCAR siblings (E126; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): C15 Stage 3: confirmation, read once: A1 against A2 on fresh draws of P and of its MCAR siblings (E126; pre-registered 2026-11-04), Data and design (fixed before the first cell), Rule, fixed now (the protocol's H2, pooled tables), Withdrawn unrun (2026-11-04 01:16 GMT-3)
+### Community 429 - "On the wide development table `gas-drift`, where does the imputation default stand against TabPFN v2? (E210, T67/T68 follow-up; pre-registered 2026-12-06 12:46 GMT-3)"
+Cohesion: 0.13
+Nodes (15): Checks before the read (`wide_tabpfn_report.py --check`, no score printed), Cost and its basis, Decision (2026-12-07 21:24 GMT-3), Design (fixed before the first cell), Fallback, Machines and lanes, Measures and rule, fixed now (`wide_tabpfn_report.py`), Note (2026-12-06 13:34 GMT-3): launch readings (+7 more)
 
-### Community 430 - "C15's gate G1 again: A2 against A3 in decision mode (E128; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): C15's gate G1 again: A2 against A3 in decision mode (E128; pre-registered 2026-11-04), Design (fixed before the first cell), Outcome (2026-11-04 08:26 GMT-3): G1 fails again, 1 of 3; by the binding clause, C15 stops for good, Rule, fixed now
+### Community 430 - "encoder_off_mcar_h_run.py"
+Cohesion: 0.20
+Nodes (14): block(), cell_dir(), configuration(), finished(), Namespace, Path, E218 (ticket imputation-protocol/105, plan 2026-12-09-h-replication step 1b):…, The MCAR sibling's resolved configuration (``<base>_<level>nan``: ADR 0036's… (+6 more)
 
-### Community 431 - "plan_run"
-Cohesion: 0.29
-Nodes (7): best_statistics(), plan_best(), plan_run(), Collection, Check the recomputation against the run's own baselines, then list what is…, The ``baseline/best`` statistics and tags a run lacks, from what it already…, For each named population, the baseline of the bar with the lowest mean…
+### Community 431 - "covered_flags"
+Cohesion: 0.19
+Nodes (15): chosen(), covered_flags(), flags(), Hit, Any, One sentinel under one target: what the read prints from. It holds no score., 0a's ``Source`` for each finished parent of a tag (and arm), one per variant…, 0a's procedure, fitted once per target on its sha-checked pool's training side,… (+7 more)
 
 ### Community 433 - "Let pre-training regress a masked cell onto its value, or onto a normalised embedding"
 Cohesion: 0.33
 Nodes (6): Consequences, Considered options, Context, Decision, Let pre-training regress a masked cell onto its value, or onto a normalised embedding, Status
 
-### Community 434 - "Two tiers of baseline imputers, every one logged, each tier with its own best"
-Cohesion: 0.33
-Nodes (6): Consequences, Considered options, Context, Decision, Status, Two tiers of baseline imputers, every one logged, each tier with its own best
+### Community 434 - "Does the default decoder at H, the deployable readout, keep E190's standing on `gas-drift` against the bar and E210's against TabPFN v2, on E190's seeds? (E222; pre-registered 2026-12-10 19:38 GMT-3)"
+Cohesion: 0.14
+Nodes (14): Checks (no score), Cost, Departures from the plan, Design and rule (fixed before the first cell), Does the default decoder at H, the deployable readout, keep E190's standing on `gas-drift` against the bar and E210's against TabPFN v2, on E190's seeds? (E222; pre-registered 2026-12-10 19:38 GMT-3), Gate (no score, never blocks), Hypothesis and expectation (the lead's guess, written before the first cell), Machines, queues and schedule (2026-12-10, GMT-3) (+6 more)
 
 ### Community 435 - "01. Per-task fold-ranking contract"
 Cohesion: 0.33
 Nodes (5): 01. Per-task fold-ranking contract, Acceptance criteria, Comments, Goal, Seams under test
 
-### Community 436 - "11. Regression fixture and documentation"
-Cohesion: 0.33
-Nodes (6): 11. Regression fixture and documentation, Acceptance criteria, Comments, Constraints, Goal, Seams under test
+### Community 436 - "At H, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E224; pre-registered 2026-12-11 17:46 GMT-3)"
+Cohesion: 0.14
+Nodes (14): At H, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E224; pre-registered 2026-12-11 17:46 GMT-3), Checks (no score), Cost, Departures from the plan, Design and rule (fixed before the first cell), Gate (no score), Hypothesis and expectation (the lead's guess, written before the first cell), Lost cells (+6 more)
 
-### Community 437 - "Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR? (E81; pre-registered 2026-10-27)"
-Cohesion: 0.33
-Nodes (6): Design (fixed before the first cell), Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR? (E81; pre-registered 2026-10-27), Limits fixed now, Outcome (2026-10-27, 12:29 GMT-3): mixed, Rule, fixed now (`gap_reliance.py --tally`), The measure
+### Community 437 - "By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (E208; pre-registered 2026-12-06 12:46 GMT-3)"
+Cohesion: 0.14
+Nodes (14): By downstream PR AUC, does the deployable hybrid close the gap to TabPFN's fill that E205 found? (E208; pre-registered 2026-12-06 12:46 GMT-3), Checks before the read (no score), Cost and its basis (an estimate, to be replaced by the smoke), Decision (2026-12-07 21:24 GMT-3), Design (fixed before the first cell), Fallback, Measures and rule, fixed now (`hybrid_utility_prauc.py --tally`), Note (2026-12-06 13:34 GMT-3): smoke (+6 more)
 
 ### Community 438 - "Today's default on fresh seeds at 20nan (E51; pre-registered 2026-10-19)"
 Cohesion: 0.33
 Nodes (6): Design (fixed before the first cell), Launch, Measures, Outcome (2026-10-20, 08:13 GMT-3), Reading, fixed now, Today's default on fresh seeds at 20nan (E51; pre-registered 2026-10-19)
 
-### Community 439 - "The strong tier with TabPFN on the seed sets E55 did not cover (E58; pre-registered 2026-10-21)"
-Cohesion: 0.33
-Nodes (5): Design (fixed before the first cell), Launch, Outcome (2026-10-21, 14:09 GMT-3), Reading, fixed now (descriptive; ADR 0028 stands), The strong tier with TabPFN on the seed sets E55 did not cover (E58; pre-registered 2026-10-21)
+### Community 439 - "mfreplay_passes.py"
+Cohesion: 0.23
+Nodes (6): _count(), main(), make_factory(), PassCounting, Add-on to mfreplay_arms.py: stock test-pass counts per fold, and arm C.…, The stock impute's loop, verbatim, from a given starting fill.
 
-### Community 440 - "frozen_encoder_run.py"
-Cohesion: 0.47
-Nodes (5): changes(), _check_frozen(), main(), One cell of E52, T28's D3: a frozen encoder, pre-trained against random…, Wrap the decode stage so each fold asserts its encoder came out unchanged.
+### Community 440 - "biodeg_h_run.py"
+Cohesion: 0.24
+Nodes (12): cell_dir(), check_configuration(), e195_run(), finished(), Path, E217 (docs/tickets/imputation-protocol/104-biodeg-h.md; plan…, The cell's run directories that reached the cross-validation summary; a run…, E195's one run directory of the cell. (+4 more)
 
-### Community 441 - "Read every imputation comparison one way: verdict tallies per opponent, the test named"
-Cohesion: 0.40
-Nodes (5): Consequences, Context, Decision, Read every imputation comparison one way: verdict tallies per opponent, the test named, Status
+### Community 441 - "_rule_selftest"
+Cohesion: 0.19
+Nodes (13): clustered(), clustered_power(), line_call(), lower(), The largest hit count an exact 90% band on n independent runs reaches with…, Clopper-Pearson one-sided 95% lower bound of a coverage., The new tables' rule, one share per table: p̄, SE = sd / sqrt(m); refuted when…, P(the clustered rule refutes) when every run is covered independently with… (+5 more)
 
-### Community 442 - "A validation-only tuning budget for the baselines, co-reported offline"
-Cohesion: 0.40
-Nodes (5): A validation-only tuning budget for the baselines, co-reported offline, Consequences, Context, Decision, Status
+### Community 442 - "imputer_prauc_mnar.py"
+Cohesion: 0.23
+Nodes (12): check(), _files(), lanes(), load(), DataFrame, Path, E207 (imputation-protocol/94): E205's MNAR arm on fresh seeds. By downstream PR…, Both arms of a (variant, seed) pair in one lane; spambase, the dearest, first… (+4 more)
 
-### Community 443 - "Thesis table on the development set (built by script, 2026-10-17; regenerated 2026-10-18 23:09 GMT-3)"
-Cohesion: 0.40
-Nodes (4): Development set, seeds 101/202/303, induced impute_score, K readout, Development set, seeds 404/505/606, induced impute_score, K readout, Development set, seeds 42/7/13, induced impute_score, K readout, Thesis table on the development set (built by script, 2026-10-17; regenerated 2026-10-18 23:09 GMT-3)
+### Community 443 - "new_tables_h_report.py"
+Cohesion: 0.19
+Nodes (12): checks(), frames_of(), masked_bar(), DataFrame, float64, NDArray, E216's one read (docs/tickets/imputation-protocol/103-new-tables-h.md): the…, The variant's three runs, by seed; each checked to be H before anything reads… (+4 more)
 
-### Community 444 - "Observed cells hidden on tables with natural gaps (E148; pre-registered 2026-11-05 as E150)"
-Cohesion: 0.50
-Nodes (4): Design and rule (fixed before the first cell), Observed cells hidden on tables with natural gaps (E148; pre-registered 2026-11-05 as E150), Outcome (2026-11-06 10:27 GMT-3), Run
+### Community 444 - "prauc_tabpfn.py"
+Cohesion: 0.26
+Nodes (12): check(), load(), Any, DataFrame, Path, E204 (classification-step-zero/18): does TabPFN v2's classification lead over…, One row per (variant, seed, fold, arm); asserts that TabPFN's test rows and…, selftest() (+4 more)
 
-### Community 445 - "C15 Stage 4 (optional, secondary): A4 on the dial, the sign arm, A3 and the null model A5 (E127; pre-registered 2026-11-04)"
-Cohesion: 0.40
-Nodes (5): C15 Stage 4 (optional, secondary): A4 on the dial, the sign arm, A3 and the null model A5 (E127; pre-registered 2026-11-04), Data (generated before the first cell), Design (fixed before the first cell), Readings (descriptive, fixed now), Withdrawn unrun (2026-11-04 01:16 GMT-3)
+### Community 445 - "Is the occlusion map faithful on H, the deployable model? E78's and E88's designs read at H (E228; pre-registered 2026-12-12 10:20 GMT-3)"
+Cohesion: 0.17
+Nodes (12): Checks (no score), Design and rule (fixed before the first cell; E78's and E88's, word for word but for the readout), Frozen until the chain logs "chain end", Hypothesis and expectation (the lead's guess, written before the first cell), Is the occlusion map faithful on H, the deployable model? E78's and E88's designs read at H (E228; pre-registered 2026-12-12 10:20 GMT-3), Machines and schedule, Notes, Outcome (2026-12-14 03:37 GMT-3): supported on both blocks (+4 more)
 
-### Community 446 - "ADR 0030's binned interval under real gap patterns (E153; pre-registered 2026-11-06)"
-Cohesion: 0.50
-Nodes (4): ADR 0030's binned interval under real gap patterns (E153; pre-registered 2026-11-06), Design (fixed now), Outcome (2026-11-06 17:13 GMT-3): refuted, one width per column already covers, Reading, fixed now (on `tmatch`, the two donor tables)
+### Community 446 - "Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (E214; pre-registered 2026-12-10 23:46 GMT-3)"
+Cohesion: 0.17
+Nodes (12): Checks (no score), Cost, Departures from the plan, Design and rule (fixed before the first cell), Does the Huber loss's absolute-error gain on `gas-drift` hold on `nomao`, the confirmation wide table, at H? (E214; pre-registered 2026-12-10 23:46 GMT-3), Hypothesis and expectation (the lead's guess, written before the first cell), Machines, queues and schedule (2026-12-10, GMT-3), No gate, no smoke (decided before the first cell) (+4 more)
 
-### Community 447 - "ADR 0030's binned interval on the natural gaps' rows (E154; pre-registered 2026-11-06)"
-Cohesion: 0.50
-Nodes (4): ADR 0030's binned interval on the natural gaps' rows (E154; pre-registered 2026-11-06), Design (fixed now), Outcome (2026-11-06 18:08 GMT-3): refuted, one width per column already covers, Reading, fixed now (the two tables)
+### Community 447 - "Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (E220; pre-registered 2026-12-10 14:24 GMT-3)"
+Cohesion: 0.17
+Nodes (12): Can the default decoder's H be predicted from the K and KC of the same run, with the table left out? (E220; pre-registered 2026-12-10 14:24 GMT-3), Cost, Departures from the plan, Design and rule (fixed before the read), Notes, Order against the other reads, Outcome (read once 2026-12-10 14:26 GMT-3; written 2026-12-10 14:28 GMT-3): both targets not refuted, width not met at any level, no estimated column, The checks before the read (no score) (+4 more)
 
-### Community 448 - "ADR 0018's bigger encoder on the large tables at 40–80nan (E59; pre-registered 2026-10-21)"
-Cohesion: 0.40
-Nodes (5): ADR 0018's bigger encoder on the large tables at 40–80nan (E59; pre-registered 2026-10-21), Decision (2026-10-22, 06:10 GMT-3), Design (fixed before the first cell), Measures and reading, fixed now, Outcome (2026-10-22, 06:03 GMT-3)
+### Community 448 - "Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (E223; pre-registered 2026-12-11 15:03 GMT-3)"
+Cohesion: 0.17
+Nodes (12): Checks (no score), Departures from the plan, Design and rule (fixed before the first cell), Does E184's sliced Wasserstein loss term lower the output's sliced score at H, the deployable readout? (E223; pre-registered 2026-12-11 15:03 GMT-3), Gate (no score, never blocks), Hypothesis and expectation (the lead's guess, written before the first cell), Machines, queues and schedule (2026-12-11, GMT-3), Notes (+4 more)
 
 ### Community 449 - "Map: Reduced Optuna search for the imputation task"
 Cohesion: 0.33
@@ -2263,64 +2311,64 @@ Nodes (3): main(), minutes(), Start E55's offline TabPFN v2 pass in GPU lanes (i
 Cohesion: 0.67
 Nodes (3): Experimentation log, Index, Template
 
-### Community 461 - "Where does K lose to TabPFN on kr-vs-kp and credit-g? A per-column read (E61; pre-registered 2026-10-22)"
-Cohesion: 0.40
-Nodes (5): Before the ticket (disclosed), Design (fixed before the first cell), Outcome (2026-10-22, 06:33 GMT-3), Reading, fixed now (`categorical_deficit.py --tally`), Where does K lose to TabPFN on kr-vs-kp and credit-g? A per-column read (E61; pre-registered 2026-10-22)
+### Community 461 - "16-categorical-deficit.md"
+Cohesion: 0.15
+Nodes (10): Before the ticket (disclosed), Design (fixed before the first cell), Outcome (2026-10-22, 06:33 GMT-3), Reading, fixed now (`categorical_deficit.py --tally`), Where does K lose to TabPFN on kr-vs-kp and credit-g? A per-column read (E61; pre-registered 2026-10-22), Core read (2026-11-23 23:47 GMT-3; first of two reads): calibration is ruled out as the main cause on the core; `credit-g` alone gives no robust read, Correction (2026-11-24 06:23 GMT-3; same read, no new fit), Design and rule (fixed before the first cell) (+2 more)
 
-### Community 479 - "Fresh MCAR draws: is a result tied to one missingness pattern? (E62; pre-registered 2026-10-22)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first cell), Fresh MCAR draws: is a result tied to one missingness pattern? (E62; pre-registered 2026-10-22), Launch, Measures and reading, fixed now (`mcar_draws_report.py --tally`), Outcome (2026-10-22, 11:39 GMT-3)
+### Community 479 - "Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills (E230; pre-registered 2026-12-14 01:23 GMT-3)"
+Cohesion: 0.17
+Nodes (12): Checks (no score), Design (fixed before the first fit), Fallback, Frozen until the read, Hypothesis and expectation (the lead's guess, written before any fit), Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills (E230; pre-registered 2026-12-14 01:23 GMT-3), Machines and schedule, Measures and rule, fixed now (`strong_utility_h_run.py --tally`), E203's with H in TRIDENT A's place (+4 more)
 
-### Community 482 - "The gaps as `[NULL]` in the decode stage, alone: does the token help under MNAR? (E67; pre-registered 2026-10-23)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first cell), Launch, Measures and reading, fixed now (`null_gaps_report.py --tally`), Outcome (2026-10-23, 21:53 GMT-3), The gaps as `[NULL]` in the decode stage, alone: does the token help under MNAR? (E67; pre-registered 2026-10-23)
+### Community 482 - "macode_report.py"
+Cohesion: 0.27
+Nodes (11): contrast(), main(), Cells, DataFrame, ndarray, Path, Run, Pre-registered analysis of E48, MaCoDE as an external deep baseline… (+3 more)
 
-### Community 483 - "The tuned bar on the MAR folds: D4 under MAR (E68; pre-registered 2026-10-23)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first pair), Measures and reading, fixed now (`mar_tuned_bar_report.py --tally`), Outcome (2026-10-23, 23:54 GMT-3), The tuned bar on the MAR folds: D4 under MAR (E68; pre-registered 2026-10-23), The user's decision (2026-10-24)
+### Community 483 - "strong_tier_overview.py"
+Cohesion: 0.33
+Nodes (11): _against(), _call(), _close(), _interval(), main(), population(), DataFrame, ndarray (+3 more)
 
 ### Community 484 - "02. Research: how do tabular masked-modeling transformers decode a masked cell back to a value?"
 Cohesion: 0.40
 Nodes (4): 02. Research: how do tabular masked-modeling transformers decode a masked cell back to a value?, Answer, Comments, Question
 
-### Community 485 - "Per-column weights for the K + TabPFN blend, cross-fitted: do they reach past TabPFN where the equal blend could not? (E69; pre-registered 2026-10-23)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first cell), Launch, Measures and reading, fixed now (`blend_weights.py --tally`), Outcome (2026-10-24, 00:37 GMT-3), Per-column weights for the K + TabPFN blend, cross-fitted: do they reach past TabPFN where the equal blend could not? (E69; pre-registered 2026-10-23)
+### Community 485 - "On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E196, T74; pre-registered 2026-11-30 22:34 GMT-3)"
+Cohesion: 0.18
+Nodes (11): Before the first cell (by script), Beside, no role, Design and rule (fixed before the first cell), Note (2026-12-01 00:41 GMT-3): the queues were stopped and relaunched, as stated in advance, On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later draws? (E196, T74; pre-registered 2026-11-30 22:34 GMT-3), Outcome (read once 2026-12-01 08:24 GMT-3; written 2026-12-01 08:26 GMT-3), Run record, Secondary, no study-level call (each line is the rule's own label) (+3 more)
 
-### Community 486 - "Does the spread grow when a cell's top sources are missing? (E80; pre-registered 2026-10-27)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the reading), Does the spread grow when a cell's top sources are missing? (E80; pre-registered 2026-10-27), Measure and rule, fixed now (`occlusion_spread.py`), Outcome (2026-10-27, 08:33 GMT-3): mixed
+### Community 486 - "_pr_auc"
+Cohesion: 0.20
+Nodes (11): _line(), _mechanism(), _pooled(), _pr_auc(), Any, DataFrame, ndarray, Series (+3 more)
 
 ### Community 487 - "Reduced Optuna search for imputation: implementation tickets"
 Cohesion: 0.50
 Nodes (4): Global constraints (apply to every ticket), Reduced Optuna search for imputation: implementation tickets, Status vocabulary, Tickets
 
 ### Community 488 - "An imputer that models the mechanism: does not-MIWAE shrink the MNAR bias? (E72; pre-registered 2026-10-24)"
-Cohesion: 0.40
-Nodes (5): An imputer that models the mechanism: does not-MIWAE shrink the MNAR bias? (E72; pre-registered 2026-10-24), Design (fixed before the first cell), Launch, Measures and reading, fixed now (`vae_mnar_report.py --tally`), Outcome (2026-10-24, 05:33 GMT-3)
+Cohesion: 0.17
+Nodes (10): An imputer that models the mechanism: does not-MIWAE shrink the MNAR bias? (E72; pre-registered 2026-10-24), Design (fixed before the first cell), Launch, Measures and reading, fixed now (`vae_mnar_report.py --tally`), Outcome (2026-10-24, 05:33 GMT-3), Design (fixed before the first cell), Launch, Measures and reading, fixed now (`notmiwae_fill_report.py --tally`) (+2 more)
 
-### Community 489 - "not-MIWAE with a mean-based fill: does modelling the mechanism shrink the MNAR bias on biodeg and spambase? (E73; pre-registered 2026-10-24)"
-Cohesion: 0.40
-Nodes (5): Design (fixed before the first cell), Launch, Measures and reading, fixed now (`notmiwae_fill_report.py --tally`), not-MIWAE with a mean-based fill: does modelling the mechanism shrink the MNAR bias on biodeg and spambase? (E73; pre-registered 2026-10-24), Outcome (2026-10-24, 13:53 GMT-3)
+### Community 489 - "wide_huber_nomao_chain.sh"
+Cohesion: 0.24
+Nodes (9): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, ready(), wide_huber_nomao_chain.sh script, TZ (+1 more)
 
-### Community 490 - "Does the re-masking spread rank cells on the development variants? (E76; pre-registered 2026-10-25)"
-Cohesion: 0.40
-Nodes (5): Amendment (2026-10-26, 16:51 GMT-3): the machine went down mid-run, Design (fixed before the first cell), Does the re-masking spread rank cells on the development variants? (E76; pre-registered 2026-10-25), Measures and reading, fixed now (`remask_ensemble.py --study e76 --tally`), Outcome (2026-10-26, 22:15 GMT-3)
+### Community 490 - "wide_huber_nomao_chain_gorgona8.sh"
+Cohesion: 0.22
+Nodes (8): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, wide_huber_nomao_chain_gorgona8.sh script, TZ, WIDE_HUBER_TABLE
 
 ### Community 491 - "Can the hybrid's weights be chosen without the complete table? (E82; pre-registered 2026-10-27)"
 Cohesion: 0.40
 Nodes (5): Can the hybrid's weights be chosen without the complete table? (E82; pre-registered 2026-10-27), Design (fixed before the first cell), Limits fixed now, Measures and reading, fixed now (`deployable_hybrid.py --tally`), Outcome (2026-10-27, 18:42 GMT-3): refuted
 
-### Community 492 - "36-hybrid-20nan.md"
-Cohesion: 0.40
+### Community 492 - "Does the deployable `table` hybrid hold at 20nan? (E95; pre-registered 2026-10-29)"
+Cohesion: 0.50
 Nodes (4): Design (fixed before the first cell), Does the deployable `table` hybrid hold at 20nan? (E95; pre-registered 2026-10-29), Measures and rule, fixed now (`hybrid_confirmation.py --study e95 --tally`), Outcome
 
-### Community 493 - "Does the cross-fit pick remove the hybrid's weakness off MCAR? (E170, T54; pre-registered 2026-11-09 19:59 GMT-3)"
-Cohesion: 0.40
-Nodes (5): Amendment, Design, Does the cross-fit pick remove the hybrid's weakness off MCAR? (E170, T54; pre-registered 2026-11-09 19:59 GMT-3), Measures and rule (fixed now), Outcome (read once 2026-11-10 12:41 GMT-3: mixed; written 2026-11-10 12:44 GMT-3)
+### Community 493 - "test_backfill_search_objective_tag.py"
+Cohesion: 0.31
+Nodes (10): client(), fixture, MlflowClient, Stamping the search objective on Optuna runs recorded before ADR 0008., Every study before ADR 0008 ranked imputation trials by the masked validation…, Mirrors copy their source's tags (ADR 0006), so a stamped tree is re-mirrored;…, _seed_runs(), test_a_dry_run_writes_nothing_and_a_second_apply_finds_nothing() (+2 more)
 
 ### Community 494 - "04. Decoder architecture and the stage that trains it"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): 04. Decoder architecture and the stage that trains it, Answer, Comments, Question
 
 ### Community 495 - "The deployable hybrid on the MIMIC-IV transplant variants (E163, T55; pre-registered 2026-11-08 21:08 GMT-3)"
@@ -2328,36 +2376,36 @@ Cohesion: 0.40
 Nodes (5): Decision, Design, Measures and rule (fixed now), Outcome (read once 2026-11-09 00:09 GMT-3): supported, The deployable hybrid on the MIMIC-IV transplant variants (E163, T55; pre-registered 2026-11-08 21:08 GMT-3)
 
 ### Community 496 - "06. How are imputation runs identified in MLflow?"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): 06. How are imputation runs identified in MLflow?, Answer, Comments, Question
 
 ### Community 497 - "07. Prototype: the human-friendly imputed-vs-actual preview"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): 07. Prototype: the human-friendly imputed-vs-actual preview, Answer, Comments, Question
 
 ### Community 498 - "08. CLI flag and hyperparameter schema for the imputation task"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): 08. CLI flag and hyperparameter schema for the imputation task, Answer, Comments, Question
 
 ### Community 499 - "09. How does the training package branch per task without touching classification?"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): 09. How does the training package branch per task without touching classification?, Answer, Comments, Question
 
 ### Community 500 - "TRIDENT on 10,000 rows of `mimic-wide`: does the lead over TabPFN v2 need the other rows? (E177, T57; pre-registered 2026-11-13 08:28 GMT-3)"
 Cohesion: 0.40
 Nodes (5): Design, Measures and rule (fixed now), Outcome (2026-11-13 11:29 GMT-3): supported, The flag (commit 9e780d3), TRIDENT on 10,000 rows of `mimic-wide`: does the lead over TabPFN v2 need the other rows? (E177, T57; pre-registered 2026-11-13 08:28 GMT-3)
 
-### Community 501 - "T29 · Why the boosters win on electricity"
-Cohesion: 0.50
-Nodes (4): In five lines, Printout, Reading the per-column tables, T29 · Why the boosters win on electricity
+### Community 501 - "Does ADR 0018's bigger encoder at 20nan under MCAR hold at H? SMALL against BIG on fresh seeds (E231, T86; pre-registered 2026-12-14 01:23 GMT-3)"
+Cohesion: 0.20
+Nodes (10): Checks (no score), Design and rule (fixed before the first cell), Does ADR 0018's bigger encoder at 20nan under MCAR hold at H? SMALL against BIG on fresh seeds (E231, T86; pre-registered 2026-12-14 01:23 GMT-3), Frozen until the last cell, Hypothesis and expectation (the lead's guess, written before the first cell), Machines and schedule, Notes, Outcome (2026-12-14 04:06 GMT-3, read once on medusa1): holds (+2 more)
 
-### Community 502 - "TabPFN v2 under informative missingness: native and explicit-mask arms beside A1 (E137, T44; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first fit), Outcome (2026-11-04, 23:22 GMT-3; 69 of 69 pairs, gorgona8 10 done 23:09 GMT-3, medusa1 59 done before 23:15 GMT-3), Rule, fixed now, TabPFN v2 under informative missingness: native and explicit-mask arms beside A1 (E137, T44; pre-registered 2026-11-04)
+### Community 502 - "Where does the imputation default stand on a wide table? (E190, T67; pre-registered 2026-11-25 13:35 GMT-3)"
+Cohesion: 0.20
+Nodes (10): Amendment (2026-11-25 13:37 GMT-3; no cell finished), Amendment (2026-11-25 14:28 GMT-3; no cell finished, nothing read): three cells do not fit the GPU, Amendment (2026-11-25 15:47 GMT-3; no cell finished, nothing read): seed 7 in two queues, Amendment (2026-11-26 16:34 GMT-3; 12 runs done, no score read): the report's readout at 20nan, Design and rule (fixed before the first cell), Outcome (read once 2026-11-26 16:35 GMT-3; written 2026-11-26 16:37 GMT-3), Prior looks (all on seed 3131, `gas-drift_40nan`, off the store), Run (+2 more)
 
-### Community 503 - "H2 under outcome-dependent MNAR: TabPFN and A1 on F3 against same-seed MCAR siblings (E139; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first cell), H2 under outcome-dependent MNAR: TabPFN and A1 on F3 against same-seed MCAR siblings (E139; pre-registered 2026-11-04), Outcome (2026-11-05, 00:34 GMT-3; 9 of 9 A1 cells and 9 of 9 TabPFN pairs; gorgona8 done 00:28 GMT-3, medusa1 by 00:33 GMT-3 after its GPUs freed at 00:21), Rule, fixed now
+### Community 503 - "By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? (E205; pre-registered 2026-12-05 11:58 GMT-3)"
+Cohesion: 0.20
+Nodes (10): By downstream PR AUC, is TRIDENT's fill ahead of TabPFN's, the strong imputer E203 left out? (E205; pre-registered 2026-12-05 11:58 GMT-3), Corrections, Design (fixed before the first unit), Fallback, Measures and rule, fixed now (`imputer_prauc.py --tally-tabpfn`), Notes, Notes after the Outcome, Outcome (written 2026-12-05 12:42 GMT-3) (+2 more)
 
 ### Community 504 - "01. The held set and the ranges"
 Cohesion: 0.50
@@ -2387,41 +2435,45 @@ Nodes (4): 06. Checking the reduction and proving the tuning helped, Answer, Com
 Cohesion: 0.50
 Nodes (4): 07. Task: repair the imputation Optuna path and prove it with a two-trial study, Answer, Comments, Question
 
-### Community 511 - "Does pre-training open a channel when labels are scarce? S, T and B on a tenth and a quarter of the training labels (E136; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first cell), Does pre-training open a channel when labels are scarce? S, T and B on a tenth and a quarter of the training labels (E136; pre-registered 2026-11-04), Outcome (2026-11-04, 23:24 GMT-3; medusa1 120 cells done 23:15 GMT-3, gorgona8 24 done 23:20 GMT-3, 0 failed), Rule, fixed now
+### Community 511 - "Under MNAR, by downstream PR AUC, is TRIDENT's fill ahead of TabPFN's on fresh seeds? (E207; pre-registered 2026-12-05 17:48 GMT-3)"
+Cohesion: 0.20
+Nodes (10): Decision (2026-12-07 21:24 GMT-3), Design (fixed before the first cell), Fallback, Measures and rule, fixed now (`imputer_prauc_mnar.py --tally`), Notes, Notes after the Outcome, Outcome (written 2026-12-06 01:31 GMT-3), Smoke cells (scratch directory `/scratch/diogoneiss/e207-smoke`, seed 42, arm A, no PR AUC) (+2 more)
 
-### Community 512 - "The quarter-label channel on fresh seeds, with the validation split scarce too (E138; pre-registered 2026-11-04)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first cell), Outcome (2026-11-05, 00:30 GMT-3; 48 of 48 cells on gorgona8, done 00:28 GMT-3, 0 failed), Rule, fixed now, The quarter-label channel on fresh seeds, with the validation split scarce too (E138; pre-registered 2026-11-04)
+### Community 512 - "c1_run.py"
+Cohesion: 0.36
+Nodes (9): cell_dir(), cut(), done(), home(), Path, C1's cells (docs/plans/2026-11-04-c1-split.md; tickets docs/tickets/c1-split/),…, The machine a (variant, seed) pair's arms run on (ADR 0035): the one its…, todo() (+1 more)
 
-### Community 514 - "The selector × seeds squares: is the scarce-validation selector what opens a tenth? (E144; pre-registered 2026-11-05)"
-Cohesion: 0.50
-Nodes (4): Amendment (2026-11-05, 08:15 GMT-3), Design and rule (fixed before the first cell), Outcome (2026-11-05, 09:40 GMT-3; 168 of 168 cells, 0 failed; gorgona8's first 76 by 03:56, the moved 92 from 08:30 to 09:34 GMT-3), The selector × seeds squares: is the scarce-validation selector what opens a tenth? (E144; pre-registered 2026-11-05)
+### Community 513 - "opt.py"
+Cohesion: 0.11
+Nodes (18): log_param_importances(), ObjectiveFunctionWrapper, promote_best_configuration(), Path, Wrapper class for the Optuna objective function to maintain state, Save the best parameters found so far, inside the study's own directory. The…, Publish a study's winning configuration where the task's runs will find it. The…, Rank the knobs the study sampled and record the ranking on the study parent.… (+10 more)
 
-### Community 515 - "Imputation decoder task: implementation tickets"
-Cohesion: 0.50
+### Community 514 - "mimic_wide_steps_h_chain.sh"
+Cohesion: 0.24
+Nodes (8): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, mimic_wide_steps_h_chain.sh script, TRIDENT_DATASETS_ROOT, TZ
+
+### Community 515 - "imputation-decoder/map.md"
+Cohesion: 0.33
 Nodes (4): Global constraints (apply to every ticket), Imputation decoder task: implementation tickets, Status vocabulary, Tickets
 
-### Community 516 - "The default output against TabPFN: KC and H (E57; pre-registered 2026-10-21)"
-Cohesion: 0.50
-Nodes (3): Outcome (2026-10-21, 10:04 GMT-3), Reading, fixed now, The default output against TabPFN: KC and H (E57; pre-registered 2026-10-21)
+### Community 516 - "Path"
+Cohesion: 0.22
+Nodes (9): E228 moved to medusa1 (docs/tickets/imputation-interpretability/07-occlusion-…, use(), Path, E88's cells: E84's 12 shifted variants at 60nan, at E84's seeds; 10 and 5 of 12…, E228's blocks at H: "a" E78's 40nan cells, "b" E88's shifted cells, each with…, E85's cells: the ten tables at 20nan and 80nan, each at the seed set its…, _use_grid(), _use_h() (+1 more)
 
-### Community 517 - "Are TRIDENT's and TabPFN's errors complementary? A blend of their fills (E60; pre-registered 2026-10-21)"
-Cohesion: 0.50
-Nodes (4): Are TRIDENT's and TabPFN's errors complementary? A blend of their fills (E60; pre-registered 2026-10-21), Design (fixed before the first cell), Outcome (2026-10-22, 00:05 GMT-3), Reading, fixed now
+### Community 517 - "off_mcar_contrast_h_chain.sh"
+Cohesion: 0.29
+Nodes (8): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, off_mcar_contrast_h_chain.sh script, tracked(), TZ
 
-### Community 518 - "A MAR smoke against matched MCAR controls (E63; pre-registered 2026-10-22)"
-Cohesion: 0.50
-Nodes (4): A MAR smoke against matched MCAR controls (E63; pre-registered 2026-10-22), Design (fixed before the first cell), Measures and reading, fixed now (`mar_smoke_report.py --tally`), Outcome (2026-10-22, 15:12 GMT-3)
+### Community 518 - "Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC? (E202; pre-registered 2026-12-04 19:49 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Corrections, Design (fixed before the first cell), Does TRIDENT still lead MLP and SAINT at 40–80nan when classification is scored by PR AUC? (E202; pre-registered 2026-12-04 19:49 GMT-3), Fallback, Measures and rule, fixed now (`prauc_classification.py --tally`), Notes, Outcome (written 2026-12-05 09:31 GMT-3), Smoke runs (2026-12-04 19:25 GMT-3, scratch directory, no score printed) (+1 more)
 
-### Community 519 - "The MAR family: does MAR cost the model ground against the strong tier? (E64; pre-registered 2026-10-22)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first cell), Measures and reading, fixed now (`mar_family_report.py --tally`), Outcome (2026-10-23, 04:19 GMT-3), The MAR family: does MAR cost the model ground against the strong tier? (E64; pre-registered 2026-10-22)
+### Community 519 - "Does TabPFN v2 still lead TRIDENT's classification when scored by PR AUC, on E202's folds? (E204; pre-registered 2026-12-05 11:58 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Corrections, Design (fixed before the first cell), Does TabPFN v2 still lead TRIDENT's classification when scored by PR AUC, on E202's folds? (E204; pre-registered 2026-12-05 11:58 GMT-3), Fallback, Measures and rule, fixed now (`prauc_tabpfn.py --tally`), Notes, Outcome (written 2026-12-05 12:45 GMT-3), Smoke run (2026-12-05 about 11:35 GMT-3, scratch directory, no score printed) (+1 more)
 
-### Community 520 - "Does E60's complementarity hold on other tables and seeds? The blend on E40's set (E66; pre-registered 2026-10-23)"
-Cohesion: 0.50
-Nodes (4): Design (fixed before the first cell), Does E60's complementarity hold on other tables and seeds? The blend on E40's set (E66; pre-registered 2026-10-23), Outcome (2026-10-23, 07:58 GMT-3), Reading, fixed now (`tabpfn_blend.py --tally --set e40`)
+### Community 520 - "Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (E218; pre-registered 2026-12-09 18:43 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Design and rule (fixed before the first cell), Does the bigger encoder's gain off MCAR on pendigits and letter hold on H, the deployable readout? (E218; pre-registered 2026-12-09 18:43 GMT-3), Machines and projection, Note (2026-12-10 16:49 GMT-3): the cost stop rule, applied from the progress logs (times only), Notes, Outcome (read once 2026-12-10 16:46 GMT-3; written 2026-12-10 16:49 GMT-3): all four calls hold, Smoke (with the launch), The two original studies, as established on 2026-12-09 (+1 more)
 
 ### Community 521 - "Can fewer or better-fed choices close the deployable hybrid's gap to TabPFN? (E89; pre-registered 2026-10-28)"
 Cohesion: 0.50
@@ -2432,44 +2484,244 @@ Cohesion: 0.50
 Nodes (4): Design (fixed before the queues), Does the deployable hybrid's `table` rule hold on fresh seeds, and where it is not needed? (E90, E91; pre-registered 2026-10-28), Measures and rule, fixed now (`hybrid_confirmation.py --study <e90|e91> --tally`), Outcome
 
 ### Community 523 - "Does the deployable `table` hybrid hold under MNAR and MAR? (E93; pre-registered 2026-10-29)"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): Design (fixed before the queues), Does the deployable `table` hybrid hold under MNAR and MAR? (E93; pre-registered 2026-10-29), Measures and rule, fixed now (`hybrid_confirmation.py --study e93 --tally`), Outcome
 
 ### Community 524 - "Which score orders imputers as a classifier does, across TRIDENT, the strong baselines and three mechanisms? (E147, a pilot; pre-registered 2026-11-05 as E149)"
 Cohesion: 0.50
 Nodes (4): Amendment (2026-11-05, 22:40 GMT-3), Design and rule (fixed before the first fit), Outcome (2026-11-06, 06:27 GMT-3; 60 of 60 cells and 396 of 396 files, none failed), Which score orders imputers as a classifier does, across TRIDENT, the strong baselines and three mechanisms? (E147, a pilot; pre-registered 2026-11-05 as E149)
 
-### Community 525 - "The cross-fit side pick on E93's off-MCAR variants, fresh seeds (E172, T54; pre-registered 2026-11-09 21:18 GMT-3)"
+### Community 525 - "Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (E226; pre-registered 2026-12-12 00:38 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Checks (no score), Design and rule (fixed before the read), Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? (E226; pre-registered 2026-12-12 00:38 GMT-3), Hypothesis and expectation (the lead's guess, written before the read), Machines and schedule, Notes, Outcome (read once 2026-12-12 00:38 to 00:55 GMT-3; written 2026-12-12 00:58 GMT-3): Primary 1 mixed, Primary 2 supported, What is already seen (no score was read for this ticket) (+1 more)
+
+### Community 526 - "Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? (E227; pre-registered 2026-12-12 09:12 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Checks (no score), Design and rule (fixed before any fit), Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? (E227; pre-registered 2026-12-12 09:12 GMT-3), Hypothesis and expectation (the lead's guess, written before any fit), Machines and schedule, Notes, Outcome (2026-12-12 10:03 GMT-3): call 1 no difference, call 2 holds, What is already seen (no score was read for this ticket) (+1 more)
+
+### Community 527 - "Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at the deployable readout (E229; pre-registered 2026-12-12 10:48 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Checks (no score), Design and rule (fixed before the first cell), Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at the deployable readout (E229; pre-registered 2026-12-12 10:48 GMT-3), Frozen until both machines' chains end, Hypothesis and expectation (the lead's guess, written before the first cell), Machines and schedule, Notes, What is already seen (no score of this study was read) (+1 more)
+
+### Community 528 - "H against missForest on E44's confirmation set, the half of step 0b's confirmation block that is on this disk (E232, T86; pre-registered 2026-12-14 01:23 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Checks (no score), H against missForest on E44's confirmation set, the half of step 0b's confirmation block that is on this disk (E232, T86; pre-registered 2026-12-14 01:23 GMT-3), Hypothesis and expectation (the agent's guess, written before the read), Machines and schedule, Measures and decision rule (fixed before the read), Notes, Outcome (2026-12-14 01:24 GMT-3, read once on medusa1): some calls differ from K's, What is already seen (no score of this study was read) (+1 more)
+
+### Community 529 - "83 · E194: does E192's `kr-vs-kp` call repeat on its own gap draw under E193's seeds?"
+Cohesion: 0.22
+Nodes (9): 83 · E194: does E192's `kr-vs-kp` call repeat on its own gap draw under E193's seeds?, Design and rule, Outcome (read once 2026-11-30 12:49 GMT-3; written 2026-11-30 12:52 GMT-3), Prior looks, Run, Run record, The read, unedited, What this does not say (+1 more)
+
+### Community 530 - "Does the default's standing on `biodeg` hold against the tuned bar? (E199, T77; pre-registered 2026-12-01 13:00 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Before the tuned bar (by script), Design and rule (fixed before the tuned bar is computed), Does the default's standing on `biodeg` hold against the tuned bar? (E199, T77; pre-registered 2026-12-01 13:00 GMT-3), Outcome (read once 2026-12-01 14:28 GMT-3; written 2026-12-01 14:29 GMT-3), Prior looks (what is already seen), Run record, The read, unedited, What this does not say (+1 more)
+
+### Community 531 - "Does the by-table split of E186 and E187 (fill or leave the gaps) hold when scored by PR AUC? (E206; pre-registered 2026-12-05 14:49 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Decision (2026-12-07 21:24 GMT-3), Design (fixed before the first cell), Does the by-table split of E186 and E187 (fill or leave the gaps) hold when scored by PR AUC? (E206; pre-registered 2026-12-05 14:49 GMT-3), Fallback, Measures and rule, fixed now (`--tally`), Notes, Outcome (written 2026-12-05 16:12 GMT-3), Smoke and dry run (2026-12-05, before this commit) (+1 more)
+
+### Community 532 - "Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? (E211; pre-registered 2026-12-07 21:56 GMT-3)"
+Cohesion: 0.22
+Nodes (9): Correction (2026-12-08 01:11 GMT-3) to the Outcome of 01:09 and its log, Index and TASKS lines (commit message left as pushed), Decision (2026-12-08 08:45 GMT-3), Design and rule (fixed before the first cell), Do E201's losses of the deployable hybrid to TabPFN on categorical tables repeat on fresh seeds? (E211; pre-registered 2026-12-07 21:56 GMT-3), Machine and cost (fixed before the first cell), Note (2026-12-07 22:53 GMT-3): smoke passed, full study launched, Note (2026-12-08 01:04 GMT-3): all 48 units done; checks before the read (no score), Outcome (2026-12-08 01:09 GMT-3): repeats (4 of 12 worse than TabPFN, none worse than H) (+1 more)
+
+### Community 533 - "At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? E180's three arms read at the deployable readout (E225; pre-registered 2026-12-11 23:48 GMT-3)"
+Cohesion: 0.22
+Nodes (9): At H, is the 10,000-row decoder's loss on `mimic-wide` still rows, not steps? E180's three arms read at the deployable readout (E225; pre-registered 2026-12-11 23:48 GMT-3), Checks (no score), Design and rule (fixed before the first cell), Hypothesis and expectation (the lead's guess, written before the first cell), Machines, queues and schedule (2026-12-11 and 12, GMT-3), Notes, Outcome (2026-12-12 05:05 GMT-3): refuted, at H too the loss is rows, What is already seen (no score was read for this ticket) (+1 more)
+
+### Community 534 - "gas_drift_h_chain.sh"
+Cohesion: 0.28
+Nodes (7): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, gas_drift_h_chain.sh script, TZ
+
+### Community 535 - "gas_drift_h_chain_gorgona8.sh"
+Cohesion: 0.28
+Nodes (7): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, gas_drift_h_chain_gorgona8.sh script, TZ
+
+### Community 536 - "h_sentinel_chain.sh"
+Cohesion: 0.28
+Nodes (7): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, h_sentinel_chain.sh script, TZ
+
+### Community 537 - "new_tables_k_seeds_h_chain.sh"
+Cohesion: 0.28
+Nodes (7): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, new_tables_k_seeds_h_chain.sh script, TZ
+
+### Community 538 - "sliced_loss_h_chain.sh"
+Cohesion: 0.28
+Nodes (7): frozen(), log(), QUEUE_RUNNER, QUEUE_STATE, QUEUE_THREADS, sliced_loss_h_chain.sh script, TZ
+
+### Community 539 - "wide_huber_run.py"
+Cohesion: 0.39
+Nodes (8): cell_dir(), finished(), Path, E212 (docs/tickets/imputation-protocol/99-wide-huber.md): the imputation…, A run that died leaves no cross-validation summary., selftest(), todo(), train()
+
+### Community 540 - "Add missForest, with random forests and with LightGBM, to the baseline imputers"
+Cohesion: 0.25
+Nodes (8): Add missForest, with random forests and with LightGBM, to the baseline imputers, Bias, Consequences, Considered options, Context, Decision, Outcome, Status
+
+### Community 541 - "Ticket 0004: Exact original units in the imputation preview"
+Cohesion: 0.25
+Nodes (7): Acceptance, Constraints, Decisions, Explicitly not in this ticket, Outcome, The reframing, Ticket 0004: Exact original units in the imputation preview
+
+### Community 542 - "Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (E217; pre-registered 2026-12-09 18:43 GMT-3)"
+Cohesion: 0.25
+Nodes (8): Design and rule (fixed before the first cell), Does the default's standing on `biodeg` against the bar, tuned or not, hold on H, the deployable readout? (E217; pre-registered 2026-12-09 18:43 GMT-3), Machines and cost, Notes, Outcome (read once 2026-12-10 16:42 GMT-3; written 2026-12-10 16:44 GMT-3): E195's rule supported, E199's rule mixed, Smoke (before the launch), What the two original studies are (established 2026-12-09, from the tickets, the files and the store), What this study is and is not (disclosures)
+
+### Community 543 - "ReMasker with the paper's re-mask count (E158, T53; pre-registered 2026-11-07 08:15 GMT-3)"
+Cohesion: 0.25
+Nodes (7): Design (fixed now, E157's in all else), Limits, stated now, Measures and reading (E157's, fixed now), Outcome (2026-11-07 11:42 GMT-3): K better than ReMasker on 9 of 9; ReMasker better than the strong tier's best on 2 of 9, so an external deep baseline only. The paper's rule removes E157's collapse at 80nan, ReMasker with the paper's re-mask count (E158, T53; pre-registered 2026-11-07 08:15 GMT-3), The change (`src/training/remasker.py`, `remask="paper"`; the default stays E157's `reference`), The thesis sentence (accepted 2026-11-07 12:00 GMT-3)
+
+### Community 544 - "Does the default's standing hold on tables never run? (E197, T75; pre-registered 2026-11-30 22:37 GMT-3)"
+Cohesion: 0.25
+Nodes (8): Design and rule (fixed before the first cell), Does the default's standing hold on tables never run? (E197, T75; pre-registered 2026-11-30 22:37 GMT-3), Note (2026-12-01 00:41 GMT-3): the tuned bar's lanes restarted with OpenMP capped at four threads, Note (2026-12-01 02:30 GMT-3): the first read attempt crashed in its summary line; the reader's count is fixed before the read, Outcome (read 2026-12-01 02:30 GMT-3, written 2026-12-01 02:33 GMT-3): refuted, Selection record (2026-11-30 22:40 GMT-3, before the first cell), The selection rule (fixed before any table's metadata is fetched), Why
+
+### Community 545 - "large_tables_h_chain.sh"
+Cohesion: 0.43
+Nodes (6): data(), frozen(), log(), large_tables_h_chain.sh script, tracked(), TZ
+
+### Community 546 - "Use a bigger encoder for imputation on pendigits_20nan and letter_20nan"
+Cohesion: 0.29
+Nodes (7): Consequences, Context, Decision, Status, Use a bigger encoder for imputation on pendigits_20nan and letter_20nan, Verification, Verification of decision 4 (2026-11-03 23:05 GMT-3)
+
+### Community 547 - "Does a deeper, wider or normed encoder impute better? A screening (pre-registered 2026-10-05)"
+Cohesion: 0.29
+Nodes (7): Design (fixed before launch), Does a deeper, wider or normed encoder impute better? A screening (pre-registered 2026-10-05), Known limits, stated in advance, Measures, Outcome (2026-10-06, 00:50 GMT-3), Running notes, Why
+
+### Community 548 - "Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30)"
+Cohesion: 0.29
+Nodes (7): Arms (fixed before launch), Do batched decoder heads change anything but the training draw? (pre-registered 2026-09-30), Known limits, stated in advance, Measures, Outcome (2026-10-01, 00:08 GMT-3), Question, Why
+
+### Community 549 - "Does the default's standing on a wide table repeat on `nomao`? (E191, T68; pre-registered 2026-11-27 00:25 GMT-3)"
+Cohesion: 0.29
+Nodes (7): Design and rule (fixed before the first cell), Does the default's standing on a wide table repeat on `nomao`? (E191, T68; pre-registered 2026-11-27 00:25 GMT-3), Outcome (read once 2026-11-29 00:51 GMT-3; written 2026-11-29 00:57 GMT-3), Post hoc, after the read (not registered; descriptive), Prior looks, Run, Why
+
+### Community 550 - "Keep gorgona8's store on its SSD, copied to its hard disk every ten minutes"
+Cohesion: 0.33
+Nodes (6): Consequences, Context, Decision, How to use, Keep gorgona8's store on its SSD, copied to its hard disk every ten minutes, Status
+
+### Community 551 - "The deep baselines at 00 and 20nan, descriptive (E107; pre-registered 2026-11-01 09:22 GMT-3)"
+Cohesion: 0.33
+Nodes (5): Design (fixed before the first cell), Measures (`deep_baselines.py --study e107 --tally`), Outcome, The deep baselines at 00 and 20nan, descriptive (E107; pre-registered 2026-11-01 09:22 GMT-3), The tally, unedited (`deep_baselines.py --study e107 --tally`, 2026-11-01 16:15 GMT-3)
+
+### Community 552 - "E99 on fresh seeds: TRIDENT against MLP and SAINT at 40–80nan (E111; pre-registered 2026-11-02 00:01 GMT-3)"
+Cohesion: 0.33
+Nodes (5): Design (fixed before the first cell), E99 on fresh seeds: TRIDENT against MLP and SAINT at 40–80nan (E111; pre-registered 2026-11-02 00:01 GMT-3), Measures and rule, fixed now (`deep_baselines.py --study e111 --tally`), Outcome, The tally, unedited (`deep_baselines.py --study e111 --tally`, 2026-11-02 05:04 GMT-3)
+
+### Community 553 - "Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (E213; pre-registered 2026-12-08 17:26 GMT-3)"
+Cohesion: 0.33
+Nodes (6): Correction (2026-12-08 18:24 GMT-3), Notes, Outcome (2026-12-08 18:21 GMT-3; read once at 18:19 GMT-3, 142ff3e, exit 0, stderr empty), What it measures (fixed before the read), What this is and is not (disclosures), Where does the deployable hybrid lose to TabPFN: the validation pick, the rule's objective, or neither? (E213; pre-registered 2026-12-08 17:26 GMT-3)
+
+### Community 554 - "Does the Huber loss's absolute-error gain on `gas-drift` hold on H, the deployable readout? (E215; pre-registered 2026-12-09 15:25 GMT-3)"
+Cohesion: 0.33
+Nodes (6): Design and rule (fixed before the first cell), Does the Huber loss's absolute-error gain on `gas-drift` hold on H, the deployable readout? (E215; pre-registered 2026-12-09 15:25 GMT-3), Notes, Outcome (read once 2026-12-10 14:35 GMT-3; written 2026-12-10 14:38 GMT-3): supported, Smoke (with the launch), What this study is and is not (disclosures)
+
+### Community 555 - "Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (E216; pre-registered 2026-12-09 15:39 GMT-3)"
+Cohesion: 0.33
+Nodes (6): Cost, Design and rule (fixed before the first tuned-bar file), Does the default decoder at H, the deployable readout, beat the bar, tuned or not, on the twelve new OpenML tables? (E216; pre-registered 2026-12-09 15:39 GMT-3), Notes, Outcome (read once 2026-12-10 11:39 GMT-3; written 2026-12-10 12:57 GMT-3), What this study is and is not (disclosures)
+
+### Community 556 - "run_occlusion_h_medusa_queue.sh"
+Cohesion: 0.33
+Nodes (5): MKL_NUM_THREADS, OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, run_occlusion_h_medusa_queue.sh script, TZ
+
+### Community 557 - "directions"
+Cohesion: 0.40
+Nodes (6): directions(), float64, NDArray, ``count`` unit vectors, the same for every imputer of the fold., The sliced 1-Wasserstein distance between two sets of as many rows: over the…, sliced()
+
+### Community 558 - "pendigits at batch 1024 with the learning rates x4, and a longer decode (E101, T11; pre-registered 2026-10-30 20:31 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --tally`), Outcome, pendigits at batch 1024 with the learning rates x4, and a longer decode (E101, T11; pre-registered 2026-10-30 20:31 GMT-3), The tally, unedited (`large_batch.py --tally`, 2026-10-30 23:13 GMT-3)
+
+### Community 559 - "pendigits' large batch and longer decode on fresh seeds (E102; pre-registered 2026-10-30 23:14 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e102 --tally`), Outcome, pendigits' large batch and longer decode on fresh seeds (E102; pre-registered 2026-10-30 23:14 GMT-3), The tally, unedited (`large_batch.py --study e102 --tally`, 2026-10-31 01:09 GMT-3)
+
+### Community 560 - "The large batch and longer decode on letter and electricity (E103; pre-registered 2026-10-31 00:17 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e103 --tally`), Outcome, The large batch and longer decode on letter and electricity (E103; pre-registered 2026-10-31 00:17 GMT-3), The tally, unedited (`large_batch.py --study e103 --tally`, 2026-10-31 07:36 GMT-3)
+
+### Community 561 - "The large batch where it helped: pendigits and letter at 20 and 40nan, on fresh seeds (E104; pre-registered 2026-10-31 10:14 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e104 --tally`), Outcome, The large batch where it helped: pendigits and letter at 20 and 40nan, on fresh seeds (E104; pre-registered 2026-10-31 10:14 GMT-3), The tally, unedited (`large_batch.py --study e104 --tally`, 2026-10-31 12:58 GMT-3)
+
+### Community 562 - "The large batch on pendigits_60nan, on fresh seeds (E109; pre-registered 2026-11-01 22:16 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e109 --tally`), Outcome, The large batch on pendigits_60nan, on fresh seeds (E109; pre-registered 2026-11-01 22:16 GMT-3), The tally, unedited (`large_batch.py --study e109 --tally`, 2026-11-01 22:42 GMT-3)
+
+### Community 563 - "The bigger encoder on pendigits and letter at 40 and 60nan, on today's defaults (E113, T32; pre-registered 2026-11-02 17:22 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e113 --tally`), Outcome, The bigger encoder on pendigits and letter at 40 and 60nan, on today's defaults (E113, T32; pre-registered 2026-11-02 17:22 GMT-3), The tally, unedited (`large_batch.py --study e113 --tally`, 2026-11-03 01:44 GMT-3)
+
+### Community 564 - "The bigger encoder on pendigits and letter at 40–60nan, on fresh seeds (E116; pre-registered 2026-11-03 01:45 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design (fixed before the first cell), Measures and rule, fixed now (`large_batch.py --study e116 --tally`), Outcome, The bigger encoder on pendigits and letter at 40–60nan, on fresh seeds (E116; pre-registered 2026-11-03 01:45 GMT-3), The tally, unedited (`large_batch.py --study e116 --tally`, 2026-11-03 04:37 GMT-3)
+
+### Community 565 - "48-bigger-encoder-80nan.md"
+Cohesion: 0.40
+Nodes (4): Design, measures and rule (fixed before the first cell), Outcome, The bigger encoder at 80nan on pendigits and letter (E117; pre-registered 2026-11-03 04:38 GMT-3), The tally, unedited (`large_batch.py --study e117 --tally`, 2026-11-03 06:09 GMT-3)
+
+### Community 566 - "The deployable hybrid with missForest where TRIDENT trails it (E162, T54; pre-registered 2026-11-08 11:01 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design, Measures and rule (fixed now), Outcome (2026-11-08 11:46 GMT-3), Printout (unedited), The deployable hybrid with missForest where TRIDENT trails it (E162, T54; pre-registered 2026-11-08 11:01 GMT-3)
+
+### Community 567 - "The cross-fit side pick on the other 26 variants (E169, T54; pre-registered 2026-11-09 19:17 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Amendment, Design, Measures and rules (fixed now), Outcome (read once 2026-11-10 12:41 GMT-3: mixed; written 2026-11-10 12:44 GMT-3), The cross-fit side pick on the other 26 variants (E169, T54; pre-registered 2026-11-09 19:17 GMT-3)
+
+### Community 568 - "K and S on fresh seeds: does E186's downstream reading repeat? (E187, T64; pre-registered 2026-11-22 17:27 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Amendment (2026-11-22 17:47 GMT-3): the reads' script, before any of this study's ledgers is scored, Design and rule (fixed before the first cell), K and S on fresh seeds: does E186's downstream reading repeat? (E187, T64; pre-registered 2026-11-22 17:27 GMT-3), Note (2026-12-05 16:12 GMT-3): rescored by PR AUC in E206, Outcome (2026-11-23 19:13 GMT-3): the downstream gain of S over K is not replicated; the by-table split is; the selector's `sw_score` gain is
+
+### Community 569 - "Does the default's standing against the bar hold on `biodeg`, the confirmation table, on fresh seeds? (E195, T73; pre-registered 2026-11-30 22:29 GMT-3)"
+Cohesion: 0.40
+Nodes (5): Design and rule (fixed before the first cell), Does the default's standing against the bar hold on `biodeg`, the confirmation table, on fresh seeds? (E195, T73; pre-registered 2026-11-30 22:29 GMT-3), Outcome (read 2026-12-01 00:38 GMT-3, written 2026-12-01 00:40 GMT-3): supported, Resolved configuration (by script, before the first cell), Why
+
+### Community 570 - "03. What is the imputation ground truth, and on which cells is error scored?"
+Cohesion: 0.40
+Nodes (4): 03. What is the imputation ground truth, and on which cells is error scored?, Answer, Comments, Question
+
+### Community 571 - "05. Loss, error metrics and the imputation fold-ranking metric"
+Cohesion: 0.40
+Nodes (4): 05. Loss, error metrics and the imputation fold-ranking metric, Answer, Comments, Question
+
+### Community 572 - "11. Multi-rate evaluation: across runs or within one run?"
+Cohesion: 0.40
+Nodes (4): 11. Multi-rate evaluation: across runs or within one run?, Answer, Comments, Question
+
+### Community 573 - "12. Should the [NULL] path be scored as a diagnostic?"
+Cohesion: 0.40
+Nodes (4): 12. Should the [NULL] path be scored as a diagnostic?, Answer, Comments, Question
+
+### Community 574 - "13-optuna-for-imputation.md"
+Cohesion: 0.40
+Nodes (4): 13. Optuna for the imputation task, Answer, Comments, Question
+
+### Community 575 - "14. A regression fixture for the imputation task"
+Cohesion: 0.40
+Nodes (4): 14. A regression fixture for the imputation task, Answer, Comments, Question
+
+### Community 576 - "h_overnight_chain.sh"
+Cohesion: 0.60
+Nodes (4): late(), log(), h_overnight_chain.sh script, TZ
+
+### Community 577 - "A cross-fit side pick (E168, T54; pre-registered 2026-11-09 00:57 GMT-3)"
 Cohesion: 0.50
-Nodes (4): Design, Measures and rule (fixed now), Outcome (read once 2026-11-10 04:01 GMT-3: mixed; written 2026-11-10 04:02 GMT-3), The cross-fit side pick on E93's off-MCAR variants, fresh seeds (E172, T54; pre-registered 2026-11-09 21:18 GMT-3)
+Nodes (4): A cross-fit side pick (E168, T54; pre-registered 2026-11-09 00:57 GMT-3), Development reading (read once 2026-11-09 01:02 GMT-3, descriptive), Primary reading (read once 2026-11-09 19:01 GMT-3: supported; written 2026-11-09 19:20 GMT-3), Readings (fixed now)
 
-### Community 526 - "task_defaults"
+### Community 578 - "Outcome"
 Cohesion: 0.50
-Nodes (4): default_lr_scheduler(), The values a task's runs take where their configuration names none., The schedule a task's runs follow when neither a flag nor a configuration names…, task_defaults()
+Nodes (4): A sliced Wasserstein term in the decode loss: do fills trained on the rows' joint distribution score better on it? (E184, T61; pre-registered 2026-11-19 18:18 GMT-3), Core read, S against LS (2026-11-20 05:36 GMT-3): mixed, Final read, both batches (2026-11-20 13:52 GMT-3): mixed, no default change, Outcome
 
-### Community 527 - "The label-fraction curve under a scarce validation split: a tenth and a half, fresh seeds (E140; pre-registered 2026-11-05)"
-Cohesion: 0.67
-Nodes (3): Design and rule (fixed before the first cell), Outcome (2026-11-05, 01:25 GMT-3; 96 of 96 cells, gorgona8 32 and medusa1 64, cut 10 done on both by 01:08 GMT-3, 0 failed), The label-fraction curve under a scarce validation split: a tenth and a half, fresh seeds (E140; pre-registered 2026-11-05)
+### Community 579 - "Outcome"
+Cohesion: 0.50
+Nodes (4): Core read, S against LS (2026-11-21 18:22 GMT-3): mixed, E184's sliced Wasserstein loss term on the eight larger MCAR variants (E185, T62; pre-registered 2026-11-20 19:10 GMT-3), Final read, both batches (2026-11-22 08:48 GMT-3): mixed, no default change, Outcome
 
-### Community 528 - "Stage 2: the quarter-label channel on the 21 confirmatory variants, five seeds (E141; pre-registered 2026-11-05)"
-Cohesion: 0.67
-Nodes (3): Design and rule (fixed before the first cell), Outcome (2026-11-05, 02:43 GMT-3; 210 of 210 cells, gorgona8 42 and medusa1 168, cut 11 done on medusa1 02:13 and on gorgona8 02:20 GMT-3, 0 failed), Stage 2: the quarter-label channel on the 21 confirmatory variants, five seeds (E141; pre-registered 2026-11-05)
+### Community 580 - "A three-way downstream classification: gaps left missing, the default fills, the fills chosen by `sw_score` (E186, T63; pre-registered 2026-11-22 14:38 GMT-3)"
+Cohesion: 0.50
+Nodes (4): A three-way downstream classification: gaps left missing, the default fills, the fills chosen by `sw_score` (E186, T63; pre-registered 2026-11-22 14:38 GMT-3), Design and rule (fixed before the first cell), Note (2026-12-05 16:12 GMT-3): rescored by PR AUC in E206, Outcome (2026-11-22 14:54 GMT-3): S by the rule, small and fragile; whether filling helps a forest depends on the table
 
-### Community 529 - "The quarter-label channel at 20, 40 and 80% missingness (E143; pre-registered 2026-11-05)"
-Cohesion: 0.67
-Nodes (3): Design and rule (fixed before the first cell), Outcome (2026-11-05, 02:43 GMT-3; 72 of 72 cells, gorgona8 24 and medusa1 48, cut 12 done on medusa1 02:24 and on gorgona8 02:38 GMT-3, 0 failed), The quarter-label channel at 20, 40 and 80% missingness (E143; pre-registered 2026-11-05)
+### Community 581 - "The cross-fit side pick on the MIMIC-IV transplant variants (E171, T55; pre-registered 2026-11-09 21:18 GMT-3)"
+Cohesion: 0.50
+Nodes (4): Design, Measures and rule (fixed now), Outcome (read once 2026-11-10 04:00 GMT-3: mixed; written 2026-11-10 04:02 GMT-3), The cross-fit side pick on the MIMIC-IV transplant variants (E171, T55; pre-registered 2026-11-09 21:18 GMT-3)
 
-### Community 530 - "Which fills serve a downstream classifier: the checkpoint by `impute_score` or by `dist_score`? (E146, a pilot; pre-registered 2026-11-05)"
-Cohesion: 0.67
-Nodes (3): Design and rule (fixed before the first fit), Outcome (2026-11-05, 21:12 GMT-3; 36 of 36 (variant, seed) files, run on medusa1's CPUs at 21:11 GMT-3), Which fills serve a downstream classifier: the checkpoint by `impute_score` or by `dist_score`? (E146, a pilot; pre-registered 2026-11-05)
-
-### Community 531 - "_BudgetSpent"
-Cohesion: 0.67
-Nodes (3): Exception, _BudgetSpent, The pass has recomputed as many folds as it was allowed to; the cache keeps…
-
-### Community 532 - "_matrix"
-Cohesion: 0.67
-Nodes (3): _matrix(), DataFrame, ndarray
+### Community 582 - "08. Record the design: ADR 0005 and the implementation plan"
+Cohesion: 0.50
+Nodes (4): 08. Record the design: ADR 0005 and the implementation plan, Answer, Comments, Question
 
 ## Ambiguous Edges - Review These
 - `src/training Package` → `TRIDENT README`  [AMBIGUOUS]
@@ -2478,9 +2730,9 @@ Nodes (3): _matrix(), DataFrame, ndarray
   README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **2133 isolated node(s):** `tables_manifest.sh script`, `info`, `trident`, `c15_chain4.sh script`, `c15_queue.sh script` (+2128 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3903 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2693 isolated node(s):** `tables_manifest.sh script`, `info`, `trident`, `c15_chain4.sh script`, `c15_queue.sh script` (+2688 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5023 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **43 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -2489,13 +2741,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `kr-vs-kp Categorical Columns` and `TRIDENT README`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `SyncError` connect `StoreError` to `test_sync_remote.py`, `test_leadership.py`, `leadership.py`, `RsyncTransport`, `sync_remote.py`, `tally`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **Why does `build_folds()` connect `DatasetSpec` to `pretrain_probe.py`, `interval`, `Hyperparameters`, `electricity_split.py`, `backfill_baseline_imputers.py`, `types.py`, `model_for`, `BaselineImputer`, `cls_stage1_bar.py`, `categorical_deficit.py`, `deep_baselines.py`, `stage4_gbdt.py`, `joint_draws.py`, `c15_stage0.py`, `Counter`, `fold_metrics`, `sliced_run.py`, `tally`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `DatasetSpec` connect `DatasetSpec` to `interval`, `Hyperparameters`, `run_hyperparameter_optimization`, `backfill_baseline_imputers.py`, `electricity_split.py`, `types.py`, `model_for`, `BaselineImputer`, `cls_stage1_bar.py`, `categorical_deficit.py`, `deep_baselines.py`, `stage4_gbdt.py`, `complete_configuration`, `joint_draws.py`, `sliced_run.py`, `fold_metrics`, `tally`?**
+- **Why does `build_folds()` connect `DatasetSpec` to `pretrain_probe.py`, `backfill_baseline_imputers.py`, `as_category_strings`, `Counter`, `stage4_gbdt.py`, `deep_baselines.py`, `fold_table`, `joint_draws.py`, `decoding.py`, `categorical_strata.py`, `strong_utility_h_run.py`, `c15_stage0.py`, `imputation_baselines.py`, `prauc_tabpfn.py`, `prauc_classification.py`, `deployable_hybrid.py`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `SyncError` connect `SyncError` to `DatasetSpec`, `test_sync_remote.py`, `test_leadership.py`, `StoreError`, `RsyncTransport`, `sync_remote.py`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `main()` connect `main` to `c1_run.py`, `opt.py`, `cross_machine.py`, `encoder_20nan_h_run.py`, `stage4_trident.py`, `mimic_wide_steps_h_run.py`, `decoding.py`, `logged_hyperparameters`, `occlusion_map.py`, `wide_huber_run.py`, `mechanism_split.py`, `deployable_hybrid.py`, `spread_mechanisms.py`, `run_hyperparameter_optimization`, `sliced_loss_h_run.py`, `complete_configuration`, `encoder_off_mcar_h_run.py`, `steps_rule.py`, `h_sentinel_run.py`, `off_mcar_contrast_h_run.py`, `biodeg_h_run.py`, `gap_reliance.py`, `prauc_classification.py`, `c15_run.py`, `large_batch.py`, `remask_ensemble.py`, `fold_metrics`, `mimic_report.py`, `test_end_to_end_flags.py`, `decode_metric_run.py`, `gas_drift_h_run.py`, `classcond_run.py`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **Are the 38 inferred relationships involving `DatasetSpec` (e.g. with `main()` and `run_hyperparameter_optimization()`) actually correct?**
-  _`DatasetSpec` has 38 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 48 inferred relationships involving `DatasetSpec` (e.g. with `main()` and `run_hyperparameter_optimization()`) actually correct?**
+  _`DatasetSpec` has 48 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `tables_manifest.sh script`, `info`, `trident` to the rest of the system?**
-  _2133 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2693 weakly-connected nodes found - possible documentation gaps or missing edges._
