@@ -172,7 +172,7 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   (`spambase_marf_60nan` 101/202/303, `spambase_probit_60nan` 101); the store holds 4 RUNNING parents under each new
   tag. The amendment's stamp was first written as 01:10, ahead of the clock, and is corrected to 00:48.
 
-## Outcome, block b (2026-12-14 02:47 GMT-3, read once on medusa1): supported
+## Outcome, block b (2026-12-14 02:44 GMT-3, read once on medusa1): supported
 
 Block b's 36 cells finished between 00:49 and 02:43 GMT-3 on card 1, none failed. The frozen paths are unchanged
 since 3fe40fa. `occlusion_h_medusa.py b --check-h` exit 0: "36 of 36 cells of occlusion-h-mechanisms-2026-12-14
