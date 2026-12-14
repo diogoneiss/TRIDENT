@@ -166,6 +166,26 @@ written to the store or any state directory. E228 and E229 are untouched.
   about 09:00 GMT-3): the ADR 0037 reruns are not printed beside; the statement is the tally, with no study-level
   threshold; filed under T86 as ticket 117.
 
-## Outcome
+## Outcome (2026-12-14 01:24 GMT-3, read once on medusa1): some calls differ from K's
 
-Not read yet.
+`confirmation_h_missforest.py --read`, exit 0; the unedited printout is `/scratch/diogoneiss/e232-read.txt`. Every
+check passed (45 sources and 45 mirrors, H at the loss checkpoint with the headline's cell counts on every fold,
+ticket 04's H − bar and K − missForest tallies reproduced).
+
+- **Primary, H − missForest over the 15 variants: better 10, no difference 3, worse 2** (K, beside: 12 / 1 / 2).
+  - Better: `pendigits` 40/60/80nan (−0.0695, −0.1178, −0.1076), `letter` 40/60/80nan (−0.0544, −0.0775, −0.0830),
+    `electricity` 60/80nan (−0.0810, −0.1051), `biodeg_40nan` (−0.0244), `kc2_40nan` (−0.0706).
+  - No difference: `electricity_40nan` (−0.0183 [−0.0642, +0.0277], as K), `vehicle_40nan` (−0.0166 [−0.0382,
+    +0.0051]; K better), `kc2_80nan` (−0.0346 [−0.0788, +0.0097]; K better).
+  - Worse: `vehicle_80nan` (+0.0504 [+0.0406, +0.0602]) and `biodeg_80nan` (+0.0602 [+0.0484, +0.0719]), as K
+    (+0.0425, +0.0489): wider at H.
+- **Secondary:** at 80nan better 3, no difference 1, worse 2; across the six tables the mean gap is below zero on 4,
+  two-sided Wilcoxon p = 0.156.
+- **Calls that differ from K's:** `vehicle_40nan` and `kc2_80nan`, better → no difference.
+
+**Reading (the rule's "some calls differ").** On E44's confirmation runs the deployable readout keeps most of K's
+standing against the untuned missForest: better on 10 of 15, and every difference but the two 80nan losses is
+negative. Two wins at K are not shown at H (`vehicle_40nan`, `kc2_80nan`, both intervals now including zero), and
+the two losses grow. The thesis's missForest line on the confirmation set is stated at H as 10 / 3 / 2, with K's
+12 / 1 / 2 beside as an oracle readout; on `pendigits_40nan`, `letter_40nan` and `pendigits_60nan` it describes E44's
+configuration, not the ADR 0037 reruns. The tuned bar's half waits for gorgona8. No default and no ADR change.

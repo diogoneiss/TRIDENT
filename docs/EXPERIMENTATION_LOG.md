@@ -268,7 +268,7 @@ fails when an entry has no row or a row no entry.
 | E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
 | E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 – | in progress | |
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 – | in progress | |
-| E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | in progress | |
+| E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 
 ## Entries
 
@@ -7171,7 +7171,7 @@ fails when an entry has no row or a row no entry.
 
 ### E232 · Does H keep K's standing against missForest on E44's confirmation set? (pre-registered 2026-12-14 01:23 GMT-3)
 
-- **Status:** in progress. Pre-registered before the read on the user's go of 2026-12-14 ("ok, faça o 1 a 4"). T86.
+- **Status:** some calls differ; read once 2026-12-14 01:24 GMT-3. Pre-registered before the read on the user's go of 2026-12-14 ("ok, faça o 1 a 4"). T86.
   Ticket [imputation-protocol/117](tickets/imputation-protocol/117-confirmation-h-missforest.md).
 - **Hypothesis:** H, the deployable readout, keeps K's standing against missForest (12 / 1 / 2) on the 15 confirmation
   variants. Step 0b's confirmation block, missForest half; the tuned bar's half needs E42's files on gorgona8.
@@ -7181,6 +7181,10 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** per variant, H − missForest on induced `impute_score`, 15 fold pairs, E44's verdict
   rule (t-interval and seed agreement, ±1% equivalence); the tally stated as is, no study-level threshold; 80nan apart
   and the across-tables Wilcoxon secondary; K − missForest and changed calls beside. Read once.
-- **Results:** pending.
-- **Conclusion:** pending.
-- **Sources:** `scripts/experiments/confirmation_h_missforest.py`.
+- **Results:** H − missForest better 10 / no difference 3 / worse 2 over 15 variants (K beside 12 / 1 / 2); at 80nan
+  3 / 1 / 2; across tables 4 of 6 below zero, Wilcoxon p = 0.156. Moved: `vehicle_40nan` and `kc2_80nan`, better →
+  no difference. Worse as at K: `vehicle_80nan` +0.0504, `biodeg_80nan` +0.0602.
+- **Conclusion:** at H the confirmation set's line against the untuned missForest is 10 / 3 / 2, two wins fewer than
+  K's; stated at H with K beside. Tuned bar's half waits for gorgona8. No default change.
+- **Sources:** ticket imputation-protocol/117; `scripts/experiments/confirmation_h_missforest.py`; printout
+  `/scratch/diogoneiss/e232-read.txt`.
