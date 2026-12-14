@@ -264,7 +264,7 @@ fails when an entry has no row or a row no entry.
 | E225 | At H, is the 10,000-row decoder's loss on mimic-wide still rows, not steps? | 2026-12-11 – 2026-12-12 | refuted (rows) | at H too the capped arm's loss is rows: at the full table's steps the 10,000-row decoder is slightly worse (S − C +0.004 natural, +0.002 tmatch, +0.002 mcar), so further from the full one (S − F +0.020, +0.013, +0.016); E180's reading holds at H |
 | E226 | Do H's and TabPFN v2's fills hold on a distributional score that sees the rows (E182's sliced Wasserstein)? | 2026-12-12 – 2026-12-12 | mixed / supported | sw_score at H: against the best strong baseline 12/5/9 (mixed); against TabPFN v2 14/7/5 (supported); TabPFN ahead on impute_score 8/7/11 |
 | E227 | Does H's fill help a downstream forest more than leaving the gaps, and does E186's split by table hold at H? | 2026-12-12 | call 1 no difference, call 2 holds | forest on each table's own rows: F1(H) − F1(missing) −0.0016 [−0.0063, +0.0031] pooled; E186's by-table split holds at H (12 of 14 repeat, none opposite); a second readout of E186's trainings |
-| E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – | in progress | |
+| E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – 2026-12-14 | supported (both blocks) | on medusa1: faithful on 8 of 9 at 40nan with the synthetic blocks recovered (AUROC 0.968), 11 of 12 at 60nan MNAR/MAR; kc2_40nan inconclusive at H (faithful at K) |
 | E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
 | E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 | leads in all three mechanisms | H − imputer by PR AUC: MCAR 4 of 4 higher, MAR 4 of 4, MNAR 3 of 4 (no verdict against missForest), as E203 at K; no reversal on macro-F1 |
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 – | in progress | |
@@ -7073,7 +7073,7 @@ fails when an entry has no row or a row no entry.
 
 ### E228 · Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H (pre-registered 2026-12-12 10:20 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-12 10:20 GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
+- **Status:** supported (both blocks); read 2026-12-14 02:44 and 03:37 GMT-3; pre-registered 2026-12-12 10:20 GMT-3. On the user's decision of 2026-12-12 about 09:59 GMT-3 ("1 na
   gorgona8, 2 na medusa1 (Recomendado)"). T38, T86. Ticket
   [imputation-interpretability/07](tickets/imputation-interpretability/07-occlusion-map-h.md).
 - **Hypothesis:** the occlusion map is faithful on H: block a (E78's 40nan MCAR cells) and block b (E88's MNAR and
@@ -7095,8 +7095,11 @@ fails when an entry has no row or a row no entry.
   all 66 cells retrained there under new tags `occlusion-h-40nan-2026-12-14` and `occlusion-h-mechanisms-2026-12-14`,
   block a on card 0 and block b on card 1; the gorgona8 attempt (tags `-2026-12-12`) is abandoned and never read.
   New files only (`occlusion_h_medusa.py`, `run_occlusion_h_medusa_queue.sh`). No change to cells, seeds or rule.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** on medusa1 (moved, 66 fresh cells). Block a faithful on 8 of 9 (`kc2_40nan` inconclusive, +0.008),
+  gate C passed (AUROC 0.968); block b faithful on 11 of 12 (`kc2_probit_60nan` inconclusive). K (E78, E88): 9 of 9
+  and 11 of 12.
+- **Conclusion:** the map is faithful to H as to K at 40nan MCAR and at 60nan off MCAR; `kc2_40nan` is the one
+  call that moves. No default change.
 - **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
   `run_occlusion_queue.sh`, `occlusion_h_chain.sh`; states `/scratch2/diogoneiss/trident-2026-12-12-occlusion-h-a` and
   `-b`.

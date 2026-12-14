@@ -196,3 +196,34 @@ units, 18000 categorical cells exactly): the map is read on H". Then `--tally`, 
 **Reading.** The occlusion map is faithful to the deployable decoder (H) under MNAR and MAR at 60nan on 11 of the 12
 shifted variants, as it was to K; the thesis can say so for block b's setting. `kc2_probit_60nan` stays
 inconclusive at H as at K. Block a is still training (card 0); the study's Outcome closes after its read.
+
+## Outcome, block a (2026-12-14 03:37 GMT-3, read once on medusa1): supported
+
+Block a's 30 cells finished between 00:49 and 03:37 GMT-3 on card 0, none failed; the frozen paths unchanged since
+3fe40fa. `occlusion_h_medusa.py a --check-h` exit 0: "30 of 30 cells of occlusion-h-40nan-2026-12-14 finished; on
+each, one finished run directory whose fold table is the store parent's byte for byte, decode_checkpoint loss, and
+every fold's mapped test fill equal to the run's induced ledger cell by cell (numbers within 1e-5 in scaled units,
+218799 categorical cells exactly): the map is read on H". Then `--tally`, exit 0; the unedited printout is
+`/scratch/diogoneiss/trident-2026-12-14-occlusion-h-a/tally.txt` (two numpy warnings on all-categorical
+`kr-vs-kp`, whose |Spearman| line is undefined, beside only).
+
+- **Gate C, `synthblock_40nan`:** AUROC of the test map for in-block sources 0.968 [0.956, 0.981], seeds 0.968,
+  0.965, 0.972, every seed above 0.8; H 0.7260 against the mean/mode fill's 1.0000 → recovers the blocks (K, E78:
+  0.979).
+- **Primary (B): faithful on 8 of 9, not faithful on none → supported** (E78's rule: 7 or more and none not faithful).
+  - Faithful, D top 3: `vehicle` +0.387, `kr-vs-kp` +0.273, `pendigits` +0.267, `biodeg` +0.257, `letter` +0.215,
+    `electricity` +0.205, `spambase` +0.077, `credit-g` +0.066 (all 40nan).
+  - Inconclusive: `kc2_40nan`, +0.008 [−0.007, +0.022], every seed above 0 but the interval reaching below the SESOI.
+- **Beside:** K's counts (E78, ticket 01): faithful on 9 of 9, so `kc2_40nan` moves from faithful to inconclusive at
+  H. Seed stability 0.73 (`kc2`) to 0.997; attention against occlusion 0.60 to 0.94. The informational K line:
+  largest fold difference 8.35e-02 over 27 cells.
+
+**Reading.** At 40nan MCAR the occlusion map is faithful to H on 8 of the 9 real tables and recovers the synthetic
+blocks; the thesis can say both of the deployable decoder. `kc2_40nan`, faithful at K, is inconclusive at H.
+
+## Outcome (2026-12-14 03:37 GMT-3): supported on both blocks
+
+Block a supported (8 of 9, gate C passed), block b supported (11 of 12). With the abandoned gorgona8 attempt never
+read, this is the whole study. The occlusion map's faithfulness, read on K in E78 and E88, holds on H, the deployable
+model, at 40nan MCAR and at 60nan under MNAR and MAR; the two `kc2` variants are the exceptions (`kc2_40nan`
+inconclusive at H only, `kc2_probit_60nan` inconclusive at both). No default and no ADR change.
