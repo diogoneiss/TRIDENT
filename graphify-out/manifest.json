@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "docs/EXPERIMENTATION_LOG.md": {
-    "mtime": 1797232038.3878367,
-    "seen": 1797232580.6798196,
-    "ast_hash": "2c7e38b4bb6206835f470b8e36cb8132",
+    "mtime": 1797260136.090781,
+    "seen": 1797260167.3450575,
+    "ast_hash": "4a04debf0b11174c4978ca79e59e6bbe",
     "semantic_hash": ""
   },
   "docs/adr/0010-server-store-on-ssd-with-hdd-replica.md": {
@@ -1338,9 +1338,9 @@
     "semantic_hash": ""
   },
   "docs/TASKS.md": {
-    "mtime": 1797232057.7608843,
-    "seen": 1797232580.6798208,
-    "ast_hash": "999f8988e14bd6cfa1df8479e3987ca7",
+    "mtime": 1797260136.091781,
+    "seen": 1797260167.3450582,
+    "ast_hash": "2cf6ef7724db3b8f328d0f3b044d9405",
     "semantic_hash": ""
   },
   "tests/unit/test_epoch_masker.py": {
@@ -5907,6 +5907,30 @@
     "mtime": 1797083352.261482,
     "seen": 1797232580.6800907,
     "ast_hash": "286055ef9171be13b701a87534e252a9",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/e233_wait_and_launch.sh": {
+    "mtime": 1797259492.2424884,
+    "seen": 1797260167.344673,
+    "ast_hash": "d37f562da8fdeee99e3110d84359f8c5",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/occlusion_h_grid.py": {
+    "mtime": 1797259459.7582555,
+    "seen": 1797260167.3447688,
+    "ast_hash": "c6d17ee2ef4d0efa8861e2a40992486c",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/run_occlusion_h_grid_queue.sh": {
+    "mtime": 1797259459.853256,
+    "seen": 1797260167.344846,
+    "ast_hash": "3f83725094b68fa33b04685ce4f529f4",
+    "semantic_hash": ""
+  },
+  "docs/tickets/imputation-interpretability/08-occlusion-map-grid-h.md": {
+    "mtime": 1797260123.919701,
+    "seen": 1797260167.3452616,
+    "ast_hash": "c79b01c25427777583cf81d2a7f14e5f",
     "semantic_hash": ""
   }
 }
