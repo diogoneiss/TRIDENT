@@ -263,6 +263,13 @@ the `scripts` packages' `__init__.py`. E228 and E229 freeze most of these alread
   about 09:00 GMT-3): E121's two-variant rule as written; two queues on card 1 after block b, as scheduled (no queue
   moves to card 0); the read stays in the runner. The lead does the launch after block b's four `queue complete`
   lines, the first-pair `--checks --partial` and the cost stop.
+- **2026-12-14 03:05 GMT-3, launched and first pair checked (no score).** Commit 91ff3ad; block b of E228 wrote its
+  four `queue complete` lines by 02:43 GMT-3, and the two queues started on card 1 at 02:43:32 from a shell with
+  `MLFLOW_TRACKING_URI` unset. The first SMALL cells took 10.9 min (pendigits) and 15.0 min (letter), under the cost
+  stop's 35 and 90 min. After queue 2's first pair (`pendigits_20nan` 2342, 03:04), `--checks --partial` exit 0: "3 of
+  12 cells, five folds each, each hyperparameters.json as train resolves it (loss, none, DECODE_PATIENCE 0) … the
+  pair's arms apart in the encoder only on 1 of 1 complete pairs, baselines equal within the pair on 1; store: one
+  FINISHED parent, host medusa, loss/none/0, none RUNNING, its mirror, for each of the 3".
 
 ## Outcome
 
