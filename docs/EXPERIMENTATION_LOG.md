@@ -267,7 +267,7 @@ fails when an entry has no row or a row no entry.
 | E228 | Is the occlusion map faithful on H, the deployable model? E78's and E88's designs at H | 2026-12-12 – 2026-12-14 | supported (both blocks) | on medusa1: faithful on 8 of 9 at 40nan with the synthetic blocks recovered (AUROC 0.968), 11 of 12 at 60nan MNAR/MAR; kc2_40nan inconclusive at H (faithful at K) |
 | E229 | Do the large-table defaults hold at H under MCAR? E104's, E116's and E109's trainings read again at H | 2026-12-12 – | in progress | |
 | E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 | leads in all three mechanisms | H − imputer by PR AUC: MCAR 4 of 4 higher, MAR 4 of 4, MNAR 3 of 4 (no verdict against missForest), as E203 at K; no reversal on macro-F1 |
-| E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 – | in progress | |
+| E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 | holds | BIG − SMALL at H −5.14% (pendigits_20nan) and −6.34% (letter_20nan), better on both, every seed; K beside −5.07/−6.30% |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 
 ## Entries
@@ -7157,7 +7157,7 @@ fails when an entry has no row or a row no entry.
 
 ### E231 · Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? (pre-registered 2026-12-14 01:23 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45
+- **Status:** holds; read once 2026-12-14 04:06 GMT-3; pre-registered 2026-12-14 01:23 GMT-3. On the user's go of 2026-12-14 about 00:45
   GMT-3 ("ok, faça o 1 a 4. dou o ok para mover o e228 pra ca", item 3). T86. Ticket
   [imputation-protocol/116](tickets/imputation-protocol/116-encoder-20nan-h.md).
 - **Hypothesis:** the bigger encoder (4 layers, feed-forward 256, final norm) beats the small one at H (ADR 0024) on
@@ -7169,8 +7169,9 @@ fails when an entry has no row or a row no entry.
   pairs, `report_common.verdict`, 1% SESOI; holds if BIG is better on both and worse on none, does not hold if better
   on neither or worse on any, partial otherwise (E121's rule). Beside: masked, K and KC, H − K/KC per arm, arm
   against the bar, epochs, time.
-- **Results:** pending.
-- **Conclusion:** pending.
+- **Results:** BIG − SMALL at H −5.14% on `pendigits_20nan` and −6.34% on `letter_20nan`, both better, every seed;
+  K −5.07/−6.30%, KC −7.10/−7.73% beside; H − K equivalent in every arm.
+- **Conclusion:** ADR 0018's 20nan MCAR gain holds at H on P600 (co-tuned, disclosed). No default change.
 - **Sources:** ticket imputation-protocol/116; `scripts/experiments/encoder_20nan_h_run.py` (runner, checks, read);
   tag `experiment=encoder-20nan-h-2026-12-14`; state `/scratch/diogoneiss/trident-2026-12-14-encoder-20nan-h`.
 

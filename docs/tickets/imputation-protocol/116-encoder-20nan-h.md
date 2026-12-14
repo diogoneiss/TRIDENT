@@ -271,6 +271,24 @@ the `scripts` packages' `__init__.py`. E228 and E229 freeze most of these alread
   pair's arms apart in the encoder only on 1 of 1 complete pairs, baselines equal within the pair on 1; store: one
   FINISHED parent, host medusa, loss/none/0, none RUNNING, its mirror, for each of the 3".
 
-## Outcome
+## Outcome (2026-12-14 04:06 GMT-3, read once on medusa1): holds
 
-Not read yet.
+12 of 12 cells finished between 02:43 and 04:05 GMT-3 on card 1, none failed; the frozen paths unchanged since
+91ff3ad. `encoder_20nan_h_run.py --read`, exit 0; its full checks passed ("12 of 12 cells … the pair's arms apart in
+the encoder only on 6 of 6 complete pairs, baselines equal within the pair on 6; store: one FINISHED parent, host
+medusa, loss/none/0, none RUNNING, its mirror, for each of the 12"). The unedited printout is
+`/scratch/diogoneiss/trident-2026-12-14-encoder-20nan-h/read.txt`.
+
+- **Primary, BIG − SMALL at H, relative:** `pendigits_20nan` −5.14% [−5.96%, −4.32%], seeds −4.93/−5.89/−4.59%,
+  better; `letter_20nan` −6.34% [−6.74%, −5.93%], seeds −5.82/−6.82/−6.37%, better. **Better on 2 of 2, worse on
+  none → holds.**
+- **Secondary, masked cells:** −6.10% and −6.13%.
+- **Beside:** at K −5.07% and −6.30%, at KC −7.10% and −7.73%, all better. H − K is equivalent in every arm (+0.0002
+  to +0.0006); H − KC is worse in every arm (+0.0023 to +0.0086, larger for BIG). Both arms beat the bar (knn10) at
+  H, BIG by −0.050 on both variants. Epochs: loss and induced checkpoints both late (medians 501 to 551 of 600).
+  0.10 to 0.20 h a run.
+
+**Reading (the rule's "holds").** ADR 0018's decision 1, the bigger encoder at 20nan under MCAR, is also found at
+the deployable readout, on today's promoted configuration (P600), by about the size E38 found at K (−3.8% and
+−5.6% there, unpaired). The co-tuning disclosed above stands: P600 was chosen with BIG in place. The user may have
+ADR 0018 say which readout each of its numbers is on. No default and no ADR change.
