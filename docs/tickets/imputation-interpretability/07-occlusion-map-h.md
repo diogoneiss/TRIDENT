@@ -134,3 +134,8 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   `letter_40nan` seed 808 since 11:48). The study's state and ledgers live on gorgona8's disk only, so what happened
   after 11:57 is unknown until it answers. medusa1 now leads (epoch 6). The cells cannot move to medusa1 (another GPU
   model than the recording one). Not relaunched; no change to design, seeds or rule.
+- **Correction (2026-12-14 00:25 GMT-3).** The amendment above is wrong where it says "The cells cannot move to
+  medusa1 (another GPU model than the recording one)". E228's cells are fresh trainings, not second readouts (this
+  ticket, "Fresh trainings, not second readouts"); the tally's K line against the earlier runs is informational
+  (`occlusion_map.py`, the `reproduced` line). Moving the study to medusa1 would need the user's go, a new tag and
+  new state paths (the code writes under `/scratch2`), and all 66 cells retrained there. Nothing launched.

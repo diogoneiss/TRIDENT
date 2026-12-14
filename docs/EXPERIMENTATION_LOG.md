@@ -7086,6 +7086,8 @@ fails when an entry has no row or a row no entry.
   No default change and no ADR.
 - **Amendment (2026-12-13 21:25 GMT-3):** gorgona8 lost on 2026-12-12 at about 12:14 GMT-3; in the leader's last
   copy (11:57) 1 of block a's 30 cells had finished and 4 were training. State on gorgona8 only; not relaunched.
+  Correction (2026-12-14 00:25 GMT-3): the cells are fresh trainings, so they could move to medusa1 with a new tag
+  and state, on the user's go (ticket 07).
 - **Results:** pending.
 - **Conclusion:** pending.
 - **Sources:** ticket imputation-interpretability/07; `scripts/experiments/occlusion_map.py` (`--study e228a|e228b`),
