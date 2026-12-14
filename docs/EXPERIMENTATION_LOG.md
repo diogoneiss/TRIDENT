@@ -7088,7 +7088,7 @@ fails when an entry has no row or a row no entry.
   copy (11:57) 1 of block a's 30 cells had finished and 4 were training. State on gorgona8 only; not relaunched.
   Correction (2026-12-14 00:25 GMT-3): the cells are fresh trainings, so they could move to medusa1 with a new tag
   and state, on the user's go (ticket 07).
-- **Amendment (2026-12-14 01:10 GMT-3):** moved to medusa1 on the user's go ("dou o ok para mover o e228 pra ca"):
+- **Amendment (2026-12-14 00:48 GMT-3):** moved to medusa1 on the user's go ("dou o ok para mover o e228 pra ca"):
   all 66 cells retrained there under new tags `occlusion-h-40nan-2026-12-14` and `occlusion-h-mechanisms-2026-12-14`,
   block a on card 0 and block b on card 1; the gorgona8 attempt (tags `-2026-12-12`) is abandoned and never read.
   New files only (`occlusion_h_medusa.py`, `run_occlusion_h_medusa_queue.sh`). No change to cells, seeds or rule.

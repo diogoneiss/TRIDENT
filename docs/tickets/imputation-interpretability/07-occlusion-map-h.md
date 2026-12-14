@@ -139,7 +139,7 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   ticket, "Fresh trainings, not second readouts"); the tally's K line against the earlier runs is informational
   (`occlusion_map.py`, the `reproduced` line). Moving the study to medusa1 would need the user's go, a new tag and
   new state paths (the code writes under `/scratch2`), and all 66 cells retrained there. Nothing launched.
-- **Amendment (2026-12-14 01:10 GMT-3): the study moves to medusa1, all 66 cells retrained there (no score read).**
+- **Amendment (2026-12-14 00:48 GMT-3): the study moves to medusa1, all 66 cells retrained there (no score read).**
   The user's go, verbatim: "ok, faça o 1 a 4. dou o ok para mover o e228 pra ca" (2026-12-14, about 00:45 GMT-3).
   - **The gorgona8 attempt is abandoned and never read.** Every run under the tags `occlusion-h-40nan-2026-12-12` and
     `occlusion-h-mechanisms-2026-12-12`, including any that arrives with the reconcile and the one cell finished at
@@ -167,3 +167,7 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
     equals the run's induced ledger on the same cells (856 to 895 and 1288 to 1336 cells, largest difference 0.0).
     `--todo` deals 30 and 36 cells over four queues a block; mypy strict clean, `bash -n` on the queue.
   - No change to the cells, seeds, recipe or rule.
+- **2026-12-14 00:50 GMT-3, launched (no score).** Commit 3fe40fa pushed; eight queues from 00:49 GMT-3, block a's
+  four on card 0 (first cells `electricity_40nan` 707/808/909 and `letter_40nan` 707), block b's four on card 1
+  (`spambase_marf_60nan` 101/202/303, `spambase_probit_60nan` 101); the store holds 4 RUNNING parents under each new
+  tag. The amendment's stamp was first written as 01:10, ahead of the clock, and is corrected to 00:48.
