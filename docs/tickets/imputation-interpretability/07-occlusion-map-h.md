@@ -139,3 +139,31 @@ clocks (4 h 13 min and 2 h 42 min), so about 7 to 8 h.
   ticket, "Fresh trainings, not second readouts"); the tally's K line against the earlier runs is informational
   (`occlusion_map.py`, the `reproduced` line). Moving the study to medusa1 would need the user's go, a new tag and
   new state paths (the code writes under `/scratch2`), and all 66 cells retrained there. Nothing launched.
+- **Amendment (2026-12-14 01:10 GMT-3): the study moves to medusa1, all 66 cells retrained there (no score read).**
+  The user's go, verbatim: "ok, faça o 1 a 4. dou o ok para mover o e228 pra ca" (2026-12-14, about 00:45 GMT-3).
+  - **The gorgona8 attempt is abandoned and never read.** Every run under the tags `occlusion-h-40nan-2026-12-12` and
+    `occlusion-h-mechanisms-2026-12-12`, including any that arrives with the reconcile and the one cell finished at
+    11:36 on 2026-12-12 (`letter_40nan` seed 707), is not counted, read or skipped as done. gorgona8 led its own
+    store, so its queues may have kept training after it lost the network; when it answers, its a state's `STOP` is
+    touched before anything else.
+  - **New tags and states:** `occlusion-h-40nan-2026-12-14` and `occlusion-h-mechanisms-2026-12-14`, states
+    `/scratch/diogoneiss/trident-2026-12-14-occlusion-h-a` and `-b`. New files only, so the freeze above holds:
+    `scripts/experiments/occlusion_h_medusa.py` (calls `occlusion_map.py`'s `--study e228a|e228b` mode unchanged, with
+    the new tag and state) and `run_occlusion_h_medusa_queue.sh` (`run_occlusion_queue.sh` with that runner and state,
+    logging to medusa1's own store, which leads). The queue no longer copies the `CELL_DONE` line, which carries
+    scores, into `progress.log`.
+  - **Machines and schedule:** medusa1's two RTX 5090, block a on card 0 and block b on card 1, four queues each, in
+    parallel; about 4.5 to 5.5 h at the 3090 Ti's pace, the 5090's unmeasured. The read, once per block, runs on
+    medusa1 with the wrapper: `--check-h` (all cells, must pass), then `--tally`.
+  - **Disclosed:** the informational "K against the earlier run" line now also crosses GPU models (RTX 5090 against
+    the earlier runs' 3090 Ti), beside torch 2.11.0 against 2.5.1. The baseline cache is keyed by host, so medusa1
+    fits its own baselines (time only). The two gorgona8 smoke cells' and the abandoned cell's `CELL_DONE` scores
+    were printed in their logs and never read.
+  - **Smoke on medusa1 before this commit (off-record, MLflow off, scratch states `/scratch/diogoneiss/e228m-smoke-a`
+    and `-b`):** `kc2_40nan` seed 707 (block a, card 0) and
+    `kc2_probit_60nan` seed 101 (block b, card 1) through the wrapper's `train`, together, 00:46 to 00:48 GMT-3: exit 0,
+    no traceback, one `CELL_DONE` line each (not read); resolved `DECODE_CHECKPOINT loss`, `DECODE_CALIBRATION none`,
+    `DECODE_PATIENCE 0`; the four files a fold under `attribution/`; on 5 of 5 folds of each the mapped test fill
+    equals the run's induced ledger on the same cells (856 to 895 and 1288 to 1336 cells, largest difference 0.0).
+    `--todo` deals 30 and 36 cells over four queues a block; mypy strict clean, `bash -n` on the queue.
+  - No change to the cells, seeds, recipe or rule.
