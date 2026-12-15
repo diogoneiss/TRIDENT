@@ -270,6 +270,7 @@ fails when an entry has no row or a row no entry.
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 | holds | BIG − SMALL at H −5.14% (pendigits_20nan) and −6.34% (letter_20nan), better on both, every seed; K beside −5.07/−6.30% |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – | in progress | |
+| E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 – | in progress | |
 
 ## Entries
 
@@ -7215,3 +7216,22 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-interpretability/08; `scripts/experiments/occlusion_h_grid.py`,
   `run_occlusion_h_grid_queue.sh`, `e233_wait_and_launch.sh`; state
   `/scratch/diogoneiss/trident-2026-12-14-occlusion-h-grid`.
+
+### E234 · Does the occlusion map hold on H at 60nan MCAR? E79's design read at H (pre-registered 2026-12-15 11:31 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-15 11:31 GMT-3. On the user's go of 2026-12-15 ("sim", to E234
+  chained after E233 "pra não perdermos as gpus"). T38, T86. Ticket
+  [imputation-interpretability/09](tickets/imputation-interpretability/09-occlusion-map-60nan-h.md).
+- **Hypothesis:** the occlusion map is faithful on H at 60nan MCAR. Expectation: supported about 55, mixed 40,
+  refuted 5 (E79 was at the bar); gate yes about 80.
+- **Scenarios:** E79's 30 cells (nine real tables and `synthblock` at 60nan, E79's seeds), trained fresh on medusa1
+  with ADR 0024's H recipe (K and KC beside), the map read in place on H after each fold (shown equal to the run's H
+  ledger by `--check-h`). Eight queues, four a card, started by a chain when E233's queues end; about 1.5 to 2 h.
+- **Measures and decision rule:** E79's unchanged but for the readout: per real variant faithful if D's 95% t
+  interval lies above the 1% SESOI and every seed above 0, not faithful if below; supported at 7 or more of 9 and
+  none not faithful, refuted at 4 or fewer, mixed otherwise. Gate C on `synthblock_60nan` (AUROC above 0.8). K's
+  counts (E79: 7 of 9) beside, never differenced; read on its own, never pooled with E233. No default change and no
+  ADR.
+- **Sources:** ticket imputation-interpretability/09; `scripts/experiments/occlusion_h_sixty.py`,
+  `run_occlusion_h_sixty_queue.sh`, `e234_after_e233.sh`; state
+  `/scratch/diogoneiss/trident-2026-12-15-occlusion-h-60`.
