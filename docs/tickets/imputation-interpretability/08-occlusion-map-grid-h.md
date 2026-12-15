@@ -112,3 +112,39 @@ queues. medusa1 leads (epoch 6); gorgona8 does not answer.
   time a 5-second check sees both cards with no compute process. Disclosed: if the other user's next job starts in
   the same gap, the two share the cards, and a cell that runs out of memory logs FAILED and is rerun alone,
   unchanged. No change to cells, seeds, recipe or rule.
+
+## Outcome (2026-12-15 15:31 GMT-3, read once on medusa1): 20nan supported, 80nan refuted
+
+All 60 cells finished between 09:20 and 15:17 GMT-3 on 2026-12-15, none failed. Since ddaf00e the frozen paths are
+unchanged but for the watcher's `POLL` (the amendment at 2921a2c). `occlusion_h_grid.py --check-h` exit 0: "60 of 60
+cells of occlusion-h-grid-2026-12-14 finished; on each, one finished run directory whose fold table is the store
+parent's byte for byte, decode_checkpoint loss, and every fold's mapped test fill equal to the run's induced ledger
+cell by cell (numbers within 1e-5 in scaled units, 547104 categorical cells exactly): the map is read on H". Then
+`--tally`, exit 0 (stderr only numpy's "Mean of empty slice" on `kr-vs-kp`, which has no numerical pair); the
+unedited printout is `/scratch/diogoneiss/trident-2026-12-14-occlusion-h-grid/tally.txt`, its `--check-h` line
+`check_h.txt` beside it.
+
+- **20nan: faithful on 9 of 9, not faithful on none → supported** (E85's rule per rate).
+  - D top 3: `kr-vs-kp` +0.863, `vehicle` +0.403, `biodeg` +0.347, `pendigits` +0.322, `electricity` +0.249,
+    `letter` +0.237, `spambase` +0.105, `credit-g` +0.091, `kc2` +0.050 [+0.018, +0.082] (seeds +0.073, +0.032,
+    +0.045).
+  - **Gate C at 20nan: recovers the blocks**, AUROC 0.991 [0.984, 0.998], every seed above 0.98; H 0.646 against
+    `mean_mode` 1.000.
+- **80nan: faithful on 4 of 9 → refuted.**
+  - Faithful: `pendigits` +0.087, `letter` +0.069, `electricity` +0.053, `vehicle` +0.020 [+0.011, +0.029].
+  - Not faithful: `spambase` −0.030, `kc2` −0.017, `credit-g` −0.011, `biodeg` −0.010.
+  - Inconclusive: `kr-vs-kp` +0.012 [+0.009, +0.016] (seeds +0.008 to +0.015, the lower bound below the 1% SESOI).
+  - **Gate C at 80nan: recovers the blocks**, AUROC 0.840 [0.814, 0.866], every seed above 0.8; H 0.940 against
+    `mean_mode` 1.000.
+- **K beside (E85, ticket 05), never differenced:** 20nan faithful on 8 of 9 (`kc2` inconclusive, +0.016), AUROC
+  0.994; 80nan faithful on 4 of 9 with the same four not faithful and `kr-vs-kp` inconclusive (+0.008), AUROC 0.853.
+- **Informational K line:** largest fold difference 1.76e-01 over 54 cells. The printout's parenthesis ("torch 2.11.0,
+  the earlier ones on 2.5.1") is the reader's fixed text and is wrong for E85, which already ran on 2.11.0; here the
+  cells differ from E85's by GPU model (RTX 5090 against 3090 Ti), the H recipe and, on `pendigits` and `letter`,
+  today's configuration.
+
+**Reading.** On H the map's per-rate pattern is K's: faithful at 20nan (now on all nine tables, `kc2` included) and
+refuted at 80nan on the same four tables, with the synthetic blocks recovered at both rates. With E228 (40nan), the
+thesis can state the map's faithfulness on H at 20 and 40nan MCAR; 60nan MCAR is E234's (running). The 80nan limit
+is H's as well as K's. No default and no ADR change.
+

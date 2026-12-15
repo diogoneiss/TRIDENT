@@ -1442,7 +1442,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     step 0b's confirmation block, missForest half. **Done 2026-12-14** (read 01:24 GMT-3): H − missForest 10 / 3 / 2
     (K 12 / 1 / 2). The tuned-bar half waits for gorgona8.
   - **E233 pre-registered 2026-12-14 11:55 GMT-3** ([imputation-interpretability/08](tickets/imputation-interpretability/08-occlusion-map-grid-h.md)):
-    E85's occlusion-map grid (20nan and 80nan, 60 fresh cells) read on H, on medusa1; starts when both cards are free.
+    E85's occlusion-map grid (20nan and 80nan, 60 fresh cells) read on H, on medusa1. **Done 2026-12-15** (read 15:31 GMT-3):
+    20nan supported (9 of 9, `kc2` now faithful), 80nan refuted (4 of 9, the same tables as K).
   - **E234 pre-registered 2026-12-15 11:31 GMT-3** ([imputation-interpretability/09](tickets/imputation-interpretability/09-occlusion-map-60nan-h.md)):
     E79's occlusion map at 60nan MCAR (30 fresh cells) read on H, on medusa1, chained after E233's queues.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.

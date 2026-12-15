@@ -269,7 +269,7 @@ fails when an entry has no row or a row no entry.
 | E230 | Is H's fill ahead of the four strong imputers by downstream PR AUC, as E203 found for K? E203's comparison on E208's H fills | 2026-12-14 | leads in all three mechanisms | H − imputer by PR AUC: MCAR 4 of 4 higher, MAR 4 of 4, MNAR 3 of 4 (no verdict against missForest), as E203 at K; no reversal on macro-F1 |
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 | holds | BIG − SMALL at H −5.14% (pendigits_20nan) and −6.34% (letter_20nan), better on both, every seed; K beside −5.07/−6.30% |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
-| E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – | in progress | |
+| E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 – | in progress | |
 
 ## Entries
@@ -7199,7 +7199,7 @@ fails when an entry has no row or a row no entry.
 
 ### E233 · Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H (pre-registered 2026-12-14 11:55 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-14 11:55 GMT-3. On the user's go of 2026-12-14 ("Ok, rode", then
+- **Status:** 20nan supported, 80nan refuted; read once 2026-12-15 15:31 GMT-3; pre-registered 2026-12-14 11:55 GMT-3. On the user's go of 2026-12-14 ("Ok, rode", then
   "sim, siga" to pre-registering now and starting when the cards are free). T38, T86. Ticket
   [imputation-interpretability/08](tickets/imputation-interpretability/08-occlusion-map-grid-h.md).
 - **Hypothesis:** the occlusion map is faithful on H at 20nan, and K's refutation at 80nan repeats on H. Expectation:
@@ -7213,6 +7213,15 @@ fails when an entry has no row or a row no entry.
   7 or more of 9 and none not faithful, refuted at 4 or fewer, mixed otherwise. Gate C on `synthblock_<rate>` (AUROC
   above 0.8). K's counts (E85: 8 of 9 at 20nan, 4 of 9 at 80nan) beside, never differenced. No default change and no
   ADR.
+- **Amendment (2026-12-15 08:12 GMT-3):** the other user's queue held both cards for about 20 h; on the user's word
+  ("assim que o processo dele parar por uns momentos pode lançar") the watcher launches at the first 5-second check
+  with both cards free (`POLL`). It launched at 09:19 GMT-3. No change to cells, seeds or rule.
+- **Results:** 60 of 60 cells, 09:20 to 15:17 GMT-3 on 2026-12-15, none failed; `--check-h` passed. 20nan faithful on
+  9 of 9 (D top 3 +0.050 on `kc2` to +0.863 on `kr-vs-kp`), gate C AUROC 0.991; 80nan faithful on 4 of 9
+  (`pendigits`, `letter`, `electricity`, `vehicle`), not faithful on `spambase`, `kc2`, `credit-g`, `biodeg`,
+  `kr-vs-kp` inconclusive, gate C AUROC 0.840. K (E85): 8 of 9 and 4 of 9, AUROC 0.994 and 0.853.
+- **Conclusion:** the map's per-rate pattern on H is K's: supported at 20nan, refuted at 80nan on the same tables.
+  With E228, faithful on H at 20 and 40nan MCAR; 60nan MCAR waits for E234. No default change.
 - **Sources:** ticket imputation-interpretability/08; `scripts/experiments/occlusion_h_grid.py`,
   `run_occlusion_h_grid_queue.sh`, `e233_wait_and_launch.sh`; state
   `/scratch/diogoneiss/trident-2026-12-14-occlusion-h-grid`.
