@@ -103,4 +103,8 @@ GMT-3 and had 17 of 60 cells at 10:29). About 1.5 to 2 h after that, from E79's 
   card 0 with the same command the chain runs. Same cells, seeds, recipe, queues and rule.
 - **2026-12-15 12:29 GMT-3 (no score):** E233's four card-0 queues had all ended (its queue 4 at 12:01), so E234's
   queue 4 starts by hand on card 0 under the amendment above, and the chain is restarted with `QUEUES="5 6 7 8"`.
+- **2026-12-15 13:02 GMT-3 (no score):** card 0 held only E234's queue 4 (queues 1 to 3 had each finished their one
+  cell) and card 1 only E233's queues 7 and 8, so the chain is stopped and E234's queues 5 and 6 start by hand on
+  card 0, 7 and 8 on card 1. Both cards are the same model (RTX 5090), the cells are fresh trainings, and which card
+  a queue runs on is not part of the design. No queue is left to the chain.
 
