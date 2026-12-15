@@ -95,3 +95,10 @@ GMT-3 and had 17 of 60 cells at 10:29). About 1.5 to 2 h after that, from E79's 
   `attribution/`; on 5 of 5 folds the mapped test fill equals the run's induced ledger on the same cells (1294 to 1331
   cells, largest difference 0.0), so the map is read on H. `--todo 1..8` deals 30 cells; mypy strict clean on the
   runner, `bash -n` on both shell files.
+- **Amendment (2026-12-15 11:45 GMT-3): queues 1 to 3 start now on card 0 (no score; no cell of this study had
+  started).** The user, verbatim: "a gpu 0 esta subutilizada, voce ja nao pode começar a disparar coisas nela?". At
+  11:45 GMT-3 E233's queues 1 to 3 had ended and card 0 held only its queue 4. `e234_after_e233.sh` gains `QUEUES`
+  (the queues it starts, default all eight, so the default run is unchanged); the chain is restarted with
+  `QUEUES="4 5 6 7 8"`, and E234's queues 1 to 3 (`electricity_60nan` 707/808/909, one cell each) start by hand on
+  card 0 with the same command the chain runs. Same cells, seeds, recipe, queues and rule.
+

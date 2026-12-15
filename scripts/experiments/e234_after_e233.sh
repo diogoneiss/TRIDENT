@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # E234 (docs/tickets/imputation-interpretability/09-occlusion-map-60nan-h.md): wait until E233's eight queues have all
 # logged "queue complete" (or stopped) and none is running, then start E234's eight queues, four a card, at once (no
-# wait for free cards: the cards are this study's chain). Checks every 30 s; a STOP in E234's state ends the wait.
+# wait for free cards: the cards are this study's chain), or only those in QUEUES. Checks every 30 s; a STOP in E234's state ends the wait.
 # From the checkout root:
 #   setsid nohup bash scripts/experiments/e234_after_e233.sh > /dev/null 2>&1 &
 set -u
@@ -18,7 +18,7 @@ while :; do
   sleep 30
 done
 echo "$(date '+%F %T %z') chain: E233's queues ended, launching" >> $W
-for n in 1 2 3 4 5 6 7 8; do
+for n in ${QUEUES:-1 2 3 4 5 6 7 8}; do
   CUDA_VISIBLE_DEVICES=$(( (n - 1) / 4 )) setsid nohup bash scripts/experiments/run_occlusion_h_sixty_queue.sh $n > /dev/null 2>&1 &
 done
-echo "$(date '+%F %T %z') chain: eight queues started" >> $W
+echo "$(date '+%F %T %z') chain: queues ${QUEUES:-1 2 3 4 5 6 7 8} started" >> $W
