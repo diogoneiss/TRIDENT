@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "docs/EXPERIMENTATION_LOG.md": {
-    "mtime": 1797345113.9274094,
-    "seen": 1797345146.9280972,
-    "ast_hash": "ebc14a72e8c0a6d58517e8a4c9f8cb71",
+    "mtime": 1797370880.327301,
+    "seen": 1797370893.0119944,
+    "ast_hash": "b5cea68dc5192fd32ecb52ce3c1e21c6",
     "semantic_hash": ""
   },
   "docs/adr/0010-server-store-on-ssd-with-hdd-replica.md": {
@@ -1338,9 +1338,9 @@
     "semantic_hash": ""
   },
   "docs/TASKS.md": {
-    "mtime": 1797345113.9294095,
-    "seen": 1797345146.9280977,
-    "ast_hash": "a3d6a947bda94df56f8154566ddfde7b",
+    "mtime": 1797370880.328301,
+    "seen": 1797370893.011995,
+    "ast_hash": "2ea4f5d14e84a6f62a9479a0808c5c6d",
     "semantic_hash": ""
   },
   "tests/unit/test_epoch_masker.py": {
@@ -5928,15 +5928,15 @@
     "semantic_hash": ""
   },
   "docs/tickets/imputation-interpretability/08-occlusion-map-grid-h.md": {
-    "mtime": 1797333078.4515216,
-    "seen": 1797345146.928289,
-    "ast_hash": "255ebbfd9e55134d7f1c23e3d55038ef",
+    "mtime": 1797359488.5326414,
+    "seen": 1797370893.0121748,
+    "ast_hash": "6b8274080f69de8dc22bfd5680761df2",
     "semantic_hash": ""
   },
   "scripts/experiments/e234_after_e233.sh": {
-    "mtime": 1797344245.772927,
-    "seen": 1797345146.9277272,
-    "ast_hash": "acea8f425d5ddaa44f0eb746cadcb63c",
+    "mtime": 1797345949.3240337,
+    "seen": 1797370893.011659,
+    "ast_hash": "a8ea4e6b010c627fb77e8f0c1ddabc8d",
     "semantic_hash": ""
   },
   "scripts/experiments/occlusion_h_sixty.py": {
@@ -5952,9 +5952,33 @@
     "semantic_hash": ""
   },
   "docs/tickets/imputation-interpretability/09-occlusion-map-60nan-h.md": {
-    "mtime": 1797345113.9224095,
-    "seen": 1797345146.9282901,
-    "ast_hash": "48218d5e499a2645c7a8548b02442a1d",
+    "mtime": 1797368569.7212126,
+    "seen": 1797370893.0121756,
+    "ast_hash": "f7b35c628ca6e6a9946b13b3bddb74fa",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/e235_card1_when_free.sh": {
+    "mtime": 1797370871.4832656,
+    "seen": 1797370893.0116603,
+    "ast_hash": "9be5c44a35bd9f6874bec4171d8f5211",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/gap_reliance_h.py": {
+    "mtime": 1797370431.3700228,
+    "seen": 1797370893.0116708,
+    "ast_hash": "8f5b0a42faf5a2e400bb3bfc2c357fea",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/run_gap_reliance_h_queue.sh": {
+    "mtime": 1797370871.4832656,
+    "seen": 1797370893.0117984,
+    "ast_hash": "c825e9ea0dac0eb06ff24153528fa60d",
+    "semantic_hash": ""
+  },
+  "docs/tickets/imputation-interpretability/10-gap-reliance-h.md": {
+    "mtime": 1797370880.3613012,
+    "seen": 1797370893.0121763,
+    "ast_hash": "a42542ecab56cf0b00bb5ad2b6ca93b2",
     "semantic_hash": ""
   }
 }
