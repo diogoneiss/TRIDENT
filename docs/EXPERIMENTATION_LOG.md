@@ -271,6 +271,7 @@ fails when an entry has no row or a row no entry.
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
+| E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 – | in progress | |
 
 ## Entries
 
@@ -7252,3 +7253,26 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-interpretability/09; `scripts/experiments/occlusion_h_sixty.py`,
   `run_occlusion_h_sixty_queue.sh`, `e234_after_e233.sh`; state
   `/scratch/diogoneiss/trident-2026-12-15-occlusion-h-60`.
+
+### E235 · Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H (pre-registered 2026-12-15 18:41 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-15 18:41 GMT-3. On the user's go of 2026-12-15 ("rode!", to the
+  lead's "Sigo com o E81?"). T38, T86. Ticket
+  [imputation-interpretability/10](tickets/imputation-interpretability/10-gap-reliance-h.md).
+- **Hypothesis:** on H as on K, the null arm (`--decode_gap_token null`) reads the gap pattern under moderate
+  self-masking and not under MCAR, and is less accurate than the mask arm everywhere. Expectation: A mixed about 55,
+  supported 25, refuted 20; B "stands" about 85.
+- **Scenarios:** E81's 66 cells (biodeg at 60nan at MCAR and probit slopes 0.25/0.5/1.0/2.0; `vehicle`, `kc2`,
+  `spambase` `_probit_60nan` with their MCAR twins; arms null and mask; seeds 101/202/303), trained fresh on medusa1
+  with ADR 0024's H recipe (K and KC beside); on arm null, S read in place on H after each fold (shown equal to the
+  run's H ledger by `--check-h`). Eight queues; 1 to 4 on card 0, 5 to 8 on card 1 once another user's process leaves
+  it (or on card 0 after 1 to 4). About 2 to 2.5 h with both cards.
+- **Measures and decision rule:** A (primary, E81's rule on S, SESOI 0.01 scaled units): supported if S at slope 2.0
+  lies above +0.01 with every seed above 0 and S at MCAR does not lie above +0.01; refuted if S at slope 2.0 does not
+  lie above 0; mixed otherwise. B (ADR 0014 under MNAR, on H): per variant null − mask on H's induced `impute_score`,
+  fold-paired, 1% SESOI of the mask arm; over the seven MNAR variants "stands" if null is better on none, otherwise
+  back to the user with the variants named. K's E81 results (mixed; null worse on 11 of 11) beside, never differenced.
+  No default change and no ADR.
+- **Sources:** ticket imputation-interpretability/10; `scripts/experiments/gap_reliance_h.py`,
+  `run_gap_reliance_h_queue.sh`, `e235_card1_when_free.sh`; state
+  `/scratch/diogoneiss/trident-2026-12-15-gap-reliance-h`.

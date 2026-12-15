@@ -1448,6 +1448,9 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     E79's occlusion map at 60nan MCAR (30 fresh cells) read on H, on medusa1, chained after E233's queues. **Done
     2026-12-15** (read 18:02 GMT-3): supported (8 of 9, `kc2` inconclusive); with E228 and E233 the map holds on H at
     20 to 60nan MCAR.
+  - **E235 pre-registered 2026-12-15 18:41 GMT-3** ([imputation-interpretability/10](tickets/imputation-interpretability/10-gap-reliance-h.md)):
+    E81's `[NULL]` against `[MASK]` under MNAR (66 fresh cells) read on H, on medusa1; call B says whether ADR 0014
+    stands under MNAR on H.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
