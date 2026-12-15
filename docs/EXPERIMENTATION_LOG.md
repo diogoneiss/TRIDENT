@@ -270,7 +270,7 @@ fails when an entry has no row or a row no entry.
 | E231 | Does ADR 0018's bigger encoder at 20nan under MCAR hold at H (fresh seeds, on P600)? | 2026-12-14 | holds | BIG − SMALL at H −5.14% (pendigits_20nan) and −6.34% (letter_20nan), better on both, every seed; K beside −5.07/−6.30% |
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
-| E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 – | in progress | |
+| E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
 
 ## Entries
 
@@ -7228,7 +7228,7 @@ fails when an entry has no row or a row no entry.
 
 ### E234 · Does the occlusion map hold on H at 60nan MCAR? E79's design read at H (pre-registered 2026-12-15 11:31 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-15 11:31 GMT-3. On the user's go of 2026-12-15 ("sim", to E234
+- **Status:** supported; read once 2026-12-15 18:02 GMT-3; pre-registered 2026-12-15 11:31 GMT-3. On the user's go of 2026-12-15 ("sim", to E234
   chained after E233 "pra não perdermos as gpus"). T38, T86. Ticket
   [imputation-interpretability/09](tickets/imputation-interpretability/09-occlusion-map-60nan-h.md).
 - **Hypothesis:** the occlusion map is faithful on H at 60nan MCAR. Expectation: supported about 55, mixed 40,
@@ -7241,6 +7241,14 @@ fails when an entry has no row or a row no entry.
   none not faithful, refuted at 4 or fewer, mixed otherwise. Gate C on `synthblock_60nan` (AUROC above 0.8). K's
   counts (E79: 7 of 9) beside, never differenced; read on its own, never pooled with E233. No default change and no
   ADR.
+- **Amendment (2026-12-15 11:45 GMT-3, and notes at 12:29 and 13:02):** on the user's word ("a gpu 0 esta
+  subutilizada") queues started by hand as each card freed (1 to 3 at 11:45, 4 at 12:29, 5 to 8 at 13:02) instead of
+  all at once from the chain. Same cells, seeds, recipe and rule.
+- **Results:** 30 of 30 cells, 11:45 to 17:29 GMT-3 on 2026-12-15, none failed; `--check-h` passed. Faithful on 8 of
+  9 (D top 3 +0.019 on `credit-g` to +0.214 on `vehicle`), not faithful on none, `kc2` inconclusive (+0.008
+  [−0.008, +0.024]); gate C AUROC 0.916. K (E79): 7 of 9 (`kc2`, `credit-g` inconclusive), AUROC 0.914.
+- **Conclusion:** supported: on H the map is faithful at 60nan MCAR. With E228 and E233, the thesis states the map's
+  faithfulness on H as "20 to 60nan, MCAR"; 80nan refuted on H as on K. No default change.
 - **Sources:** ticket imputation-interpretability/09; `scripts/experiments/occlusion_h_sixty.py`,
   `run_occlusion_h_sixty_queue.sh`, `e234_after_e233.sh`; state
   `/scratch/diogoneiss/trident-2026-12-15-occlusion-h-60`.

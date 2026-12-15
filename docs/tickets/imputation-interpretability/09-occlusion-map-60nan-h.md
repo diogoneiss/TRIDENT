@@ -108,3 +108,34 @@ GMT-3 and had 17 of 60 cells at 10:29). About 1.5 to 2 h after that, from E79's 
   card 0, 7 and 8 on card 1. Both cards are the same model (RTX 5090), the cells are fresh trainings, and which card
   a queue runs on is not part of the design. No queue is left to the chain.
 
+## Outcome (2026-12-15 18:02 GMT-3, read once on medusa1): supported, 8 of 9
+
+All 30 cells finished between 11:45 and 17:29 GMT-3 on 2026-12-15, none failed. Since c53ef90 no code path changed but
+`e234_after_e233.sh` (its `QUEUES`, the amendment at 6501e72); nothing under `src/`, `train.py`, `datasets/`,
+`pyproject.toml`, `uv.lock` or the promoted hyperparameter files. `occlusion_h_sixty.py --check-h` exit 0, stderr
+empty: "30 of 30 cells of occlusion-h-60nan-2026-12-15 finished; on each, one finished run directory whose fold table
+is the store parent's byte for byte, decode_checkpoint loss, and every fold's mapped test fill equal to the run's
+induced ledger cell by cell (numbers within 1e-5 in scaled units, 328305 categorical cells exactly): the map is read
+on H". Then `--tally`, exit 0 (stderr only numpy's "Mean of empty slice" on `kr-vs-kp`, which has no numerical pair);
+the unedited printout is `/scratch/diogoneiss/trident-2026-12-15-occlusion-h-60/tally.txt`, `check_h.txt` beside it.
+
+- **B, primary: faithful on 8 of 9, not faithful on none → supported** (E79's rule).
+  - D top 3: `vehicle` +0.214, `pendigits` +0.186, `letter` +0.151, `biodeg` +0.140, `electricity` +0.126,
+    `kr-vs-kp` +0.074, `spambase` +0.046 [+0.033, +0.059], `credit-g` +0.019 [+0.010, +0.028] (seeds +0.017,
+    +0.023, +0.017).
+  - **Inconclusive:** `kc2` +0.008 [−0.008, +0.024] (seeds +0.014, +0.000, +0.009); its top-1 D −0.000
+    [−0.013, +0.013] (descriptive).
+- **C, gate: recovers the blocks**, AUROC 0.916 [0.905, 0.928], seeds 0.914, 0.924, 0.911; H 0.818 against
+  `mean_mode` 1.000. |Spearman| (numerical pairs) 0.864.
+- **Beside, no call:** seed stability 0.73 (`spambase`) to 0.995; attention against occlusion 0.67 (`kc2`) to 0.96.
+- **K beside (E79, ticket 02), never differenced:** faithful on 7 of 9, `kc2` (+0.012) and `credit-g` (+0.019, lower
+  bound under the SESOI) inconclusive; AUROC 0.914. On H `credit-g`'s lower bound is at +0.010, so it counts faithful;
+  `kc2` stays inconclusive.
+- **Informational K line:** largest fold difference 8.98e-02 over 27 cells. Its parenthesis (torch 2.11.0 against
+  2.5.1) is right for E79, which ran on gorgona8's RTX 3090 Ti on 2.5.1; the cells also differ by GPU model, the H
+  recipe and, on `pendigits` and `letter`, today's configuration.
+
+**Reading.** On H the map is faithful at 60nan MCAR on eight tables, gate passed. With E228 (40nan) and E233 (20nan),
+the thesis can state the map's faithfulness on H as "20 to 60nan, MCAR", by rules fixed before each ran; 80nan stays
+refuted on H as on K (E233). `kc2`, the smallest table, is the one not shown at 60nan on either readout (ticket 02's
+resolution caveat holds). No default and no ADR change.
