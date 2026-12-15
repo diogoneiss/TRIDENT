@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "docs/EXPERIMENTATION_LOG.md": {
-    "mtime": 1797260136.090781,
-    "seen": 1797260167.3450575,
-    "ast_hash": "4a04debf0b11174c4978ca79e59e6bbe",
+    "mtime": 1797345113.9274094,
+    "seen": 1797345146.9280972,
+    "ast_hash": "ebc14a72e8c0a6d58517e8a4c9f8cb71",
     "semantic_hash": ""
   },
   "docs/adr/0010-server-store-on-ssd-with-hdd-replica.md": {
@@ -1338,9 +1338,9 @@
     "semantic_hash": ""
   },
   "docs/TASKS.md": {
-    "mtime": 1797260136.091781,
-    "seen": 1797260167.3450582,
-    "ast_hash": "2cf6ef7724db3b8f328d0f3b044d9405",
+    "mtime": 1797345113.9294095,
+    "seen": 1797345146.9280977,
+    "ast_hash": "a3d6a947bda94df56f8154566ddfde7b",
     "semantic_hash": ""
   },
   "tests/unit/test_epoch_masker.py": {
@@ -5910,9 +5910,9 @@
     "semantic_hash": ""
   },
   "scripts/experiments/e233_wait_and_launch.sh": {
-    "mtime": 1797259492.2424884,
-    "seen": 1797260167.344673,
-    "ast_hash": "d37f562da8fdeee99e3110d84359f8c5",
+    "mtime": 1797333078.4365215,
+    "seen": 1797345146.9277256,
+    "ast_hash": "abbd203e9abb27774fde7f34e15fef27",
     "semantic_hash": ""
   },
   "scripts/experiments/occlusion_h_grid.py": {
@@ -5928,9 +5928,33 @@
     "semantic_hash": ""
   },
   "docs/tickets/imputation-interpretability/08-occlusion-map-grid-h.md": {
-    "mtime": 1797260123.919701,
-    "seen": 1797260167.3452616,
-    "ast_hash": "c79b01c25427777583cf81d2a7f14e5f",
+    "mtime": 1797333078.4515216,
+    "seen": 1797345146.928289,
+    "ast_hash": "255ebbfd9e55134d7f1c23e3d55038ef",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/e234_after_e233.sh": {
+    "mtime": 1797344245.772927,
+    "seen": 1797345146.9277272,
+    "ast_hash": "acea8f425d5ddaa44f0eb746cadcb63c",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/occlusion_h_sixty.py": {
+    "mtime": 1797344234.735966,
+    "seen": 1797345146.92782,
+    "ast_hash": "e035c051fb61ce10020737cf185cde70",
+    "semantic_hash": ""
+  },
+  "scripts/experiments/run_occlusion_h_sixty_queue.sh": {
+    "mtime": 1797344234.737966,
+    "seen": 1797345146.927893,
+    "ast_hash": "c88a37dece9048f09f2a659774aada22",
+    "semantic_hash": ""
+  },
+  "docs/tickets/imputation-interpretability/09-occlusion-map-60nan-h.md": {
+    "mtime": 1797345113.9224095,
+    "seen": 1797345146.9282901,
+    "ast_hash": "48218d5e499a2645c7a8548b02442a1d",
     "semantic_hash": ""
   }
 }
