@@ -13,6 +13,9 @@ default, and this ADR adds the readout that claims needing transfer are read on.
 [0027](0027-calibrated-imputation-output-at-40-percent-missing.md) later made KC the default output
 at 40% missing and above, and inherits the same limit.
 
+**Amended 2026-12-09** (the user's decision, section "Amendment" at the end): from then on every new
+imputation study runs H as its headline, with K and KC beside. The code's default is unchanged.
+
 ## Context
 
 K, the checkpoint ADR 0015 keeps, is chosen on the validation rows' own gaps scored against the
@@ -68,3 +71,27 @@ Two checkpoints need no complete table:
 - **The 80nan results are oracle-only** on the development set (E43). They are reported as such.
 - **A future default change toward H** (option C, rejected for now) would need its own study, an
   ADR and the usual gate. It would move every benchmark headline.
+
+## Amendment (2026-12-09 15:24 GMT-3): H is the headline of every new imputation study
+
+The user's decision of 2026-12-09, in two messages: "Pq nao H, se ele é o 'entregável' válido do projeto?" and, to
+the question "Daqui em diante todo estudo de imputação roda com H como headline, sem calibração, com K e KC ao lado
+na mesma rodada. Aceita?", "concordo com tudo, va".
+
+- **What changes.** Every imputation study pre-registered from this date runs each cell with
+  `--decode_checkpoint loss --decode_calibration none --score_induced_checkpoint --score_calibrated`. The run's
+  headline, its ledger of fills and its gaps to the baselines are H's; K (`impute/induced/induced_checkpoint/*`) and
+  KC (`impute/induced/induced_checkpoint_calibrated/*`) are logged beside on the same trajectory, as oracle bounds.
+  The study's primary rule reads H. This replaces decision 1's "benchmark tables and the headline of every default
+  run are on K" for new studies, and widens decision 2 from "claims that must transfer" to every claim.
+- **Why `--decode_calibration none` is part of it.** The default `auto` (ADR 0027) calibrates on the validation
+  gaps' truth from 30% missing up; a run with the loss checkpoint and `auto` is not deployable.
+- **What does not change.** The code's defaults (`decode_checkpoint = induced`, `decode_calibration = auto`) and
+  the promoted hyperparameter files stay as they are, so no earlier run changes meaning and no backfill is needed;
+  a study passes the recipe itself. Results already recorded on K or KC stand as oracle-readout results and are not
+  restated; their H counterparts come from the plan
+  [2026-12-09-h-replication](../plans/2026-12-09-h-replication.md), each as its own pre-registered study.
+  `thesis_table.py` and `report_common`'s default readout are unchanged until a ticket changes them.
+- **Not decided here.** A deployable calibration (decision 5, E47), and option C's change of the code default.
+- **First study under it:** E215 (ticket
+  [imputation-protocol/102](../tickets/imputation-protocol/102-wide-huber-h.md)).

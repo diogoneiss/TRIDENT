@@ -334,3 +334,63 @@ rows with every feature missing, and the score without them:
   - electricity_80nan has the largest share: 20.9% of the cells (16.8% of the rows).
   - There the contrast stays at no difference.
 
+
+## Amendment (2026-11-30 15:21 GMT-3): `biodeg` is a confirmation table, whole (the user's decision)
+
+The user's words, 2026-11-30: "mova alguma tabela pra ficar 100% em confirmação, niveis diferentes de
+missingness ainda cosntitui vazamento". Which table was left to the agent.
+
+- **The rule, from this date.** Nothing is tuned, chosen or developed on `biodeg`: no option, default, threshold,
+  configuration file or study design is picked by looking at it. It is read only in confirmations registered
+  before their first cell, as `nomao` is among the wide tables (2026-11-25).
+  - It covers every variant of the table: the five MCAR levels and the 26 other files under
+    `datasets/processed_datasets/biodeg/` (the MAR, MNAR and redrawn families).
+  - It covers both tasks: the classification runs use the same rows and labels. This is the agent's reading
+    of "100%".
+- **Why this one.** The split of this ticket is by variant: six of the nine tables have levels on both sides,
+  with the same rows and labels and only the gap mask differing. Of the nine, the tables on which something was
+  chosen or pinned were set aside:
+  - `kr-vs-kp`, `spambase`, `pendigits` and `letter` have promoted configuration files
+    (`datasets/hiperparams/`);
+  - `electricity` had the bigger encoder and the large batch tested and decided on it (ADRs 0018, 0036, 0037);
+  - `credit-g` and `vehicle` are the two regression fixtures.
+  - That leaves `biodeg` and `kc2`. `biodeg` has 1,055 rows and 41 features, and 0.5% of its scored cells
+    are twins; `kc2` has 522 rows and 21 features, and a third of its scored cells are twins (this ticket's
+    Outcome), so a held-out row there often has an exact copy in training. Both returned calls in E44.
+- **What it does not do: it is prospective only.** `biodeg` is not a table no decision has seen.
+  - `biodeg_20nan` and `biodeg_60nan` are among the 21 development variants behind the frozen defaults
+    (ADRs 0013 to 0015), and later studies read its 40 and 80nan levels after E44.
+  - The store holds 469 imputation and 221 classification parent runs on it (counted by script on this date).
+  - One constant was chosen on it: `REGULARISATION` in `src/training/mask_propensity.py`, on the weights of
+    one training fold of its MAR variant and `kr-vs-kp`'s. That option is off by default (E65, refuted).
+  - Only a table never run is clean the way `nomao` was.
+- **What stays as recorded.** Every past read stands. `DEVELOPMENT` in `thesis_table.py` and `VARIANTS` in
+  `confirmation_report.py` are unchanged: they reproduce recorded reads, and other report scripts import them.
+- **Open, the user's:** whether the thesis's development table drops `biodeg`'s two rows; whether this rule
+  and the splits become ADR 0026 (the number reserved for the confirmation protocol and never written);
+  whether a never-run table joins the confirmation side.
+
+**Correction (2026-11-30 15:24 GMT-3), to "Why this one" above.** The filter was stated too strongly; the rule and the pick
+stand, on narrower ground.
+
+- **The encoder test does not separate `electricity` from the rest.** E38 (the bigger encoder by table size)
+  ran all 21 development variants, `biodeg`'s and `kc2`'s 20 and 60nan among them, and the default was kept
+  there. What sets `electricity` apart is the large batch, tested on its four levels, the confirmation ones
+  included (ADR 0036).
+- **Something was screened on `biodeg`.** `biodeg_60nan` was one of the five variants of E37 (the architecture
+  screening), whose result sent the bigger encoder on to E38.
+- **By past use `kc2` is the less used of the two.** By script from the store on this date: `biodeg` ran under
+  56 `experiment` tags and `kc2` under 51, every one of `kc2`'s also `biodeg`'s. The five only on
+  `biodeg`: E37's screening, three hybrid studies (the blend, the deployable rule and its confirmation) and the
+  MCAR redraws.
+- **The pick therefore rests on the other ground:** twice the rows and features, and almost no twin cells,
+  against a third on `kc2`.
+- **Its cost, not stated above:** `biodeg` carries the off-MCAR dial (the MNAR slopes and most of the 26
+  non-MCAR files), so development loses that table for mechanism studies. `kc2` is the alternative on either
+  count, and switching is the user's call.
+- **Not checked:** past choices on `biodeg` were searched in the ADRs, `src/` and the store's tags, not in
+  every ticket.
+
+**Note (2026-11-30 18:15 GMT-3).** On the user's request ("escreva o 3") this rule and the splits are now
+[ADR 0026](../../adr/0026-the-confirmation-protocol-and-its-splits.md). That open call is closed; the other
+two, and the switch to `kc2`, stay open.

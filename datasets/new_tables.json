@@ -1,0 +1,156 @@
+{
+ "suite": 99,
+ "order_seed": 20261130,
+ "strata": {
+  "S": [
+   {
+    "did": 40994,
+    "name": "climate-model-simulation-crashes",
+    "rows": 540,
+    "features": 20,
+    "categorical": 0,
+    "classes": 2,
+    "smallest_class": 46,
+    "missing": 0,
+    "refused": "",
+    "stratum": "S"
+   },
+   {
+    "did": 22,
+    "name": "mfeat-zernike",
+    "rows": 2000,
+    "features": 47,
+    "categorical": 0,
+    "classes": 10,
+    "smallest_class": 200,
+    "missing": 0,
+    "refused": "",
+    "stratum": "S"
+   },
+   {
+    "did": 37,
+    "name": "diabetes",
+    "rows": 768,
+    "features": 8,
+    "categorical": 0,
+    "classes": 2,
+    "smallest_class": 268,
+    "missing": 0,
+    "refused": "",
+    "stratum": "S"
+   },
+   {
+    "did": 40982,
+    "name": "steel-plates-fault",
+    "rows": 1941,
+    "features": 27,
+    "categorical": 0,
+    "classes": 7,
+    "smallest_class": 55,
+    "missing": 0,
+    "refused": "",
+    "stratum": "S"
+   },
+   {
+    "did": 1510,
+    "name": "wdbc",
+    "rows": 569,
+    "features": 30,
+    "categorical": 0,
+    "classes": 2,
+    "smallest_class": 212,
+    "missing": 0,
+    "refused": "",
+    "stratum": "S"
+   }
+  ],
+  "M": [
+   {
+    "did": 1497,
+    "name": "wall-robot-navigation",
+    "rows": 5456,
+    "features": 24,
+    "categorical": 0,
+    "classes": 4,
+    "smallest_class": 328,
+    "missing": 0,
+    "refused": "",
+    "stratum": "M"
+   },
+   {
+    "did": 40984,
+    "name": "segment",
+    "rows": 2310,
+    "features": 19,
+    "categorical": 0,
+    "classes": 7,
+    "smallest_class": 330,
+    "missing": 0,
+    "refused": "",
+    "stratum": "M"
+   },
+   {
+    "did": 40499,
+    "name": "texture",
+    "rows": 5500,
+    "features": 40,
+    "categorical": 0,
+    "classes": 11,
+    "smallest_class": 500,
+    "missing": 0,
+    "refused": "",
+    "stratum": "M"
+   }
+  ],
+  "C": [
+   {
+    "did": 50,
+    "name": "tic-tac-toe",
+    "rows": 958,
+    "features": 9,
+    "categorical": 9,
+    "classes": 2,
+    "smallest_class": 332,
+    "missing": 0,
+    "refused": "",
+    "stratum": "C"
+   },
+   {
+    "did": 23,
+    "name": "cmc",
+    "rows": 1473,
+    "features": 9,
+    "categorical": 7,
+    "classes": 3,
+    "smallest_class": 333,
+    "missing": 0,
+    "refused": "",
+    "stratum": "C"
+   },
+   {
+    "did": 46,
+    "name": "splice",
+    "rows": 3190,
+    "features": 60,
+    "categorical": 60,
+    "classes": 3,
+    "smallest_class": 767,
+    "missing": 0,
+    "refused": "",
+    "stratum": "C"
+   },
+   {
+    "did": 40701,
+    "name": "churn",
+    "rows": 5000,
+    "features": 20,
+    "categorical": 4,
+    "classes": 2,
+    "smallest_class": 707,
+    "missing": 0,
+    "refused": "",
+    "stratum": "C"
+   }
+  ]
+ }
+}

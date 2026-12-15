@@ -4,6 +4,7 @@ import dataclasses
 import time
 from typing import Mapping
 
+import numpy as np
 import pandas as pd
 import torch
 
@@ -12,6 +13,8 @@ from src.mlflow_utils import (
     DECODE_PATIENCE_TAG,
     DECODE_FREEZE_EPOCHS_TAG,
     DECODE_ENCODER_LR_SCALE_TAG,
+    DECODE_SW_WEIGHT_TAG,
+    DECODE_HUBER_DELTA_TAG,
     DECODER_HEADS_TAG,
     DECODE_GAP_TOKEN_TAG,
     DECODE_CHECKPOINT_TAG,
@@ -167,6 +170,8 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                     DECODE_PATIENCE_TAG: str(request.hyperparameters.decode_patience),
                     DECODE_FREEZE_EPOCHS_TAG: str(request.hyperparameters.decode_freeze_epochs),
                     DECODE_ENCODER_LR_SCALE_TAG: str(request.hyperparameters.decode_encoder_lr_scale),
+                    DECODE_SW_WEIGHT_TAG: str(float(request.hyperparameters.decode_sw_weight)),
+                    DECODE_HUBER_DELTA_TAG: str(float(request.hyperparameters.decode_huber_delta)),
                     DECODER_HEADS_TAG: request.hyperparameters.decoder_heads,
                     DECODE_GAP_TOKEN_TAG: request.hyperparameters.decode_gap_token,
                     DECODE_CHECKPOINT_TAG: request.hyperparameters.decode_checkpoint,
@@ -250,6 +255,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                         request.hyperparameters,
                         device,
                         fold_tracker,
+                        export_test_probabilities=request.export_test_probabilities,
                     )
                 finetuning_seconds = time.perf_counter() - finetuning_started
                 # Both stages end with host-side ``.item()`` reads, so GPU work
@@ -305,6 +311,9 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                 if isinstance(finetuning, FinetuningOutcome) and finetuning.readout is not None:
                     artifacts.metrics_dir.mkdir(parents=True, exist_ok=True)
                     torch.save(finetuning.readout, artifacts.metrics_dir / f"c15_readout_fold_{ordinal}.pt")
+                if isinstance(finetuning, FinetuningOutcome) and finetuning.test_probabilities is not None:
+                    artifacts.metrics_dir.mkdir(parents=True, exist_ok=True)
+                    np.savez(artifacts.metrics_dir / f"test_probabilities_fold_{ordinal}.npz", **finetuning.test_probabilities)
                 if request.save_model:
                     suffix = f"_fold_{ordinal}" if request.cv_folds is not None else ""
                     model_path = artifacts.save_model(f"final_model{suffix}.pt", finetuning.model)

@@ -289,6 +289,7 @@ def test_a_run_records_the_parameters_it_used_and_no_others() -> None:
         "DECODE_PATIENCE", "DECODER_HEADS", "PRETRAIN_OBJECTIVE", "DECODE_GAP_TOKEN",
         "DECODE_CHECKPOINT", "DECODE_METRIC", "DECODE_CALIBRATION", "PRETRAIN_GAP_TOKEN", "ENCODER_FINAL_NORM",
         "DECODE_FREEZE_EPOCHS", "DECODE_ENCODER_LR_SCALE", "DECODE_MASK_WEIGHTING", "EMBEDDING_LOOKUP", "MIN_STEPS_PER_EPOCH", "TRAIN_ROWS",
+        "DECODE_SW_WEIGHT", "DECODE_HUBER_DELTA",
     }
 
 
@@ -651,6 +652,36 @@ def test_the_decode_encoder_levers_are_imputation_flags_off_by_default() -> None
         Hyperparameters.from_mapping({"DECODE_ENCODER_LR_SCALE": 0})
 
 
+def test_the_sliced_wasserstein_weight_is_an_imputation_flag_off_by_default() -> None:
+    """imputation-protocol/73: ``--decode_sw_weight`` defaults to 0.0 (no term), reaches the run when given, applies
+    to imputation only, and refuses a negative or non-finite weight."""
+    parser = build_training_parser()
+    imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
+    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.decode_sw_weight == 0.0
+    assert resolve_training_request(parser.parse_args([*imputation, "--decode_sw_weight", "0.3"])).hyperparameters.decode_sw_weight == 0.3
+    assert Hyperparameters.from_mapping({"DECODE_SW_WEIGHT": 2}).decode_sw_weight == 2.0
+    with pytest.raises(SystemExit, match="decode_sw_weight"):
+        validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", "--decode_sw_weight", "0.3"]))
+    for bad in (-0.1, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="sliced Wasserstein weight"):
+            Hyperparameters.from_mapping({"DECODE_SW_WEIGHT": bad})
+
+
+def test_the_huber_delta_is_an_imputation_flag_off_by_default() -> None:
+    """imputation-protocol/99: ``--decode_huber_delta`` defaults to 0.0 (the squared error), reaches the run when given,
+    applies to imputation only, and refuses a negative or non-finite delta."""
+    parser = build_training_parser()
+    imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
+    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.decode_huber_delta == 0.0
+    assert resolve_training_request(parser.parse_args([*imputation, "--decode_huber_delta", "0.1"])).hyperparameters.decode_huber_delta == 0.1
+    assert Hyperparameters.from_mapping({"DECODE_HUBER_DELTA": 2}).decode_huber_delta == 2.0
+    with pytest.raises(SystemExit, match="decode_huber_delta"):
+        validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", "--decode_huber_delta", "0.1"]))
+    for bad in (-0.1, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="Huber delta"):
+            Hyperparameters.from_mapping({"DECODE_HUBER_DELTA": bad})
+
+
 def test_pretraining_shows_gaps_as_null_unless_a_run_asks_for_mask() -> None:
     """``--pretrain_gap_token mask`` shows the real gaps as [MASK] to the pre-training stage.
     ``null`` is every run before it and stays the default for both tasks; pre-training is shared,
@@ -783,5 +814,7 @@ def test_the_decode_metric_is_impute_score_unless_a_run_asks_for_the_distributio
     assert "decode_metric" in CONFIGURATION_FLAGS
     assert validation_objective_key("induced") == "validation/impute/induced/impute_score"
     assert validation_objective_key("masked", "dist_score") == "validation/impute/masked/dist_score"
+    assert Hyperparameters.from_mapping({"DECODE_METRIC": "impute_score_classcond"}).decode_metric == "impute_score_classcond"
+    assert validation_objective_key("induced", "impute_score_classcond") == "validation/impute/induced/impute_score_classcond"
     with pytest.raises(ValueError, match="decode metric"):
         validation_objective_key("masked", "energy")

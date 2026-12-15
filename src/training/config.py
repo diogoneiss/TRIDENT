@@ -39,7 +39,7 @@ CONFIGURATION_FLAGS: tuple[str, ...] = (
     "lr_scheduler", "decode_patience", "decoder_heads", "pretrain_objective", "decode_epochs",
     "decode_gap_token", "decode_checkpoint", "decode_metric", "pretrain_gap_token", "encoder_final_norm",
     "decode_calibration", "decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting",
-    "embedding_lookup", "min_steps_per_epoch", "train_rows",
+    "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta",
 )
 
 
@@ -96,8 +96,8 @@ def load_hyperparameters(args: argparse.Namespace) -> tuple[Hyperparameters, str
     if decode_calibration is not None:
         hyperparameters = dataclasses.replace(hyperparameters, decode_calibration=decode_calibration)
     # ``--decode_freeze_epochs`` and ``--decode_encoder_lr_scale`` win the same way (E50), and so
-    # does ``--decode_mask_weighting`` (E65).
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows"):
+    # do ``--decode_mask_weighting`` (E65), ``--decode_sw_weight`` (imputation-protocol/73) and ``--decode_huber_delta`` (99).
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta"):
         value = getattr(args, flag, None)
         if value is not None:
             hyperparameters = dataclasses.replace(hyperparameters, **{flag: value})
@@ -185,6 +185,8 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "DECODE_PATIENCE": values.decode_patience,
             "DECODE_FREEZE_EPOCHS": values.decode_freeze_epochs,
             "DECODE_ENCODER_LR_SCALE": values.decode_encoder_lr_scale,
+            "DECODE_SW_WEIGHT": values.decode_sw_weight,
+            "DECODE_HUBER_DELTA": values.decode_huber_delta,
             "DECODE_MASK_WEIGHTING": values.decode_mask_weighting,
             "EMBEDDING_LOOKUP": values.embedding_lookup,
             "MIN_STEPS_PER_EPOCH": values.min_steps_per_epoch,
@@ -238,6 +240,7 @@ def resolve_training_request(args: argparse.Namespace) -> TrainingRequest:
         score_checkpoints=getattr(args, "score_checkpoints", False),
         score_remask=getattr(args, "score_remask", False),
         export_gap_fills=getattr(args, "export_gap_fills", False),
+        export_test_probabilities=getattr(args, "export_test_probabilities", False),
         # Programmatic only (set by opt.py), like ``hyperparams_override``.
         score_search_objective=getattr(args, "score_search_objective", False),
         config_source=config_source,
@@ -269,6 +272,8 @@ def validate_parsed_args(args: argparse.Namespace) -> argparse.Namespace:
     for flag in ("score_induced_checkpoint", "score_calibrated", "score_masked_calibration", "score_checkpoints", "score_remask", "export_gap_fills"):
         if getattr(args, flag, False) and getattr(args, "task", DEFAULT_TASK) != "imputation":
             raise SystemExit(f"error: --{flag} requires --task imputation")
+    if getattr(args, "export_test_probabilities", False) and getattr(args, "task", DEFAULT_TASK) != "classification":
+        raise SystemExit("error: --export_test_probabilities requires --task classification")
 
     # One fold is not cross-validation: build_folds derives the validation ratio as
     # 0.1 / (1 - 1/cv_folds), which divides by zero at 1 (backlog B2). Omitting the flag
@@ -298,7 +303,7 @@ def validate_parsed_args(args: argparse.Namespace) -> argparse.Namespace:
         and getattr(args, "task", DEFAULT_TASK) != "imputation"
     ):
         raise SystemExit("error: --decode_patience requires --task imputation")
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows"):
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta"):
         if getattr(args, flag, None) is not None and getattr(args, "task", DEFAULT_TASK) != "imputation":
             raise SystemExit(f"error: --{flag} requires --task imputation")
 
@@ -440,6 +445,29 @@ def build_training_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--decode_sw_weight",
+        type=float,
+        default=None,
+        help=(
+            "Imputation only: the weight on a sliced Wasserstein term added to the decode stage's training loss, "
+            "between the batch's rows holding a hidden cell as the model fills them (softmax probabilities for a "
+            "category) and as they truly are, in sw_score's row layout (ticket imputation-protocol/73). The "
+            "validation loss stays the reconstruction loss. Overrides DECODE_SW_WEIGHT. Default: 0.0, no term."
+        ),
+    )
+    parser.add_argument(
+        "--decode_huber_delta",
+        type=float,
+        default=None,
+        help=(
+            "Imputation only: above 0, the decode stage's numerical loss is twice the Huber loss at this delta, in the "
+            "scaled units the model trains in: the squared error for a residual inside delta and linear beyond it. It "
+            "is the loss on validation too, so the loss checkpoint, the plateau scheduler and patience read it; the "
+            "logged mse stays the squared error (ticket imputation-protocol/99). Overrides DECODE_HUBER_DELTA. "
+            "Default: 0.0, the squared error."
+        ),
+    )
+    parser.add_argument(
         "--train_rows",
         type=int,
         default=None,
@@ -528,7 +556,13 @@ def build_training_parser() -> argparse.ArgumentParser:
             "trials by. 'impute_score' (the default, every run before the choice) is the "
             "cell-by-cell error ratio; 'dist_score' is the distributional score, the per-column "
             "Wasserstein distance and category total variation as a ratio to the mean/mode fill "
-            "(imputation-protocol/51), and the run then logs it beside impute_score. Overrides "
+            "(imputation-protocol/51), and the run then logs it beside impute_score; "
+            "'impute_score_classcond' is impute_score measured against the class-conditional "
+            "mean/mode fill, the mean or mode among the training rows of the row's own class "
+            "(imputation-protocol/70), logged beside impute_score for the model and its baselines; "
+            "'sw_score' is the sliced Wasserstein distance between the validation rows as filled and as "
+            "they truly are, over the mean/mode fill's (imputation-protocol/72): it ranks checkpoints "
+            "only, is not logged, and a search cannot rank by it. Overrides "
             "DECODE_METRIC from the hyperparameter file."
         ),
     )
@@ -665,6 +699,15 @@ def build_training_parser() -> argparse.ArgumentParser:
             "Also score the test split at the epoch every other decode checkpoint criterion "
             "would keep (loss, induced, masked), on the same trajectory, as "
             "impute/*/<criterion>_checkpoint/*. A diagnostic (E43). Requires --task imputation."
+        ),
+    )
+    parser.add_argument(
+        "--export_test_probabilities",
+        action="store_true",
+        help=(
+            "Each fold also writes its kept model's test rows, labels and class probabilities "
+            "(test_probabilities_fold_<k>.npz in the metrics directory), so a threshold-free metric "
+            "such as PR AUC needs no retraining. Trains nothing differently. Requires --task classification."
         ),
     )
     parser.add_argument(

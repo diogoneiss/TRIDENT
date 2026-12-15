@@ -25,7 +25,7 @@ imputation default is now M, as recorded in
 | T22 | **New baselines** (plan §2b, E41). condexp, inductive SoftImpute and ICE with the sequential transform, in a new module `src/training/linear_baselines.py`, scored offline on the decoder's cells. The same pass recomputes per-fold lgbm and missForest where the fold CSVs lack them. Then two baseline tiers, all logged (the user's design, 2026-10-16): the bar of 5 stays the weak tier; missForest and the new arms form the strong tier with `baseline/best_strong` and `gap_to_best_strong_baseline`, through a live family and a backfill (proposed ADR 0021). | Review findings 2–3: the probe found them setting the bar on about 7 induced variants by means; a candidate flip on kc2_20nan; the inherited missForest replay is invalid for linear learners | done: E41 (`8c210de`); ADR 0021 landed 2026-10-17 (`f21ee33`) and backfilled 2026-10-18 (1,176 runs) |
 | T23 | **Fairness** (plan §2c, E42 and E43). An equal, validation-only tuning budget for the baselines, offline (proposed ADR 0022, amending ADR 0007 d5). `DECODE_CHECKPOINT=masked` with H and M readouts under the K default: protected, needs code authorization (proposed ADR 0024, amending ADR 0015). | Threat 1: baselines have no budget, and one hgb recipe moves the bar. Threat 3: K uses the validation gaps' truth; at 80nan the model beats the mean/mode fill on 0 of 3 variants under H and on 2 of 3 under K | done 2026-10-18: E43 (H is the deployable headline; ADR 0024) and E42 (tuned bar better on 17/21 and 9/12; 4 verdicts change, all kr-vs-kp but one; a tuned missForest moves 2 strong-tier verdicts of 48; ADR 0022) |
 | T24 | **Metrics** (plan §2d). The per-kind panel and the per-type bar (items 7 and 7b): balanced accuracy, signed bias and per-column ratios, computed offline from the fold CSVs, the server's fold ledgers (all five folds are kept) and a recompute for the baselines' fills. No `score_cells` change for now (proposed ADRs 0023 and 0025). | Threat 4: against missForest the verdicts go from 14/6/1 to 9/6/6 when MAE replaces RMSE; heavy tails decide kc2 and biodeg | done 2026-10-19: the per-type bar in the helper (ADR 0020); the offline panel read on E40 (`4915515`), E44 (`b7334c6`) and E45/E46's signed bias (`5f1da3d`); ADR 0025 |
-| T25 | **Confirmation** (plan §2e, E44). The frozen post-E40 configuration on the 15 variants no decision used, on seeds 707/808/909, with the H, M and KC readouts. 45 cells, about 8–9 h on 4 queues. Proposed ADR 0026 (the confirmation protocol and its splits). | Threat 2: every default was chosen on the same 21 variants and one MCAR draw each; 14 variants on disk have no imputation run, and electricity_40nan has 2 failed ones | done 2026-10-17 (E44 mixed: 9 wins, 3 losses of 15; electricity loses; panel, twins and context-free rows read) |
+| T25 | **Confirmation** (plan §2e, E44). The frozen post-E40 configuration on the 15 variants no decision used, on seeds 707/808/909, with the H, M and KC readouts. 45 cells, about 8–9 h on 4 queues. Proposed ADR 0026 (the confirmation protocol and its splits), written on 2026-11-30. | Threat 2: every default was chosen on the same 21 variants and one MCAR draw each; 14 variants on disk have no imputation run, and electricity_40nan has 2 failed ones | done 2026-10-17 (E44 mixed: 9 wins, 3 losses of 15; electricity loses; panel, twins and context-free rows read) |
 | T26 | **MNAR** (plan §2f, E45). A smoke family with probit value-dependent missingness on biodeg, kc2 and vehicle at 60nan, arms G and Mx with MCAR controls (36 cells), and the t2 readout (the MCAR half from E31–E36, the MNAR half from E45). | Review items 8–9; todos t2, t5 and t7 | done 2026-10-17: E45 smoke (go) and E46 full family (supported: lead survives MNAR on 4 of 4 new pairs; lost only at biodeg's slope 2.0) |
 
 ## Next up, in the recommended order
@@ -1067,10 +1067,402 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
   **E180 pre-registered 2026-11-14 19:39 GMT-3** ([mimic/17](tickets/mimic/17-wide-table-matched-steps.md)), on the user's "Sim, pré registre e vá":
   the capped arm at the full table's optimizer steps, to split E177's loss between rows and steps; the capped and the full arms are
   retrained beside it on gorgona8 (ADR 0035, medusa1 has no CUDA), 27 runs.
+  **E180 done 2026-11-19 14:43 GMT-3, refuted (rows):** at 10,000 rows the full table's optimizer steps recover none of the loss; they cost
+  +0.002 on all three variants (S − F +0.0185 natural, +0.0128 `tmatch`). E177's loss is the rows. The thesis sentence is the user's call.
+- **T58 · `impute_score` against the class-conditional fill** (the user's proposal, 2026-11-17).
+  `--decode_metric impute_score_classcond` added: the naive fill each score divides by is the mean or mode among the
+  training rows of the row's own class; no default changes.
+  **E181 pre-registered 2026-11-17 14:35 GMT-3** ([imputation-protocol/70](tickets/imputation-protocol/70-class-conditional-score.md)):
+  the default run selected by that score on E174's 26 MCAR variants, seeds 101/202/303, against the class-conditional
+  fill and the in-run baselines; the default K beside it on `credit-g` and `electricity`. medusa1, 99 runs.
+  **Read 2026-11-18, supported:** better than the class-conditional fill on 23 of 26 (worse on `pendigits_80nan`), the
+  calls against the baselines equal to `impute_score`'s, and the new score keeps the default's epoch; a reporting scale, no default change.
+- **T59 · A distributional score that sees the rows: sliced Wasserstein** (the user's request, 2026-11-18).
+  **E182 pre-registered 2026-11-18 13:00 GMT-3** ([imputation-protocol/71](tickets/imputation-protocol/71-sliced-wasserstein.md)):
+  `sw_score` for TRIDENT (E181's fold ledgers) and eight refitted baselines on the 26 MCAR variants, seeds 101/202/303,
+  with a shuffled-truths control; CPU only, split between medusa1 and gorgona8.
+  **Read 2026-11-18, mixed:** against the best strong baseline better 9, no difference 6, worse 11 of 26 on `sw_score`
+  (`dist_score` 7/6/13, `impute_score` 18/6/2); behind mostly at 80nan and on `credit-g`.
+- **T60 · The decode checkpoint chosen by `sw_score`** (the user's go, 2026-11-18).
+  `--decode_metric sw_score` added: the kept epoch is the one with the lowest sliced Wasserstein score on the
+  validation rows; no default changes, the loss is untouched.
+  **E183 pre-registered 2026-11-18 13:35 GMT-3** ([imputation-protocol/72](tickets/imputation-protocol/72-sliced-checkpoint.md)):
+  78 runs on medusa1 against E181's default-epoch runs, scored offline by E182's code; the last three variants moved whole to
+  gorgona8 on 2026-11-18 19:53 with their control retrained there.
+  **E183 done 2026-11-19 15:14 GMT-3, supported:** `sw_score` lower on 15 of 26, higher on none, most at 60–80nan where the default keeps an
+  early epoch; `impute_score` worse on 6 (up to +0.042 on `credit-g_80nan`). No default change; offering the selector or a loss term is the user's call.
+  The selector is offered as a reporting option (README's `--decode_metric` entry, 2026-11-19, on the user's "quero fazer o 1 e 2"); off by default, no ADR.
+- **T61 · A sliced Wasserstein term in the decode loss** (the user's go, 2026-11-19).
+  `--decode_sw_weight` added, default 0 (nothing runs at 0).
+  **E184 pre-registered 2026-11-19 18:18 GMT-3** ([imputation-protocol/73](tickets/imputation-protocol/73-sliced-loss-term.md)):
+  S against S + the term (w = 0.8), then K against K + the term, on 18 MCAR variants, seeds 101/202/303, gorgona8, 216 runs.
+  Core read 2026-11-20 05:36 GMT-3: mixed (better on 5 of 18, worse on 2; `spambase_20nan` −0.228); K/L batch done.
+  **E184 done 2026-11-20 13:52 GMT-3, mixed:** L − K better on 4, worse on 2; the term helps the same few variants under
+  both selectors, large only on `spambase_20nan`; `impute_score` cost on 5–6. Flag stays off. T61 closed.
+- **T62 · E184's loss term on the larger tables** (the user's "teste em mais tabelas!", 2026-11-20).
+  **E185 pre-registered 2026-11-20 19:10 GMT-3** ([imputation-protocol/74](tickets/imputation-protocol/74-sliced-loss-larger-tables.md)):
+  S/LS then K/L on `pendigits` 20–80nan, `electricity` 20/40/80nan, `letter_20nan`, seeds 101/202/303, gorgona8, 96 runs.
+  Core read 2026-11-21 18:22 GMT-3: mixed (better on 4 of 8, all `electricity`; worse on `pendigits_20nan`, `letter_20nan`); K/L done.
+  **E185 done 2026-11-22 08:48 GMT-3, mixed:** L − K better on 3, worse on the same 2; large gain only on `electricity_20nan`,
+  `impute_score` cost on 6. Flag stays off. T62 closed.
+- **T63 · Is the `sw_score` optimisation useful downstream?** (the user's three-way classification, 2026-11-22).
+  **E186 pre-registered 2026-11-22 14:38 GMT-3** ([imputation-protocol/75](tickets/imputation-protocol/75-sliced-utility.md)):
+  gaps left missing against K's and S's fills (E184/E185's ledgers, 26 MCAR variants, seeds 101/202/303), a random
+  forest fitted on each table's own rows; CPU only, nothing trained.
+  **E186 done 2026-11-22 14:54 GMT-3:** S − K +0.0035 (S by the rule, fragile; two variants carry it); filling against missing
+  K +0.003, S +0.007, split by table (corrected 2026-11-22 14:56 GMT-3: helps on the numerical tables, hurts on `kr-vs-kp`
+  40–80nan and `credit-g` 60–80nan); the loss term adds nothing. No default change. T63 closed.
+- **T64 · Does E186's downstream reading repeat on fresh seeds?** (the user's go of 2026-11-22).
+  **E187 pre-registered 2026-11-22 17:27 GMT-3** ([imputation-protocol/76](tickets/imputation-protocol/76-sliced-fresh-seeds.md)):
+  K and S retrained on the 26 MCAR variants, seeds 1717/8484/9595 (156 runs, gorgona8, about 28 h), then E186's
+  three-way classification on the fresh fills; by-table predictions and E183's manipulation check written before
+  the first cell.
+  **E187 done 2026-11-23 19:13 GMT-3:** S − K +0.0018 [−0.0013, +0.0049], not replicated (six seeds pooled +0.0027, fragile); the
+  by-table split replicated (12 of 14 calls, none opposite); E183's `sw_score` gain replicated (16 better, 0 worse);
+  fitted on complete rows S − K +0.006 holds. No default change. T64 closed.
+- **T65 · Is calibration why filling loses to the gaps left missing on `kr-vs-kp` and `credit-g`?** (the user's go of
+  2026-11-23).
+  **E188 pre-registered 2026-11-23 22:05 GMT-3** ([imputation-protocol/77](tickets/imputation-protocol/77-uncalibrated-utility.md)):
+  the default run with `--score_remask` on fresh seeds 2718/6464/7272, so one ledger holds the calibrated fill (K)
+  and the same model's uncalibrated one (N); core `credit-g` and `kr-vs-kp` at 40–80nan (18 runs), then the other
+  11 variants at 40nan and above (33 runs); E186's downstream read with a margin for the null (half the loss).
+  **Core read 2026-11-23 23:47 GMT-3:** calibration ruled out as the main cause on the core pooled and on `kr-vs-kp` (change
+  −0.0003 [−0.0047, +0.0041] against a loss of 0.0229); `credit-g` alone no robust read.
+  **Done 2026-11-24 06:20 GMT-3:** second read, the other 11 variants: undoing the calibration makes no difference to the
+  forest (+0.0006 [−0.0015, +0.0027], corrected [−0.0042, +0.0054]; no margin there, a bound only); K's
+  `impute_score` is lower on all 11. No default and no ADR change; ADR 0027 stays the user's decision. Closed.
+- **T66 · Does the forest lose on a filled table because it cannot tell a filled cell from an observed one?** (the
+  user's go of 2026-11-24).
+  **E189 pre-registered 2026-11-24 02:03 GMT-3** ([imputation-protocol/78](tickets/imputation-protocol/78-indicator-utility.md)):
+  CPU only, on the ledgers of E184/E185, E187 and E188's core; each fill again with one flag column per feature;
+  the core on nine seeds (54 cells) and the 26 MCAR variants on E187's seeds (78 cells); E188's half-the-loss rule,
+  gated by mean/mode with flags against the gaps left missing.
+  **Done 2026-11-24 02:38 GMT-3:** no read on the core pooled (the control fails); on `kr-vs-kp` flags account for the loss
+  (+0.0281 of 0.0269, holding corrected, for K's fill and the mode alike); on `credit-g` flags cost the forest as
+  much as the loss, cause open; over 26 variants flags are worse than the fill alone on 10, better on 5. Closed.
+- **T67 · Where does the default stand on a wide table?** (a reviewer's request for a table over 100 columns and
+  10,000 rows; the user's decisions of 2026-11-25: `gas-drift` for development, `nomao` for confirmation, 15 extreme
+  rows of `gas-drift` dropped, both tables versioned in the repository).
+  **E190 pre-registered 2026-11-25 13:35 GMT-3** ([imputation-protocol/79](tickets/imputation-protocol/79-wide-table-standing.md)):
+  the default on `gas-drift` at 20 to 80nan, seeds 42/7/13 (12 runs), against the bar's best baseline by the
+  project's rule, the logged strong tier beside it; TabPFN v2 not in it.
+  **Done 2026-11-26 16:37 GMT-3:** supported, better than the bar's best on 4 of 4 levels (−0.024 at 20nan to −0.189 at
+  80nan); against the logged strong tier no difference at 20nan, better from 40nan up; by absolute error missForest
+  is ahead at 20 to 60nan. One table, MCAR, one seed set. Open, the user's call: TabPFN v2 on a capped table, the
+  confirmation on `nomao`, and what to develop on `gas-drift`.
+- **T68 · Does the default's standing on a wide table repeat on `nomao`?** (the confirmation table of the two wide
+  tables; the user's go of 2026-11-26).
+  **E191 pre-registered 2026-11-27 00:25 GMT-3** ([imputation-protocol/80](tickets/imputation-protocol/80-wide-table-nomao.md)):
+  E190's design on `nomao` at 20 to 80nan, seeds 42/7/13 (12 runs, about 55 h), with the decoder's absolute error
+  against missForest's as a secondary; gorgona8 one cell at a time, medusa1 one cell at a time until 2026-11-27
+  10:00 GMT-3.
+  **Done 2026-11-29 00:57 GMT-3:** supported by the registered rule, better than the bar's best on 4 of 4 levels (−0.071, −0.090,
+  −0.006, −0.008), but not a clean repeat: at 60 and 80nan a near-constant column's scale collapses (`V81` to `V86`,
+  zero in 8 rows), every method has the same squared error, and the calls rest on the categorical columns; the
+  80nan interval ends at −0.000029. By absolute error missForest is ahead only at 20nan. Open, the user's call: a
+  declared rule for `nomao`'s near-constant columns under a new pre-registration, and TabPFN v2 on a capped table.
+  **E210 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/97](tickets/imputation-protocol/97-wide-table-tabpfn.md), the user's
+  "so gas drift, mas use a medusa1 tb"): TabPFN v2 against the default on `gas-drift` (inside TabPFN's context: the cap never
+  binds there); seeds 42/7 paired with E190 on gorgona8, seed 13 rerun whole on medusa1.
+  **E210 done 2026-12-07 07:57 GMT-3, decoder ahead:** better than TabPFN v2 by induced `impute_score` at 20–80nan (4/4, −0.040
+  to −0.053, every seed); decoder worse by `mae_num_z` at 20–60nan (beside, no call); study rule chosen by the agent; no default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+- **T69 · Does the fill's downstream standing against the gaps left missing change off MCAR?** (the user's go of
+  2026-11-29; first proposed 2026-11-24 after E189).
+  **E192 pre-registered 2026-11-29 12:28 GMT-3** ([imputation-protocol/81](tickets/imputation-protocol/81-off-mcar-utility.md)):
+  the default on the MAR variants and their uniform controls of `credit-g`, `kr-vs-kp` and `pendigits` at 20 to
+  60nan, seeds 3141/5926/8979 (54 runs, 8 to 9 h on gorgona8); E189's forest read, primary per table the fill's
+  gain over the gaps under MAR minus under the control, margin 0.01, no study-level verdict.
+  **Done 2026-11-29 20:58 GMT-3:** `kr-vs-kp` MAR lowers the fill's standing (−0.0068 [−0.0126, −0.0010], below the margin, fragile:
+  the gaps left missing gain more under MAR than the fill does), `pendigits` equivalent (+0.0008), `credit-g` not
+  settled (+0.0050 [−0.0142, +0.0243]). One gap draw per variant. The new gap draws ran as T70 (E193): the `kr-vs-kp` call did not
+  repeat, the sign reversed.
+- **T70 · Does E192's `kr-vs-kp` call hold on new gap draws?** (the user's go of 2026-11-30).
+  **E193 pre-registered 2026-11-30 00:16 GMT-3** ([imputation-protocol/82](tickets/imputation-protocol/82-off-mcar-draws.md)):
+  the default on three new draws of `kr-vs-kp`'s MAR variants and matched controls at 20 to 60nan, seeds
+  1618/3398/8749 (54 runs, about 5 h on gorgona8); E192's read and rule pooled over the nine pairs, each draw's
+  mean below zero required for "confirmed".
+  **Done 2026-11-30 05:55 GMT-3:** contradicted, fragile: +0.0071 [+0.0035, +0.0108] on the new draws against E192's −0.0068; draw 2
+  carries it, draws 3 and 4 are not settled and equivalent. The fill still loses to the gaps left missing on both
+  sides. E192's draw on E193's seeds ran as T71 (E194).
+- **T71 · Does E192's `kr-vs-kp` call repeat on its own gap draw under E193's seeds?** (the user's go of 2026-11-30).
+  **E194 pre-registered 2026-11-30 10:43 GMT-3** ([imputation-protocol/83](tickets/imputation-protocol/83-off-mcar-reseed.md)):
+  the default on E192's six `kr-vs-kp` variants, seeds 1618/3398/8749 (18 runs, about 2 h on gorgona8); E192's
+  read and rule; beside, the draw against E193's three on the same seeds and folds.
+  **Done 2026-11-30 12:52 GMT-3:** not repeated, equivalent within 0.01 by the plain interval only: −0.0043 [−0.0089, +0.0004], E192's sign, one seed of
+  three positive; the draw and the seeds stay unseparated. Beside and without a call, the draw minus E193's three
+  on the same seeds and folds: −0.0114 [−0.0163, −0.0065], the corrected interval ending at zero.
+- **T72 · Table roles: `biodeg` is a confirmation table, whole** (the user's decision of 2026-11-30: levels of one
+  table on both sides still leak). **Recorded 2026-11-30 15:21 GMT-3** as an amendment of
+  [imputation-protocol/04](tickets/imputation-protocol/04-confirmation.md): nothing is tuned, chosen or developed
+  on `biodeg`, every variant and both tasks, from this date; prospective only (its 20 and 60nan levels were
+  development variants). Recorded reads and the two script constants stand. **Open, the user's:** whether the
+  thesis's development table drops its rows, the switch to `kc2`, and a never-run table.
+  **2026-11-30 18:15 GMT-3:** the rule and the splits written as [ADR 0026](adr/0026-the-confirmation-protocol-and-its-splits.md), on the user's request.
+- **T73 · Does the default's standing against the bar hold on `biodeg`, the confirmation table, on fresh seeds?** (the
+  user's go of 2026-11-30, "Rode 1 2 e 3"). **E195 pre-registered 2026-11-30 22:29 GMT-3**
+  ([imputation-protocol/84](tickets/imputation-protocol/84-biodeg-confirmation.md)): the default on its four MCAR
+  levels, seeds 1123/5813/2917 (12 runs, about 1 h on gorgona8); E190's and E191's rule against the untuned bar.
+  **Done 2026-12-01 00:38 GMT-3:** supported, better than the bar's best on 4 of 4 levels (−0.0480, −0.0771, −0.1025,
+  −0.0506 from 20 to 80nan); at 80nan the bar's best is the mean fill; beside, worse than missForest at 80nan.
+  A confirmation on fresh seeds on a table the defaults have seen; no default change, no ADR.
+- **T74 · On fresh seeds, is MAR's effect on the fill's standing lower on `kr-vs-kp`'s first gap draw than on its later
+  draws?** (the user's go of 2026-11-30, "Rode 1 2 e 3"). **E196 pre-registered 2026-11-30 22:34 GMT-3**
+  ([imputation-protocol/85](tickets/imputation-protocol/85-off-mcar-contrast.md)): the default on all four draws,
+  seeds 4409/8243/4673 (72 runs, about 7.5 h on gorgona8); the contrast E194 printed without a call, now by rule.
+  **Done 2026-12-01 08:26 GMT-3:** not settled. Draw 1 minus draws 2 to 4 reads −0.0097 [−0.0183, −0.0011], corrected
+  [−0.0295, +0.0101], one seed of three positive: neither confirmed nor equivalent within 0.01. E194's printed
+  contrast stays a difference seen once. On these seeds the four draws together read +0.0021, equivalent within
+  0.01. No default change, no ADR.
+- **T75 · Does the default's standing hold on tables never run?** (the user's go of 2026-11-30, "Rode 1 2 e 3").
+  **E197 pre-registered 2026-11-30 22:37 GMT-3** ([imputation-protocol/86](tickets/imputation-protocol/86-new-tables-confirmation.md)):
+  three OpenML-CC18 tables by a rule fixed before any metadata was fetched, the default at 20 to 80nan, seeds
+  6237/5080/9623 (36 runs); E44's reading against the bar and the tuned bar.
+  **Done 2026-12-01 02:30 GMT-3:** refuted, 2 wins, 4 neither and 6 losses of 12. `climate-model-simulation-crashes`
+  loses at all four levels to the mean fill, which no imputer beats there; `wall-robot-navigation` 1 win, 1 neither,
+  2 losses; `tic-tac-toe` 1 win, 3 neither. The tuned bar moves three calls. Still refuted with the degenerate
+  table's losses counted as neither. No default change, no ADR; the thesis sentence is the user's call.
+- **T76 · Does the default's standing hold on the next three tables never run?** (the user's go of 2026-12-01, "ok, rode!").
+  **E198 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/87](tickets/imputation-protocol/87-new-tables-second-set.md)):
+  `mfeat-zernike`, `segment` and `cmc`, the second of each stratum in E197's order, the default at 20 to 80nan,
+  seeds 3362/5477/8126 (36 runs; one seed on medusa1's GPU 1); E197's rule, never pooled with E197.
+  **Done 2026-12-01 16:04 GMT-3:** supported, 7 wins, 5 neither and 0 losses of 12, exactly at the threshold. `mfeat-zernike`
+  4 wins, `segment` 3 wins and 1 neither, `cmc` 4 neither. E197 stays refuted: over six tables never run the
+  evidence is mixed, one set each way. The twin split for `segment` and `cmc` is owed. No default change.
+- **T77 · Does the default's standing on `biodeg` hold against the tuned bar?** (the user's go of 2026-12-01, "ok, rode!").
+  **E199 pre-registered 2026-12-01 13:00 GMT-3** ([imputation-protocol/88](tickets/imputation-protocol/88-biodeg-tuned-bar.md)):
+  the tuned bar for E195's twelve runs, CPU only; ticket 84's counts on the outcome against both bars.
+  **Done 2026-12-01 14:29 GMT-3:** supported, a win on 4 of 4 levels: the decoder is better than the tuned bar at 20 to 80nan
+  (−0.0438, −0.0764, −0.0858, −0.0206). A table the defaults have seen; E197 stays refuted. No default change.
+- **T78 · Does the default's standing hold on the six tables left in the draw?** (the user's go of 2026-12-01, "rode as tabelas restantes, medusa sim pode entrar").
+  **E200 pre-registered 2026-12-01 17:04 GMT-3** ([imputation-protocol/89](tickets/imputation-protocol/89-new-tables-remaining.md)):
+  `diabetes`, `steel-plates-fault`, `wdbc`, `texture`, `splice` and `churn` at 20 to 80nan, seeds 6391/4586/7025
+  (72 runs; one seed on medusa1); E197's rule with thresholds scaled to 24 variants; decided after E197's and
+  E198's reads, never pooled; the last set the draw allows.
+  **Done 2026-12-01 20:41 GMT-3:** mixed, 16 wins, 3 neither and 5 losses of 24: `steel-plates-fault`, `wdbc` and `texture`
+  4 wins each, `churn` 3 wins, `diabetes` 1 win and 1 loss, `splice` 4 losses. More wins than "supported" needs, more losses
+  than it allows; no pooled verdict over the twelve tables. No default change.
+- **T79 · Does ADR 0031's deployable hybrid hold on the twelve tables of the draw?** (the user's go of 2026-12-01, "vamos fazer o 1 e 2", then "Doze tabelas, duas máquinas" to the corrected cost).
+  **E201 pre-registered 2026-12-01 21:36 GMT-3** ([imputation-protocol/90](tickets/imputation-protocol/90-new-tables-hybrid.md)):
+  144 runs of H on the twelve never-run tables at 20 to 80nan, seeds 7311/8039/7969, TabPFN and missForest refit
+  offline; E174's rule scaled to 48 variants; gorgona8 and both cards of medusa1. The primary is the hybrid against
+  its own sides; the bar is beside, no call.
+  **Done 2026-12-02 05:37 GMT-3:** mixed. `table_tabpfn` is worse than H on none of 48 variants and worse than TabPFN on 3
+  (`tic-tac-toe_20nan`, `cmc_80nan`, `splice_20nan`), one more than "supported" allows; no call, no default change, no ADR.
+  Seed 7311 ended split by table between the two machines under the registered fallback; one unit rerun from the start.
+- **T80 · Does TRIDENT's classification lead over MLP and SAINT survive PR AUC?** (the user, 2026-12-02: "Queria estudar
+  colocar pr auc além de f1 pros testes de classificação com imputação, comparando com os baselines com ela invés de macro f1";
+  2026-12-04: "continue!"). **E202 pre-registered 2026-12-04 19:49 GMT-3**
+  ([classification-step-zero/17](tickets/classification-step-zero/17-prauc.md)): 27 variants at 40–80nan, fresh seeds
+  6047/9461/2738, TRIDENT with E98's configurations against MLP and SAINT with E99's, E99's rule on PR AUC; gorgona8 only.
+  The downstream-utility studies (E186/E187) rescored by PR AUC are a separate ticket, on the CPU.
+  **Done 2026-12-05 09:31 GMT-3, holds:** TRIDENT higher than MLP and SAINT by PR AUC at 40, 60 and 80nan (6 of 6);
+  by macro-F1 beside, no verdict against MLP at 80nan. No default or ADR change. Open: TabPFN on these folds (a later ticket).
+  **E204 pre-registered 2026-12-05 11:58 GMT-3** ([classification-step-zero/18](tickets/classification-step-zero/18-prauc-tabpfn.md)):
+  TabPFN v2 on E202's folds (8 tables, `letter` out) against E202's TRIDENT by PR AUC; gorgona8. PR AUC is now logged
+  by every classification run (`test/pr_auc`) and by the deep baselines.
+  **E204 done 2026-12-05 12:45 GMT-3, holds:** TabPFN higher than TRIDENT by PR AUC at every level (+0.022 to +0.028).
+  **E206 pre-registered 2026-12-05 14:49 GMT-3** ([imputation-protocol/93](tickets/imputation-protocol/93-sliced-utility-prauc.md)):
+  E186's and E187's downstream cells refitted and rescored by PR AUC; whether the by-table split (fill or leave the
+  gaps for a forest) holds; gorgona8's CPUs.
+  **E206 done 2026-12-05 16:12 GMT-3, holds:** the by-table split repeats by PR AUC (14/14 and 13/14 of E186's calls, none
+  opposite); pooled K − missing has no verdict on either seed set. No default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+- **T81 · Does the downstream reading of TRIDENT's fill against the strong imputers change under PR AUC?** (part B of the
+  user's PR AUC request; 2026-12-04: "pode ser so o cpu"). **E203 pre-registered 2026-12-04 20:34 GMT-3**
+  ([imputation-protocol/91](tickets/imputation-protocol/91-imputer-utility-prauc.md)): E147's 22 variants and fills,
+  missForest, condexp, SoftImpute and ICE refitted, TabPFN out; per mechanism, TRIDENT A against each strong imputer
+  by PR AUC, macro-F1 beside; CPU only.
+  **Done 2026-12-04 21:29 GMT-3:** TRIDENT A leads the four strong imputers by downstream PR AUC under MCAR (4/4), MAR (4/4) and
+  MNAR (3/4; no verdict against missForest, which is ahead by macro-F1). No pair reverses between the measures; no
+  default or ADR change.
+  **E205 pre-registered 2026-12-05 11:58 GMT-3** ([imputation-protocol/92](tickets/imputation-protocol/92-imputer-prauc-tabpfn.md)):
+  TabPFN as imputer, the strong imputer E203 left out, against TRIDENT A by downstream PR AUC per mechanism; both
+  groups on medusa1.
+  **E205 done 2026-12-05 12:42 GMT-3:** TRIDENT A lower than TabPFN by downstream PR AUC under MCAR and MAR, no verdict under MNAR;
+  E203's lead covers its four imputers only.
+  **E207 pre-registered 2026-12-05 17:48 GMT-3** ([imputation-protocol/94](tickets/imputation-protocol/94-imputer-prauc-mnar-fresh.md)):
+  E205's MNAR arm (no verdict) on seeds 1717/8484/9595, TRIDENT A against TabPFN by downstream PR AUC, all on medusa1.
+  **E207 done 2026-12-06 01:31 GMT-3, no verdict:** −0.0027 [−0.0079, +0.0024] (E205 +0.0044, not pooled); MNAR stays unsettled. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+  **E208 pre-registered 2026-12-06 12:46 GMT-3** ([imputation-protocol/95](tickets/imputation-protocol/95-hybrid-utility-prauc.md), the user's
+  "vamos fazer 1, 3 e 4"): ADR 0031 decision 6's hybrid against TabPFN's fill by downstream PR AUC, E147's 22 variants on fresh
+  seeds 5311/6823/7457, one call per mechanism plus non-inferiority at 0.005; all on medusa1.
+  **E208 done 2026-12-06 21:56 GMT-3:** MCAR narrowed, not closed (−0.0027 [−0.0046, −0.0009], partly folds where the rule took
+  TabPFN); MAR the gap stays (−0.0032; differs from MCAR by a hair); MNAR closed within the margin (+0.0018); MAR/MNAR outside decision 6; no default or ADR change. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+- **T82 · Where on categorical columns does the default decoder lose?** (the user's "vamos fazer 1, 3 e 4", 2026-12-06,
+  then "Rodar como extensão do E61"). **E209 pre-registered 2026-12-06 12:46 GMT-3**
+  ([imputation-protocol/96](tickets/imputation-protocol/96-categorical-strata.md)): descriptive, no call; E184's default fills
+  on `kr-vs-kp` and `credit-g` against E174's TabPFN and missForest fills and refit baselines, split by class, cardinality and
+  determinedness; CPU, gorgona8.
+  **E209 done 2026-12-06 18:05 GMT-3, descriptive:** the decoder leans to the training mode as much as TabPFN; behind it on rare
+  `kr-vs-kp` cells at 40 and 80nan (60nan no direction; corrected 2026-12-06 18:09 GMT-3) and on majority `credit-g` cells at 20–60nan; E61's "no target" stands, no lever. **Complete (the user, 2026-12-07 21:24 GMT-3).**
+- **T83 · Do the deployable hybrid's losses to TabPFN on categorical tables repeat?** (the user's go of 2026-12-07,
+  "Híbrido nas categóricas"). **E211 pre-registered 2026-12-07 21:56 GMT-3** ([imputation-protocol/98](tickets/imputation-protocol/98-categorical-hybrid.md)):
+  `tic-tac-toe`, `splice`, `cmc` (primary) and `kr-vs-kp` (beside) at 20–80nan, fresh seeds 5741/3325/4470, E201's unit, medusa1;
+  repeats from 2 of 12 worse than TabPFN. No change to ADR 0031 decision 6 without the user.
+  **E211 done 2026-12-08 01:09 GMT-3, repeats:** `table_tabpfn` worse than TabPFN on 4 of 12 confirmation variants (only `splice_20nan`
+  of E201's three), worse than H on none; `kr-vs-kp` beside 0 worse. ADR 0031 decision 6 untouched; narrowing it is the user's. **Complete; decision 6 stays silent (the user, 2026-12-08 08:45 GMT-3).** T83 done.
+- **T84 · Does a robust numerical loss close the decoder's absolute-error gap on `gas-drift`?** (the user's go of
+  2026-12-08, "1. Loss Huber no gas-drift"). **E212 pre-registered 2026-12-08 14:05 GMT-3** ([imputation-protocol/99](tickets/imputation-protocol/99-wide-huber.md)):
+  new flag `--decode_huber_delta` (default 0.0, the squared error; tag `decode_huber_delta`, backfill written, not applied);
+  K against HU (delta 0.036) on `gas-drift` 20–60nan, fresh seeds 7346/3918/5207, gorgona8 + medusa1. No default change
+  without the user.
+  **Done 2026-12-09 02:01 GMT-3, supported:** HU better by `mae_num_z` at all three levels, worse by `impute_score` at
+  none (no call at any level; a cost at 20 and 40nan not excluded); still behind missForest at 20 and 40nan, ahead at
+  60nan. Next, the user's call: HU on `nomao` under its own pre-registration.
+- **T85 · Where does the deployable hybrid's pick go wrong against TabPFN?** (the user's go of 2026-12-08, "2.
+  Diagnóstico do híbrido"). **E213 pre-registered 2026-12-08 17:26 GMT-3** ([imputation-protocol/100](tickets/imputation-protocol/100-hybrid-pick-diagnostic.md)):
+  descriptive, on E174's, E201's and E211's offline cells, CPU only; no call, no ADR change.
+  **Done 2026-12-08 18:19 GMT-3:** losses sit where TabPFN is already the best choice on test; on categorical tables
+  the cost is the categorical pick on a margin of a few validation cells; the rule's objective is not at fault; noise
+  and bias not separated. No rule proposed.
+- **T86 · State the imputation results on H, the deployable readout** (the user, 2026-12-09: "Pq nao H, se ele é o
+  'entregável' válido do projeto?", "quero replicar os experimentos relevantes anteriores em H"; plan
+  [2026-12-09-h-replication](plans/2026-12-09-h-replication.md) accepted 2026-12-09 15:25 GMT-3, "concordo com tudo, va"). ADR 0024
+  amended the same day: every new imputation study runs H as headline, K and KC beside.
+  - **E215 pre-registered 2026-12-09 15:25 GMT-3** ([imputation-protocol/102](tickets/imputation-protocol/102-wide-huber-h.md)):
+    step 1a, E212's Huber contrast on `gas-drift` read at H. **Done 2026-12-10, supported** (HU better by `mae_num_z`
+    on 3 of 3 at H, worse by `impute_score` on none); a Huber default is the user's.
+  - **E216 pre-registered 2026-12-09 15:39 GMT-3** ([imputation-protocol/103](tickets/imputation-protocol/103-new-tables-h.md)):
+    step 0c, E201's H runs on the new tables against the bar and the tuned bar. **Done 2026-12-10** (read 11:39 GMT-3):
+    tables of E197 refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (13/4/7); T75's sentence is the user's.
+  - **E217 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/104](tickets/imputation-protocol/104-biodeg-h.md)): step
+    1c, E195's biodeg cells read at H against the bar and the tuned bar; gorgona8, overnight chain. **Done 2026-12-10:** E195's rule
+    at H supported (4 of 4), E199's rule at H mixed (loss to the tuned bar at 80nan).
+  - **E218 pre-registered 2026-12-09 18:43 GMT-3** ([imputation-protocol/105](tickets/imputation-protocol/105-encoder-off-mcar-h.md)):
+    step 1b, E119 and E121 (bigger encoder under MAR and MNAR) read at H, two blocks; both machines, overnight chain. **Done
+    2026-12-10:** all four calls hold (BIG better at H on 12 of 12).
+  - **E219 pre-registered 2026-12-10 12:54 GMT-3** ([imputation-protocol/106](tickets/imputation-protocol/106-h-sentinels.md)):
+    step 1d, sentinels for 0a's estimator on tables its pool never saw: 48 new-table cells (all four levels, one K
+    seed per table) and `gas-drift` seed 42, plus E215's nine `SQ` runs; read after 0a's freeze, "refuted" or "not
+    refuted". The user's decisions of 2026-12-10 in the plan's "Step 1d decided". E215's, E217's and E218's reads wait
+    for both pre-registration pushes, and E215's and E217's also for 106's freeze amendment, pushed right after 0a's.
+    Launched 2026-12-10 12:54 GMT-3 on both machines at 9dfa575.
+    Freeze line naming E220's 7870ebc pushed 2026-12-10 14:25 GMT-3 (f969a56). Until E219's read, `report_common.py`,
+    `src/training/config.py`, `src/training/types.py` and `h_estimator_report.py` stay as at 7870ebc; until E219's and
+    E220's reads, no promoted file of the pool's nine tables and no pooled tag changes (holds the `decode_huber_delta`
+    backfill and E214).
+    **E219 done 2026-12-10** (read 20:01 GMT-3): not refuted on all four lines, for the record (no estimated column,
+    E220's width failed). The freeze on `report_common.py`, `config.py`, `types.py`, 0a's script, the pool's promoted
+    files and tags is released; `src`, `train.py`, `datasets`, `pyproject.toml`, `uv.lock`, the runners and
+    `c15_queue.sh` stay frozen until E221's and E222's chains end. The `decode_huber_delta` backfill and E214 are the
+    user's call.
+  - **E220 pre-registered 2026-12-10 14:24 GMT-3** ([imputation-protocol/107](tickets/imputation-protocol/107-h-estimator.md)):
+    step 0a, the estimator of H from K (20 to 80nan) and from KC (40 to 80nan), per run, on 252 paid runs of nine
+    tables, each table left out; two calls, "refuted" or "not refuted" at binomial thresholds (5% per target), plus a
+    width criterion (half-width at most 1% of the mean K or KC) for Step 2's column. The user's decisions of
+    2026-12-10 in the plan's "Step 0a decided". This commit adds `h_estimator_report.py`; ticket 106's freeze line
+    names it, pushed right after. CPU only, one read.
+    **Done 2026-12-10** (read 14:26 GMT-3): H from K and H from KC not refuted, width not met at any level (half-width
+    2.0 to 2.9 times the 1% limit): no estimated column; Step 2's planning without estimates is the user's.
+  - **E221 pre-registered 2026-12-10 17:24 GMT-3** ([imputation-protocol/108](tickets/imputation-protocol/108-new-tables-k-seeds-h.md)):
+    Step 2, item 2, the twelve new tables at H on the two K seeds per table E219 did not run (the user's "Tabelas
+    novas, sementes restantes (Recomendado)", 2026-12-10 about 16:40 GMT-3): 96 cells on medusa1 (33 second readouts,
+    63 fresh off their recorded machine), with E219's 48 the 144; E197's rule per block against the bar and the K
+    studies' tuned-bar files, three calls, each quoted beside E216's, never merged. The
+    read waits for E219's read. About 4.5 to 8 h on medusa1. **Done 2026-12-10** (read 21:30 GMT-3): tables of E197
+    refuted (1/3/8), of E198 supported (7/4/1), of E200 mixed (11/6/7); T75's sentence is the user's.
+  - **E222 pre-registered 2026-12-10 19:38 GMT-3** ([imputation-protocol/109](tickets/imputation-protocol/109-gas-drift-standing-h.md)):
+    Step 2, item 1, `gas-drift` at H on E190's seeds 7 and 13 (the user's "Os dois (Recomendado)", 2026-12-10 about
+    18:10 GMT-3), placed by seed under ADR 0035: seed 13's 4 cells on medusa1, one a card beside E221 (second
+    readouts of E210's medusa1 runs), seed 7's 4 on gorgona8 after E219's chain, two at a time (second readouts of
+    E190's gorgona8 runs, 2 threads); with E219's four seed-42 cells E190's 12; E190's rule against the bar and E210's
+    against TabPFN v2 (its files reused), two calls, never merged. The read waits for E219's read. About 3 to 6 h on
+    medusa1 and 5.5 to 8.6 h on gorgona8. **Done 2026-12-11** (read 10:43 GMT-3): against the bar supported
+    (4 of 4), against TabPFN v2 decoder ahead (4 of 4). Step 2's items 1 and 2 are done (E222, E221).
+  - **Next, each its own ticket:** 0a (estimator of H from K/KC, tested on the paid pairs), 0b (free reads of H
+    already in the store), 0c (tuned bar on E201's seeds), 1b (E119 and E121 on H), 1c (`biodeg` on H), 1d
+    (sentinels). Step 2's optional families are decided after 0a and 1d.
+  - **E214 pre-registered 2026-12-10 23:46 GMT-3** ([imputation-protocol/101](tickets/imputation-protocol/101-wide-huber-nomao.md)):
+    deferred on 2026-12-09 ("deixamos e214 pra depois, registe como pendencia"), decided by the user's "E214 Huber
+    no nomao (Recomendado)" (2026-12-10 about 22:59 GMT-3). The Huber loss on `nomao` (confirmation table, ADR
+    0026) at H: arms `SQ` (default) and `HU` (delta 0.036), `nomao_20nan` and `_40nan`, fresh seeds 2694 (gorgona8,
+    after E222's chain there), 4817 and 9236 (medusa1), one cell a card, 12 runs; E215's rule over two variants
+    (supported: HU better by `mae_num_z` on both, worse by `impute_score` on none), and a second call never merged
+    with it, the default at H against the bar by ticket 80's rule (the plan's H statement on `nomao`, a call as in
+    ticket 109). No smoke, no gate. About 10 to 18 h a machine, expected to end on 2026-12-11.
+    **Done 2026-12-11 (read once 16:38 GMT-3): primary refuted** (HU worse than SQ by `mae_num_z` and
+    `impute_score` at both levels at H), **second call supported** (SQ at H better than the bar on 2 of 2). No default
+    change.
+  - **E223 pre-registered 2026-12-11 15:03 GMT-3** ([imputation-protocol/110](tickets/imputation-protocol/110-sliced-loss-h.md)):
+    Step 2's sliced loss term (the user's "Termo sliced em H (Recomendado)", 2026-12-11 about 13:00 GMT-3), on medusa1
+    by the user's "medusa1 agora, os dois braços" (about 14:20 GMT-3). Two arms trained fresh: `CTRL` (the default at
+    H, K and KC beside) and `LH` (E184's term, weight 0.8). E184's 18 and E185's 8 MCAR variants, seeds 101/202/303:
+    78 units, 156 cells, a unit's two cells in one queue. Eight queues, four a card, 2 threads a cell. No gate against
+    the recorded runs; E174's H stays beside as published. Two calls, E184's rule on its 18 and E185's on its 8, on
+    LH − CTRL `sw_score`, and a labelled reprint without `biodeg` (a confirmation table, ADR 0026) for any flag
+    question. About 7 to 10 h after launch, possibly longer (each `CTRL` cell likely fits its baselines on medusa1,
+    not in the walls the schedule rests on); the read runs on gorgona8 after the copy.
+    **Done 2026-12-11 (read once 22:38 GMT-3): E184's block refuted** (better on 1 of 18, worse on 1), **E185's block
+    mixed** (better on 4 of 8, worse on 3); without `biodeg` refuted on 15. No flag question; the term stays off at H.
+  - **E224 pre-registered 2026-12-11 17:46 GMT-3** ([imputation-protocol/111](tickets/imputation-protocol/111-off-mcar-contrast-h.md)):
+    Step 2's off-MCAR utility superset (the user's "E196 em H", 2026-12-11 about 16:38 GMT-3). A second readout of
+    E196's 72 trainings (`kr-vs-kp`'s four MAR gap draws and controls at 20 to 60nan, seeds 4409/8243/4673) at H on
+    gorgona8, four cells at a time on card 0, 2 threads a cell; then E196's CPU cells on the H fills. E196's rule word
+    for word (C = D(draw 1) − D(draws 2 to 4)); E196's printed read beside, no test; E219's equality gate
+    informational, E196's pair gate blocking. About 5.5 to 9 h of GPU and 1 h of CPU. No default change.
+    **Done 2026-12-12 (read once 01:32 GMT-3): confirmed (fragile):** C at H −0.0133, every seed negative, the corrected
+    interval including 0; E196's K/KC "not settled" stands beside. No default change.
+  - **E225 pre-registered 2026-12-11 23:48 GMT-3** ([mimic/18](tickets/mimic/18-wide-table-matched-steps-h.md)):
+    Step 2's last optional family, mimic-wide's capped arms (the user's "mimic-wide em H", 2026-12-11 about 23:04
+    GMT-3). E180's 27 cells (F, C, S on `mimic-wide`'s three variants, seeds 42/7/13) trained fresh at H on medusa1,
+    eight queues. E180's rule unchanged but for the readout; E180's readings beside. About 10 to 20 h. No default change.
+    **Done 2026-12-12 (read once 05:04 GMT-3): refuted:** "rows" on both primaries at H (S − C +0.0036 natural,
+    +0.0019 `tmatch`, slightly worse); E180's sentence holds at H. No default change.
+  - **E226 pre-registered 2026-12-12 00:38 GMT-3** ([imputation-protocol/112](tickets/imputation-protocol/112-tabpfn-sliced-h.md)):
+    the user's request for TabPFN on the other metrics and "E174 com H e 0b (Recomendado)" (2026-12-12 about 00:20
+    GMT-3). E182's `sw_score` on E174's H ledgers and TabPFN v2 cell files (26 MCAR variants, seeds 101/202/303), CPU
+    on gorgona8. Two calls by E182's rule: H against the strong tier (step 0b's sliced level) and H against TabPFN.
+    The downstream part of 0b's sliced draft stays the user's. No default change.
+    **Done 2026-12-12 (read once 00:38 GMT-3): Primary 1 mixed** (H against the strong tier on `sw_score`, worse on 9 of
+    26), **Primary 2 supported** (H against TabPFN v2 on `sw_score`, worse on 5 of 26; TabPFN ahead on `impute_score` on 11).
+  - **E227 pre-registered 2026-12-12 09:12 GMT-3** ([imputation-protocol/113](tickets/imputation-protocol/113-sliced-utility-h.md)):
+    step 0b's downstream part (the user's "quero fazer isso", 2026-12-12 about 08:44 GMT-3). E186's downstream cell
+    with E174's H ledgers in K's place, 26 MCAR variants, seeds 101/202/303, CPU on gorgona8. Call 1 pooled F1(H) −
+    F1(missing) by E186's rule; call 2 E186's by-table split by E187's thresholds. No default change.
+    **Done 2026-12-12 (read once 10:00 GMT-3): call 1 no difference** (−0.0016), **call 2 holds** (12 of 14 repeat,
+    none opposite).
+  - **E228 pre-registered 2026-12-12 10:20 GMT-3** ([imputation-interpretability/07](tickets/imputation-interpretability/07-occlusion-map-h.md)):
+    the user's "1 na gorgona8, 2 na medusa1 (Recomendado)" (2026-12-12 about 09:59 GMT-3). T38's occlusion map read on
+    H: E78's 30 cells and E88's 36, fresh on gorgona8, E78's and E88's rules. About 7 to 8 h. No default change.
+  - **E229 pre-registered 2026-12-12 10:48 GMT-3** ([imputation-protocol/114](tickets/imputation-protocol/114-large-tables-h.md)):
+    option 2 of the same answer. ADR 0036's and ADR 0037's evidence (E104, E109, E116) read again at H under MCAR,
+    54 recorded cells retrained on their machines with a gate; medusa1 first, gorgona8 after E228. No default change.
+    **medusa1's half done 2026-12-14 00:33 GMT-3** (38 of 38 cells, checks and gate pass); gorgona8's 16 cells and
+    the read wait for gorgona8 and the reconcile.
+  - **E228 moved to medusa1 2026-12-14 00:48 GMT-3** on the user's go ("dou o ok para mover o e228 pra ca"): all 66
+    cells retrained under new tags, the gorgona8 attempt abandoned. **Done 2026-12-14** (read 02:44 and 03:37 GMT-3):
+    supported on both blocks (8 of 9 at 40nan with the gate passed, 11 of 12 at 60nan off MCAR; `kc2_40nan`
+    inconclusive at H).
+  - **E230 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/115](tickets/imputation-protocol/115-strong-utility-h.md)):
+    E203's comparison at H on E208's fills, CPU. **Done 2026-12-14** (read 01:52 GMT-3): H leads the strong tier by
+    downstream PR AUC under MCAR (4/4), MAR (4/4) and MNAR (3/4, no verdict against missForest).
+  - **E231 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/116](tickets/imputation-protocol/116-encoder-20nan-h.md)):
+    ADR 0018's bigger encoder at 20nan under MCAR at H, 12 fresh cells. **Done 2026-12-14** (read 04:06 GMT-3):
+    holds (−5.1% pendigits, −6.3% letter).
+  - **E232 pre-registered 2026-12-14 01:23 GMT-3** ([imputation-protocol/117](tickets/imputation-protocol/117-confirmation-h-missforest.md)):
+    step 0b's confirmation block, missForest half. **Done 2026-12-14** (read 01:24 GMT-3): H − missForest 10 / 3 / 2
+    (K 12 / 1 / 2). The tuned-bar half waits for gorgona8.
+  - **E233 pre-registered 2026-12-14 11:55 GMT-3** ([imputation-interpretability/08](tickets/imputation-interpretability/08-occlusion-map-grid-h.md)):
+    E85's occlusion-map grid (20nan and 80nan, 60 fresh cells) read on H, on medusa1. **Done 2026-12-15** (read 15:31 GMT-3):
+    20nan supported (9 of 9, `kc2` now faithful), 80nan refuted (4 of 9, the same tables as K).
+  - **E234 pre-registered 2026-12-15 11:31 GMT-3** ([imputation-interpretability/09](tickets/imputation-interpretability/09-occlusion-map-60nan-h.md)):
+    E79's occlusion map at 60nan MCAR (30 fresh cells) read on H, on medusa1, chained after E233's queues. **Done
+    2026-12-15** (read 18:02 GMT-3): supported (8 of 9, `kc2` inconclusive); with E228 and E233 the map holds on H at
+    20 to 60nan MCAR.
+  - **E235 pre-registered 2026-12-15 18:41 GMT-3** ([imputation-interpretability/10](tickets/imputation-interpretability/10-gap-reliance-h.md)):
+    E81's `[NULL]` against `[MASK]` under MNAR (66 fresh cells) read on H, on medusa1; call B says whether ADR 0014
+    stands under MNAR on H.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
-  study 04's finalisation crash before 37 minutes of GPU time.
+  study 04's finalisation crash before 37 minutes of GPU time. **Done 2026-12-08 09:46 GMT-3** (the user's "3", 2026-12-08):
+  `tests/unit/test_end_to_end_flags.py`, in the ordinary unit suite (about 2 minutes). Every CLI flag runs `train.main`
+  from `cli.parse_args` (validation included) on a fabricated two-type table (two folds, two epochs, CPU) against a scratch SQLite store in a
+  temporary directory; each case checks only that the parent FINISHED, nothing is left RUNNING, its tag, parameter,
+  extra metrics or file is there, and the mirror exists (none under `--disable_mirror`); no score. 37 flag cases plus
+  the default imputation and classification runs and one refusal (a flag on the wrong task); a guard fails when a parser flag has neither a case nor a reason in
+  `EXEMPT` (the Optuna flags point to `test_opt_tracking.py`). Red check: with fa38425's summary fix reversed, the
+  `decode_patience` case fails with study 04's error ("must have matching steps across folds"). No test run reached
+  the real store (no `e2etoy` run in the leader's).
 
 ## Done (2026-09-30)
 

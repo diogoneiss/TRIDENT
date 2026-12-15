@@ -1,5 +1,6 @@
 """Immutable values exchanged between the training workflow stages."""
 
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -75,8 +76,12 @@ DEFAULT_DECODE_CHECKPOINT = "loss"
 # and ``--decode_metric``: the epoch the ``induced`` and ``masked`` checkpoints keep, and the
 # validation key an imputation search ranks its trials by. ``impute_score`` is every run before the
 # choice and the default (ADR 0025 decision 1); ``dist_score`` is the distributional score of
-# ``src/training/distribution_metrics.py`` (imputation-protocol/51).
-DECODE_METRICS: tuple[str, ...] = ("impute_score", "dist_score")
+# ``src/training/distribution_metrics.py`` (imputation-protocol/51); ``impute_score_classcond`` is
+# ``impute_score`` measured against the class-conditional mean/mode fill (imputation-protocol/70).
+# ``sw_score`` (imputation-protocol/72) is the sliced Wasserstein distance between the validation rows
+# as filled and as they truly are, over the mean/mode fill's: it ranks checkpoints only.
+DECODE_METRICS: tuple[str, ...] = ("impute_score", "dist_score", "impute_score_classcond", "sw_score")
+CHECKPOINT_ONLY_METRICS: tuple[str, ...] = ("sw_score",)
 DEFAULT_DECODE_METRIC = "impute_score"
 
 # Whether an imputation run's output is calibrated on the validation rows' own gaps
@@ -139,6 +144,8 @@ def validation_objective_key(population: str, metric: str = DEFAULT_DECODE_METRI
         )
     if metric not in DECODE_METRICS:
         raise ValueError(f"Unknown decode metric {metric!r}; expected one of {DECODE_METRICS}.")
+    if metric in CHECKPOINT_ONLY_METRICS:
+        raise ValueError(f"The decode metric {metric!r} ranks checkpoints only; a run does not log it for a search to rank by.")
     return f"validation/impute/{population}/{metric}"
 
 
@@ -270,6 +277,12 @@ class Hyperparameters:
     # 0 and 1.0 are every run before them.
     decode_freeze_epochs: int = 0
     decode_encoder_lr_scale: float = 1.0
+    # imputation-protocol/73: the weight on a sliced Wasserstein term in the decode stage's training loss, between the
+    # batch's rows as filled and as true (``TridentDecoder.sw_weight``). 0.0, every run before it, adds nothing.
+    decode_sw_weight: float = 0.0
+    # imputation-protocol/99: above 0, the decode stage's numerical loss is twice the Huber loss at this delta
+    # (``TridentDecoder.huber_delta``). 0.0, every run before it, is the squared error.
+    decode_huber_delta: float = 0.0
     decoder_heads: str = DEFAULT_DECODER_HEADS
     decode_gap_token: str = DEFAULT_DECODE_GAP_TOKEN
     decode_checkpoint: str = DEFAULT_DECODE_CHECKPOINT
@@ -393,6 +406,10 @@ class Hyperparameters:
             raise ValueError(f"The decode freeze counts epochs, so it cannot be {self.decode_freeze_epochs}")
         if not self.decode_encoder_lr_scale > 0:
             raise ValueError(f"The encoder's learning-rate scale must be positive, not {self.decode_encoder_lr_scale}")
+        if not (math.isfinite(self.decode_sw_weight) and self.decode_sw_weight >= 0):
+            raise ValueError(f"The sliced Wasserstein weight must be finite and at least 0, not {self.decode_sw_weight}")
+        if not (math.isfinite(self.decode_huber_delta) and self.decode_huber_delta >= 0):
+            raise ValueError(f"The Huber delta must be finite and at least 0, not {self.decode_huber_delta}")
         if self.pretraining_objective not in PRETRAINING_OBJECTIVES:
             raise ValueError(
                 f"Unknown pre-training objective {self.pretraining_objective!r}; "
@@ -445,6 +462,8 @@ class Hyperparameters:
             decode_patience=int(values.get("DECODE_PATIENCE", values.get("decode_patience", 0))),
             decode_freeze_epochs=int(values.get("DECODE_FREEZE_EPOCHS", values.get("decode_freeze_epochs", 0))),
             decode_encoder_lr_scale=float(values.get("DECODE_ENCODER_LR_SCALE", values.get("decode_encoder_lr_scale", 1.0))),
+            decode_sw_weight=float(values.get("DECODE_SW_WEIGHT", values.get("decode_sw_weight", 0.0))),
+            decode_huber_delta=float(values.get("DECODE_HUBER_DELTA", values.get("decode_huber_delta", 0.0))),
             decode_mask_weighting=str(
                 values.get("DECODE_MASK_WEIGHTING", values.get("decode_mask_weighting", DEFAULT_DECODE_MASK_WEIGHTING))
             ),
@@ -659,6 +678,8 @@ class FinetuningOutcome:
     validation_losses: Sequence[float]
     # C15's readouts (per-row probabilities, the kept state); None unless C15_ARM is on.
     readout: dict[str, Any] | None = None
+    # ``--export_test_probabilities``: the kept model's test rows, labels and class probabilities.
+    test_probabilities: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -723,6 +744,9 @@ class TrainingRequest:
     # for every gap of the table, training rows included, with the fold's partition. For a table
     # whose gaps have no truth, where a later reader judges the fills. Scores nothing.
     export_gap_fills: bool = False
+    # ``--export_test_probabilities``: each classification fold also writes its kept model's
+    # per-row test probabilities, so a threshold-free metric needs no retraining. Trains nothing differently.
+    export_test_probabilities: bool = False
     # Programmatic only, set by a hyper-parameter search (ADR 0005): score the validation
     # split too, so the search ranks trials on it and never on the test split. No flag
     # reaches it, so an ordinary run never carries a validation score.

@@ -142,7 +142,7 @@ def _stub_training_runtime(monkeypatch, tmp_path, cv_folds: int | None):
         )
         return PretrainingOutcome(object(), (1.0 + fold,), (2.0 + fold,))
 
-    def train_classifier(dataset, fold, pretraining, hyperparameters, device, tracker):
+    def train_classifier(dataset, fold, pretraining, hyperparameters, device, tracker, export_test_probabilities=False):
         finetuning_tracker_ids.append(id(tracker))
         tracker.log_metrics(
             {
@@ -451,7 +451,7 @@ def _stub_stages(monkeypatch, tmp_path, folds=1, scores=(0.5,)):
 
     monkeypatch.setattr(runner, "train_pretrainer", pretrainer)
 
-    def classifier(dataset, fold, pretraining, hyperparameters, device, tracker):
+    def classifier(dataset, fold, pretraining, hyperparameters, device, tracker, export_test_probabilities=False):
         called.append("classification")
         tracker.log_metrics({"finetune/train_loss": 1.0, "finetune/val_loss": 1.0}, step=0)
         return FinetuningOutcome(
