@@ -104,3 +104,11 @@ queues. medusa1 leads (epoch 6); gorgona8 does not answer.
   1786 cells, largest difference 0.0), so the map is read on H. `--todo 1..8` deals 60 cells; mypy strict clean on
   the runner, `bash -n` on both shell files. The CPU smoke proves the plumbing only; the study's cells run on the
   cards.
+- **Amendment (2026-12-15 08:12 GMT-3): the watcher launches at the first gap (no score; no cell had started).** From
+  11:55 GMT-3 on 2026-12-14 to 08:11 GMT-3 on 2026-12-15 the other user's queue held both cards, job after job, never
+  10 minutes free. The user, verbatim: "nao precisa esperar 10min de placas livres! assim que o processo dele parar
+  por uns momentos pode lançar". `e233_wait_and_launch.sh` gains `POLL` (seconds between checks, default 60, so the
+  default run is unchanged); the watcher is restarted with `QUIET=1 POLL=5`: it launches the eight queues the first
+  time a 5-second check sees both cards with no compute process. Disclosed: if the other user's next job starts in
+  the same gap, the two share the cards, and a cell that runs out of memory logs FAILED and is rerun alone,
+  unchanged. No change to cells, seeds, recipe or rule.
