@@ -1,18 +1,22 @@
 """TRIDENT v2 exploration keys: ``ACTIVATION`` (the encoder FFN's) and ``NUMERICAL_EMBEDDING``
 (``linear``, the value MLP every run before them; ``ple``; ``periodic``)."""
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 import torch
 import torch.nn as nn
+from sklearn.preprocessing import StandardScaler
 
 from src.embedder import TabularEmbedder
+from src.training.decoding import train_and_evaluate_decoder
 from src.training.pretraining import train_pretrainer
 from src.training.tracking import BufferedFoldTracker
 from pathlib import Path
 
-from src.training.types import FoldSplit, Hyperparameters, PreparedDataset
+from src.training.types import FoldSplit, Hyperparameters, PreparedDataset, task_defaults
 from src.transformer import TabularTransformerEncoder
 from src.utils import preprocess_table
 
@@ -26,7 +30,7 @@ def _dataset(rows: int = 96) -> PreparedDataset:
     return PreparedDataset(
         frame=frame, raw_numerical=frame[NUMERICAL].copy(), label_column="class", categorical_columns=["sign"],
         numerical_columns=NUMERICAL, label_classes=np.array([0, 1]), source_path=Path("toy_00nan.csv"),
-        splits_path=Path("toy_split.json"), scaler=None,
+        splits_path=Path("toy_split.json"), scaler=StandardScaler().fit(frame[NUMERICAL]),
     )
 
 
@@ -163,3 +167,28 @@ def test_the_keys_are_configuration_keys_with_their_values_checked() -> None:
     for bad in ({"ACTIVATION": "silu"}, {"NUMERICAL_EMBEDDING": "plr"}, {"PLE_BINS": 0}):
         with pytest.raises(ValueError):
             Hyperparameters.from_mapping(bad)
+
+
+@pytest.mark.parametrize("objective", ["embedding_normalized", "embedding_ema"])
+@pytest.mark.parametrize("kind", ["ple", "periodic"])
+def test_an_exploration_cell_configuration_trains_through_both_stages(kind: str, objective: str) -> None:
+    """What ``scripts/explore/cell.py`` runs (the imputation defaults under ``configs/v2.json``), small: both
+    stages finish with finite losses and finite fills on a table with real gaps."""
+    v2 = json.loads(Path("configs/v2.json").read_text())
+    values = Hyperparameters.from_mapping({
+        **dict(task_defaults("imputation")), **v2, "DIM": 16, "HIDDEN_DIM": 8, "HEADS": 2, "LAYERS": 1,
+        "DIM_FEED": 32, "BATCH": 32, "EPOCHS_PRE": 2, "EPOCHS_DECODE": 2, "PRETRAIN_OBJECTIVE": objective,
+        "NUMERICAL_EMBEDDING": kind, "ACTIVATION": "gelu", "PLE_BINS": 8,
+    })
+    dataset, fold = _dataset(), _fold()
+    torch.manual_seed(0)
+    pretraining = train_pretrainer(dataset, fold, values, torch.device("cpu"), BufferedFoldTracker())
+    decoded = train_and_evaluate_decoder(
+        dataset=dataset, fold=fold, pretraining=pretraining, hyperparameters=values, device=torch.device("cpu"),
+        tracker=BufferedFoldTracker(), seed=0, fold_ordinal=1,
+    )
+    assert np.isfinite(pretraining.train_losses).all() and np.isfinite(decoded.train_losses).all()
+    assert np.isfinite(decoded.validation_losses).all()
+    cells = decoded.scored_cells
+    fills = cells.loc[cells["kind"] == "numerical", "imputed"].to_numpy(dtype=float)
+    assert fills.size and np.isfinite(fills).all()
