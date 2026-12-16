@@ -213,6 +213,9 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "DECODE_CALIBRATION": values.decode_calibration,
             "PRETRAIN_GAP_TOKEN": values.pretrain_gap_token,
             "ENCODER_FINAL_NORM": values.encoder_final_norm,
+            "ACTIVATION": values.activation,
+            "NUMERICAL_EMBEDDING": values.numerical_embedding,
+            "PLE_BINS": values.ple_bins,
         }
     return {
         **shared,

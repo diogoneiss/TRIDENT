@@ -12,12 +12,13 @@ def initialize_weight(x):
 
 class FeedForwardNetwork(nn.Module):
     """
-    Simple feed-forward network with two linear layers and ReLU activation
+    Simple feed-forward network with two linear layers and a ReLU activation, or a GELU
+    with ``ACTIVATION gelu``; neither holds a parameter nor draws, so the default is unchanged.
     """
-    def __init__(self, hidden_size, filter_size, dropout_rate):
+    def __init__(self, hidden_size, filter_size, dropout_rate, activation="relu"):
         super().__init__()
         self.layer1 = nn.Linear(hidden_size, filter_size)
-        self.relu = nn.ReLU()
+        self.activation = nn.GELU() if activation == "gelu" else nn.ReLU()
         self.dropout = nn.Dropout(dropout_rate)
         self.layer2 = nn.Linear(filter_size, hidden_size)
         initialize_weight(self.layer1)
@@ -25,7 +26,7 @@ class FeedForwardNetwork(nn.Module):
 
     def forward(self, x):
         x2 = self.layer1(x)
-        x2 = self.relu(x2)
+        x2 = self.activation(x2)
         x2 = self.dropout(x2)
         x2 = self.layer2(x2)
         return x2
@@ -70,13 +71,13 @@ class EncoderLayer(nn.Module):
     """
     Transformer encoder layer with self-attention and feed-forward
     """
-    def __init__(self, hidden_size, filter_size, num_heads, dropout_rate):
+    def __init__(self, hidden_size, filter_size, num_heads, dropout_rate, activation="relu"):
         super().__init__()
         self.norm1 = nn.LayerNorm(hidden_size)
         self.mha = MultiHeadAttention(hidden_size, num_heads, dropout_rate)
         self.dropout1 = nn.Dropout(dropout_rate)
         self.norm2 = nn.LayerNorm(hidden_size)
-        self.ffn = FeedForwardNetwork(hidden_size, filter_size, dropout_rate)
+        self.ffn = FeedForwardNetwork(hidden_size, filter_size, dropout_rate, activation)
         self.dropout2 = nn.Dropout(dropout_rate)
 
     def forward(self, x, mask=None):
@@ -94,11 +95,11 @@ class TabularTransformerEncoder(nn.Module):
     Complete transformer encoder for tabular data
     """
     def __init__(self, d_model=4, nhead=2, num_layers=2,
-                 dim_feedforward=128, dropout=0.1, final_norm="none"):
+                 dim_feedforward=128, dropout=0.1, final_norm="none", activation="relu"):
         super().__init__()
         self.pre_norm = nn.LayerNorm(d_model)
         self.layers = nn.ModuleList([
-            EncoderLayer(d_model, dim_feedforward, nhead, dropout)
+            EncoderLayer(d_model, dim_feedforward, nhead, dropout, activation)
             for _ in range(num_layers)
         ])
         # ``ENCODER_FINAL_NORM`` (T03): a pre-norm stack usually ends with a LayerNorm before

@@ -67,6 +67,8 @@ def train_pretrainer(
         batched_lookup=hyperparameters.embedding_lookup == "batched",
         indicator_channel=has_indicator(hyperparameters.c15_arm),
         unseen_as_mask=by_fold,
+        numerical_embedding=hyperparameters.numerical_embedding,
+        ple_bins=hyperparameters.ple_bins,
     )
     transformer = TabularTransformerEncoder(
         d_model=embedder.dimensao,
@@ -75,6 +77,7 @@ def train_pretrainer(
         dim_feedforward=hyperparameters.feedforward_dimension,
         dropout=hyperparameters.dropout,
         final_norm=hyperparameters.encoder_final_norm,
+        activation=hyperparameters.activation,
     )
     # C15's A5: the transformer object carries the block into fine-tuning, which reuses it.
     transformer.blocked_key = blocked_position(

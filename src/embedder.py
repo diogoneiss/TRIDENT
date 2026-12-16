@@ -3,11 +3,15 @@ from dataclasses import dataclass
 from typing import cast
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 from sklearn.preprocessing import LabelEncoder
 
 from .utils import split_numeric_and_special
+
+# ``NUMERICAL_EMBEDDING periodic``: frequencies per column (Gorishniy et al. 2022, PLR).
+PERIODIC_FREQUENCIES = 16
 
 
 def _sanitize(column: str) -> str:
@@ -145,7 +149,8 @@ class TabularEmbedder(nn.Module):
     _lookup_offsets: torch.Tensor  # registered as a buffer in __init__
 
     def __init__(self, df, categorical_columns, numerical_columns,
-                 dimensao=4, hidden_dim=32, batched_lookup=False, indicator_channel=False, unseen_as_mask=False):
+                 dimensao=4, hidden_dim=32, batched_lookup=False, indicator_channel=False, unseen_as_mask=False,
+                 numerical_embedding="linear", ple_bins=16):
         super().__init__()
         # ``FOLD_PREPROCESSING fold``: the vocabulary comes from a fold's training rows, so ``encode``
         # reads a category outside it as the column's [MASK]. Off, the default, an unseen category
@@ -231,13 +236,34 @@ class TabularEmbedder(nn.Module):
         # -----------------------
         # 3) MLP for Numerical columns
         # -----------------------
-        self.mlp_layers = nn.ModuleDict({
-            self.column_to_key[col]: nn.Sequential(
-                nn.Linear(2 if indicator_channel else 1, hidden_dim),
-                nn.ReLU(),
-                nn.Linear(hidden_dim, dimensao)
-            ) for col in self.numerical_columns
-        })
+        # ``NUMERICAL_EMBEDDING`` (Gorishniy et al. 2022): ``linear``, the default, is the value MLP
+        # below, built exactly as before. ``ple`` and ``periodic`` replace it with an encoding of the
+        # value and one Linear per column to ``dimensao``; ``HIDDEN_DIM`` then sizes the decoder only.
+        self.numerical_embedding = numerical_embedding
+        if numerical_embedding != "linear" and indicator_channel:
+            raise ValueError(f"NUMERICAL_EMBEDDING {numerical_embedding} does not support C15's indicator channel")
+        if numerical_embedding == "linear":
+            self.mlp_layers = nn.ModuleDict({
+                self.column_to_key[col]: nn.Sequential(
+                    nn.Linear(2 if indicator_channel else 1, hidden_dim),
+                    nn.ReLU(),
+                    nn.Linear(hidden_dim, dimensao)
+                ) for col in self.numerical_columns
+            })
+        elif numerical_embedding == "ple":
+            self._register_ple(df, ple_bins)
+            self.numerical_projection = nn.ModuleDict(
+                {key: nn.Linear(ple_bins, dimensao) for key in self.numerical_keys}
+            )
+        elif numerical_embedding == "periodic":
+            # PLR-lite: trainable frequencies, N(0, 1); a Parameter, so the Xavier pass leaves them alone.
+            # shortcut: k and sigma are fixed at the paper's small-model values; make them keys if a run needs them.
+            self.periodic_frequencies = nn.Parameter(torch.randn(len(self.numerical_columns), PERIODIC_FREQUENCIES))
+            self.numerical_projection = nn.ModuleDict(
+                {key: nn.Linear(2 * PERIODIC_FREQUENCIES, dimensao) for key in self.numerical_keys}
+            )
+        else:
+            raise ValueError(f"Unknown numerical embedding {numerical_embedding!r}")
 
         # -----------------------
         # 4) Special Embeddings for Numerical columns
@@ -260,6 +286,52 @@ class TabularEmbedder(nn.Module):
         # -----------------------
         self.n_tokens = len(self.categorical_columns) + len(self.numerical_columns)
         self.pos_embedding_layer = nn.Embedding(self.n_tokens + 1, self.dimensao)
+
+    def _register_ple(self, df, bins: int) -> None:
+        """PLE's bin edges: per numerical column, ``bins + 1`` quantiles of the observed values of ``df``,
+        the rows this embedder is built from (a fold's training rows under ``FOLD_PREPROCESSING fold``).
+
+        Repeated quantiles (a discrete or constant column) collapse, so a column may use fewer bins; the
+        rest are padding that encodes to 0. Saved with the model, since the weights mean nothing without them.
+        """
+        lower = np.zeros((len(self.numerical_columns), bins), dtype=np.float32)
+        width = np.ones_like(lower)
+        used = np.zeros(len(self.numerical_columns), dtype=np.int64)
+        for index, column in enumerate(self.numerical_columns):
+            values = pd.to_numeric(df[column], errors="coerce").to_numpy(dtype=float)
+            values = values[np.isfinite(values)]
+            # unique after the float32 cast, so no bin is empty in the dtype it is computed in
+            edges = np.unique(np.quantile(values, np.linspace(0, 1, bins + 1)).astype(np.float32)) if values.size else np.zeros(1, np.float32)
+            if len(edges) < 2:  # a constant (or empty) column: one bin of width 1 from its value
+                edges = np.array([edges[0], edges[0] + 1], dtype=np.float32)
+            lower[index, : len(edges) - 1] = edges[:-1]
+            width[index, : len(edges) - 1] = np.diff(edges)
+            used[index] = len(edges) - 1
+        self.register_buffer("ple_lower", torch.from_numpy(lower))
+        self.register_buffer("ple_width", torch.from_numpy(width))
+        self.register_buffer("ple_bins_used", torch.from_numpy(used))
+
+    def _encoded_numbers(self, values: torch.Tensor) -> torch.Tensor:
+        """(C, B) values to (C, B, d) tokens through ``NUMERICAL_EMBEDDING`` ple or periodic."""
+        x = values.unsqueeze(-1)  # (C, B, 1)
+        if self.numerical_embedding == "ple":
+            lower, width = cast(torch.Tensor, self.ple_lower), cast(torch.Tensor, self.ple_width)
+            ratio = (x - lower.unsqueeze(1)) / width.unsqueeze(1)  # (C, B, bins)
+            position = torch.arange(ratio.shape[-1], device=ratio.device)
+            last = (cast(torch.Tensor, self.ple_bins_used) - 1).view(-1, 1, 1)
+            # The paper's PLE: a bin wholly below the value reads 1, wholly above it 0, the one holding
+            # it the fraction covered; the first bin extends below the lowest edge, the last above the highest.
+            ratio = torch.where(position == 0, ratio, ratio.clamp_min(0))
+            ratio = torch.where(position == last, ratio, ratio.clamp_max(1))
+            features = ratio * (position <= last)
+        else:
+            angles = 2 * torch.pi * self.periodic_frequencies.unsqueeze(1) * x  # (C, B, k)
+            features = torch.cat([torch.sin(angles), torch.cos(angles)], dim=-1)
+        layers = [cast(nn.Linear, self.numerical_projection[key]) for key in self.numerical_keys]
+        weight = torch.stack([layer.weight for layer in layers])  # (C, d, features)
+        bias = torch.stack([layer.bias for layer in layers])  # (C, d)
+        tokens = torch.baddbmm(bias.unsqueeze(1), features, weight.transpose(1, 2))
+        return torch.relu(tokens) if self.numerical_embedding == "periodic" else tokens
 
     def _gap_ids(self, device) -> tuple[torch.Tensor, torch.Tensor]:
         """Per device, the (``[NULL]``, ``[MASK]``) ids of every categorical column, as (n_cat, 1) columns."""
@@ -427,7 +499,9 @@ class TabularEmbedder(nn.Module):
         # MLP. The parameters stay per column, but they are gathered and applied as one
         # batched operation, so a table with C numerical columns costs a constant number
         # of kernel launches instead of 2 * C of them.
-        if self.numerical_keys:
+        if self.numerical_keys and self.numerical_embedding != "linear":
+            numerical = self._encoded_numbers(encoded.num_values)
+        elif self.numerical_keys:
             mlps = [cast(nn.Sequential, self.mlp_layers[key]) for key in self.numerical_keys]
             first = [cast(nn.Linear, mlp[0]) for mlp in mlps]
             second = [cast(nn.Linear, mlp[2]) for mlp in mlps]
@@ -456,6 +530,7 @@ class TabularEmbedder(nn.Module):
                 second_bias.unsqueeze(1), hidden, second_weight.transpose(1, 2)
             )                                                             # (C, B, d)
 
+        if self.numerical_keys:
             # Select the special embedding wherever the cell was [MASK] or [NULL],
             # otherwise the MLP output. The three cases are mutually exclusive, so
             # this is the same choice the old scatter-by-index version made, minus

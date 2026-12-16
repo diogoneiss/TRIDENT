@@ -62,6 +62,11 @@ DEFAULT_PRETRAIN_GAP_TOKEN = "null"
 ENCODER_FINAL_NORMS: tuple[str, ...] = ("none", "layer")
 DEFAULT_ENCODER_FINAL_NORM = "none"
 
+# TRIDENT v2 exploration (docs/exploration): the encoder FFN's activation, and how a numerical value
+# becomes a token (``TabularEmbedder``). The first of each is every run before them and the default.
+ACTIVATIONS: tuple[str, ...] = ("relu", "gelu")
+NUMERICAL_EMBEDDINGS: tuple[str, ...] = ("linear", "ple", "periodic")
+
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
 # mask, every run before the choice and the dataclass default; ``induced`` is the epoch whose
@@ -301,6 +306,10 @@ class Hyperparameters:
     decode_calibration: str = DEFAULT_DECODE_CALIBRATION
     pretrain_gap_token: str = DEFAULT_PRETRAIN_GAP_TOKEN
     encoder_final_norm: str = DEFAULT_ENCODER_FINAL_NORM
+    activation: str = "relu"
+    numerical_embedding: str = "linear"
+    # ``NUMERICAL_EMBEDDING ple``: the most bins per column, edges at the embedder rows' quantiles.
+    ple_bins: int = 16
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -365,6 +374,14 @@ class Hyperparameters:
             raise ValueError(
                 f"Unknown encoder final norm {self.encoder_final_norm!r}; expected one of {', '.join(ENCODER_FINAL_NORMS)}"
             )
+        if self.activation not in ACTIVATIONS:
+            raise ValueError(f"Unknown activation {self.activation!r}; expected one of {', '.join(ACTIVATIONS)}")
+        if self.numerical_embedding not in NUMERICAL_EMBEDDINGS:
+            raise ValueError(
+                f"Unknown numerical embedding {self.numerical_embedding!r}; expected one of {', '.join(NUMERICAL_EMBEDDINGS)}"
+            )
+        if self.ple_bins < 1:
+            raise ValueError(f"PLE_BINS counts bins, so it cannot be {self.ple_bins}")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -536,6 +553,9 @@ class Hyperparameters:
             encoder_final_norm=str(
                 values.get("ENCODER_FINAL_NORM", values.get("encoder_final_norm", DEFAULT_ENCODER_FINAL_NORM))
             ),
+            activation=str(values.get("ACTIVATION", values.get("activation", "relu"))),
+            numerical_embedding=str(values.get("NUMERICAL_EMBEDDING", values.get("numerical_embedding", "linear"))),
+            ple_bins=int(values.get("PLE_BINS", values.get("ple_bins", 16))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)
