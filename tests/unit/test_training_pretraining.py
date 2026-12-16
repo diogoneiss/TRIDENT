@@ -158,6 +158,23 @@ def test_each_objective_trains_its_own_stage_model() -> None:
     }
 
 
+def test_the_row_mask_rule_reaches_the_training_masker_and_not_the_validation_one(monkeypatch) -> None:
+    """``MASK_RULE row`` changes the training rows' masks only; validation keeps the dynamic draw."""
+    from src.training import pretraining
+
+    seen: list = []
+    real = pretraining.EpochMasker
+
+    def recording(embedder, frame, device, row_rates=None):
+        seen.append((len(frame), row_rates))
+        return real(embedder, frame, device, row_rates=row_rates)
+
+    monkeypatch.setattr(pretraining, "EpochMasker", recording)
+    for overrides in ({}, {"MASK_RULE": "row", "MASK_RATE_MIN": 0.2, "MASK_RATE_MAX": 0.6}):
+        train_pretrainer(_learnable_dataset(), _fold(), _hyperparameters(EPOCHS_PRE=1, **overrides), torch.device("cpu"), BufferedFoldTracker())
+    assert seen == [(72, None), (24, None), (72, (0.2, 0.6)), (24, None)]
+
+
 def test_the_ema_objective_stays_finite_on_a_table_with_gaps() -> None:
     """T13's teacher reads the clean row with its gaps as [NULL]; fed the raw encoding, a numerical
     gap's NaN spread through attention and made every loss NaN (E112, letter)."""

@@ -990,22 +990,25 @@ def test_the_propensity_weighting_hands_the_folds_weights_to_the_decode_masks(mo
     seen: list = []
     real = decoding.EpochMasker
 
-    def recording(embedder, frame, device, weights=None):
-        seen.append((frame.shape, weights))
-        return real(embedder, frame, device, weights=weights)
+    def recording(embedder, frame, device, weights=None, row_rates=None):
+        seen.append((frame.shape, weights, row_rates))
+        return real(embedder, frame, device, weights=weights, row_rates=row_rates)
 
     monkeypatch.setattr(decoding, "EpochMasker", recording)
     dataset = _dataset()
-    for weighting in ("propensity", "uniform"):
+    # ``MASK_RULE row`` reaches the same training masker, with its rates and no weights.
+    arms = ({"DECODE_MASK_WEIGHTING": "propensity"}, {"DECODE_MASK_WEIGHTING": "uniform"}, {"MASK_RULE": "row", "MASK_RATE_MIN": 0.2, "MASK_RATE_MAX": 0.6})
+    for arm in arms:
         np.random.seed(0)
         train_and_evaluate_decoder(
             dataset=dataset, fold=_fold(len(dataset.frame)), pretraining=_pretrained(dataset),
-            hyperparameters=_hyperparameters(EPOCHS_DECODE=1, DECODE_MASK_WEIGHTING=weighting), device=torch.device("cpu"),
+            hyperparameters=_hyperparameters(EPOCHS_DECODE=1, **arm), device=torch.device("cpu"),
             tracker=BufferedFoldTracker(), seed=42, fold_ordinal=1, complete_sibling=_complete_frame(),
         )
-    (shape, weights), (_, none) = seen
+    (shape, weights, no_rates), (_, none, uniform_rates), (_, row_weights, row_rates) = seen
     assert isinstance(weights, np.ndarray) and weights.shape == shape
-    assert none is None
+    assert none is None and no_rates is None and uniform_rates is None
+    assert row_weights is None and row_rates == (0.2, 0.6)
 
 
 @pytest.mark.parametrize(("checkpoint", "population", "series_key"), [("induced", "induced", "decode/val_induced_score"), ("masked", "masked", "decode/val_masked_score")])
@@ -1049,9 +1052,9 @@ def test_a_training_row_cap_shrinks_what_the_model_trains_on_and_not_what_the_ba
     fitted: list[int] = []
     real_masker, real_scorer = decoding.EpochMasker, decoding.BaselineScorer
 
-    def masker(embedder, frame, device, weights=None):
+    def masker(embedder, frame, device, weights=None, row_rates=None):
         masked.append(len(frame))
-        return real_masker(embedder, frame, device, weights=weights)
+        return real_masker(embedder, frame, device, weights=weights, row_rates=row_rates)
 
     def scorer(frame, *rest):
         fitted.append(len(frame))
