@@ -7,6 +7,9 @@ set -u
 E=$1; LIST=$2; P=${3:-4}
 export TZ=America/Sao_Paulo
 S=/scratch/diogoneiss/explore/$E; mkdir -p $S
+# One watcher per experiment: a second one exits (the lock is held through the batch, which exec keeps fd 9 for).
+exec 9> "$S/watch.lock"
+flock -n 9 || { echo "$(date '+%F %T %z') watch: another watcher holds $E, exiting" >> $S/progress.log; exit 0; }
 echo "$(date '+%F %T %z') watch: waiting for a card free for more than 5 s" >> $S/progress.log
 free0=0; free1=0
 while :; do
