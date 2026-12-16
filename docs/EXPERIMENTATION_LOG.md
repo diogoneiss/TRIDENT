@@ -271,7 +271,7 @@ fails when an entry has no row or a row no entry.
 | E232 | Does H keep K's standing against missForest on E44's confirmation set? | 2026-12-14 | some calls differ | H − missForest better 10, no difference 3, worse 2 of 15 (K 12/1/2); vehicle_40nan and kc2_80nan better → none; the 80nan losses on vehicle and biodeg widen |
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
-| E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 – | in progress | |
+| E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
 
 ## Entries
 
@@ -7256,7 +7256,7 @@ fails when an entry has no row or a row no entry.
 
 ### E235 · Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H (pre-registered 2026-12-15 18:41 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-15 18:41 GMT-3. On the user's go of 2026-12-15 ("rode!", to the
+- **Status:** A supported, B stands; read once 2026-12-15 21:15 GMT-3; pre-registered 2026-12-15 18:41 GMT-3. On the user's go of 2026-12-15 ("rode!", to the
   lead's "Sigo com o E81?"). T38, T86. Ticket
   [imputation-interpretability/10](tickets/imputation-interpretability/10-gap-reliance-h.md).
 - **Hypothesis:** on H as on K, the null arm (`--decode_gap_token null`) reads the gap pattern under moderate
@@ -7273,6 +7273,13 @@ fails when an entry has no row or a row no entry.
   fold-paired, 1% SESOI of the mask arm; over the seven MNAR variants "stands" if null is better on none, otherwise
   back to the user with the variants named. K's E81 results (mixed; null worse on 11 of 11) beside, never differenced.
   No default change and no ADR.
+- **Results:** 66 of 66 cells, 18:41 to 21:05 GMT-3 on 2026-12-15, none failed; `--check-h` passed. A: S at slope
+  2.0 +0.1112 [+0.1036, +0.1189], at MCAR −0.0023 → supported. B: null − mask on H worse on 7 of 7 MNAR variants
+  (+0.020 to +0.119), better on none → stands. Dial on H −0.002, +0.020, +0.035, +0.078, +0.111, strictly rising (K in
+  E81 collapsed to +0.005 at slope 2.0). Mask arm's H equals E234's on 12 cells to 0.0.
+- **Conclusion:** on H the null decoder reads the gap pattern under self-masking, rising with the tilt, and not under
+  MCAR; E81's mixed was K's collapse at slope 2.0. Reading it does not pay: ADR 0014's mask default stands under MNAR
+  on H. No default change.
 - **Sources:** ticket imputation-interpretability/10; `scripts/experiments/gap_reliance_h.py`,
   `run_gap_reliance_h_queue.sh`, `e235_card1_when_free.sh`; state
   `/scratch/diogoneiss/trident-2026-12-15-gap-reliance-h`.

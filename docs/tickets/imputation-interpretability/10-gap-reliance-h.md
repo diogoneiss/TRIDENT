@@ -120,3 +120,32 @@ medusa1 leads (epoch 6); gorgona8 does not answer.
   the commit: a failing `nvidia-smi` counted as "card 1 free"; old `progress.log` lines could trigger the card-0
   fallback; a queue ending on "queue read FAILED" was not counted; `pgrep` matched any command line naming the queue.
   The queue now also unsets `E235_SMOKE`.
+
+## Outcome (2026-12-15 21:15 GMT-3, read once on medusa1): A supported, B stands
+
+All 66 cells finished between 18:41 and 21:05 GMT-3 on 2026-12-15, none failed; queues 5 to 8 ran on card 0 (the
+watcher's fallback at 19:43, card 1 still held). Since 0636df2 no frozen path changed. `gap_reliance_h.py --check-h`
+exit 0, stderr empty: "66 of 66 cells of gap-reliance-h-2026-12-15 finished, every parent decode_checkpoint loss; on
+each null-arm cell, one finished run directory whose fold table is the store parent's byte for byte, and every fold's
+read model's test fill equal to the run's induced ledger cell by cell (numbers within 1e-5 in scaled units, 0
+categorical cells exactly): S is read on H". Then `--tally`, exit 0, stderr empty; the unedited printout is
+`/scratch/diogoneiss/trident-2026-12-15-gap-reliance-h/tally.txt`, `check_h.txt` beside it.
+
+- **A, primary: supported.** S at slope 2.0 +0.1112 [+0.1036, +0.1189] (seeds +0.1026, +0.1190, +0.1122), above the
+  0.01 SESOI; at MCAR −0.0023 [−0.0038, −0.0009], not above.
+- **B (ADR 0014 under MNAR, on H): stands.** Null − mask on H over the seven MNAR variants: better 0, no difference
+  0, worse 7 (+0.0197 on `spambase_probit` to +0.1185 on `kc2_probit`). The MCAR twins, no call: worse on
+  `biodeg`, `vehicle`, `kc2`; `spambase_60nan` +0.0838 [−0.0075, +0.1752], no call.
+- **Beside (descriptive):** the dial on H is −0.002, +0.020, +0.035, +0.078, +0.111, strictly rising (K in E81:
+  rising to slope 1.0, then +0.005 at 2.0). The pairs as in E81: S above the SESOI on `vehicle_probit` (+0.046) and
+  `kc2_probit` (+0.027), on neither MCAR twin, and on neither `spambase` variant (+0.008, +0.001). Under K and KC null
+  is worse than mask on all 11, as in E81.
+- **Informational:** the mask arm's H equals E234's run of the same cell to 0.0 on all 12 MCAR-twin cells (same
+  recipe, card model and torch; E234's in-place read restores the random states).
+
+**Reading.** On H, a decoder that can tell a real gap from its own masks reads the gap pattern under self-masking,
+more the steeper the tilt, and not under MCAR: E81's mixed call on K came from slope 2.0 alone, where K's S
+collapsed (+0.005) and H's does not (+0.111). Why K collapses there is not tested (post hoc: K's early,
+gap-truth-chosen epoch near the mean fill at the strongest tilt). Reading the pattern still does not pay: null is
+less accurate than mask on every MNAR variant on H, so ADR 0014's mask default stands under MNAR on H as on K. No
+default and no ADR change.

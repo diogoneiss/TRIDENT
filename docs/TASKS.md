@@ -1450,7 +1450,8 @@ unchanged. Its tag was backfilled on 2026-10-18 (2,680 runs stamped `none`).
     20 to 60nan MCAR.
   - **E235 pre-registered 2026-12-15 18:41 GMT-3** ([imputation-interpretability/10](tickets/imputation-interpretability/10-gap-reliance-h.md)):
     E81's `[NULL]` against `[MASK]` under MNAR (66 fresh cells) read on H, on medusa1; call B says whether ADR 0014
-    stands under MNAR on H.
+    stands under MNAR on H. **Done 2026-12-15** (read 21:15 GMT-3): A supported (S +0.111 at slope 2.0), B stands (null
+    worse on 7 of 7 MNAR variants). The last H rerun of an old study: the user closed that line on 2026-12-15.
 - **T16 · One configuration-driven study report** instead of a copied report script per study.
   T21's shared helper is the first step.
 - **T17 · An end-to-end test with a scratch MLflow store for every new flag**; it would have caught
