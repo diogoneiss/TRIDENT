@@ -11,6 +11,7 @@ from .types import (
     DEFAULT_BASELINE_CACHE_DIR,
     DECODE_CALIBRATIONS,
     DECODE_MASK_WEIGHTINGS,
+    MASK_RULES,
     EMBEDDING_LOOKUPS,
     DECODE_CHECKPOINTS,
     DECODE_METRICS,
@@ -40,7 +41,10 @@ CONFIGURATION_FLAGS: tuple[str, ...] = (
     "decode_gap_token", "decode_checkpoint", "decode_metric", "pretrain_gap_token", "encoder_final_norm",
     "decode_calibration", "decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting",
     "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta",
+    "mask_rule", "mask_rate_min", "mask_rate_max",
 )
+# The row mask rule's three flags, applied together: their bounds are checked against each other.
+MASK_RULE_FLAGS: tuple[str, ...] = ("mask_rule", "mask_rate_min", "mask_rate_max")
 
 
 def load_hyperparameters(args: argparse.Namespace) -> tuple[Hyperparameters, str]:
@@ -101,6 +105,11 @@ def load_hyperparameters(args: argparse.Namespace) -> tuple[Hyperparameters, str
         value = getattr(args, flag, None)
         if value is not None:
             hyperparameters = dataclasses.replace(hyperparameters, **{flag: value})
+    # ``--mask_rule``, ``--mask_rate_min`` and ``--mask_rate_max`` win the same way, in one replace,
+    # so ``--mask_rate_min 0.8 --mask_rate_max 0.9`` never meets the default maximum on the way.
+    mask_rule = {flag: getattr(args, flag) for flag in MASK_RULE_FLAGS if getattr(args, flag, None) is not None}
+    if mask_rule:
+        hyperparameters = dataclasses.replace(hyperparameters, **mask_rule)
     # ``--decode_epochs`` wins the same way (ADR 0013).
     decode_epochs = getattr(args, "decode_epochs", None)
     if decode_epochs is not None:
@@ -188,6 +197,9 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "DECODE_SW_WEIGHT": values.decode_sw_weight,
             "DECODE_HUBER_DELTA": values.decode_huber_delta,
             "DECODE_MASK_WEIGHTING": values.decode_mask_weighting,
+            "MASK_RULE": values.mask_rule,
+            "MASK_RATE_MIN": values.mask_rate_min,
+            "MASK_RATE_MAX": values.mask_rate_max,
             "EMBEDDING_LOOKUP": values.embedding_lookup,
             "MIN_STEPS_PER_EPOCH": values.min_steps_per_epoch,
             "TRAIN_ROWS": values.train_rows,
@@ -303,7 +315,7 @@ def validate_parsed_args(args: argparse.Namespace) -> argparse.Namespace:
         and getattr(args, "task", DEFAULT_TASK) != "imputation"
     ):
         raise SystemExit("error: --decode_patience requires --task imputation")
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta"):
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta", *MASK_RULE_FLAGS):
         if getattr(args, flag, None) is not None and getattr(args, "task", DEFAULT_TASK) != "imputation":
             raise SystemExit(f"error: --{flag} requires --task imputation")
 
@@ -511,6 +523,30 @@ def build_training_parser() -> argparse.ArgumentParser:
             "gaps fall, from a logistic model of each column's missingness on the others. "
             "Overrides DECODE_MASK_WEIGHTING. Default: uniform, every run before it."
         ),
+    )
+    parser.add_argument(
+        "--mask_rule",
+        choices=MASK_RULES,
+        default=None,
+        help=(
+            "Imputation only: which cells the pre-training and decode stages hide in their training "
+            "rows each epoch. 'row' draws each row's rate from U(MASK_RATE_MIN, MASK_RATE_MAX) and "
+            "hides each observed cell at it (PROB_MASCARA ignored); validation and scored masks keep "
+            "the dynamic rule. Not with --decode_mask_weighting propensity. Overrides MASK_RULE. "
+            "Default: dynamic, every run before it."
+        ),
+    )
+    parser.add_argument(
+        "--mask_rate_min",
+        type=float,
+        default=None,
+        help="Imputation only: the lowest per-row rate under --mask_rule row. Overrides MASK_RATE_MIN. Default: 0.15.",
+    )
+    parser.add_argument(
+        "--mask_rate_max",
+        type=float,
+        default=None,
+        help="Imputation only: the highest per-row rate under --mask_rule row (< 1). Overrides MASK_RATE_MAX. Default: 0.75.",
     )
     parser.add_argument(
         "--decode_epochs",

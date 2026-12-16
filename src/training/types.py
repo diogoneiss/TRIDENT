@@ -98,6 +98,12 @@ DEFAULT_DECODE_CALIBRATION = "none"
 # (``src/training/mask_propensity.py``).
 DECODE_MASK_WEIGHTINGS: tuple[str, ...] = ("uniform", "propensity")
 DEFAULT_DECODE_MASK_WEIGHTING = "uniform"
+# Which cells the pre-training and decode stages hide in their TRAINING rows each epoch: "dynamic",
+# every run before it (``PROB_MASCARA`` times the row's observed share, one cell at least), or "row",
+# each row at its own rate ~ U(MASK_RATE_MIN, MASK_RATE_MAX) (``src/utils.py``'s ``draw_row_mask``).
+# Validation and evaluation masks never follow it, so scores stay comparable across rules.
+MASK_RULES: tuple[str, ...] = ("dynamic", "row")
+DEFAULT_MASK_RULE = "dynamic"
 # How the embedder reads its categorical tables (T06): one lookup a column, every run before it,
 # or one gather over all of them ("batched"), which differs in the backward's rounding only.
 EMBEDDING_LOOKUPS: tuple[str, ...] = ("per_column", "batched")
@@ -291,6 +297,9 @@ class Hyperparameters:
     pretrain_gap_token: str = DEFAULT_PRETRAIN_GAP_TOKEN
     encoder_final_norm: str = DEFAULT_ENCODER_FINAL_NORM
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
+    mask_rule: str = DEFAULT_MASK_RULE
+    mask_rate_min: float = 0.15
+    mask_rate_max: float = 0.75
     embedding_lookup: str = DEFAULT_EMBEDDING_LOOKUP
     # T14: the fewest optimizer steps a training epoch may take; the batch shrinks to fit.
     # 0, every run before it, keeps ``batch_size`` on every table.
@@ -378,6 +387,14 @@ class Hyperparameters:
             raise ValueError(
                 f"Unknown decode mask weighting {self.decode_mask_weighting!r}; expected one of {', '.join(DECODE_MASK_WEIGHTINGS)}"
             )
+        if self.mask_rule not in MASK_RULES:
+            raise ValueError(f"Unknown mask rule {self.mask_rule!r}; expected one of {', '.join(MASK_RULES)}")
+        if not 0 < self.mask_rate_min <= self.mask_rate_max < 1:
+            raise ValueError(
+                f"The row mask rates need 0 < MASK_RATE_MIN <= MASK_RATE_MAX < 1, not {self.mask_rate_min} and {self.mask_rate_max}"
+            )
+        if self.mask_rule == "row" and self.decode_mask_weighting == "propensity":
+            raise ValueError("MASK_RULE row does not support DECODE_MASK_WEIGHTING propensity")
         if self.decode_patience < 0:
             raise ValueError(f"The decode patience counts epochs, so it cannot be {self.decode_patience}")
         if not re.match(r"^(off|A1|A2|A3|A4:\d+|A5:[\w.]+)$", self.c15_arm):
@@ -415,6 +432,11 @@ class Hyperparameters:
                 f"Unknown pre-training objective {self.pretraining_objective!r}; "
                 f"expected one of {', '.join(PRETRAINING_OBJECTIVES)}"
             )
+
+    @property
+    def row_mask_rates(self) -> tuple[float, float] | None:
+        """The training maskers' ``row_rates``: (min, max) under ``MASK_RULE row``, else None."""
+        return (self.mask_rate_min, self.mask_rate_max) if self.mask_rule == "row" else None
 
     @classmethod
     def from_mapping(cls, values: Mapping[str, Any]) -> "Hyperparameters":
@@ -467,6 +489,9 @@ class Hyperparameters:
             decode_mask_weighting=str(
                 values.get("DECODE_MASK_WEIGHTING", values.get("decode_mask_weighting", DEFAULT_DECODE_MASK_WEIGHTING))
             ),
+            mask_rule=str(values.get("MASK_RULE", values.get("mask_rule", DEFAULT_MASK_RULE))),
+            mask_rate_min=float(values.get("MASK_RATE_MIN", values.get("mask_rate_min", 0.15))),
+            mask_rate_max=float(values.get("MASK_RATE_MAX", values.get("mask_rate_max", 0.75))),
             embedding_lookup=str(values.get("EMBEDDING_LOOKUP", values.get("embedding_lookup", DEFAULT_EMBEDDING_LOOKUP))),
             min_steps_per_epoch=int(values.get("MIN_STEPS_PER_EPOCH", values.get("min_steps_per_epoch", 0))),
             train_rows=int(values.get("TRAIN_ROWS", values.get("train_rows", 0))),

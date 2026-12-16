@@ -289,7 +289,7 @@ def test_a_run_records_the_parameters_it_used_and_no_others() -> None:
         "DECODE_PATIENCE", "DECODER_HEADS", "PRETRAIN_OBJECTIVE", "DECODE_GAP_TOKEN",
         "DECODE_CHECKPOINT", "DECODE_METRIC", "DECODE_CALIBRATION", "PRETRAIN_GAP_TOKEN", "ENCODER_FINAL_NORM",
         "DECODE_FREEZE_EPOCHS", "DECODE_ENCODER_LR_SCALE", "DECODE_MASK_WEIGHTING", "EMBEDDING_LOOKUP", "MIN_STEPS_PER_EPOCH", "TRAIN_ROWS",
-        "DECODE_SW_WEIGHT", "DECODE_HUBER_DELTA",
+        "DECODE_SW_WEIGHT", "DECODE_HUBER_DELTA", "MASK_RULE", "MASK_RATE_MIN", "MASK_RATE_MAX",
     }
 
 
@@ -736,6 +736,28 @@ def test_the_decode_mask_weighting_is_an_imputation_flag_uniform_by_default() ->
         parser.parse_args([*imputation, "--decode_mask_weighting", "random"])
     with pytest.raises(ValueError, match="decode mask weighting"):
         Hyperparameters.from_mapping({"DECODE_MASK_WEIGHTING": "random"})
+
+
+def test_the_mask_rule_is_an_imputation_flag_dynamic_by_default() -> None:
+    """``--mask_rule`` defaults to every run before it ("dynamic"); its rates are applied together,
+    so a pair above the default maximum resolves; it refuses bad bounds, propensity, and classification."""
+    parser = build_training_parser()
+    imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
+    default = resolve_training_request(parser.parse_args(imputation)).hyperparameters
+    assert (default.mask_rule, default.mask_rate_min, default.mask_rate_max, default.row_mask_rates) == ("dynamic", 0.15, 0.75, None)
+    asked = resolve_training_request(
+        parser.parse_args([*imputation, "--mask_rule", "row", "--mask_rate_min", "0.8", "--mask_rate_max", "0.9"])
+    ).hyperparameters
+    assert asked.row_mask_rates == (0.8, 0.9)
+    with pytest.raises(SystemExit, match="mask_rule"):
+        validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", "--mask_rule", "row"]))
+    with pytest.raises(SystemExit):
+        parser.parse_args([*imputation, "--mask_rule", "random"])
+    for low, high in ((0.0, 0.5), (0.6, 0.5), (0.2, 1.0)):
+        with pytest.raises(ValueError, match="MASK_RATE_MIN"):
+            Hyperparameters.from_mapping({"MASK_RATE_MIN": low, "MASK_RATE_MAX": high})
+    with pytest.raises(ValueError, match="propensity"):
+        Hyperparameters.from_mapping({"MASK_RULE": "row", "DECODE_MASK_WEIGHTING": "propensity"})
 
 
 def test_the_embedding_lookup_is_an_imputation_flag_per_column_by_default() -> None:
