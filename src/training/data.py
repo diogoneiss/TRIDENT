@@ -1,5 +1,6 @@
 """Dataset preparation and fold construction for the training workflow."""
 
+import dataclasses
 import json
 import os
 from collections import Counter
@@ -112,6 +113,25 @@ def prepare_dataset(spec: DatasetSpec) -> PreparedDataset:
         scaler=scaler,
         raw_numerical=raw_numerical,
     )
+
+
+def fold_scaled(dataset: PreparedDataset, fold: FoldSplit) -> PreparedDataset:
+    """The dataset with its numbers scaled by a scaler fit on this fold's training rows only
+    (``FOLD_PREPROCESSING fold``): the validation and test rows are transformed, never fit.
+
+    ``raw_numerical`` holds the unscaled values; the frame is a copy, so the whole-table dataset
+    the run logs is left as it was. StandardScaler skips NaN when fitting and gives a column
+    constant on the training rows a scale of 1.
+    """
+    if dataset.raw_numerical is None:
+        return dataset
+    # shortcut: a column with no observed value on the training rows has a NaN mean, so every one
+    # of its values scales to NaN; refuse or fill it if a table ever has one.
+    scaler = StandardScaler().fit(dataset.raw_numerical.iloc[fold.train_indices])
+    frame = dataset.frame.copy()
+    frame[list(dataset.numerical_columns)] = scaler.transform(dataset.raw_numerical)
+    frame.attrs = dict(dataset.frame.attrs)
+    return dataclasses.replace(dataset, frame=frame, scaler=scaler)
 
 
 def _variant_path(base_dataset_name: str, dataset_name: str) -> Path:

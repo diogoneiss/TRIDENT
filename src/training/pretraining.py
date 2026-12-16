@@ -55,14 +55,18 @@ def train_pretrainer(
     train_frame = feature_frame.iloc[training_rows(fold.train_indices, hyperparameters.train_rows)].reset_index(drop=True)
     validation_frame = feature_frame.iloc[fold.validation_indices].reset_index(drop=True)
 
+    # ``FOLD_PREPROCESSING fold``: the vocabulary is the fold's training rows' (all of them, as the
+    # baselines see them, not a ``TRAIN_ROWS`` sample), and a category only other rows hold reads as [MASK].
+    by_fold = hyperparameters.fold_preprocessing == "fold"
     embedder = TabularEmbedder(
-        df=feature_frame,
+        df=feature_frame.iloc[fold.train_indices] if by_fold else feature_frame,
         categorical_columns=dataset.categorical_columns,
         numerical_columns=dataset.numerical_columns,
         dimensao=hyperparameters.dimension,
         hidden_dim=hyperparameters.hidden_dimension,
         batched_lookup=hyperparameters.embedding_lookup == "batched",
         indicator_channel=has_indicator(hyperparameters.c15_arm),
+        unseen_as_mask=by_fold,
     )
     transformer = TabularTransformerEncoder(
         d_model=embedder.dimensao,
