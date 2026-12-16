@@ -135,8 +135,12 @@ class TabularEmbedder(nn.Module):
     _lookup_offsets: torch.Tensor  # registered as a buffer in __init__
 
     def __init__(self, df, categorical_columns, numerical_columns,
-                 dimensao=4, hidden_dim=32, batched_lookup=False, indicator_channel=False):
+                 dimensao=4, hidden_dim=32, batched_lookup=False, indicator_channel=False, unseen_as_mask=False):
         super().__init__()
+        # ``FOLD_PREPROCESSING fold``: the vocabulary comes from a fold's training rows, so ``encode``
+        # reads a category outside it as the column's [MASK]. Off, the default, an unseen category
+        # raises in the LabelEncoder exactly as before.
+        self.unseen_as_mask = unseen_as_mask
         # C15's A2: each numerical column's value MLP reads (value, filled) instead of the value alone.
         # Off, the default, builds and computes exactly what it did before.
         self.indicator_channel = indicator_channel
@@ -328,7 +332,10 @@ class TabularEmbedder(nn.Module):
         if self.categorical_columns:
             cat_array = np.empty((len(self.categorical_columns), n_rows), dtype=np.int64)
             for index, col in enumerate(self.categorical_columns):
-                cat_array[index] = self.label_encoders[col].transform(as_category_strings(df[col]))
+                values = as_category_strings(df[col])
+                if self.unseen_as_mask:
+                    values = np.where(np.isin(values, self.label_encoders[col].classes_), values, "[MASK]")
+                cat_array[index] = self.label_encoders[col].transform(values)
             cat_indices = torch.tensor(cat_array, dtype=torch.long, device=device)
         else:
             cat_indices = torch.zeros((0, n_rows), dtype=torch.long, device=device)

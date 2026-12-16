@@ -107,6 +107,9 @@ DECODE_MASK_WEIGHTING_BACKFILLED_TAG = "decode_mask_weighting_backfilled"
 # How the embedder read its categorical tables (T06): "per_column" or "batched". On every
 # imputation parent and trial; runs recorded before it are stamped "per_column" by a backfill and
 # marked EMBEDDING_LOOKUP_BACKFILLED_TAG.
+# Where an imputation run fit its scaler and categorical vocabulary: "table" or "fold" (exploration,
+# the C1 leak). On every imputation parent and trial; a run recorded before it is "table".
+FOLD_PREPROCESSING_TAG = "fold_preprocessing"
 EMBEDDING_LOOKUP_TAG = "embedding_lookup"
 EMBEDDING_LOOKUP_BACKFILLED_TAG = "embedding_lookup_backfilled"
 MIN_STEPS_PER_EPOCH_TAG = "min_steps_per_epoch"

@@ -21,6 +21,7 @@ from src.mlflow_utils import (
     DECODE_METRIC_TAG,
     DECODE_CALIBRATION_TAG,
     DECODE_MASK_WEIGHTING_TAG,
+    FOLD_PREPROCESSING_TAG,
     EMBEDDING_LOOKUP_TAG,
     MIN_STEPS_PER_EPOCH_TAG,
     TRAIN_ROWS_TAG,
@@ -35,7 +36,7 @@ from src.utils import set_global_seed
 
 from .artifacts import ArtifactWriter
 from .config import logged_hyperparameters
-from .data import build_folds, load_complete_sibling, prepare_dataset
+from .data import build_folds, fold_scaled, load_complete_sibling, prepare_dataset
 from .decoding import train_and_evaluate_decoder
 from .environment import runtime_environment_tags
 from .c15_inputs import fold_dataset
@@ -118,6 +119,8 @@ def run_training(request: TrainingRequest) -> TrainingResult:
     dataset = prepare_dataset(request.dataset)
     if task.name == "imputation" and request.hyperparameters.c15_arm != "off":
         raise ValueError("C15_ARM is a classification setting; imputation runs keep it off")
+    if task.name != "imputation" and request.hyperparameters.fold_preprocessing != "table":
+        raise ValueError("FOLD_PREPROCESSING fold is an imputation setting; classification runs keep it table")
     # Read once per run, not per fold, and only when there is something to score against.
     complete_sibling = (
         load_complete_sibling(request.dataset) if task.name == "imputation" else None
@@ -178,6 +181,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                     DECODE_METRIC_TAG: request.hyperparameters.decode_metric,
                     DECODE_CALIBRATION_TAG: request.hyperparameters.decode_calibration,
                     DECODE_MASK_WEIGHTING_TAG: request.hyperparameters.decode_mask_weighting,
+                    FOLD_PREPROCESSING_TAG: request.hyperparameters.fold_preprocessing,
                     EMBEDDING_LOOKUP_TAG: request.hyperparameters.embedding_lookup,
                     MIN_STEPS_PER_EPOCH_TAG: str(request.hyperparameters.min_steps_per_epoch),
                     TRAIN_ROWS_TAG: str(request.hyperparameters.train_rows),
@@ -204,8 +208,15 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                 fold=ordinal, cv_folds=request.cv_folds, dataset_name=request.dataset.dataset_name
             ) as fold_tracker:
                 pretraining_started = time.perf_counter()
+                # ``FOLD_PREPROCESSING fold``: this fold's numbers scaled by its training rows alone;
+                # under ``table`` the very same dataset, untouched.
+                prepared = (
+                    fold_scaled(dataset, fold)
+                    if request.hyperparameters.fold_preprocessing == "fold"
+                    else dataset
+                )
                 # C15 (``C15_ARM``): the fold as its arm shows the gaps; the dataset itself when off.
-                fold_data = fold_dataset(dataset, fold, request.hyperparameters.c15_arm)
+                fold_data = fold_dataset(prepared, fold, request.hyperparameters.c15_arm)
                 pretraining = train_pretrainer(
                     fold_data, fold, request.hyperparameters, device, fold_tracker
                 )
@@ -227,7 +238,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                 finetuning: FinetuningOutcome | DecodingOutcome
                 if task.name == "imputation":
                     finetuning = train_and_evaluate_decoder(
-                        dataset=dataset,
+                        dataset=prepared,
                         fold=fold,
                         pretraining=pretraining,
                         hyperparameters=request.hyperparameters,
@@ -291,20 +302,20 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                         finetuning.scored_cells,
                         seed=request.seed,
                         fold=ordinal,
-                        scaler=dataset.scaler,
+                        scaler=prepared.scaler,
                         numerical_columns=dataset.numerical_columns,
                     )
                     fold_tracker.log_artifact(str(preview_path), artifact_path="imputation")
                     fold_tracker.log_artifact(str(ledger_path), artifact_path="imputation")
                     per_column[ordinal] = _per_column_scores(
-                        dataset, fold, finetuning.scored_cells, finetuning.baseline_per_column
+                        prepared, fold, finetuning.scored_cells, finetuning.baseline_per_column
                     )
                     if finetuning.gap_fills is not None:
                         for path in artifacts.write_gap_fills(
                             f"imputation{suffix}",
                             finetuning.gap_fills,
                             fold,
-                            scaler=dataset.scaler,
+                            scaler=prepared.scaler,
                             numerical_columns=dataset.numerical_columns,
                         ):
                             fold_tracker.log_artifact(str(path), artifact_path="imputation")

@@ -11,6 +11,7 @@ from .types import (
     DEFAULT_BASELINE_CACHE_DIR,
     DECODE_CALIBRATIONS,
     DECODE_MASK_WEIGHTINGS,
+    FOLD_PREPROCESSINGS,
     EMBEDDING_LOOKUPS,
     DECODE_CHECKPOINTS,
     DECODE_METRICS,
@@ -40,6 +41,7 @@ CONFIGURATION_FLAGS: tuple[str, ...] = (
     "decode_gap_token", "decode_checkpoint", "decode_metric", "pretrain_gap_token", "encoder_final_norm",
     "decode_calibration", "decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting",
     "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta",
+    "fold_preprocessing",
 )
 
 
@@ -97,7 +99,7 @@ def load_hyperparameters(args: argparse.Namespace) -> tuple[Hyperparameters, str
         hyperparameters = dataclasses.replace(hyperparameters, decode_calibration=decode_calibration)
     # ``--decode_freeze_epochs`` and ``--decode_encoder_lr_scale`` win the same way (E50), and so
     # do ``--decode_mask_weighting`` (E65), ``--decode_sw_weight`` (imputation-protocol/73) and ``--decode_huber_delta`` (99).
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta"):
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta", "fold_preprocessing"):
         value = getattr(args, flag, None)
         if value is not None:
             hyperparameters = dataclasses.replace(hyperparameters, **{flag: value})
@@ -188,6 +190,7 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "DECODE_SW_WEIGHT": values.decode_sw_weight,
             "DECODE_HUBER_DELTA": values.decode_huber_delta,
             "DECODE_MASK_WEIGHTING": values.decode_mask_weighting,
+            "FOLD_PREPROCESSING": values.fold_preprocessing,
             "EMBEDDING_LOOKUP": values.embedding_lookup,
             "MIN_STEPS_PER_EPOCH": values.min_steps_per_epoch,
             "TRAIN_ROWS": values.train_rows,
@@ -303,7 +306,7 @@ def validate_parsed_args(args: argparse.Namespace) -> argparse.Namespace:
         and getattr(args, "task", DEFAULT_TASK) != "imputation"
     ):
         raise SystemExit("error: --decode_patience requires --task imputation")
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta"):
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta", "fold_preprocessing"):
         if getattr(args, flag, None) is not None and getattr(args, "task", DEFAULT_TASK) != "imputation":
             raise SystemExit(f"error: --{flag} requires --task imputation")
 
@@ -510,6 +513,17 @@ def build_training_parser() -> argparse.ArgumentParser:
             "(E65). 'propensity' weights them towards the rows where the training fold's own "
             "gaps fall, from a logistic model of each column's missingness on the others. "
             "Overrides DECODE_MASK_WEIGHTING. Default: uniform, every run before it."
+        ),
+    )
+    parser.add_argument(
+        "--fold_preprocessing",
+        choices=FOLD_PREPROCESSINGS,
+        default=None,
+        help=(
+            "Imputation only: where the numerical scaler and the categorical vocabulary are fit. "
+            "'fold' fits both on each fold's training rows, so no statistic of a validation or test "
+            "row reaches the model; a category only those rows hold reads as [MASK]. Overrides "
+            "FOLD_PREPROCESSING. Default: table, every run before it."
         ),
     )
     parser.add_argument(

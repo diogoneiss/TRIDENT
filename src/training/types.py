@@ -98,6 +98,11 @@ DEFAULT_DECODE_CALIBRATION = "none"
 # (``src/training/mask_propensity.py``).
 DECODE_MASK_WEIGHTINGS: tuple[str, ...] = ("uniform", "propensity")
 DEFAULT_DECODE_MASK_WEIGHTING = "uniform"
+# Where the imputation task fits its preprocessing (exploration, the C1 leak): "table", every run
+# before it, scales the numbers and builds the categorical vocabulary on the whole table; "fold"
+# fits both on each fold's training rows only (``fold_scaled``, ``TabularEmbedder(unseen_as_mask)``).
+FOLD_PREPROCESSINGS: tuple[str, ...] = ("table", "fold")
+DEFAULT_FOLD_PREPROCESSING = "table"
 # How the embedder reads its categorical tables (T06): one lookup a column, every run before it,
 # or one gather over all of them ("batched"), which differs in the backward's rounding only.
 EMBEDDING_LOOKUPS: tuple[str, ...] = ("per_column", "batched")
@@ -291,6 +296,7 @@ class Hyperparameters:
     pretrain_gap_token: str = DEFAULT_PRETRAIN_GAP_TOKEN
     encoder_final_norm: str = DEFAULT_ENCODER_FINAL_NORM
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
+    fold_preprocessing: str = DEFAULT_FOLD_PREPROCESSING
     embedding_lookup: str = DEFAULT_EMBEDDING_LOOKUP
     # T14: the fewest optimizer steps a training epoch may take; the batch shrinks to fit.
     # 0, every run before it, keeps ``batch_size`` on every table.
@@ -377,6 +383,10 @@ class Hyperparameters:
         if self.decode_mask_weighting not in DECODE_MASK_WEIGHTINGS:
             raise ValueError(
                 f"Unknown decode mask weighting {self.decode_mask_weighting!r}; expected one of {', '.join(DECODE_MASK_WEIGHTINGS)}"
+            )
+        if self.fold_preprocessing not in FOLD_PREPROCESSINGS:
+            raise ValueError(
+                f"Unknown fold preprocessing {self.fold_preprocessing!r}; expected one of {', '.join(FOLD_PREPROCESSINGS)}"
             )
         if self.decode_patience < 0:
             raise ValueError(f"The decode patience counts epochs, so it cannot be {self.decode_patience}")
@@ -466,6 +476,9 @@ class Hyperparameters:
             decode_huber_delta=float(values.get("DECODE_HUBER_DELTA", values.get("decode_huber_delta", 0.0))),
             decode_mask_weighting=str(
                 values.get("DECODE_MASK_WEIGHTING", values.get("decode_mask_weighting", DEFAULT_DECODE_MASK_WEIGHTING))
+            ),
+            fold_preprocessing=str(
+                values.get("FOLD_PREPROCESSING", values.get("fold_preprocessing", DEFAULT_FOLD_PREPROCESSING))
             ),
             embedding_lookup=str(values.get("EMBEDDING_LOOKUP", values.get("embedding_lookup", DEFAULT_EMBEDDING_LOOKUP))),
             min_steps_per_epoch=int(values.get("MIN_STEPS_PER_EPOCH", values.get("min_steps_per_epoch", 0))),

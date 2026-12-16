@@ -227,6 +227,10 @@ class TridentDecoder(nn.Module):
         # kernel per column (``--decoder_heads batched``). The same parameters and the same
         # arithmetic, regrouped, so it differs from the per-column path in rounding only.
         self.batched_heads = batched_heads
+        # ``FOLD_PREPROCESSING fold``: a held-out row's category outside the training vocabulary is
+        # encoded as [MASK], whose head position is -1; such a target adds nothing to the loss (it still
+        # counts in the mean's denominator). -100, PyTorch's default, everywhere else: no change.
+        self._ignored = -1 if embedder.unseen_as_mask else -100
 
         self.categorical_heads = nn.ModuleDict()
         for column, key in zip(embedder.categorical_columns, embedder.categorical_keys):
@@ -402,7 +406,7 @@ class TridentDecoder(nn.Module):
             local_of = getattr(self, f"local_of_{key}")
             expected = local_of[targets.cat_indices[index][hidden_rows]]
             categorical_loss = categorical_loss + nn.functional.cross_entropy(
-                logits, expected, reduction="sum"
+                logits, expected, reduction="sum", ignore_index=self._ignored
             )
             categorical_cells += hidden_per_column[index]
             if sliced:
@@ -478,7 +482,7 @@ class TridentDecoder(nn.Module):
             logits = (logits + bias[slots]).masked_fill(~self._class_valid[columns], float("-inf"))
             vocabulary_ids = torch.stack(list(targets.cat_indices))[columns, rows]
             expected = self._local_of_all[self._vocabulary_start[columns] + vocabulary_ids]
-            categorical_loss = nn.functional.cross_entropy(logits, expected, reduction="sum")
+            categorical_loss = nn.functional.cross_entropy(logits, expected, reduction="sum", ignore_index=self._ignored)
             if sliced:
                 categorical = (rows, columns, logits.softmax(-1))  # a padded slot's -inf gives exactly 0
         rows, columns = mask[:, n_categorical:].nonzero(as_tuple=True)
