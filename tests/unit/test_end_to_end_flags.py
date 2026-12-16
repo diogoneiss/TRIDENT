@@ -47,6 +47,7 @@ IMPUTATION_CASES: list[tuple[str, list[str], tuple[str, ...]]] = [
     ("min_steps_per_epoch", ["--min_steps_per_epoch", "4"], ("tag", "min_steps_per_epoch", "4")),
     ("embedding_lookup", ["--embedding_lookup", "batched"], ("tag", "embedding_lookup", "batched")),
     ("decode_mask_weighting", ["--decode_mask_weighting", "propensity"], ("tag", "decode_mask_weighting", "propensity")),
+    ("mask_rule", ["--mask_rule", "row", "--mask_rate_min", "0.2", "--mask_rate_max", "0.6"], ("tag", "mask_rule", "row")),
     ("decode_epochs", ["--decode_epochs", "3"], ("param", "EPOCHS_DECODE", "3")),
     ("encoder_final_norm", ["--encoder_final_norm", "layer"], ("tag", "encoder_final_norm", "layer")),
     ("pretrain_gap_token", ["--pretrain_gap_token", "mask"], ("tag", "pretrain_gap_token", "mask")),

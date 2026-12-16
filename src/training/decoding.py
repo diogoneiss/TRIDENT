@@ -185,7 +185,7 @@ def train_and_evaluate_decoder(
         if hyperparameters.decode_mask_weighting == "propensity"
         else None
     )
-    train_masker = EpochMasker(embedder, train_frame, device, weights=weights)
+    train_masker = EpochMasker(embedder, train_frame, device, weights=weights, row_rates=hyperparameters.row_mask_rates)
     for epoch in tqdm(range(hyperparameters.decode_epochs), desc="Decode epochs"):
         if hyperparameters.decode_freeze_epochs:
             # A frozen parameter gets no gradient, so AdamW leaves it alone, weight decay included.

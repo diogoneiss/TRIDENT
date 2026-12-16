@@ -74,7 +74,10 @@ class EpochMasker:
     ``encode(preprocess_table(frame, p_base))`` tensor for tensor.
     """
 
-    def __init__(self, embedder: "TabularEmbedder", frame, device, weights: np.ndarray | None = None) -> None:
+    def __init__(
+        self, embedder: "TabularEmbedder", frame, device, weights: np.ndarray | None = None,
+        row_rates: tuple[float, float] | None = None,
+    ) -> None:
         from .utils import preprocess_table
 
         # C15's A2: the frame holds fills plus one gap column per numerical column. The mask is drawn
@@ -85,6 +88,11 @@ class EpochMasker:
         # Per-cell weights in frame order for ``draw_weighted_mask`` (E65); None draws uniformly,
         # through ``draw_dynamic_mask``, exactly as before.
         self._weights = weights
+        # ``MASK_RULE row``: (min, max) of each row's hiding rate, drawn by ``draw_row_mask``; None
+        # keeps the rules above. The two are exclusive (``Hyperparameters`` refuses row with propensity).
+        if weights is not None and row_rates is not None:
+            raise ValueError("MASK_RULE row does not support DECODE_MASK_WEIGHTING propensity")
+        self._row_rates = row_rates
         self._base = embedder.encode(preprocess_table(frame.copy(), fine_tunning=True), device)
         columns = list(embedder.categorical_columns) + list(embedder.numerical_columns)
         self._order = np.array([shape.columns.get_loc(column) for column in columns], dtype=np.int64)
@@ -97,9 +105,11 @@ class EpochMasker:
         self._device = device
 
     def draw(self, p_base: float) -> "EncodedTable":
-        from .utils import draw_dynamic_mask, draw_weighted_mask
+        from .utils import draw_dynamic_mask, draw_row_mask, draw_weighted_mask
 
-        if self._weights is None:
+        if self._row_rates is not None:
+            dynamic_mask = draw_row_mask(self._null_values, *self._row_rates)
+        elif self._weights is None:
             dynamic_mask = draw_dynamic_mask(self._null_values, p_base)
         else:
             dynamic_mask = draw_weighted_mask(self._null_values, p_base, self._weights)

@@ -111,6 +111,25 @@ def draw_weighted_mask(null_values: np.ndarray, p_base: float, weights: np.ndarr
     return np.asarray(dynamic_mask, dtype=bool)
 
 
+def draw_row_mask(null_values: np.ndarray, rate_min: float, rate_max: float) -> np.ndarray:
+    """``MASK_RULE row``: each row hides its observed cells at its own rate ~ U(rate_min, rate_max).
+
+    From the global numpy stream, in this order: one rate per row, one uniform matrix, then one
+    uniform choice per row with an observed cell and none hidden (it is hidden, as in
+    ``draw_dynamic_mask``), then one per row with two or more observed cells and all hidden (it is
+    shown again, so the row keeps some context). A missing cell is never hidden.
+    """
+    rows, columns = null_values.shape
+    rates = np.asarray(np.random.uniform(rate_min, rate_max, size=rows))
+    mask = (np.random.rand(rows, columns) < rates[:, None]) & ~null_values
+    observed = (~null_values).sum(axis=1)
+    for i in np.where((observed > 0) & ~mask.any(axis=1))[0]:
+        mask[i, np.random.choice(np.where(~null_values[i])[0])] = True
+    for i in np.where((observed >= 2) & (mask.sum(axis=1) == observed))[0]:
+        mask[i, np.random.choice(np.where(~null_values[i])[0])] = False
+    return np.asarray(mask, dtype=bool)
+
+
 def split_numeric_and_special(df, numerical_columns, device='cuda'):
     """
     Separates real numerical values from special tokens `[MASK]` and `[NULL]`.

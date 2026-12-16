@@ -108,7 +108,8 @@ def train_pretrainer(
     original_validation = embedder.encode(validation_frame, device)
     # Fresh masks every epoch, drawn exactly as preprocess_table draws them but applied to
     # tensors encoded once per fold, so no epoch goes back through pandas.
-    train_masker = EpochMasker(embedder, train_frame, device)
+    # ``MASK_RULE row`` reaches the training rows only; the validation mask keeps the dynamic rule.
+    train_masker = EpochMasker(embedder, train_frame, device, row_rates=hyperparameters.row_mask_rates)
     validation_masker = EpochMasker(embedder, validation_frame, device)
     # What the model sees at a row's real gap (``PRETRAIN_GAP_TOKEN``): the [NULL] it stores,
     # or [MASK] as the decode stage shows it since ADR 0014. Applied to the corrupted inputs

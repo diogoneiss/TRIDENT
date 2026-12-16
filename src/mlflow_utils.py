@@ -104,6 +104,9 @@ DECODE_HUBER_DELTA_BACKFILLED_TAG = "decode_huber_delta_backfilled"
 # marked DECODE_MASK_WEIGHTING_BACKFILLED_TAG.
 DECODE_MASK_WEIGHTING_TAG = "decode_mask_weighting"
 DECODE_MASK_WEIGHTING_BACKFILLED_TAG = "decode_mask_weighting_backfilled"
+# How the training masks were drawn (``--mask_rule``): "dynamic" or "row". On every imputation parent
+# and trial since the flag; a run without it is "dynamic". Exploration only, no backfill.
+MASK_RULE_TAG = "mask_rule"
 # How the embedder read its categorical tables (T06): "per_column" or "batched". On every
 # imputation parent and trial; runs recorded before it are stamped "per_column" by a backfill and
 # marked EMBEDDING_LOOKUP_BACKFILLED_TAG.
