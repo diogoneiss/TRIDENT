@@ -16,6 +16,55 @@ from .transformer import TabularTransformerEncoder
 NON_CATEGORY_TOKENS = ("[MASK]", "[NULL]", "nan")
 # The directions ``--decode_sw_weight``'s term projects the rows on, as many as ``sw_score`` uses.
 SLICED_DIRECTIONS = 512
+# ``NUMERICAL_HEAD hl_gauss``: the target's sigma over the width of the bin holding the value (Farebrother et al. 2024).
+HL_SIGMA_RATIO = 0.75
+
+
+def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
+    """``NUMERICAL_HEAD hl_gauss``'s bins per numerical column, from ``values`` (columns, rows), the scaled training
+    values with NaN at the gaps. Every column is padded to ``bins``: ``edges`` (C, bins + 1) repeat the last edge,
+    ``centres`` (C, bins) are what a bin decodes to, ``bins_used`` (C,) counts the real bins, ``smooth`` (C,) is False
+    where the target is one-hot.
+
+    A column with at most ``bins`` distinct values gets one bin per value, edges halfway between neighbours, and a
+    one-hot target: a Gaussian 0.75 bins wide would spread across distinct values and bias the expected value
+    inwards (a sure 0 of a 0/1 column would decode to 0.32). Any other column gets PLE's edges, ``bins + 1``
+    quantiles collapsed, the outer two moved out by half their bin's width. A bin decodes to the mean of the
+    training values it holds (its midpoint if it holds none), which keeps a zero-inflated column's spike exact.
+    """
+    columns = values.shape[0]
+    edges = np.zeros((columns, bins + 1), dtype=np.float32)
+    centres = np.zeros((columns, bins), dtype=np.float32)
+    used = np.zeros(columns, dtype=np.int64)
+    smooth = np.zeros(columns, dtype=bool)
+    for index, row in enumerate(values):
+        observed = row[np.isfinite(row)].astype(np.float32)
+        distinct = np.unique(observed)
+        if distinct.size <= 1:  # a constant (or empty) column: one bin centred on its value
+            value = float(distinct[0]) if distinct.size else 0.0
+            column_edges = np.array([value - 0.5, value + 0.5], dtype=np.float32)
+        elif distinct.size <= bins:
+            gaps = np.diff(distinct)
+            column_edges = np.concatenate(
+                [distinct[:1] - gaps[0] / 2, (distinct[:-1] + distinct[1:]) / 2, distinct[-1:] + gaps[-1] / 2]
+            ).astype(np.float32)
+        else:
+            column_edges = np.unique(np.quantile(observed, np.linspace(0, 1, bins + 1)).astype(np.float32))
+            column_edges[0] -= (column_edges[1] - column_edges[0]) / 2
+            column_edges[-1] += (column_edges[-1] - column_edges[-2]) / 2
+            smooth[index] = True
+        count = len(column_edges) - 1
+        # a value on an inner edge belongs to the bin above it, as the target's holding bin reads it
+        holding = np.searchsorted(column_edges[1:-1], observed, side="right")
+        sums = np.bincount(holding, weights=observed, minlength=count)
+        held = np.bincount(holding, minlength=count)
+        midpoints = (column_edges[:-1] + column_edges[1:]) / 2
+        edges[index, : count + 1] = column_edges
+        edges[index, count + 1 :] = column_edges[-1]
+        centres[index, :count] = np.where(held > 0, sums / np.maximum(held, 1), midpoints)
+        centres[index, count:] = column_edges[-1]
+        used[index] = count
+    return {"edges": edges, "centres": centres, "bins_used": used, "smooth": smooth}
 
 
 def _stack(columns: list, rows: int, dtype: torch.dtype, device) -> torch.Tensor:
@@ -203,6 +252,11 @@ class TridentDecoder(nn.Module):
     # Registered only when ``sw_weight > 0``.
     _sw_along: torch.Tensor
     _sw_slot: torch.Tensor
+    # Registered only under ``numerical_head="hl_gauss"`` (``hl_gauss_support``), saved with the model.
+    hl_edges: torch.Tensor
+    hl_centres: torch.Tensor
+    hl_bins_used: torch.Tensor
+    hl_smooth: torch.Tensor
 
     def __init__(
         self,
@@ -212,11 +266,27 @@ class TridentDecoder(nn.Module):
         batched_heads: bool = False,
         sw_weight: float = 0.0,
         huber_delta: float = 0.0,
+        numerical_head: str = "mse",
+        hl_bins: int = 64,
+        hl_values: np.ndarray | None = None,
     ):
         super().__init__()
         self.embedder = embedder
         self.transformer = transformer
         self.lambda_num = lambda_num
+        # ``NUMERICAL_HEAD hl_gauss``: each numerical head scores ``hl_bins`` bins fitted on ``hl_values``, the scaled
+        # training values (columns, rows), and is trained by cross-entropy with an HL-Gauss target; it fills a cell
+        # with the expected bin centre. ``mse``, every run before it, is the scalar head on the squared error.
+        self.numerical_head = numerical_head
+        if numerical_head == "hl_gauss":
+            if hl_values is None:
+                raise ValueError("NUMERICAL_HEAD hl_gauss needs the training values its bins are fitted on")
+            if huber_delta > 0:
+                raise ValueError("NUMERICAL_HEAD hl_gauss has no squared error for DECODE_HUBER_DELTA to replace")
+            for name, array in hl_gauss_support(hl_values, hl_bins).items():
+                self.register_buffer(f"hl_{name}", torch.from_numpy(array))
+        elif numerical_head != "mse":
+            raise ValueError(f"Unknown numerical head {numerical_head!r}")
         # ``--decode_sw_weight`` (imputation-protocol/73): the weight on a sliced Wasserstein term between the
         # batch's rows as filled and as true, in training only; 0, every run before it, adds nothing at all.
         self.sw_weight = sw_weight
@@ -284,13 +354,15 @@ class TridentDecoder(nn.Module):
             self._register_sliced(embedder, class_index.shape[1])
 
         # The embedder's input MLP in reverse, one per column, so no two columns share
-        # parameters. Output is a scalar in the same scaled space the embedder consumed.
+        # parameters. Output is a scalar in the same scaled space the embedder consumed,
+        # or under ``hl_gauss`` one logit per bin, read by ``_numerical_output``.
+        outputs = hl_bins if numerical_head == "hl_gauss" else 1
         self.numerical_heads = nn.ModuleDict(
             {
                 key: nn.Sequential(
                     nn.Linear(embedder.dimensao, embedder.hidden_dim),
                     nn.ReLU(),
-                    nn.Linear(embedder.hidden_dim, 1),
+                    nn.Linear(embedder.hidden_dim, outputs),
                 )
                 for key in embedder.numerical_keys
             }
@@ -355,13 +427,49 @@ class TridentDecoder(nn.Module):
         metrics["sliced"] = term.detach()
         return loss + self.sw_weight * term, metrics
 
-    def _numerical_sums(self, predicted, expected) -> tuple[torch.Tensor, torch.Tensor]:
+    def _numerical_sums(self, predicted, expected, logits=None, columns=None) -> tuple[torch.Tensor, torch.Tensor]:
         """The hidden cells' summed squared error, which the ``mse`` metric reports whatever the loss, and the summed
-        numerical loss: the same tensor at ``huber_delta`` 0, so every run before the flag computes exactly as it did."""
+        numerical loss: the same tensor at ``huber_delta`` 0, so every run before the flag computes exactly as it did.
+        Under ``hl_gauss`` the loss is the cross-entropy of ``logits`` (cells, bins) with the cells' HL-Gauss targets,
+        ``columns`` (cells,) naming each cell's numerical column."""
         squared = nn.functional.mse_loss(predicted, expected, reduction="sum")
+        if logits is not None:
+            valid = self._hl_valid(columns)
+            log_probabilities = logits.log_softmax(-1).masked_fill(~valid, 0.0)  # a padded bin's -inf, times 0
+            return squared, -(self._hl_target(expected, columns) * log_probabilities).sum()
         if self.huber_delta == 0:
             return squared, squared
         return squared, 2 * nn.functional.huber_loss(predicted, expected, reduction="sum", delta=self.huber_delta)
+
+    def _hl_valid(self, columns: torch.Tensor) -> torch.Tensor:
+        """(cells, bins): which of each cell's column's bins are real, not padding."""
+        positions = torch.arange(self.hl_centres.shape[1], device=columns.device)
+        return positions < self.hl_bins_used[columns].unsqueeze(-1)
+
+    def _hl_target(self, expected: torch.Tensor, columns: torch.Tensor) -> torch.Tensor:
+        """(cells, bins) HL-Gauss targets (Imani & White 2018): a Gaussian at each true value, sigma 0.75 times the
+        width of the bin holding it, integrated over each bin and renormalised over the support; one-hot on a column
+        of few distinct values. A value outside the training support (a held-out row's) counts as its nearest end."""
+        edges = self.hl_edges[columns]  # (cells, bins + 1)
+        lower, upper = edges[:, :-1], edges[:, 1:]
+        valid = self._hl_valid(columns)
+        top = edges.gather(1, self.hl_bins_used[columns].unsqueeze(1)).squeeze(1)
+        value = torch.minimum(torch.maximum(expected, edges[:, 0]), top)
+        holding = ((value.unsqueeze(-1) >= lower) & valid).sum(-1) - 1
+        sigma = HL_SIGMA_RATIO * (upper - lower).gather(1, holding.unsqueeze(1))
+        cdf = torch.special.ndtr((edges - value.unsqueeze(-1)) / sigma)
+        mass = (cdf[:, 1:] - cdf[:, :-1]) * valid
+        smooth = mass / mass.sum(-1, keepdim=True)
+        one_hot = nn.functional.one_hot(holding, lower.shape[1]).to(smooth.dtype)
+        return torch.where(self.hl_smooth[columns].unsqueeze(-1), smooth, one_hot)
+
+    def _numerical_output(self, out: torch.Tensor, columns: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor | None]:
+        """A numerical head's (cells, outputs) output as (the fill in the scaled space, the masked logits or None).
+        Under ``hl_gauss`` the fill is the expected bin centre, so every reader of a prediction gets a number."""
+        if self.numerical_head == "mse":
+            return out.squeeze(-1), None
+        logits = out.masked_fill(~self._hl_valid(columns), float("-inf"))
+        return (logits.softmax(-1) * self.hl_centres[columns]).sum(-1), logits
 
     def _encode(self, data) -> torch.Tensor:
         """Contextual output for every column token, dropping the [CLS] position."""
@@ -423,15 +531,18 @@ class TridentDecoder(nn.Module):
             if hidden_per_column[offset + index] == 0:
                 continue
             hidden_rows = rows_by_column[offset + index]
-            predicted = self.numerical_heads[key](context[hidden_rows, offset + index, :]).squeeze(-1)
+            column = torch.full_like(hidden_rows, index)
+            predicted, logits = self._numerical_output(
+                self.numerical_heads[key](context[hidden_rows, offset + index, :]), column
+            )
             expected = targets.num_values[index][hidden_rows]
-            squared, column_loss = self._numerical_sums(predicted, expected)
+            squared, column_loss = self._numerical_sums(predicted, expected, logits, column)
             numerical_squared = numerical_squared + squared
             numerical_loss = numerical_loss + column_loss
             numerical_cells += hidden_per_column[offset + index]
             if sliced:
                 filled["num_rows"].append(hidden_rows)
-                filled["num_columns"].append(torch.full_like(hidden_rows, index))
+                filled["num_columns"].append(column)
                 filled["num_values"].append(predicted)
 
         if categorical_cells == 0 and numerical_cells == 0:
@@ -448,6 +559,8 @@ class TridentDecoder(nn.Module):
         if numerical_cells:
             loss = loss + self.lambda_num * (numerical_loss / numerical_cells)
             metrics["mse"] = (numerical_squared / numerical_cells).detach()
+            if self.numerical_head == "hl_gauss":
+                metrics["hl_cross_entropy"] = (numerical_loss / numerical_cells).detach()
         if sliced:
             flat = {name: torch.cat(parts) if parts else None for name, parts in filled.items()}
             return self._with_sliced(
@@ -493,15 +606,22 @@ class TridentDecoder(nn.Module):
             second = [cast(nn.Linear, mlp[2]) for mlp in mlps]
             first_weight = torch.stack([layer.weight for layer in first])  # (C, hidden, d)
             first_bias = torch.stack([layer.bias for layer in first])  # (C, hidden)
-            second_weight = torch.stack([layer.weight for layer in second]).squeeze(1)  # (C, hidden)
-            second_bias = torch.stack([layer.bias for layer in second]).squeeze(-1)  # (C,)
             cells = context[rows, n_categorical + columns, :].unsqueeze(-1)  # (cells, d, 1)
             hidden_units = torch.relu(
                 torch.bmm(first_weight[columns], cells).squeeze(-1) + first_bias[columns]
             )
-            predicted = (hidden_units * second_weight[columns]).sum(-1) + second_bias[columns]
+            bin_logits = None
+            if self.numerical_head == "mse":
+                second_weight = torch.stack([layer.weight for layer in second]).squeeze(1)  # (C, hidden)
+                second_bias = torch.stack([layer.bias for layer in second]).squeeze(-1)  # (C,)
+                predicted = (hidden_units * second_weight[columns]).sum(-1) + second_bias[columns]
+            else:
+                bins_weight = torch.stack([layer.weight for layer in second])  # (C, bins, hidden)
+                bins_bias = torch.stack([layer.bias for layer in second])  # (C, bins)
+                out = torch.bmm(bins_weight[columns], hidden_units.unsqueeze(-1)).squeeze(-1) + bins_bias[columns]
+                predicted, bin_logits = self._numerical_output(out, columns)
             expected_values = torch.stack(list(targets.num_values))[columns, rows]
-            numerical_squared, numerical_loss = self._numerical_sums(predicted, expected_values)
+            numerical_squared, numerical_loss = self._numerical_sums(predicted, expected_values, bin_logits, columns)
             if sliced:
                 numerical = (rows, columns, predicted)
 
@@ -516,6 +636,8 @@ class TridentDecoder(nn.Module):
         if numerical_cells:
             loss = loss + self.lambda_num * (numerical_loss / numerical_cells)
             metrics["mse"] = (numerical_squared / numerical_cells).detach()
+            if self.numerical_head == "hl_gauss":
+                metrics["hl_cross_entropy"] = (numerical_loss / numerical_cells).detach()
         if sliced:
             return self._with_sliced(loss, metrics, targets, numerical, categorical)
         return loss, metrics
@@ -537,8 +659,9 @@ class TridentDecoder(nn.Module):
                 logits.softmax(dim=-1).gather(1, chosen.unsqueeze(1)).squeeze(1)
             )
         offset = len(self.embedder.categorical_keys)
+        every_row = torch.zeros(encoded.shape[0], dtype=torch.long, device=encoded.device)
         numerical_values = [
-            self.numerical_heads[key](encoded[:, offset + index, :]).squeeze(-1)
+            self._numerical_output(self.numerical_heads[key](encoded[:, offset + index, :]), every_row + index)[0]
             for index, key in enumerate(self.embedder.numerical_keys)
         ]
         rows = encoded.shape[0]

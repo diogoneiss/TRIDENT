@@ -101,6 +101,15 @@ def train_and_evaluate_decoder(
         lambda_num=hyperparameters.lambda_num,
         sw_weight=hyperparameters.decode_sw_weight,
         huber_delta=hyperparameters.decode_huber_delta,
+        numerical_head=hyperparameters.numerical_head,
+        hl_bins=hyperparameters.hl_bins,
+        # ``NUMERICAL_HEAD hl_gauss``: bins from the fold's training rows only, as encoded for the targets (NaN at a
+        # gap). Encoded as pre-training encodes, without ``_clean``, whose draws would move every mask after it.
+        hl_values=(
+            pretraining.model.embedder.encode(fold_frame, device).num_values.cpu().numpy()
+            if hyperparameters.numerical_head == "hl_gauss"
+            else None
+        ),
     ).to(device)
     optimizer = optim.AdamW(
         _decode_parameters(model, hyperparameters),

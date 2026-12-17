@@ -66,6 +66,8 @@ DEFAULT_ENCODER_FINAL_NORM = "none"
 # becomes a token (``TabularEmbedder``). The first of each is every run before them and the default.
 ACTIVATIONS: tuple[str, ...] = ("relu", "gelu")
 NUMERICAL_EMBEDDINGS: tuple[str, ...] = ("linear", "ple", "periodic")
+# The decoder's numerical heads (``TridentDecoder``): ``mse`` regresses the value, ``hl_gauss`` classifies it into bins.
+NUMERICAL_HEADS: tuple[str, ...] = ("mse", "hl_gauss")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -310,6 +312,9 @@ class Hyperparameters:
     numerical_embedding: str = "linear"
     # ``NUMERICAL_EMBEDDING ple``: the most bins per column, edges at the embedder rows' quantiles.
     ple_bins: int = 16
+    numerical_head: str = "mse"
+    # ``NUMERICAL_HEAD hl_gauss``: the most bins per column, edges from the fold's training rows.
+    hl_bins: int = 64
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -382,6 +387,14 @@ class Hyperparameters:
             )
         if self.ple_bins < 1:
             raise ValueError(f"PLE_BINS counts bins, so it cannot be {self.ple_bins}")
+        if self.numerical_head not in NUMERICAL_HEADS:
+            raise ValueError(
+                f"Unknown numerical head {self.numerical_head!r}; expected one of {', '.join(NUMERICAL_HEADS)}"
+            )
+        if self.hl_bins < 1:
+            raise ValueError(f"HL_BINS counts bins, so it cannot be {self.hl_bins}")
+        if self.numerical_head == "hl_gauss" and self.decode_huber_delta > 0:
+            raise ValueError("NUMERICAL_HEAD hl_gauss trains on a cross-entropy, so DECODE_HUBER_DELTA must be 0")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -556,6 +569,8 @@ class Hyperparameters:
             activation=str(values.get("ACTIVATION", values.get("activation", "relu"))),
             numerical_embedding=str(values.get("NUMERICAL_EMBEDDING", values.get("numerical_embedding", "linear"))),
             ple_bins=int(values.get("PLE_BINS", values.get("ple_bins", 16))),
+            numerical_head=str(values.get("NUMERICAL_HEAD", values.get("numerical_head", "mse"))),
+            hl_bins=int(values.get("HL_BINS", values.get("hl_bins", 64))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)
