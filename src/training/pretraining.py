@@ -78,6 +78,8 @@ def train_pretrainer(
         dropout=hyperparameters.dropout,
         final_norm=hyperparameters.encoder_final_norm,
         activation=hyperparameters.activation,
+        mode=hyperparameters.encoder_mode,
+        decoder_layers=hyperparameters.mae_decoder_layers,
     )
     # C15's A5: the transformer object carries the block into fine-tuning, which reuses it.
     transformer.blocked_key = blocked_position(

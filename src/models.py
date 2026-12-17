@@ -26,9 +26,9 @@ def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
     ``centres`` (C, bins) are what a bin decodes to, ``bins_used`` (C,) counts the real bins, ``smooth`` (C,) is False
     where the target is one-hot.
 
-    A column with at most ``bins`` distinct values gets one bin per value, edges halfway between neighbours, and a
-    one-hot target: a Gaussian 0.75 bins wide would spread across distinct values and bias the expected value
-    inwards (a sure 0 of a 0/1 column would decode to 0.32). Any other column gets PLE's edges, ``bins + 1``
+    A column with at most ``bins`` distinct values gets one bin per value, edges halfway between neighbours; its
+    target is one-hot only with two values or fewer, where a Gaussian 0.75 bins wide would bias the expected value
+    inwards (a sure 0 of a 0/1 column would decode to 0.32); with more, HL-Gauss keeps the order between values. Any other column gets PLE's edges, ``bins + 1``
     quantiles collapsed, the outer two moved out by half their bin's width. A bin decodes to the mean of the
     training values it holds (its midpoint if it holds none), which keeps a zero-inflated column's spike exact.
     """
@@ -48,6 +48,7 @@ def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
             column_edges = np.concatenate(
                 [distinct[:1] - gaps[0] / 2, (distinct[:-1] + distinct[1:]) / 2, distinct[-1:] + gaps[-1] / 2]
             ).astype(np.float32)
+            smooth[index] = distinct.size > 2  # only a 0/1 column stays one-hot; integers keep their ordinal smoothing
         else:
             column_edges = np.unique(np.quantile(observed, np.linspace(0, 1, bins + 1)).astype(np.float32))
             column_edges[0] -= (column_edges[1] - column_edges[0]) / 2
@@ -72,6 +73,15 @@ def _stack(columns: list, rows: int, dtype: torch.dtype, device) -> torch.Tensor
     if columns:
         return torch.stack(columns)
     return torch.zeros((0, rows), dtype=dtype, device=device)
+
+def _contextual(embedder: TabularEmbedder, transformer: TabularTransformerEncoder, data) -> torch.Tensor:
+    """The transformer over ``data``'s tokens; ``ENCODER_MODE mae`` is also told which tokens are hidden."""
+    if transformer.mode == "full":
+        return transformer(embedder(data))
+    if not isinstance(data, EncodedTable):
+        data = embedder.encode(data, embedder.cls_token.device)
+    return transformer(embedder(data), unobserved=embedder.unobserved(data))
+
 
 class TridentPretrainer(nn.Module):
     """
@@ -109,7 +119,8 @@ class TridentPretrainer(nn.Module):
             emb_target = self.embedder(original)       # (B, L, d)
 
         # 3) Pass through Transformer
-        encoded = self.transformer(emb_in)             # (B, L, d)
+        unobserved = self.embedder.unobserved(masked) if self.transformer.mode == "mae" else None
+        encoded = self.transformer(emb_in, unobserved=unobserved)  # (B, L, d)
 
         # 4) Boolean mask of where [MASK] existed, resolved at encoding time
         #    → shape (B, L‑1)   (ignoring CLS at column 0)
@@ -199,13 +210,13 @@ class EmaTargetPretrainer(NormalizedEmbeddingPretrainer):
         device = next(self.parameters()).device
         masked = self._as_encoded(masked, device)
         original = self._as_encoded(original, device)
-        encoded = self.transformer(self.embedder(masked))
+        encoded = _contextual(self.embedder, self.transformer, masked)
         with torch.no_grad():
             # The teacher runs in eval mode (no dropout) whatever the student's mode.
             was_training = self.teacher_transformer.training
             self.teacher_embedder.eval()
             self.teacher_transformer.eval()
-            target = self.teacher_transformer(self.teacher_embedder(original))
+            target = _contextual(self.teacher_embedder, self.teacher_transformer, original)
             self.teacher_embedder.train(was_training)
             self.teacher_transformer.train(was_training)
         mask_tensor = masked.masked_positions
@@ -473,7 +484,7 @@ class TridentDecoder(nn.Module):
 
     def _encode(self, data) -> torch.Tensor:
         """Contextual output for every column token, dropping the [CLS] position."""
-        return self.transformer(self.embedder(data))[:, 1:, :]
+        return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
 
     def forward(self, hidden, targets) -> tuple[torch.Tensor, dict]:
         """Reconstruction loss over the cells hidden from the model.
@@ -726,8 +737,7 @@ class TridentModel(nn.Module):
         loss (optional) : torch.Tensor
             If 'labels' is provided, also returns the CrossEntropyLoss.
         """
-        x = self.embedder(data)              # (batch_size, seq_len, d_model)
-        encoded_output = self.transformer(x) # (batch_size, seq_len, d_model)
+        encoded_output = _contextual(self.embedder, self.transformer, data)  # (batch_size, seq_len, d_model)
         
         # Extract [CLS], which is at encoded_output[:, 0, :]
         cls_representation = encoded_output[:, 0, :]  # (batch_size, d_model)

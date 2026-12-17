@@ -218,6 +218,8 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "PLE_BINS": values.ple_bins,
             "NUMERICAL_HEAD": values.numerical_head,
             "HL_BINS": values.hl_bins,
+            "ENCODER_MODE": values.encoder_mode,
+            "MAE_DECODER_LAYERS": values.mae_decoder_layers,
         }
     return {
         **shared,

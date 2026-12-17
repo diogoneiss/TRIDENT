@@ -95,7 +95,8 @@ class TabularTransformerEncoder(nn.Module):
     Complete transformer encoder for tabular data
     """
     def __init__(self, d_model=4, nhead=2, num_layers=2,
-                 dim_feedforward=128, dropout=0.1, final_norm="none", activation="relu"):
+                 dim_feedforward=128, dropout=0.1, final_norm="none", activation="relu",
+                 mode="full", decoder_layers=1):
         super().__init__()
         self.pre_norm = nn.LayerNorm(d_model)
         self.layers = nn.ModuleList([
@@ -109,9 +110,21 @@ class TabularTransformerEncoder(nn.Module):
         # C15's A5 (null model): one sequence position no query may attend to, in every layer. None, the
         # default, masks nothing; it is not a parameter and draws nothing.
         self.blocked_key: int | None = None
+        # ``ENCODER_MODE`` (T15). ``full``, the default, builds nothing more. ``mae`` adds the light
+        # decoder, built last so the encoder's parameters draw exactly as they do under ``full``.
+        self.mode = mode
+        if mode == "mae":
+            self.decoder_layers = nn.ModuleList([
+                EncoderLayer(d_model, dim_feedforward, nhead, dropout, activation)
+                for _ in range(decoder_layers)
+            ])
+        elif mode != "full":
+            raise ValueError(f"Unknown encoder mode {mode!r}")
 
-    def forward(self, x, src_key_padding_mask=None):
+    def forward(self, x, src_key_padding_mask=None, unobserved=None):
         # x: B, T, d_model
+        if self.mode == "mae":
+            return self._masked_autoencoder(x, src_key_padding_mask, unobserved)
         mask = src_key_padding_mask  # True for pads
         if mask is None and self.blocked_key is not None:
             mask = torch.zeros(x.shape[0], x.shape[1], dtype=torch.bool, device=x.device)
@@ -119,4 +132,23 @@ class TabularTransformerEncoder(nn.Module):
         x = self.pre_norm(x)
         for layer in self.layers:
             x = layer(x, mask)
-        return self.final_norm(x) 
+        return self.final_norm(x)
+
+    def _masked_autoencoder(self, x, src_key_padding_mask, unobserved):
+        """``ENCODER_MODE mae``: ``unobserved`` (B, T) is True at every [MASK]/[NULL] token
+        (``TabularEmbedder.unobserved``). The encoder layers attend over the other keys only; each
+        hidden position then gets back its normed input token, and the decoder layers attend over all."""
+        if unobserved is None:
+            raise ValueError("ENCODER_MODE mae needs the unobserved tokens of its input")
+        hidden = unobserved if src_key_padding_mask is None else unobserved | src_key_padding_mask
+        # [CLS] is never hidden, so no row of the pipeline hides every key; a row that did would
+        # turn softmax into NaN, so it attends over all its keys instead.
+        hidden = hidden & ~hidden.all(dim=1, keepdim=True)
+        shown = self.pre_norm(x)
+        h = shown
+        for layer in self.layers:
+            h = layer(h, hidden)
+        h = torch.where(unobserved.unsqueeze(-1), shown, h)
+        for layer in self.decoder_layers:
+            h = layer(h, src_key_padding_mask)
+        return self.final_norm(h)

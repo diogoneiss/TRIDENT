@@ -68,6 +68,9 @@ ACTIVATIONS: tuple[str, ...] = ("relu", "gelu")
 NUMERICAL_EMBEDDINGS: tuple[str, ...] = ("linear", "ple", "periodic")
 # The decoder's numerical heads (``TridentDecoder``): ``mse`` regresses the value, ``hl_gauss`` classifies it into bins.
 NUMERICAL_HEADS: tuple[str, ...] = ("mse", "hl_gauss")
+# T15: ``full`` attends over every token, as every run before it; ``mae`` attends over the shown cells
+# only and restores the hidden ones before ``MAE_DECODER_LAYERS`` layers over all (``TabularTransformerEncoder``).
+ENCODER_MODES: tuple[str, ...] = ("full", "mae")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -315,6 +318,8 @@ class Hyperparameters:
     numerical_head: str = "mse"
     # ``NUMERICAL_HEAD hl_gauss``: the most bins per column, edges from the fold's training rows.
     hl_bins: int = 64
+    encoder_mode: str = "full"
+    mae_decoder_layers: int = 1
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -395,6 +400,12 @@ class Hyperparameters:
             raise ValueError(f"HL_BINS counts bins, so it cannot be {self.hl_bins}")
         if self.numerical_head == "hl_gauss" and self.decode_huber_delta > 0:
             raise ValueError("NUMERICAL_HEAD hl_gauss trains on a cross-entropy, so DECODE_HUBER_DELTA must be 0")
+        if self.encoder_mode not in ENCODER_MODES:
+            raise ValueError(f"Unknown encoder mode {self.encoder_mode!r}; expected one of {', '.join(ENCODER_MODES)}")
+        if self.mae_decoder_layers < 1:
+            raise ValueError(f"MAE_DECODER_LAYERS counts layers, so it cannot be {self.mae_decoder_layers}")
+        if self.encoder_mode == "mae" and self.c15_arm != "off":
+            raise ValueError("ENCODER_MODE mae does not support a C15 arm")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -571,6 +582,8 @@ class Hyperparameters:
             ple_bins=int(values.get("PLE_BINS", values.get("ple_bins", 16))),
             numerical_head=str(values.get("NUMERICAL_HEAD", values.get("numerical_head", "mse"))),
             hl_bins=int(values.get("HL_BINS", values.get("hl_bins", 64))),
+            encoder_mode=str(values.get("ENCODER_MODE", values.get("encoder_mode", "full"))),
+            mae_decoder_layers=int(values.get("MAE_DECODER_LAYERS", values.get("mae_decoder_layers", 1))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)

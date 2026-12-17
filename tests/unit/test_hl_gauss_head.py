@@ -96,13 +96,13 @@ def test_the_target_sums_to_one_and_peaks_at_the_bin_holding_the_value() -> None
     frame = _frame()
     decoder = _decoder(frame, numerical_head="hl_gauss", hl_bins=16, hl_values=_values(frame))
     edges, used = decoder.hl_edges, decoder.hl_bins_used
-    assert used.tolist() == [16, 3] and decoder.hl_smooth.tolist() == [True, False]
+    assert used.tolist() == [16, 3] and decoder.hl_smooth.tolist() == [True, True]  # 3 values: smoothed
     probe = torch.tensor([float(edges[0, 5] + edges[0, 6]) / 2, float(edges[0, 0]) - 10.0, 1.0, 2.0])
     columns = torch.tensor([0, 0, 1, 1])
     target = decoder._hl_target(probe, columns)
     assert torch.allclose(target.sum(-1), torch.ones(4))
     assert target.argmax(-1).tolist() == [5, 0, 1, 2]  # a value below the support counts as its lowest bin
-    assert torch.equal(target[2:], torch.eye(16)[[1, 2]])  # one-hot on the few-valued column
+    assert (target[2:, :3] > 0).all()  # HL-Gauss spreads over the neighbouring values of a 3-valued column
     assert (target[:, 3:][columns[:, None].expand(-1, 13) == 1] == 0).all()  # no mass on padding
 
 
