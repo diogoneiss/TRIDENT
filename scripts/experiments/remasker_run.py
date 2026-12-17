@@ -46,6 +46,8 @@ from src.training.remasker import fit_remasker_imputers  # noqa: E402
 FOLDS = 5
 RATE = 0.2
 REMASK = os.environ.get("REMASKER_REMASK", "reference")
+# ``fold`` scores the folds of a run under ``FOLD_PREPROCESSING fold`` (E236); ``table``, the default, as E157-E161 did.
+FOLD_PREPROCESSING = os.environ.get("REMASKER_FOLD_PREPROCESSING", "table")
 
 
 class _WithModes:
@@ -96,7 +98,7 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer)
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer, fold_preprocessing=FOLD_PREPROCESSING)
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:

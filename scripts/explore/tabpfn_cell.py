@@ -13,6 +13,7 @@ exploration cells' own, which proves the folds and cells are the same. One CSV p
 from __future__ import annotations
 
 import csv
+import os
 import sys
 import time
 import warnings
@@ -31,7 +32,7 @@ from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # no
 from src.training.imputation_baselines import MeanModeImputer, score_baselines  # noqa: E402
 from src.training.tabpfn_baseline import fit_tabpfn_imputers  # noqa: E402
 
-OUT = Path("/scratch/diogoneiss/explore/tabpfn")
+OUT = Path(os.environ.get("TABPFN_OUT", "/scratch/diogoneiss/explore/tabpfn"))
 
 
 def main(argv: list[str]) -> None:
@@ -57,6 +58,9 @@ def main(argv: list[str]) -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{variant}_s{seed}{f'_ctx{round(context_nan * 100)}' if context_nan else ''}.csv"
+    if path.exists():
+        print(f"SKIP {path.name}: done", flush=True)
+        return
     started = time.time()
     folds = recompute_folds(variant, seed, 5, 0.2, [], fold_scorer=scorer, fold_preprocessing="fold")
     columns = sorted({key for metrics in folds.values() for key in metrics})
