@@ -80,6 +80,16 @@ all four blocks, one ADR for the bundle after the read.
 - **A FAILED cell** is reported to the user and not rerun without their go; a variant missing a seed is read on the
   seeds it has and named.
 
+- **Clarified 2026-12-17, before any cell finished and before any score was read** (from a review of the launch):
+  - The primary call's p (v2 against v1) is unadjusted; Holm runs over the opponents only (Block 1: the bar,
+    missForest, `strong_live`, TabPFN v2, ReMasker; five).
+  - The MAE and RMSE gate runs over the tables with numerical cells (10 in Block 1: `tic-tac-toe` and `splice` are all
+    categorical); macro-F1 has categorical cells on 4 Block 1 tables, where a Wilcoxon cannot reach 0.05, so it is
+    reported with its tally, without a test call. `dist_score` is lower-is-better like `impute_score`.
+  - ReMasker runs on 8 tables: with Holm over five, a call needs all 8 tables one way (exact p 2/256 × 5 = 0.039).
+  - Block 3 is called on its 8 variants pooled (MAR and MNAR), each family's tally reported beside.
+  - Offline `fit_seconds` (TabPFN, ReMasker) are measured on cards shared with the queue and are not compared.
+
 ## Checks (no score)
 
 - `configs/v2.json` parses to the `b2-pretrain` configuration of exploration (row mask 0.15–0.75, PLE 16 bins, GELU,

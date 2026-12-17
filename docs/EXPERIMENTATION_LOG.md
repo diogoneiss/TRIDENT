@@ -7303,6 +7303,8 @@ fails when an entry has no row or a row no entry.
   `dist_score`, time. Block 1 supported if p < 0.05 with v2 ahead, MAE and `dist_score` not worse, and v2 worse on at
   most 3 of 48 variants; refuted if p < 0.05 the other way or worse on more than 12; else mixed. Blocks 2–3 on
   per-variant tallies (ticket). Read once per block.
+- **Amendment 2026-12-17 (before any read):** the primary p is unadjusted, Holm over the five opponents; the MAE
+  gate over the 10 tables with numerical cells; macro-F1 (4 tables) and ReMasker's power stated; Block 3 pooled (ticket).
 - **Results:** (at the read)
 - **Conclusion:** (at the read)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,

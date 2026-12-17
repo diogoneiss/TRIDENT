@@ -48,6 +48,8 @@ RATE = 0.2
 REMASK = os.environ.get("REMASKER_REMASK", "reference")
 # ``fold`` scores the folds of a run under ``FOLD_PREPROCESSING fold`` (E236); ``table``, the default, as E157-E161 did.
 FOLD_PREPROCESSING = os.environ.get("REMASKER_FOLD_PREPROCESSING", "table")
+if FOLD_PREPROCESSING not in ("table", "fold"):
+    sys.exit(f"REMASKER_FOLD_PREPROCESSING must be table or fold, not {FOLD_PREPROCESSING!r}")
 
 
 class _WithModes:
