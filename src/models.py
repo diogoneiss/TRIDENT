@@ -24,6 +24,15 @@ def _stack(columns: list, rows: int, dtype: torch.dtype, device) -> torch.Tensor
         return torch.stack(columns)
     return torch.zeros((0, rows), dtype=dtype, device=device)
 
+def _contextual(embedder: TabularEmbedder, transformer: TabularTransformerEncoder, data) -> torch.Tensor:
+    """The transformer over ``data``'s tokens; ``ENCODER_MODE mae`` is also told which tokens are hidden."""
+    if transformer.mode == "full":
+        return transformer(embedder(data))
+    if not isinstance(data, EncodedTable):
+        data = embedder.encode(data, embedder.cls_token.device)
+    return transformer(embedder(data), unobserved=embedder.unobserved(data))
+
+
 class TridentPretrainer(nn.Module):
     """
     Given a masked DataFrame, asks the Transformer to reconstruct,
@@ -60,7 +69,8 @@ class TridentPretrainer(nn.Module):
             emb_target = self.embedder(original)       # (B, L, d)
 
         # 3) Pass through Transformer
-        encoded = self.transformer(emb_in)             # (B, L, d)
+        unobserved = self.embedder.unobserved(masked) if self.transformer.mode == "mae" else None
+        encoded = self.transformer(emb_in, unobserved=unobserved)  # (B, L, d)
 
         # 4) Boolean mask of where [MASK] existed, resolved at encoding time
         #    → shape (B, L‑1)   (ignoring CLS at column 0)
@@ -150,13 +160,13 @@ class EmaTargetPretrainer(NormalizedEmbeddingPretrainer):
         device = next(self.parameters()).device
         masked = self._as_encoded(masked, device)
         original = self._as_encoded(original, device)
-        encoded = self.transformer(self.embedder(masked))
+        encoded = _contextual(self.embedder, self.transformer, masked)
         with torch.no_grad():
             # The teacher runs in eval mode (no dropout) whatever the student's mode.
             was_training = self.teacher_transformer.training
             self.teacher_embedder.eval()
             self.teacher_transformer.eval()
-            target = self.teacher_transformer(self.teacher_embedder(original))
+            target = _contextual(self.teacher_embedder, self.teacher_transformer, original)
             self.teacher_embedder.train(was_training)
             self.teacher_transformer.train(was_training)
         mask_tensor = masked.masked_positions
@@ -365,7 +375,7 @@ class TridentDecoder(nn.Module):
 
     def _encode(self, data) -> torch.Tensor:
         """Contextual output for every column token, dropping the [CLS] position."""
-        return self.transformer(self.embedder(data))[:, 1:, :]
+        return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
 
     def forward(self, hidden, targets) -> tuple[torch.Tensor, dict]:
         """Reconstruction loss over the cells hidden from the model.
@@ -603,8 +613,7 @@ class TridentModel(nn.Module):
         loss (optional) : torch.Tensor
             If 'labels' is provided, also returns the CrossEntropyLoss.
         """
-        x = self.embedder(data)              # (batch_size, seq_len, d_model)
-        encoded_output = self.transformer(x) # (batch_size, seq_len, d_model)
+        encoded_output = _contextual(self.embedder, self.transformer, data)  # (batch_size, seq_len, d_model)
         
         # Extract [CLS], which is at encoded_output[:, 0, :]
         cls_representation = encoded_output[:, 0, :]  # (batch_size, d_model)

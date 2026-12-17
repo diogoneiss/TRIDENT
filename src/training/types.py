@@ -66,6 +66,9 @@ DEFAULT_ENCODER_FINAL_NORM = "none"
 # becomes a token (``TabularEmbedder``). The first of each is every run before them and the default.
 ACTIVATIONS: tuple[str, ...] = ("relu", "gelu")
 NUMERICAL_EMBEDDINGS: tuple[str, ...] = ("linear", "ple", "periodic")
+# T15: ``full`` attends over every token, as every run before it; ``mae`` attends over the shown cells
+# only and restores the hidden ones before ``MAE_DECODER_LAYERS`` layers over all (``TabularTransformerEncoder``).
+ENCODER_MODES: tuple[str, ...] = ("full", "mae")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -310,6 +313,8 @@ class Hyperparameters:
     numerical_embedding: str = "linear"
     # ``NUMERICAL_EMBEDDING ple``: the most bins per column, edges at the embedder rows' quantiles.
     ple_bins: int = 16
+    encoder_mode: str = "full"
+    mae_decoder_layers: int = 1
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -382,6 +387,12 @@ class Hyperparameters:
             )
         if self.ple_bins < 1:
             raise ValueError(f"PLE_BINS counts bins, so it cannot be {self.ple_bins}")
+        if self.encoder_mode not in ENCODER_MODES:
+            raise ValueError(f"Unknown encoder mode {self.encoder_mode!r}; expected one of {', '.join(ENCODER_MODES)}")
+        if self.mae_decoder_layers < 1:
+            raise ValueError(f"MAE_DECODER_LAYERS counts layers, so it cannot be {self.mae_decoder_layers}")
+        if self.encoder_mode == "mae" and self.c15_arm != "off":
+            raise ValueError("ENCODER_MODE mae does not support a C15 arm")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -556,6 +567,8 @@ class Hyperparameters:
             activation=str(values.get("ACTIVATION", values.get("activation", "relu"))),
             numerical_embedding=str(values.get("NUMERICAL_EMBEDDING", values.get("numerical_embedding", "linear"))),
             ple_bins=int(values.get("PLE_BINS", values.get("ple_bins", 16))),
+            encoder_mode=str(values.get("ENCODER_MODE", values.get("encoder_mode", "full"))),
+            mae_decoder_layers=int(values.get("MAE_DECODER_LAYERS", values.get("mae_decoder_layers", 1))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)

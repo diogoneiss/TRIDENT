@@ -216,6 +216,8 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "ACTIVATION": values.activation,
             "NUMERICAL_EMBEDDING": values.numerical_embedding,
             "PLE_BINS": values.ple_bins,
+            "ENCODER_MODE": values.encoder_mode,
+            "MAE_DECODER_LAYERS": values.mae_decoder_layers,
         }
     return {
         **shared,

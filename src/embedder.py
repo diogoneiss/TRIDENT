@@ -347,6 +347,15 @@ class TabularEmbedder(nn.Module):
             self._gap_token_ids[str(device)] = (null_token, mask_token)
         return self._gap_token_ids[str(device)]
 
+    def unobserved(self, encoded: "EncodedTable") -> torch.Tensor:
+        """(B, 1 + columns) True where ``forward`` puts a [MASK] or [NULL] token, [CLS] never; read from the
+        tokens shown, not ``masked_positions``, which ``gaps_as_mask`` and scoring selections leave apart."""
+        null_ids, mask_ids = self._gap_ids(encoded.cat_indices.device)
+        categorical = (encoded.cat_indices == null_ids) | (encoded.cat_indices == mask_ids)
+        numerical = encoded.mask_flags | encoded.null_flags
+        cls = torch.zeros(1, numerical.shape[1], dtype=torch.bool, device=numerical.device)
+        return torch.cat([cls, categorical, numerical]).t()
+
     def gaps_as_mask(self, encoded: "EncodedTable") -> "EncodedTable":
         """The same table with every real gap shown as its column's ``[MASK]``.
 
