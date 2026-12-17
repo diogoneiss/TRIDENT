@@ -82,6 +82,7 @@ from src.training.data import (  # noqa: E402
     PROCESSED_DATASETS,
     build_folds,
     evaluation_mask,
+    fold_scaled,
     in_variant_dtypes,
     load_complete_sibling,
     prepare_dataset,
@@ -388,8 +389,11 @@ def recompute_folds(
     done: Mapping[int, dict[str, float]] | None = None,
     on_fold: Callable[[int, dict[str, float]], None] | None = None,
     fold_scorer: FoldScorerFactory | None = None,
+    fold_preprocessing: str = "table",
 ) -> FoldMetrics:
     """Every current baseline's metrics on each fold's populations, as the run scored them.
+    ``fold_preprocessing="fold"`` scales each fold's numbers on its training rows, as a run under
+    ``FOLD_PREPROCESSING fold`` did.
 
     ``naive_only`` fits the mean/mode baseline alone, which takes seconds and is enough to
     tell whether these are the run's own cells. ``done`` holds folds already recomputed,
@@ -401,10 +405,12 @@ def recompute_folds(
     spec = DatasetSpec.from_name(dataset_name, None)
     dataset = prepare_dataset(spec)
     sibling = load_complete_sibling(spec)
-    features = dataset.frame.drop(columns=[dataset.label_column])
     numerical, categorical = list(dataset.numerical_columns), list(dataset.categorical_columns)
     folds: FoldMetrics = {}
-    for ordinal, fold in enumerate(build_folds(dataset.frame, dataset.label_column, cv_folds, seed), start=1):
+    whole = dataset
+    for ordinal, fold in enumerate(build_folds(whole.frame, whole.label_column, cv_folds, seed), start=1):
+        dataset = fold_scaled(whole, fold) if fold_preprocessing == "fold" else whole
+        features = dataset.frame.drop(columns=[dataset.label_column])
         train = features.iloc[np.asarray(fold.train_indices)].reset_index(drop=True)
         test = features.iloc[np.asarray(fold.test_indices)].reset_index(drop=True)
         if done is not None and ordinal in done:
