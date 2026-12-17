@@ -89,6 +89,21 @@ all four blocks, one ADR for the bundle after the read.
   - ReMasker runs on 8 tables: with Holm over five, a call needs all 8 tables one way (exact p 2/256 × 5 = 0.039).
   - Block 3 is called on its 8 variants pooled (MAR and MNAR), each family's tally reported beside.
   - Offline `fit_seconds` (TabPFN, ReMasker) are measured on cards shared with the queue and are not compared.
+- **Widened 2026-12-17 17:44 GMT-3, on the user's word, before any score was read** ("Enfileirar o TabPFN v2 dos Blocos
+  2 e 3 já ... Ampliar o passe de tempo em placa dedicada ... Preparar o script de leitura do E236 agora"):
+  - TabPFN v2 runs offline on Blocks 2 and 3 (24 variants × 3 seeds, the runs' folds, fold preprocessing), after
+    Block 1's offline passes; v2 against TabPFN v2 there is called on tallies like the other opponents.
+  - The timing pass (Block 2's four tables at 60nan, seed 7001, one process at a time on one card, after the queue
+    empties) measures B2, v2, v1, TabPFN v2 and ReMasker (all four tables are numerical), each fold's `fit_seconds`
+    (TRIDENT: pre-training plus decoder training to the kept checkpoint) apart from `impute_seconds` (producing the fills
+    for the scored test cells, scoring and the baselines excluded), with `scripts/explore/timing_cell.py`, a new file;
+    a card that held any other process during a pass is named, not called dedicated. Descriptive, no call.
+  - The read (`scripts/explore/e236_read.py`, committed with its selftest before the first read) adds, all descriptive
+    and without calls: per-table rows (v2, v1, the bar, missForest, `strong_live`, TabPFN v2, ReMasker; and the panel),
+    per missingness level, numerical-only against mixed or categorical tables (Block 1), and in Block 2 `pendigits` and
+    `letter` apart (v2, v1, TabPFN v2, B2) beside the ablation. TabPFN's context is capped at 10,000 rows, which binds
+    on `letter`.
+  - Block 4, when it is read, shows TabPFN v2 plain and with 20% NaN in its context side by side.
 
 ## Checks (no score)
 

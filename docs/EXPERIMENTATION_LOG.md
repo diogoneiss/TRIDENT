@@ -7305,6 +7305,10 @@ fails when an entry has no row or a row no entry.
   per-variant tallies (ticket). Read once per block.
 - **Amendment 2026-12-17 (before any read):** the primary p is unadjusted, Holm over the five opponents; the MAE
   gate over the 10 tables with numerical cells; macro-F1 (4 tables) and ReMasker's power stated; Block 3 pooled (ticket).
+- **Amendment 2026-12-17 17:44 GMT-3 (user's word, before any read):** TabPFN v2 also on Blocks 2–3 (offline, same
+  folds); the timing pass widened to v1, TabPFN v2 and ReMasker, with `fit_seconds` and `impute_seconds` apart
+  (`scripts/explore/timing_cell.py`, after the queue empties); the read adds per-table, per-rate, per-table-type and
+  pendigits/letter breakdowns, all descriptive (ticket).
 - **Results:** (at the read)
 - **Conclusion:** (at the read)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
