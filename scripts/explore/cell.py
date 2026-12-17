@@ -1,8 +1,9 @@
-"""Exploration cell (CLAUDE.md, "Two modes"): one imputation run with MLflow tags ``stage=explore`` and
-``experiment=<name>``, on the single v2 base ``configs/v2.json`` (H readout, fold preprocessing) over the imputation
-task defaults; no variant's file under ``datasets/hiperparams/`` is read. Extra ``key=value`` pairs (JSON values, or
-bare strings): an UPPER-case key overrides the configuration (``EPOCHS_PRE=0``), a lower-case one is a training
-flag (``mask_rule=row``).
+"""Exploration or confirmation cell (CLAUDE.md, "Two modes"): one imputation run with MLflow tags ``stage`` and
+``experiment=<name>``, on one base configuration ``configs/<config>.json`` over the imputation task defaults (default
+``v2``, TRIDENT v2 as frozen on 2026-12-17; ``v1`` is the H readout and fold preprocessing alone, the exploration's
+``v2-ref``); no variant's file under ``datasets/hiperparams/`` is read. Extra ``key=value`` pairs (JSON values, or
+bare strings): ``config=<name>`` and ``stage=<explore|confirm>`` (default explore) are the cell's own; any other
+UPPER-case key overrides the configuration (``EPOCHS_PRE=0``), a lower-case one is a training flag.
 
     uv run --python 3.11 python -B scripts/explore/cell.py <experiment> <variant> <seed> [key=value ...]
 
@@ -21,7 +22,8 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-BASE = ROOT / "configs" / "v2.json"
+CONFIGS = ROOT / "configs"
+STAGES = ("explore", "confirm")
 
 
 def _value(text: str) -> object:
@@ -50,7 +52,10 @@ def main(argv: list[str]) -> None:
 
     experiment, variant, seed = argv[0], argv[1], int(argv[2])
     extra = {k: _value(v) for k, v in (a.split("=", 1) for a in argv[3:])}
-    config = {**json.loads(BASE.read_text()), **{k: v for k, v in extra.items() if k.isupper()}}
+    base, stage = str(extra.pop("config", "v2")), str(extra.pop("stage", "explore"))
+    if stage not in STAGES:
+        sys.exit(f"stage must be one of {STAGES}, not {stage!r}")
+    config = {**json.loads((CONFIGS / f"{base}.json").read_text()), **{k: v for k, v in extra.items() if k.isupper()}}
     flags = {k: v for k, v in extra.items() if not k.isupper()}
     _check_keys(config)
     out = Path("/scratch/diogoneiss/explore") / experiment / f"{variant}_s{seed}"
@@ -58,7 +63,7 @@ def main(argv: list[str]) -> None:
         "dataset_name": variant, "label_column": "class", "output_dir": str(out / "results"),
         "metrics_dir": str(out / "metrics"), "disable_mlflow": False, "plot_losses": False, "save_model": False,
         "seed": seed, "cv_folds": 5, "task": "imputation", "hyperparams_override": config,
-        "mlflow_tags": {"experiment": experiment, "stage": "explore"}, **flags,
+        "mlflow_tags": {"experiment": experiment, "stage": stage, "base_config": base}, **flags,
     })
     train_main(args, return_metrics=True)
     print("EXPLORE_DONE", experiment, variant, seed, flush=True)

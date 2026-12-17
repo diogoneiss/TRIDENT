@@ -1,0 +1,98 @@
+# TRIDENT v2 against v1, the baselines and TabPFN v2 on held-out tables and seeds (E236; pre-registered 2026-12-17 GMT-3)
+
+Written and committed before any cell of this study ran. The confirmation of the v2 bundle found in exploration
+([2026-12-15-v2](../../exploration/2026-12-15-v2.md); protocol in [README](../../exploration/README.md)); one ticket for
+all four blocks, one ADR for the bundle after the read.
+
+- **The user's go (2026-12-17), verbatim excerpt:** "congelar o TRIDENT v2 = `b2-pretrain` ... partir agora para a
+  bateria confirmatória limpa ... faça o pré-registro conciso da confirmação (1 ticket enxuto cobrindo os 4 blocos ...)
+  e já dispare o Bloco 1 na fila hoje mesmo". The blocks, arms, tables and seeds are the user's; the decision rules
+  below are the agent's proposal.
+- **Arms (one configuration for every table, no file under `datasets/hiperparams/` read):**
+  - **v2** = [`configs/v2.json`](../../../configs/v2.json): H readout (`DECODE_CHECKPOINT loss`,
+    `DECODE_CALIBRATION none`), `FOLD_PREPROCESSING fold`, `MASK_RULE row` (rates U(0.15, 0.75)),
+    `NUMERICAL_EMBEDDING ple` (`PLE_BINS` 16), `ACTIVATION gelu`, `EPOCHS_PRE` 300, `EPOCHS_DECODE` 450,
+    `NUMERICAL_HEAD mse`, `ENCODER_MODE full`, over the imputation task defaults.
+  - **v1** = [`configs/v1.json`](../../../configs/v1.json): the H readout and fold preprocessing alone (exploration's
+    `v2-ref`).
+  - **Live baselines** (logged by every run, through the per-fold baseline cache): the bar (best of mean/mode, kNN5,
+    kNN10, HGB, LightGBM), missForest, `strong_live` (best of missForest, condexp, softImpute, ICE).
+  - **Offline:** TabPFN v2 (`scripts/explore/tabpfn_cell.py`, the runs' folds and cells under fold preprocessing; its
+    recomputed mean/mode equals each run's own) and, on the numerical-only primary tables, ReMasker under the paper's
+    re-masking rule (E158's), on the same folds.
+- **Runner:** `scripts/explore/cell.py <experiment> <variant> <seed> config=<v1|v2> stage=confirm`, run by
+  `scripts/explore/card_daemon.sh` (two RTX 5090 on medusa1, 4 workers each), MLflow tags `stage=confirm`,
+  `experiment=e236-<block>-<arm>`, `base_config`. Code at the commit of this ticket; nothing under `src/` changes
+  while a block runs.
+- **Seeds:** 7001, 7002, 7003 (never run before). 5-fold CV, evaluation mask rate 0.2.
+
+## Blocks
+
+1. **Primary holdout:** the 12 OpenML tables of E197/E198/E200 (`climate-model-simulation-crashes`,
+   `wall-robot-navigation`, `tic-tac-toe`, `mfeat-zernike`, `segment`, `cmc`, `steel-plates-fault`, `wdbc`, `texture`,
+   `churn`, `diabetes`, `splice`) × MCAR 20/40/60/80nan × 3 seeds = 144 runs per arm (v2, v1). TabPFN v2 on all 48
+   variants; ReMasker (paper rule) on the 8 numerical-only tables (all but `tic-tac-toe`, `cmc`, `churn`, `splice`).
+2. **Secondary tables and ablation:** `pendigits`, `letter`, `vehicle`, `biodeg` × MCAR 20/40/60/80nan × 3 seeds, v2 and
+   v1 and TabPFN v2. Ablation on the same 48 runs per row, same folds: (1) v1; (2) v1 + `MASK_RULE row`; (3) B2 =
+   v2 with `EPOCHS_PRE` 0, `EPOCHS_DECODE` 750; (4) v2. Training time of B2 against v2 on a dedicated card: one
+   process at a time, the four tables at 60nan, seed 7001.
+3. **Off MCAR:** the same four tables at `marf_60nan` (MAR) and `probit_60nan` (MNAR) × 3 seeds: v2, v1, TabPFN v2.
+4. **MIMIC-IV:** `mimic-sofa_natural`, `mimic-cardio_natural`, `mimic-wide_natural` and their `tmatch` variants: v2, v1,
+   TabPFN v2 plain and with 20% NaN in its context on the natural variants. Held until the tables are rebuilt with
+   fixed physiological bounds on gorgona8 (offline since 2026-12-12); if it is still offline when Block 3 ends, the
+   user is asked before Block 4 runs.
+
+## Disclosures
+
+- The 12 primary tables' earlier runs (E197–E201, E211, E216, E221) were read; no v2 choice was made on them, and no
+  exploration cell ran them or seeds 7001–7003.
+- The secondary tables and `mimic-cardio` were seen by earlier default decisions; `mimic-sofa` is one of the six
+  exploration tables. Their blocks are stated as secondary.
+- v2 was chosen on the exploration set with the exploration's own baselines and TabPFN read (2026-12-17), so the
+  confirmation tests a fixed bundle, not a search.
+
+## Measures and decision rule (fixed before the read)
+
+- **Unit:** a variant (table × level), 15 fold pairs (3 seeds × 5 folds), population as `scripts/explore/report.py`
+  reads it (induced where the run scored it). Lower `impute_score` is better.
+- **Per variant:** the Nadeau–Bengio corrected 95% interval (test/train 1/4) on the fold differences of
+  `impute_score`; "better" or "worse" when it excludes 0, else "none". Tallied per opponent.
+- **Across tables:** per table, the mean over its levels of the relative gap of paired means, (A − B) / B; a
+  two-sided Wilcoxon signed-rank test over tables; Holm across the opponents of one block.
+- **Panel:** RMSE (z), MAE (z), macro-F1 on categorical cells, `dist_score`, each with the same across-tables test;
+  training time as summed fold `total_seconds` per arm, read as indicative (shared cards) except the dedicated pass.
+- **Primary call (Block 1, v2 against v1):**
+  - **supported** if the Wilcoxon over the 12 tables has p < 0.05 with v2 ahead, MAE and `dist_score` are not
+    significantly worse (p ≥ 0.05 or v2 ahead), and v2 is "worse" on at most 3 of the 48 variants;
+  - **refuted** if p < 0.05 with v1 ahead, or v2 is "worse" on more than 12 of 48;
+  - **mixed** otherwise.
+- **Against the opponents (Block 1):** v2 against the bar, missForest, `strong_live` and TabPFN v2 (12 tables), and
+  ReMasker (8 tables): "v2 ahead of X" when the Holm-adjusted p < 0.05 with v2 ahead, "behind" the other way, "no
+  call" otherwise; per-variant tallies beside. v1 against the same opponents is reported beside, without a call.
+- **Blocks 2 and 3 (4 tables, where a Wilcoxon cannot reach 0.05):** called on the per-variant tallies: v2 against v1
+  **supported** if "better" on at least half the variants and "worse" on at most one; **refuted** if "worse" on more
+  variants than "better"; **mixed** otherwise. Opponents the same way. The ablation is descriptive: each row against
+  the one before, tallies and medians, with the dedicated timing.
+- **Block 4:** per variant tallies and medians, descriptive, no call.
+- **Read once per block,** after every cell of the block has finished; no score of a block is read before. The
+  reading script (an extension of `scripts/explore/scoreboard.py` to several seeds and per-table tests, with a
+  selftest on synthetic frames) is committed before the first read.
+- **A FAILED cell** is reported to the user and not rerun without their go; a variant missing a seed is read on the
+  seeds it has and named.
+
+## Checks (no score)
+
+- `configs/v2.json` parses to the `b2-pretrain` configuration of exploration (row mask 0.15–0.75, PLE 16 bins, GELU,
+  300/450); `configs/v1.json` to `v2-ref`'s.
+- TabPFN's fold reconstruction under fold preprocessing reproduced a run's mean/mode RMSE on five of five folds
+  (kc2_20nan seed 11, exploration).
+
+## Machines and schedule
+
+medusa1 (leader; MLflow store written here), both cards, other users' jobs shared under the daemon's 8 GB rule.
+Block 1 queued 2026-12-17, v2 cells first then v1 (so v1 hits the baseline cache), largest tables first. Rough
+estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4 waits as above.
+
+## Outcome
+
+(added at the read)

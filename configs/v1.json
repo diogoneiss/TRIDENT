@@ -1,0 +1,5 @@
+{
+  "DECODE_CHECKPOINT": "loss",
+  "DECODE_CALIBRATION": "none",
+  "FOLD_PREPROCESSING": "fold"
+}

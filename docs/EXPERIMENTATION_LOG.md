@@ -272,6 +272,7 @@ fails when an entry has no row or a row no entry.
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
+| E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 | in progress | |
 
 ## Entries
 
@@ -7283,3 +7284,27 @@ fails when an entry has no row or a row no entry.
 - **Sources:** ticket imputation-interpretability/10; `scripts/experiments/gap_reliance_h.py`,
   `run_gap_reliance_h_queue.sh`, `e235_card1_when_free.sh`; state
   `/scratch/diogoneiss/trident-2026-12-15-gap-reliance-h`.
+
+### E236 · Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? (pre-registered 2026-12-17 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-17 GMT-3. On the user's go of 2026-12-17 ("congelar o TRIDENT v2 =
+  `b2-pretrain` ... partir agora para a bateria confirmatória limpa"). Ticket
+  [imputation-protocol/118](tickets/imputation-protocol/118-trident-v2-confirmation.md).
+- **Hypothesis:** the v2 bundle (`configs/v2.json`: H, fold preprocessing, row masking, PLE + GELU, pre-training
+  300/450), chosen in exploration, beats v1 (`configs/v1.json`) and the live baselines, and at least ties TabPFN v2, on
+  tables and seeds the exploration never touched.
+- **Scenarios:** Block 1, the 12 OpenML tables of E197/E198/E200 × MCAR 20–80nan × seeds 7001–7003, v2 and v1 (144
+  runs each), TabPFN v2 offline, ReMasker (paper rule) on the 8 numerical tables; Block 2, pendigits, letter, vehicle,
+  biodeg, the same arms plus a four-row ablation (v1, + row mask, B2, v2) and a dedicated timing pass; Block 3, the
+  same four tables at `marf_60nan` and `probit_60nan`; Block 4, MIMIC-IV natural and tmatch variants, held for the
+  fixed-bounds rebuild on gorgona8.
+- **Measures and decision rule:** per variant a Nadeau–Bengio 95% interval on 15 fold pairs of `impute_score`;
+  across tables a Wilcoxon over per-table mean relative gaps, Holm across opponents; panel RMSE, MAE, macro-F1,
+  `dist_score`, time. Block 1 supported if p < 0.05 with v2 ahead, MAE and `dist_score` not worse, and v2 worse on at
+  most 3 of 48 variants; refuted if p < 0.05 the other way or worse on more than 12; else mixed. Blocks 2–3 on
+  per-variant tallies (ticket). Read once per block.
+- **Results:** (at the read)
+- **Conclusion:** (at the read)
+- **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
+  `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state
+  `/scratch/diogoneiss/explore/e236-*`.

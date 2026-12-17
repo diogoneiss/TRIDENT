@@ -17,7 +17,9 @@ what next). No ticket, ADR, log entry or pre-registration; runs carry `stage=exp
 
 ## Protocol v2 (approved by the user, 2026-12-15)
 
-- **Base:** one configuration for every table, `configs/v2.json` over the imputation task defaults (H readout:
+- **Base:** one configuration for every table (during exploration `configs/v2.json` held only the next three keys; since
+  2026-12-17 that base is `configs/v1.json` and `configs/v2.json` is the frozen TRIDENT v2, ticket
+  imputation-protocol/118), over the imputation task defaults (H readout:
   `DECODE_CHECKPOINT loss`, `DECODE_CALIBRATION none`; `FOLD_PREPROCESSING fold`). `scripts/explore/cell.py` passes it
   as the override mapping, so no variant's file under `datasets/hiperparams/` is read; `KEY=value` overrides it,
   `flag=value` sets a training flag. No per-table or per-rate file; a simple N/D rule only if one configuration
