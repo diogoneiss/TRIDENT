@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 import torch
 
+from src.embedder import TabularEmbedder
 from src.models import TridentDecoder, _contextual
 from src.training.decoding import train_and_evaluate_decoder
 from src.training.pretraining import train_pretrainer
@@ -121,6 +122,21 @@ def test_eighty_percent_missing_with_empty_rows_fills_finitely() -> None:
         filled = decoder.predict(embedder.encode(shown))
     assert torch.isfinite(filled.numerical_values).all()
     assert torch.isfinite(filled.categorical_confidence).all()
+
+
+@pytest.mark.parametrize("categorical, numerical", [(["c"], []), ([], ["a", "b"])])
+def test_tables_of_one_kind_only_run_through_mae(categorical: list[str], numerical: list[str]) -> None:
+    frame = _frame()[categorical + numerical]
+    frame.loc[[2, 4], categorical + numerical] = np.nan
+    embedder = TabularEmbedder(frame, categorical, numerical, dimensao=8, hidden_dim=4)
+    encoded = embedder.encode(frame.mask(frame.isna(), "[MASK]"))
+    unobserved = embedder.unobserved(encoded)
+    assert unobserved.shape == (40, 1 + len(categorical + numerical))
+    assert np.array_equal(unobserved[:, 1:].numpy(), frame.isna().to_numpy())
+    torch.manual_seed(0)
+    with torch.no_grad():
+        filled = TridentDecoder(embedder, _encoder(mode="mae")).predict(encoded)
+    assert torch.isfinite(filled.numerical_values).all() and torch.isfinite(filled.categorical_confidence).all()
 
 
 def test_the_keys_are_configuration_keys_with_their_values_checked() -> None:
