@@ -98,6 +98,16 @@ all four blocks, one ADR for the bundle after the read.
     (TRIDENT: pre-training plus decoder training to the kept checkpoint) apart from `impute_seconds` (producing the fills
     for the scored test cells, scoring and the baselines excluded), with `scripts/explore/timing_cell.py`, a new file;
     a card that held any other process during a pass is named, not called dedicated. Descriptive, no call.
+    Fixed 18:31 GMT-3, before the pass ran: each arm is read as its median fold (fold 1 carries one-off start-up
+    costs), TRIDENT's inference as the bracket [forward passes, impute window]; the card is polled every 30 s; the
+    pass keeps no score (none in its CSVs or logs; the runs' own files are deleted).
+    Fixed again on the user's word, before the pass ran ("use `torch.cuda.synchronize()` antes e depois ... meça
+    `impute_seconds` apenas no forward de inferência ... registre `fit_seconds`, `predict_seconds` e `total_seconds`
+    ... registrar `exclusive=true/false`"): every clock read is synchronised; TRIDENT's `impute_seconds` is the forward
+    passes on the test fold alone, with the kept model loaded (the wider window kept beside as
+    `impute_window_seconds`); every arm logs `fit_seconds`, `predict_seconds`, `total_seconds`; each item polls
+    `nvidia-smi` at start, every 30 s and at its end and logs `exclusive`. The pass starts only on a card with no other
+    user's process; if both are busy when the queue empties, the user is asked instead.
   - The read (`scripts/explore/e236_read.py`, committed with its selftest before the first read) adds, all descriptive
     and without calls: per-table rows (v2, v1, the bar, missForest, `strong_live`, TabPFN v2, ReMasker; and the panel),
     per missingness level, numerical-only against mixed or categorical tables (Block 1), and in Block 2 `pendigits` and

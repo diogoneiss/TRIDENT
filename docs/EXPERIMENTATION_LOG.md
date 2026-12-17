@@ -7309,6 +7309,10 @@ fails when an entry has no row or a row no entry.
   folds); the timing pass widened to v1, TabPFN v2 and ReMasker, with `fit_seconds` and `impute_seconds` apart
   (`scripts/explore/timing_cell.py`, after the queue empties); the read adds per-table, per-rate, per-table-type and
   pendigits/letter breakdowns, all descriptive (ticket).
+- **Amendment 2026-12-17 18:31 GMT-3 (before the timing pass ran):** timing read per arm as the median fold, TRIDENT's
+  inference as a [forward passes, impute window] bracket; the card polled every 30 s; the pass keeps no score (ticket).
+  Then, on the user's word: `impute_seconds` is TRIDENT's forward passes alone; `fit`/`predict`/`total_seconds` per arm;
+  `exclusive` per item; the pass runs only on a card free of other users' jobs, else the user is asked (ticket).
 - **Results:** (at the read)
 - **Conclusion:** (at the read)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
