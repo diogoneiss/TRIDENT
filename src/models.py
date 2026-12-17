@@ -18,6 +18,8 @@ NON_CATEGORY_TOKENS = ("[MASK]", "[NULL]", "nan")
 SLICED_DIRECTIONS = 512
 # ``NUMERICAL_HEAD hl_gauss``: the target's sigma over the width of the bin holding the value (Farebrother et al. 2024).
 HL_SIGMA_RATIO = 0.75
+# The training share left outside a continuous column's bins at each end; those values land in the end bins.
+HL_SUPPORT_TAIL = 0.005
 
 
 def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
@@ -28,9 +30,11 @@ def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
 
     A column with at most ``bins`` distinct values gets one bin per value, edges halfway between neighbours; its
     target is one-hot only with two values or fewer, where a Gaussian 0.75 bins wide would bias the expected value
-    inwards (a sure 0 of a 0/1 column would decode to 0.32); with more, HL-Gauss keeps the order between values. Any other column gets PLE's edges, ``bins + 1``
-    quantiles collapsed, the outer two moved out by half their bin's width. A bin decodes to the mean of the
-    training values it holds (its midpoint if it holds none), which keeps a zero-inflated column's spike exact.
+    inwards (a sure 0 of a 0/1 column would decode to 0.32); with more, HL-Gauss keeps the order between values. Any
+    other column gets ``bins`` equal-width bins between its 0.5% and 99.5% training quantiles (Farebrother et al.
+    2024's uniform support; quantile bins of unequal widths shifted each smoothed target's mean, and one outlier no
+    longer stretches the support). A bin decodes to the mean of the training values it holds, the tails included in
+    the end bins (its midpoint if it holds none), which keeps a zero-inflated column's spike exact.
     """
     columns = values.shape[0]
     edges = np.zeros((columns, bins + 1), dtype=np.float32)
@@ -49,10 +53,11 @@ def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
                 [distinct[:1] - gaps[0] / 2, (distinct[:-1] + distinct[1:]) / 2, distinct[-1:] + gaps[-1] / 2]
             ).astype(np.float32)
             smooth[index] = distinct.size > 2  # only a 0/1 column stays one-hot; integers keep their ordinal smoothing
-        else:
-            column_edges = np.unique(np.quantile(observed, np.linspace(0, 1, bins + 1)).astype(np.float32))
-            column_edges[0] -= (column_edges[1] - column_edges[0]) / 2
-            column_edges[-1] += (column_edges[-1] - column_edges[-2]) / 2
+        else:  # equal widths, so the Gaussian's sigma is the same everywhere and leaves the expected value unbiased
+            low, high = np.quantile(observed, [HL_SUPPORT_TAIL, 1 - HL_SUPPORT_TAIL])
+            if high <= low:  # a spike holding 99% of the column: span the whole range instead
+                low, high = observed.min(), observed.max()
+            column_edges = np.linspace(low, high, bins + 1).astype(np.float32)
             smooth[index] = True
         count = len(column_edges) - 1
         # a value on an inner edge belongs to the bin above it, as the target's holding bin reads it
@@ -367,13 +372,16 @@ class TridentDecoder(nn.Module):
         # The embedder's input MLP in reverse, one per column, so no two columns share
         # parameters. Output is a scalar in the same scaled space the embedder consumed,
         # or under ``hl_gauss`` one logit per bin, read by ``_numerical_output``.
-        outputs = hl_bins if numerical_head == "hl_gauss" else 1
+        # ``hl_gauss`` scores its bins straight from the context, as a categorical head does: a HIDDEN_DIM-wide
+        # bottleneck (16 by default) in front of 64 bins would cap what the distribution can express.
         self.numerical_heads = nn.ModuleDict(
             {
-                key: nn.Sequential(
+                key: nn.Linear(embedder.dimensao, hl_bins)
+                if numerical_head == "hl_gauss"
+                else nn.Sequential(
                     nn.Linear(embedder.dimensao, embedder.hidden_dim),
                     nn.ReLU(),
-                    nn.Linear(embedder.hidden_dim, outputs),
+                    nn.Linear(embedder.hidden_dim, 1),
                 )
                 for key in embedder.numerical_keys
             }
@@ -612,24 +620,25 @@ class TridentDecoder(nn.Module):
         rows, columns = mask[:, n_categorical:].nonzero(as_tuple=True)
         numerical_cells = int(rows.numel())
         if numerical_cells:
-            mlps = [cast(nn.Sequential, self.numerical_heads[key]) for key in self.embedder.numerical_keys]
-            first = [cast(nn.Linear, mlp[0]) for mlp in mlps]
-            second = [cast(nn.Linear, mlp[2]) for mlp in mlps]
-            first_weight = torch.stack([layer.weight for layer in first])  # (C, hidden, d)
-            first_bias = torch.stack([layer.bias for layer in first])  # (C, hidden)
             cells = context[rows, n_categorical + columns, :].unsqueeze(-1)  # (cells, d, 1)
-            hidden_units = torch.relu(
-                torch.bmm(first_weight[columns], cells).squeeze(-1) + first_bias[columns]
-            )
             bin_logits = None
             if self.numerical_head == "mse":
+                mlps = [cast(nn.Sequential, self.numerical_heads[key]) for key in self.embedder.numerical_keys]
+                first = [cast(nn.Linear, mlp[0]) for mlp in mlps]
+                second = [cast(nn.Linear, mlp[2]) for mlp in mlps]
+                first_weight = torch.stack([layer.weight for layer in first])  # (C, hidden, d)
+                first_bias = torch.stack([layer.bias for layer in first])  # (C, hidden)
+                hidden_units = torch.relu(
+                    torch.bmm(first_weight[columns], cells).squeeze(-1) + first_bias[columns]
+                )
                 second_weight = torch.stack([layer.weight for layer in second]).squeeze(1)  # (C, hidden)
                 second_bias = torch.stack([layer.bias for layer in second]).squeeze(-1)  # (C,)
                 predicted = (hidden_units * second_weight[columns]).sum(-1) + second_bias[columns]
             else:
-                bins_weight = torch.stack([layer.weight for layer in second])  # (C, bins, hidden)
-                bins_bias = torch.stack([layer.bias for layer in second])  # (C, bins)
-                out = torch.bmm(bins_weight[columns], hidden_units.unsqueeze(-1)).squeeze(-1) + bins_bias[columns]
+                heads = [cast(nn.Linear, self.numerical_heads[key]) for key in self.embedder.numerical_keys]
+                bins_weight = torch.stack([layer.weight for layer in heads])  # (C, bins, d)
+                bins_bias = torch.stack([layer.bias for layer in heads])  # (C, bins)
+                out = torch.bmm(bins_weight[columns], cells).squeeze(-1) + bins_bias[columns]
                 predicted, bin_logits = self._numerical_output(out, columns)
             expected_values = torch.stack(list(targets.num_values))[columns, rows]
             numerical_squared, numerical_loss = self._numerical_sums(predicted, expected_values, bin_logits, columns)

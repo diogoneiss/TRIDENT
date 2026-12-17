@@ -86,10 +86,23 @@ def test_the_bins_come_from_the_values_given_and_a_few_valued_column_gets_one_bi
     assert support["centres"][2, 0] == 3.0 and support["edges"][2, :2].tolist() == [2.5, 3.5]
     observed = values[0][np.isfinite(values[0])]
     edges = support["edges"][0]
-    assert edges[0] < observed.min() and edges[16] > observed.max()  # the outer edges widened past the data
-    assert np.all(np.diff(edges[:17]) > 0) and np.all(edges[17:] == edges[16])  # padding repeats the last edge
+    # equal widths between the 0.5% and 99.5% training quantiles, so the lognormal's far tail does not stretch them
+    assert np.allclose(edges[[0, 16]], np.quantile(observed, [0.005, 0.995]), rtol=1e-5)
+    assert np.allclose(np.diff(edges[:17]), (edges[16] - edges[0]) / 16, rtol=1e-4)
+    assert np.all(edges[17:] == edges[16])  # padding repeats the last edge
     centres = support["centres"][0]
-    assert np.all((centres >= edges[:-1]) & (centres <= edges[1:]))
+    inner = slice(1, 15)  # the end bins also hold the tails, so their means may sit past their edges
+    assert np.all((centres[inner] >= edges[:-1][inner]) & (centres[inner] <= edges[1:][inner]))
+    assert centres[15] >= edges[15] and centres[0] <= edges[1]
+
+
+def test_the_hl_gauss_head_scores_its_bins_straight_from_the_context() -> None:
+    frame = _frame()
+    decoder = _decoder(frame, numerical_head="hl_gauss", hl_bins=16, hl_values=_values(frame))
+    assert all(
+        isinstance(head, torch.nn.Linear) and (head.in_features, head.out_features) == (8, 16)
+        for head in decoder.numerical_heads.values()
+    )
 
 
 def test_the_target_sums_to_one_and_peaks_at_the_bin_holding_the_value() -> None:
