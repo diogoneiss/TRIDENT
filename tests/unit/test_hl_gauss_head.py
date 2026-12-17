@@ -55,7 +55,10 @@ def test_the_default_head_builds_draws_and_computes_what_it_did_before() -> None
     """``mse`` named explicitly is the default: the same parameters, buffers, draws, loss, gradients and fills.
     (The comparison with the code before the key was a one-off before/after script; see the commit message.)"""
     frame = _frame()
-    plain, named = _decoder(frame, batched_heads=True), _decoder(frame, batched_heads=True, numerical_head="mse", hl_bins=64)
+    plain = _decoder(frame, batched_heads=True)
+    after_plain = torch.rand(3)
+    named = _decoder(frame, batched_heads=True, numerical_head="mse", hl_bins=64)
+    assert torch.equal(after_plain, torch.rand(3))
     assert list(plain.state_dict()) == list(named.state_dict())
     assert all(torch.equal(t, named.state_dict()[k]) for k, t in plain.state_dict().items())
     assert not any(k.startswith("hl_") for k in plain.state_dict())
@@ -191,6 +194,7 @@ def test_an_exploration_cell_configuration_decodes_with_the_hl_gauss_head(
     )
     assert len(seen) == 1 and seen[0].shape == (3, 72)  # the fold's training rows, nothing else
     assert np.nanmax(seen[0][0]) < 40.0
+    assert np.isnan(seen[0][0, [5, 9]]).all() and np.isnan(seen[0][1, [7, 30]]).all()  # gaps stay out of the bins
     assert decoded.model.hl_bins_used.tolist() == [16, 4, 1]
     assert {"hl_edges", "hl_centres", "hl_bins_used", "hl_smooth"} <= set(decoded.model.state_dict())
     assert np.isfinite(decoded.train_losses).all() and np.isfinite(decoded.validation_losses).all()
