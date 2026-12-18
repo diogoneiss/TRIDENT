@@ -150,4 +150,16 @@ estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4
     masking) is not promoted as the default; no ADR until Blocks 2–4 are read. The questions put to Block 2's ablation
     (v1, v1 + row, B2, v2), its large tables (`pendigits`, `letter`) and Block 3: whether the 80nan gain comes from
     `MASK_RULE row` alone, and whether PLE accounts for the 2× cost and the losses on `texture` and `mfeat-zernike`.
-- Blocks 2–4: (added at their reads)
+- **Blocks 2 and 3, read once 2026-12-18 09:20 GMT-3** (`e236_read.py 2` and `3` at `436b7b4`; reports
+  [e236-block2.md](../../reports/e236-block2.md), [e236-block3.md](../../reports/e236-block3.md)). Coverage complete
+  (v2, v1, v1 + row, B2 48 / 48 each in Block 2; v2, v1 24 / 24 in Block 3; TabPFN v2 72 / 72), no FAILED, TabPFN's
+  mean/mode equal to every run's own.
+  - **Block 2, on tallies over 16 variants:** v2 against v1 **mixed** (5 / 10 / 1; at 80nan 3 / 1 / 0); against the
+    bar **supported** (15 / 1 / 0); against missForest and `strong_live` **mixed** (6 / 9 / 1 each); against TabPFN v2
+    **mixed** (5 / 6 / 5, median −0.3%). Ablation, each row against the one before: v1 + row against v1 −0.7%,
+    5 / 7 / 4; B2 against v1 + row −0.2%, 5 / 11 / 0; v2 against B2 +0.4%, 0 / 11 / 5. Summed hours (shared cards):
+    v1 10.3, v1 + row 11.2, B2 9.4, v2 11.9.
+  - **Block 3, on tallies over 8 variants pooled:** v2 against v1 **refuted** (1 / 5 / 2; MAR 0 / 2 / 2, MNAR
+    1 / 3 / 0); against the bar, missForest and `strong_live` **supported** (6 / 2 / 0, 4 / 4 / 0, 4 / 4 / 0);
+    against TabPFN v2 **mixed** (2 / 4 / 2; MAR 0 / 2 / 2, MNAR 2 / 2 / 0).
+- Block 4: (added at its read)

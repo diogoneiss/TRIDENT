@@ -7319,7 +7319,11 @@ fails when an entry has no row or a row no entry.
   5 worse of 48. v2 ahead of the bar (Holm p = 0.012), missForest (0.031) and ReMasker (0.031); no call against
   `strong_live` (0.233) or TabPFN v2 (+2.1% for v2, Holm p = 0.054, 3 / 22 / 23). At 80nan v2 against v1 6 / 6 / 0.
   v2's summed fold time 2× v1's (indicative). On the user's word, the full v2 bundle is not promoted; no ADR before
-  Blocks 2–4 are read (ticket). Blocks 2–4: at their reads.
+  Blocks 2–4 are read (ticket). **Blocks 2–3, read once 2026-12-18 09:20 GMT-3** ([Block 2](reports/e236-block2.md),
+  [Block 3](reports/e236-block3.md)), no FAILED: Block 2 v2 against v1 mixed (5 / 10 / 1 of 16), bar supported,
+  missForest, `strong_live` and TabPFN v2 mixed (TabPFN 5 / 6 / 5); ablation v1 + row against v1 5 / 7 / 4, B2
+  against v1 + row 5 / 11 / 0, v2 against B2 0 / 11 / 5. Block 3 v2 against v1 refuted (1 / 5 / 2 of 8), bar,
+  missForest, `strong_live` supported, TabPFN v2 mixed (2 / 4 / 2). Block 4: at its read.
 - **Conclusion:** (after Blocks 2–4)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
   `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state
