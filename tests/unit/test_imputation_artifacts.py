@@ -272,3 +272,17 @@ def test_a_runs_hyperparameter_file_names_every_value_an_imputation_run_trained_
         "LR_PRE", "WEIGHT_DECAY_PRE", "PROB_MASCARA", "LR_SCHEDULER", "EPOCH_FINE", "LR_FINE",
         "WEIGHT_DECAY_FINE", "LABELS",
     ]
+
+
+@pytest.mark.parametrize(("mode", "label"), [("standard", "[NULL]->[MASK]"), ("null_query", "[NULL]")])
+def test_the_preview_says_how_the_model_saw_a_gap(tmp_path, mode: str, label: str) -> None:
+    """``DECODER_MODE null_query`` reads a gap as its [NULL]; ``standard`` swaps it to [MASK], and so does the
+    column-wise diagnostic in either mode."""
+    column_wise = {"row": 1, "column": "grade", "kind": "categorical", "population": "induced_column_wise",
+                   "actual": "b", "imputed": "a", "confidence": 0.4}
+    cells = pd.concat([_scored_cells(), pd.DataFrame([column_wise])], ignore_index=True)
+    preview_path, _ = _writer(tmp_path).write_imputation_preview(
+        "imputation_fold_1", cells, seed=42, fold=1, sample_rows=10,
+        scaler=_scaler(), numerical_columns=["amount"], decoder_mode=mode,
+    )
+    assert f"| model saw | {label} | {label} | [NULL]->[MASK] |" in preview_path.read_text(encoding="utf-8")

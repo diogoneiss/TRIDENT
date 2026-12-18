@@ -356,6 +356,14 @@ class TabularEmbedder(nn.Module):
         cls = torch.zeros(1, numerical.shape[1], dtype=torch.bool, device=numerical.device)
         return torch.cat([cls, categorical, numerical]).t()
 
+    def hidden_keys(self, encoded: "EncodedTable") -> torch.Tensor:
+        """(B, 1 + columns) True where ``forward`` puts a [MASK] token, [CLS] never: the positions ``DECODER_MODE
+        null_query`` lets no attention read. From the tokens shown, as ``unobserved``; a [NULL] stays a key."""
+        _, mask_ids = self._gap_ids(encoded.cat_indices.device)
+        categorical = encoded.cat_indices == mask_ids
+        cls = torch.zeros(1, encoded.mask_flags.shape[1], dtype=torch.bool, device=encoded.mask_flags.device)
+        return torch.cat([cls, categorical, encoded.mask_flags]).t()
+
     def gaps_as_mask(self, encoded: "EncodedTable") -> "EncodedTable":
         """The same table with every real gap shown as its column's ``[MASK]``.
 

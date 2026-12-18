@@ -71,6 +71,10 @@ NUMERICAL_HEADS: tuple[str, ...] = ("mse", "hl_gauss")
 # T15: ``full`` attends over every token, as every run before it; ``mae`` attends over the shown cells
 # only and restores the hidden ones before ``MAE_DECODER_LAYERS`` layers over all (``TabularTransformerEncoder``).
 ENCODER_MODES: tuple[str, ...] = ("full", "mae")
+# What the decode stage's heads read (``TridentDecoder``): ``standard``, every run before it, reads the encoder's
+# output at each column; ``null_query`` never lets a [MASK] be a key, keeps real gaps as [NULL] keys, and reads each
+# column through a learned [QUERY]_j that attends to every position but its own (``QueryDecoder``).
+DECODER_MODES: tuple[str, ...] = ("standard", "null_query")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -320,6 +324,7 @@ class Hyperparameters:
     hl_bins: int = 64
     encoder_mode: str = "full"
     mae_decoder_layers: int = 1
+    decoder_mode: str = "standard"
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -406,6 +411,20 @@ class Hyperparameters:
             raise ValueError(f"MAE_DECODER_LAYERS counts layers, so it cannot be {self.mae_decoder_layers}")
         if self.encoder_mode == "mae" and self.c15_arm != "off":
             raise ValueError("ENCODER_MODE mae does not support a C15 arm")
+        if self.decoder_mode not in DECODER_MODES:
+            raise ValueError(f"Unknown decoder mode {self.decoder_mode!r}; expected one of {', '.join(DECODER_MODES)}")
+        if self.decoder_mode == "null_query":
+            if self.pretraining_epochs > 0:
+                raise ValueError(f"DECODER_MODE null_query is single-stage: set EPOCHS_PRE=0 (got {self.pretraining_epochs})")
+            if self.decode_gap_token != "null":
+                # The spec: real gaps are [NULL] keys; under ``mask`` every gap would be a [MASK], never a key.
+                raise ValueError(
+                    f"DECODER_MODE null_query shows real gaps as [NULL] keys: set DECODE_GAP_TOKEN=null (got {self.decode_gap_token})"
+                )
+            if self.encoder_mode != "full":
+                raise ValueError("DECODER_MODE null_query needs ENCODER_MODE full; mae hides its own keys")
+            if self.c15_arm != "off":
+                raise ValueError("DECODER_MODE null_query does not support a C15 arm")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -584,6 +603,7 @@ class Hyperparameters:
             hl_bins=int(values.get("HL_BINS", values.get("hl_bins", 64))),
             encoder_mode=str(values.get("ENCODER_MODE", values.get("encoder_mode", "full"))),
             mae_decoder_layers=int(values.get("MAE_DECODER_LAYERS", values.get("mae_decoder_layers", 1))),
+            decoder_mode=str(values.get("DECODER_MODE", values.get("decoder_mode", "standard"))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)

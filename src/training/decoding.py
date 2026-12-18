@@ -110,6 +110,7 @@ def train_and_evaluate_decoder(
             if hyperparameters.numerical_head == "hl_gauss"
             else None
         ),
+        decoder_mode=hyperparameters.decoder_mode,
     ).to(device)
     optimizer = optim.AdamW(
         _decode_parameters(model, hyperparameters),
@@ -418,6 +419,7 @@ def train_and_evaluate_decoder(
             # The same gaps, left as the [NULL] the variant stores rather than swapped to
             # [MASK]. The head was never trained at a null position, so this measures
             # whether it transfers there. Diagnostic only; it never ranks a fold.
+            # Under DECODER_MODE null_query it trains with [NULL] keys and the headline reads the gaps so: this repeats it.
             through_null = _score_induced_missing(
                 model, dataset, test_frame, complete_sibling, fold.test_indices, device, as_mask=False
             )
@@ -433,6 +435,7 @@ def train_and_evaluate_decoder(
             # other gap as the [NULL] the variant stores: the row shape the decode stage
             # trains on, where the headline shows every gap as [MASK] at once (task T02).
             # Diagnostic only; it never ranks a fold, and its baselines are the induced ones.
+            # Under DECODER_MODE null_query the headline's gaps stay [NULL] keys instead of [MASK].
             column_wise = _score_induced_missing(
                 model, dataset, test_frame, complete_sibling, fold.test_indices, device,
                 column_wise=True,
@@ -662,7 +665,7 @@ _FILL_ROWS = 4096
 def _fill_gaps(model, features: pd.DataFrame, fold: FoldSplit, device: torch.device) -> pd.DataFrame:
     """The kept checkpoint's fill for every gap of the table, whichever split its row is in.
 
-    The gaps are shown as ``[MASK]``, as the induced scoring shows them. ``row`` is the row's
+    The gaps are shown as the induced scoring shows them (``_gap_view``). ``row`` is the row's
     position in the whole table, and ``imputed`` is in the scaled space the model works in, as
     in the cell ledger. There is no truth here and nothing is scored (``--export_gap_fills``).
     """
@@ -679,7 +682,7 @@ def _fill_gaps(model, features: pd.DataFrame, fold: FoldSplit, device: torch.dev
             frame = features.iloc[rows].reset_index(drop=True)
             if not bool(frame.isna().to_numpy().any()):
                 continue
-            hidden = embedder.encode(frame.mask(frame.isna(), "[MASK]"), device)
+            hidden = _gap_view(embedder, frame, device, null=model.decoder_mode == "null_query")
             with torch.no_grad():
                 prediction = model.predict(hidden)
             mask = hidden.masked_positions
@@ -731,9 +734,9 @@ def _score_induced_missing(
     one column at a time, that column's as ``[MASK]`` and every other gap as ``[NULL]``.
     ``rows`` are the positions of ``frame``'s rows in the whole table, so the sibling's
     truths line up with them. ``prediction``, when given, is scored in place of one pass over the
-    gaps (T36's averaged passes).
+    gaps (T36's averaged passes). Under ``DECODER_MODE null_query`` the gaps are always shown as their
+    [NULL], keys the model reads, as it trains with the real gaps; the population names do not change.
     """
-    hidden = frame.mask(frame.isna(), "[MASK]" if as_mask else "[NULL]")
     if column_wise:
         population = "induced_column_wise"
     else:
@@ -755,14 +758,7 @@ def _score_induced_missing(
         )
 
     embedder = model.embedder
-    encoded = embedder.encode(hidden, device)
-    if not as_mask:
-        # [NULL] cells are not [MASK] cells, so nothing would be selected for scoring.
-        # Point the selection at the gaps explicitly, in the embedder's column order
-        # (categorical, then numerical), not the file's: a table that interleaves the two
-        # kinds would otherwise score cells that were never missing (critique D-1).
-        order = list(embedder.categorical_columns) + list(embedder.numerical_columns)
-        encoded = _select(encoded, torch.tensor(frame[order].isna().to_numpy(), device=device))
+    encoded = _gap_view(embedder, frame, device, null=not as_mask or model.decoder_mode == "null_query")
     # A category the variant never shows (the generator took its every occurrence) is
     # outside the embedder's vocabulary, so the head can never produce it and the encoder
     # cannot even index it. Such a cell is a miss by construction: its truth is encoded
@@ -802,7 +798,7 @@ def _remask_induced(
 ) -> pd.DataFrame:
     """The frame's gaps filled from ``REMASK_PASSES`` passes, scored as ``_score_induced_missing``.
 
-    Each pass shows the gaps as ``[MASK]`` and also hides a fresh draw of the row's observed cells,
+    Each pass shows the gaps as ``[MASK]`` (under ``DECODER_MODE null_query`` they stay ``[NULL]`` keys) and also hides a fresh draw of the row's observed cells,
     at the decode stage's own rate (``p_base`` times the row's observed share, as
     ``draw_dynamic_mask``; no cell is forced, since every scored row already holds a gap). A number
     is the mean of its passes and a category the most voted one, with the vote share as its
@@ -820,7 +816,10 @@ def _remask_induced(
     with torch.no_grad():
         for _ in range(REMASK_PASSES):
             hidden = (generator.random(nulls.shape) < rate) & ~nulls
-            passed = model.predict(_select(embedder.gaps_as_mask(masker.apply(hidden)), gaps))
+            shown = masker.apply(hidden)  # the gaps as [NULL], the extra cells as [MASK]
+            if model.decoder_mode == "standard":
+                shown = embedder.gaps_as_mask(shown)
+            passed = model.predict(_select(shown, gaps))
             numbers.append(passed.numerical_values.double().cpu())
             votes.append(passed.categorical_ids.cpu())
     values = torch.stack(numbers)  # (passes, numerical columns, rows)
@@ -901,7 +900,7 @@ class _ValidationGapScore:
     def __init__(self, model, dataset, frame, complete_sibling, rows, baselines, device, metric: str = DEFAULT_DECODE_METRIC, classwise=None) -> None:
         cells = _score_induced_missing(model, dataset, frame, complete_sibling, rows, device)
         embedder = model.embedder
-        self._hidden = embedder.encode(frame.mask(frame.isna(), "[MASK]"), device)
+        self._hidden = _gap_view(embedder, frame, device, null=model.decoder_mode == "null_query")
         numerical = cells[cells["kind"] == NUMERICAL]
         categorical = cells[cells["kind"] == CATEGORICAL]
         self._n_numerical, self._n_categorical = len(numerical), len(categorical)
@@ -1145,6 +1144,20 @@ def _calibrated_scores(
 
 def _as_is(encoded: EncodedTable) -> EncodedTable:
     return encoded
+
+
+def _gap_view(embedder, frame: pd.DataFrame, device: torch.device, null: bool) -> EncodedTable:
+    """``frame`` with every gap to fill: shown as ``[MASK]``, or with ``null`` as the ``[NULL]`` it stores
+    (the null-path diagnostic, and every induced readout under ``DECODER_MODE null_query``)."""
+    if not null:
+        return embedder.encode(frame.mask(frame.isna(), "[MASK]"), device)
+    # [NULL] cells are not [MASK] cells, so nothing would be selected for scoring.
+    # Point the selection at the gaps explicitly, in the embedder's column order
+    # (categorical, then numerical), not the file's: a table that interleaves the two
+    # kinds would otherwise score cells that were never missing (critique D-1).
+    order = list(embedder.categorical_columns) + list(embedder.numerical_columns)
+    encoded = embedder.encode(frame.mask(frame.isna(), "[NULL]"), device)
+    return _select(encoded, torch.tensor(frame[order].isna().to_numpy(), device=device))
 
 
 def _select(encoded, positions: torch.Tensor):

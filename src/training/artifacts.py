@@ -205,6 +205,7 @@ class ArtifactWriter:
         sample_rows: int = 10,
         scaler: StandardScaler | None = None,
         numerical_columns: Sequence[str] = (),
+        decoder_mode: str = "standard",
     ) -> tuple[Path, Path]:
         """A readable sample of what the model filled in, and the full record behind it.
 
@@ -236,7 +237,7 @@ class ArtifactWriter:
 
         preview_path = directory / f"{name}_preview.md"
         preview_path.write_text(
-            _render_preview(ledger[ledger["in_preview"]], self.dataset_name), encoding="utf-8"
+            _render_preview(ledger[ledger["in_preview"]], self.dataset_name, decoder_mode), encoding="utf-8"
         )
         return preview_path, ledger_path
 
@@ -350,7 +351,7 @@ def _to_original_units(
 _PREVIEW_WIDTH = 6
 
 
-def _render_preview(previewed: pd.DataFrame, dataset_name: str) -> str:
+def _render_preview(previewed: pd.DataFrame, dataset_name: str, decoder_mode: str = "standard") -> str:
     """Each sampled row as three lines: what was true, what the model saw, what it said."""
     lines = [
         f"# Imputation preview: {dataset_name}",
@@ -361,6 +362,13 @@ def _render_preview(previewed: pd.DataFrame, dataset_name: str) -> str:
         "full value is in the cell ledger beside this file.",
         "",
     ]
+    # ``DECODER_MODE null_query`` reads the gaps as the [NULL] the variant stores (``_gap_view``), except the
+    # column-wise diagnostic, which still asks its column as [MASK].
+    def seen(population: str) -> str:
+        if not population.startswith("induced"):
+            return "[MASK]"
+        return "[NULL]" if decoder_mode == "null_query" and population != "induced_column_wise" else "[NULL]->[MASK]"
+
     if previewed.empty:
         lines.append("_No cells were scored._")
         return "\n".join(lines) + "\n"
@@ -381,10 +389,7 @@ def _render_preview(previewed: pd.DataFrame, dataset_name: str) -> str:
             )
             lines.append(
                 "| model saw | "
-                + " | ".join(
-                    "[NULL]->[MASK]" if population.startswith("induced") else "[MASK]"
-                    for population in block["population"]
-                )
+                + " | ".join(seen(population) for population in block["population"])
                 + " |"
             )
             lines.append(

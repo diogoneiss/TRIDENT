@@ -152,3 +152,38 @@ class TabularTransformerEncoder(nn.Module):
         for layer in self.decoder_layers:
             h = layer(h, src_key_padding_mask)
         return self.final_norm(h)
+
+class QueryDecoder(nn.Module):
+    """``DECODER_MODE null_query``: one learned [QUERY]_j per column reads the encoder's output through one
+    cross-attention layer (pre-norm, residual, then a feed-forward, at the encoder's own sizes), never column j's
+    own position nor a hidden ([MASK]) one. [CLS] sits at key 0 and is never hidden, so every query keeps a key."""
+
+    _own: torch.Tensor
+
+    def __init__(self, columns: int, like: EncoderLayer) -> None:
+        super().__init__()
+        size = int(like.norm1.normalized_shape[0])
+        dropout = float(like.dropout1.p)
+        self.queries = nn.Parameter(torch.randn(columns, size))
+        self.norm_query = nn.LayerNorm(size)
+        # The memory is normed here: under ``ENCODER_FINAL_NORM none`` the encoder hands its residual stream as is.
+        self.norm_memory = nn.LayerNorm(size)
+        self.attention = nn.MultiheadAttention(size, like.mha.num_heads, dropout=dropout, bias=False, batch_first=True)
+        self.dropout1 = nn.Dropout(dropout)
+        self.norm2 = nn.LayerNorm(size)
+        activation = "gelu" if isinstance(like.ffn.activation, nn.GELU) else "relu"
+        self.ffn = FeedForwardNetwork(size, like.ffn.layer1.out_features, dropout, activation)
+        self.dropout2 = nn.Dropout(dropout)
+        # True at (j, 1 + j): query j may not read its own column's position, the keys being [CLS] then the columns.
+        self.register_buffer("_own", nn.functional.pad(torch.eye(columns, dtype=torch.bool), (1, 0)), persistent=False)
+
+    def forward(self, memory: torch.Tensor, hidden: torch.Tensor) -> torch.Tensor:
+        """(B, 1 + C, d) encoder output and (B, 1 + C) hidden keys to the (B, C, d) the heads read."""
+        queries = self.queries.expand(memory.shape[0], -1, -1)
+        keys = self.norm_memory(memory)
+        read, _ = self.attention(
+            self.norm_query(queries), keys, keys, key_padding_mask=hidden, attn_mask=self._own, need_weights=False
+        )
+        x: torch.Tensor = queries + self.dropout1(read)
+        out: torch.Tensor = x + self.dropout2(self.ffn(self.norm2(x)))
+        return out

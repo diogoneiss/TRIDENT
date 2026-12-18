@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 
 from .embedder import EncodedTable, TabularEmbedder
-from .transformer import TabularTransformerEncoder
+from .transformer import EncoderLayer, QueryDecoder, TabularTransformerEncoder
 
 # Vocabulary entries that are never a legitimate imputation: the two masking tokens,
 # plus the placeholder a missing cell stringifies to. ``as_category_strings`` in
@@ -273,6 +273,8 @@ class TridentDecoder(nn.Module):
     hl_centres: torch.Tensor
     hl_bins_used: torch.Tensor
     hl_smooth: torch.Tensor
+    # Built only under ``decoder_mode="null_query"``.
+    query_decoder: QueryDecoder
 
     def __init__(
         self,
@@ -285,11 +287,20 @@ class TridentDecoder(nn.Module):
         numerical_head: str = "mse",
         hl_bins: int = 64,
         hl_values: np.ndarray | None = None,
+        decoder_mode: str = "standard",
     ):
         super().__init__()
         self.embedder = embedder
         self.transformer = transformer
         self.lambda_num = lambda_num
+        # ``DECODER_MODE``: ``standard``, every run before it, reads the encoder's output at each column.
+        # ``null_query`` reads it through ``QueryDecoder`` (``_encode``), built last so that everything
+        # before it draws exactly as under ``standard``, which builds and draws nothing more.
+        if decoder_mode not in ("standard", "null_query"):
+            raise ValueError(f"Unknown decoder mode {decoder_mode!r}")
+        if decoder_mode == "null_query" and transformer.mode != "full":
+            raise ValueError("DECODER_MODE null_query needs ENCODER_MODE full")
+        self.decoder_mode = decoder_mode
         # ``NUMERICAL_HEAD hl_gauss``: each numerical head scores ``hl_bins`` bins fitted on ``hl_values``, the scaled
         # training values (columns, rows), and is trained by cross-entropy with an HL-Gauss target; it fills a cell
         # with the expected bin centre. ``mse``, every run before it, is the scalar head on the squared error.
@@ -386,6 +397,8 @@ class TridentDecoder(nn.Module):
                 for key in embedder.numerical_keys
             }
         )
+        if decoder_mode == "null_query":
+            self.query_decoder = QueryDecoder(embedder.n_tokens, cast(EncoderLayer, transformer.layers[0]))
 
     def _register_sliced(self, embedder: TabularEmbedder, widest: int) -> None:
         """What the sliced term needs, fixed for the run and never saved: ``sw_score``'s row layout (decoding.py's
@@ -491,8 +504,18 @@ class TridentDecoder(nn.Module):
         return (logits.softmax(-1) * self.hl_centres[columns]).sum(-1), logits
 
     def _encode(self, data) -> torch.Tensor:
-        """Contextual output for every column token, dropping the [CLS] position."""
-        return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
+        """Contextual output for every column token, dropping the [CLS] position.
+
+        Under ``null_query`` no [MASK] position is a key in any encoder layer nor in the query decoder, and the
+        heads read the query decoder's output, never an encoder position, so nothing shown at a [MASK] reaches
+        any prediction; a real gap's [NULL] is a key like an observed cell.
+        """
+        if self.decoder_mode == "standard":
+            return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
+        encoded = self._as_encoded(data, self.embedder.cls_token.device)
+        hidden = self.embedder.hidden_keys(encoded)
+        memory = self.transformer(self.embedder(encoded), src_key_padding_mask=hidden)
+        return self.query_decoder(memory, hidden)
 
     def forward(self, hidden, targets) -> tuple[torch.Tensor, dict]:
         """Reconstruction loss over the cells hidden from the model.

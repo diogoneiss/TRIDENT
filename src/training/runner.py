@@ -122,6 +122,8 @@ def run_training(request: TrainingRequest) -> TrainingResult:
         raise ValueError("C15_ARM is a classification setting; imputation runs keep it off")
     if task.name != "imputation" and request.hyperparameters.fold_preprocessing != "table":
         raise ValueError("FOLD_PREPROCESSING fold is an imputation setting; classification runs keep it table")
+    if task.name != "imputation" and request.hyperparameters.decoder_mode != "standard":
+        raise ValueError("DECODER_MODE is an imputation setting; classification runs keep it standard")
     # Read once per run, not per fold, and only when there is something to score against.
     complete_sibling = (
         load_complete_sibling(request.dataset) if task.name == "imputation" else None
@@ -306,6 +308,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                         fold=ordinal,
                         scaler=prepared.scaler,
                         numerical_columns=dataset.numerical_columns,
+                        decoder_mode=request.hyperparameters.decoder_mode,
                     )
                     fold_tracker.log_artifact(str(preview_path), artifact_path="imputation")
                     fold_tracker.log_artifact(str(ledger_path), artifact_path="imputation")
