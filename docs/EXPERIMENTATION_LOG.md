@@ -273,6 +273,7 @@ fails when an entry has no row or a row no entry.
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 | in progress | |
+| E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 | in progress | |
 
 ## Entries
 
@@ -7324,7 +7325,32 @@ fails when an entry has no row or a row no entry.
   missForest, `strong_live` and TabPFN v2 mixed (TabPFN 5 / 6 / 5); ablation v1 + row against v1 5 / 7 / 4, B2
   against v1 + row 5 / 11 / 0, v2 against B2 0 / 11 / 5. Block 3 v2 against v1 refuted (1 / 5 / 2 of 8), bar,
   missForest, `strong_live` supported, TabPFN v2 mixed (2 / 4 / 2). Block 4: at its read.
+- **Amendment 2026-12-18 10:16 GMT-3 (user's word, before any Block 4 cell ran):** Block 4 runs now on medusa1's
+  MIMIC-IV tables (checksums as `datasets/external_tables.sha256`), declaring their cohort-level 0.5/99.5 percentile
+  clip (`build_mimic.py`) as a limitation; arms v2, v1 and B2, TabPFN v2 plain and with 20% NaN in its context on the
+  natural variants; descriptive (ticket).
 - **Conclusion:** (after Blocks 2–4)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
   `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state
   `/scratch/diogoneiss/explore/e236-*`.
+
+### E237 · Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? (pre-registered 2026-12-18 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-18 GMT-3, on the user's go of 2026-12-18 ("quero avaliar o braço
+  congelado `B2` ... também nos Blocos 1 (144 células) e 3 (24 células)"). Ticket
+  [imputation-protocol/119](tickets/imputation-protocol/119-b2-follow-up.md). A follow-up of E236; E236's Outcome is
+  unchanged.
+- **Hypothesis:** B2 (`configs/v2.json` with `EPOCHS_PRE` 0, `EPOCHS_DECODE` 750), better than v1 + row on 5 of 16
+  Block 2 variants and worse on none, and v2 worse than B2 on 5 of 16, beats v1 and v2 on E236's Block 1 and Block 3.
+- **Scenarios:** B2 on Block 1 (12 tables × MCAR 20–80nan × seeds 7001–7003, 144 runs) and Block 3 (`pendigits`,
+  `letter`, `vehicle`, `biodeg` × `marf_60nan`, `probit_60nan` × the same seeds, 24 runs), same folds; v1, v2, the
+  live baselines, TabPFN v2 and ReMasker reused from E236.
+- **Disclosures:** not held out for B2: Blocks 1 and 3 were read for every other arm, and B2 was picked from Block 2's
+  ablation; B2 against v2 changes pre-training and decode epochs together (ticket).
+- **Measures and decision rule:** E236's. Block 1: two calls with E236's primary rule, B2 against v1 and B2 against v2,
+  Holm over the two; B2 against the five opponents with Holm over five. Block 3: E236's tally rule pooled over 8
+  variants. Read once after all 168 runs (ticket).
+- **Results:** (at the read)
+- **Conclusion:** (at the read)
+- **Sources:** ticket imputation-protocol/119; `configs/v2.json`; `scripts/explore/cell.py`, `card_daemon.sh`,
+  `e236_read.py`; MLflow tags `stage=confirm`, `experiment=e237-*`; state `/scratch/diogoneiss/explore/e237-*`.

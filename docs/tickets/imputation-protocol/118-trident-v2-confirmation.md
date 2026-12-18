@@ -116,6 +116,25 @@ all four blocks, one ADR for the bundle after the read.
     on `letter`.
   - Block 4, when it is read, shows TabPFN v2 plain and with 20% NaN in its context side by side.
 
+- **Block 4 amended 2026-12-18 10:16 GMT-3, on the user's word, before any Block 4 cell ran** ("o `gorgona8` já está
+  sem rota há 6 dias — não vamos esperar. Dispare o Bloco 4 agora usando os CSVs já presentes no `medusa1` ... Rode
+  no Bloco 4: `v2`, `v1`, **`B2`** ... além de `TabPFN v2` puro e `TabPFN v2` com 20% NaN no contexto (`PM`) nas
+  variantes `natural`"):
+  - **Tables:** medusa1's copies, every file matching `datasets/external_tables.sha256` (checked 2026-12-18):
+    `mimic-sofa_natural`, `mimic-cardio_natural`, `mimic-wide_natural` and the tmatch variants
+    `mimic-sofa-donor_tmatch_20nan`, `mimic-cardio-donor_tmatch_20nan`, `mimic-wide-donor_tmatch_20nan`; seeds
+    7001–7003.
+  - **Limitation, declared before the run:** these tables were built by `datasets/build_mimic.py`, which clips each
+    variable's observed values to its 0.5th and 99.5th percentiles (`CLIP_PERCENTILES`) over the whole cohort, before
+    any fold exists; the rebuild with fixed physiological bounds planned above did not happen (gorgona8 unreachable).
+    Scaling, PLE bins and category vocabularies are still fitted per training fold (`FOLD_PREPROCESSING fold`).
+  - **Arms:** v2, v1 and B2 (`configs/v2.json` with `EPOCHS_PRE` 0, `EPOCHS_DECODE` 750, as in Block 2's ablation;
+    experiment `e236-b4-b2`), 18 runs each; TabPFN v2 plain on the six variants and with 20% NaN in its context
+    (`tabpfn_cell.py <variant> <seed> 0.2`) on the three natural ones, side by side in the read. Descriptive, as
+    before: per-variant tallies and medians, no call.
+  - Cells wait in the queue behind other users' jobs under the daemon's 8 GB rule; the offline TabPFN lane waits the
+    same way.
+
 ## Checks (no score)
 
 - `configs/v2.json` parses to the `b2-pretrain` configuration of exploration (row mask 0.15–0.75, PLE 16 bins, GELU,
