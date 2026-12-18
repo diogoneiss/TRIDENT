@@ -26,6 +26,11 @@ motivated by its Block 2 ablation; it changes nothing in E236's rules or its rec
 - B2 differs from v2 in two things at once, no pre-training and 750 decode epochs instead of 450, so B2 against v2
   measures the pair, not pre-training alone.
 
+- **Held 2026-12-18 11:09 GMT-3, on the user's word, before any E237 cell ran** ("quando acabar esse bloco 4 pode dar
+  uma pausa na fila pra deixar o lucas rodar"; then "não dispare E237 nem `timing.txt` ... sem o meu ok explícito"): the 168
+  cells were taken out of the queue into `/scratch/diogoneiss/explore/queue/held-e237.txt`, unchanged; they run only on the
+  user's go.
+
 ## Measures and decision rule (fixed before the read)
 
 - E236's unit, Nadeau–Bengio per-variant intervals, per-table relative gaps, Wilcoxon over tables and panel, unchanged.

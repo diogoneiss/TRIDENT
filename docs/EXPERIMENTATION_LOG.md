@@ -7350,6 +7350,8 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** E236's. Block 1: two calls with E236's primary rule, B2 against v1 and B2 against v2,
   Holm over the two; B2 against the five opponents with Holm over five. Block 3: E236's tally rule pooled over 8
   variants. Read once after all 168 runs (ticket).
+- **Amendment 2026-12-18 11:09 GMT-3 (user's word, before any E237 cell ran):** held; the 168 cells wait outside the queue
+  until the user's go, to leave the cards to another user after Block 4 (ticket).
 - **Results:** (at the read)
 - **Conclusion:** (at the read)
 - **Sources:** ticket imputation-protocol/119; `configs/v2.json`; `scripts/explore/cell.py`, `card_daemon.sh`,
