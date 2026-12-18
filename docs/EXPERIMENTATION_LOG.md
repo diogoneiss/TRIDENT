@@ -7313,8 +7313,14 @@ fails when an entry has no row or a row no entry.
   inference as a [forward passes, impute window] bracket; the card polled every 30 s; the pass keeps no score (ticket).
   Then, on the user's word: `impute_seconds` is TRIDENT's forward passes alone; `fit`/`predict`/`total_seconds` per arm;
   `exclusive` per item; the pass runs only on a card free of other users' jobs, else the user is asked (ticket).
-- **Results:** (at the read)
-- **Conclusion:** (at the read)
+- **Results (partial, Block 1, read once 2026-12-18 07:25 GMT-3;
+  [report](reports/e236-block1.md)):** 144 / 144 runs per arm, no FAILED. Primary call v2 against v1 **mixed**:
+  median gap −0.3%, Wilcoxon p = 0.569 over 12 tables, MAE and `dist_score` gates pass, variants 9 better / 34 none /
+  5 worse of 48. v2 ahead of the bar (Holm p = 0.012), missForest (0.031) and ReMasker (0.031); no call against
+  `strong_live` (0.233) or TabPFN v2 (+2.1% for v2, Holm p = 0.054, 3 / 22 / 23). At 80nan v2 against v1 6 / 6 / 0.
+  v2's summed fold time 2× v1's (indicative). On the user's word, the full v2 bundle is not promoted; no ADR before
+  Blocks 2–4 are read (ticket). Blocks 2–4: at their reads.
+- **Conclusion:** (after Blocks 2–4)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
   `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state
   `/scratch/diogoneiss/explore/e236-*`.

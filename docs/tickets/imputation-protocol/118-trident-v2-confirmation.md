@@ -131,4 +131,23 @@ estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4
 
 ## Outcome
 
-(added at the read)
+- **Block 1, read once 2026-12-18 07:25 GMT-3** (`scripts/explore/e236_read.py 1` at `139f604`; full report
+  [e236-block1.md](../../reports/e236-block1.md)). Coverage complete: 144 / 144 runs per arm, no FAILED, TabPFN v2
+  144 / 144 and ReMasker 96 / 96 CSVs, TabPFN's mean/mode equal to every run's own.
+  - **Primary call, v2 against v1: mixed.** `impute_score` median per-table gap −0.3%, Wilcoxon p = 0.569 over the 12
+    tables (v2 ahead on 8, behind on `texture` +3.1%, `mfeat-zernike` +2.2%, `wdbc` +1.3%, `climate` +0.6%); gates
+    pass (MAE p = 0.77, `dist_score` p = 0.622, v2 ahead on both); variants better 9 / none 34 / worse 5 of 48 (over
+    the ≤ 3 that "supported" allows). Summed fold `total_seconds` 28.9 h for v2 against 14.3 h for v1 (shared cards,
+    indicative).
+  - **Opponents (Holm over five):** v2 ahead of the bar (−5.3%, Holm p = 0.012; 30 / 13 / 5), missForest (−6.8%,
+    0.031; 28 / 16 / 4) and ReMasker (8 tables, −12.0%, 0.031; 28 / 3 / 1); no call against `strong_live` (−0.8%,
+    0.233; 15 / 22 / 11) and TabPFN v2 (+2.1%, 0.054; 3 / 22 / 23). v1, without calls: −3.7% / −4.9% / −0.8% /
+    +3.4% / −11.4% against the same five, 3 / 16 / 29 against TabPFN v2. TabPFN v2's MAE is lower than v2's (+6.7% for
+    v2, unadjusted p = 0.002, panel only).
+  - **Descriptive:** at 80nan v2 against v1 is better 6 / none 6 / worse 0 (median −1.7%); at 20–60nan 1 better and
+    1–2 worse per rate.
+  - **The user's word (2026-12-18, before Blocks 2–3 were read):** with Block 1 mixed, the full v2 bundle (PLE + row
+    masking) is not promoted as the default; no ADR until Blocks 2–4 are read. The questions put to Block 2's ablation
+    (v1, v1 + row, B2, v2), its large tables (`pendigits`, `letter`) and Block 3: whether the 80nan gain comes from
+    `MASK_RULE row` alone, and whether PLE accounts for the 2× cost and the losses on `texture` and `mfeat-zernike`.
+- Blocks 2–4: (added at their reads)
