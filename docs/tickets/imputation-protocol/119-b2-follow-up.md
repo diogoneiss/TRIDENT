@@ -31,6 +31,13 @@ motivated by its Block 2 ablation; it changes nothing in E236's rules or its rec
   cells were taken out of the queue into `/scratch/diogoneiss/explore/queue/held-e237.txt`, unchanged; they run only on the
   user's go.
 
+- **Resumed 2026-12-19 00:34 GMT-3, on the user's go, before any E237 cell ran** ("Encadeie o E237 ... para começar
+  automaticamente assim que o `timing.txt` terminar, usando as duas placas"): E236's timing pass started on card 0 at
+  00:34 GMT-3 (both cards free); the 168 held cells, unchanged, return to the queue under its lock when that pass's lane
+  ends (`/scratch/diogoneiss/explore/e236-offline/e237_after_timing.sh`), on the same `src/` as E236. The user also asked
+  that the read include B2 against each classical baseline of Block 1, descriptive and without a call, as E236's
+  addendum: `scripts/explore/e236_baselines.py --e237`, its selftest committed before the read.
+
 ## Measures and decision rule (fixed before the read)
 
 - E236's unit, Nadeau–Bengio per-variant intervals, per-table relative gaps, Wilcoxon over tables and panel, unchanged.

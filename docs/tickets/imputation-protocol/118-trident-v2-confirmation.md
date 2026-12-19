@@ -181,4 +181,16 @@ estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4
   - **Block 3, on tallies over 8 variants pooled:** v2 against v1 **refuted** (1 / 5 / 2; MAR 0 / 2 / 2, MNAR
     1 / 3 / 0); against the bar, missForest and `strong_live` **supported** (6 / 2 / 0, 4 / 4 / 0, 4 / 4 / 0);
     against TabPFN v2 **mixed** (2 / 4 / 2; MAR 0 / 2 / 2, MNAR 2 / 2 / 0).
-- Block 4: (added at its read)
+- **Block 4 (MIMIC-IV, descriptive), read once 2026-12-18 21:19 GMT-3** (`e236_read.py 4`, reader as committed in
+  `eca4973`; report [e236-block4.md](../../reports/e236-block4.md)). Coverage complete: v2, v1 and B2 18 / 18 runs
+  each, no FAILED; TabPFN v2 18 / 18 and TabPFN v2 PM 9 / 9 CSVs, mean/mode equal to every run's own. Limitations as
+  declared: the cohort-level 0.5/99.5 percentile clip, and TabPFN's 10,000-row context cap binding on `mimic-wide`.
+  - **Arms among themselves:** v2 against v1 +0.1% (0 / 6 / 0), B2 against v2 +0.2% (0 / 6 / 0), B2 against v1 +0.4%
+    (0 / 5 / 1, worse on `mimic-wide-donor_tmatch_20nan` by 0.3%). Summed fold hours (shared cards): v2 32.1, v1
+    18.6, B2 12.2.
+  - **v2 against the opponents** (`impute_score` median gap, better / none / worse of 6): bar −3.0% (3 / 3 / 0),
+    missForest −5.1% (6 / 0 / 0), `strong_live` −2.3% (3 / 3 / 0), TabPFN v2 plain −5.2% (4 / 1 / 1, worse on
+    `mimic-sofa-donor_tmatch_20nan` +2.9%), TabPFN v2 PM, natural only, −1.0% (1 / 2 / 0; MAE +5.3%, worse on 2 of 3).
+    B2 alike: −2.6%, −4.9%, −1.9%, −4.9% (4 / 2 / 0), PM −0.7% (1 / 2 / 0). Side by side on the natural variants,
+    PM is ahead of plain TabPFN on all three (`impute_score` 0.892 / 0.816 / 0.690 against 0.896 / 0.849 / 0.764 on
+    sofa / cardio / wide); v2's −12.8% against plain TabPFN on `mimic-wide_natural` comes with the context cap.

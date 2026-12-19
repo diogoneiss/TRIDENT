@@ -7324,7 +7324,11 @@ fails when an entry has no row or a row no entry.
   [Block 3](reports/e236-block3.md)), no FAILED: Block 2 v2 against v1 mixed (5 / 10 / 1 of 16), bar supported,
   missForest, `strong_live` and TabPFN v2 mixed (TabPFN 5 / 6 / 5); ablation v1 + row against v1 5 / 7 / 4, B2
   against v1 + row 5 / 11 / 0, v2 against B2 0 / 11 / 5. Block 3 v2 against v1 refuted (1 / 5 / 2 of 8), bar,
-  missForest, `strong_live` supported, TabPFN v2 mixed (2 / 4 / 2). Block 4: at its read.
+  missForest, `strong_live` supported, TabPFN v2 mixed (2 / 4 / 2). **Block 4 (MIMIC-IV, descriptive), read once 2026-12-18 21:19 GMT-3**
+  ([report](reports/e236-block4.md)), 18 / 18 runs per arm, no FAILED: v2, v1 and B2 tie among themselves (v2 against v1
+  0 / 6 / 0, B2 against v2 0 / 6 / 0) at summed fold hours 32.1 / 18.6 / 12.2; v2 ahead of missForest 6 / 0 / 0, the bar
+  and `strong_live` 3 / 3 / 0 each, TabPFN v2 plain 4 / 1 / 1 (−5.2%), TabPFN v2 PM on the natural variants 1 / 2 / 0
+  (−1.0%; MAE +5.3%, PM ahead). Limitations: cohort-level percentile clip; TabPFN's 10,000-row context cap on `mimic-wide`.
 - **Amendment 2026-12-18 10:16 GMT-3 (user's word, before any Block 4 cell ran):** Block 4 runs now on medusa1's
   MIMIC-IV tables (checksums as `datasets/external_tables.sha256`), declaring their cohort-level 0.5/99.5 percentile
   clip (`build_mimic.py`) as a limitation; arms v2, v1 and B2, TabPFN v2 plain and with 20% NaN in its context on the
@@ -7352,6 +7356,9 @@ fails when an entry has no row or a row no entry.
   variants. Read once after all 168 runs (ticket).
 - **Amendment 2026-12-18 11:09 GMT-3 (user's word, before any E237 cell ran):** held; the 168 cells wait outside the queue
   until the user's go, to leave the cards to another user after Block 4 (ticket).
+- **Amendment 2026-12-19 00:34 GMT-3 (user's go, before any E237 cell ran):** resumed; the cells return to the queue
+  when E236's timing pass ends, on the same `src/`; the read adds B2 against each Block 1 baseline, descriptive
+  (`e236_baselines.py --e237`) (ticket).
 - **Results:** (at the read)
 - **Conclusion:** (at the read)
 - **Sources:** ticket imputation-protocol/119; `configs/v2.json`; `scripts/explore/cell.py`, `card_daemon.sh`,

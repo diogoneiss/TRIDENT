@@ -1,7 +1,11 @@
 """E236 Block 1 against each classical baseline, one by one: a post-hoc, descriptive addendum (no call).
 
     uv run --python 3.11 python -B scripts/explore/e236_baselines.py [--root DIR] > docs/reports/e236-block1-baselines.md
+    uv run --python 3.11 python -B scripts/explore/e236_baselines.py --e237 > docs/reports/e237-block1-baselines.md
     uv run --python 3.11 python -B scripts/explore/e236_baselines.py --selftest
+
+``--e237`` adds E237's B2 (`e237-b1-b2`, ticket imputation-protocol/119) as a third arm: B2 against each baseline and a
+B2 column per table; the v2 and v1 rows and the reproduction check are unchanged.
 
 Reads only E236 Block 1's two experiments (hardcoded below), through the reader's own helpers (scripts/explore/e236_read.py):
 each baseline is taken from the same run, on the same folds, as the arm it is compared with. Exits 1, writing no report,
@@ -45,6 +49,7 @@ from scripts.explore.e236_read import (  # noqa: E402
 from scripts.explore.report import DEFAULT_ROOT, finished_runs, markdown  # noqa: E402
 
 EXPERIMENTS = {"v2": "e236-b1-v2", "v1": "e236-b1-v1"}  # Block 1 only: never glob e236-*
+E237 = {"B2": "e237-b1-b2"}
 BASELINES = ("mean_mode", "knn5", "knn10", "hgb", "lgbm", "missforest", "ice", "softimpute", "condexp")
 ENVELOPES = ("bar", "strong_live")
 LABELS = {"knn5": "kNN5", "knn10": "kNN10", "hgb": "HGB", "lgbm": "LightGBM (`lgbm`)", "ice": "ICE",
@@ -95,8 +100,10 @@ def matrix(arms: Mapping[str, Arm], res: Mapping[tuple[str, str], Mapping[str, P
     """Per table, the mean over levels of paired means: v2 and v1 on the folds they share, each baseline from v2's runs
     on v2's folds (section 5 of the Block 1 read)."""
     arm_pairs = _against(arms, "v2", "v1", "impute_score")
+    b2_pairs = _against(arms, "B2", "v2", "impute_score") if "B2" in arms else None  # B2 on the folds it shares with v2
     return [[table, _table_cell(arm_pairs, table, levels, "a"), _table_cell(arm_pairs, table, levels, "b"),
-             *(_table_cell(res[("v2", b)], table, levels, "b") for b in BASELINES)] for table in tables]
+             *(_table_cell(res[("v2", b)], table, levels, "b") for b in BASELINES),
+             *([_table_cell(b2_pairs, table, levels, "a")] if b2_pairs is not None else [])] for table in tables]
 
 
 def arms_agree(arms: Mapping[str, Arm]) -> dict[str, float]:
@@ -121,7 +128,7 @@ def reproduction(block1: str, rows: list[Row], cells: list[list[str]]) -> list[s
              for line in block1.split("## 3.")[1].split("## 4.")[0].splitlines() if line.startswith("| ")}
     bad = []
     for a, b, tables, variants, median, p, tally in rows:
-        if b not in {label(name) for name in CHECKED}:
+        if b not in {label(name) for name in CHECKED} or a not in EXPERIMENTS:  # the Block 1 read has no B2
             continue
         theirs = found.get((f"| {a}", b))
         mine = [a, b, tables, variants, median, p, tally]
@@ -147,16 +154,20 @@ def render(arms: Mapping[str, Arm], block1: str, tables: tuple[str, ...] = PRIMA
     bad = reproduction(block1, rows, cells)
     agree = arms_agree(arms)
     expected = len(tables) * len(levels) * len(SEEDS)
-    coverage = "; ".join(f"**{a}** (`{EXPERIMENTS[a]}`): {sum(int(f['seed'].nunique()) for f in arm.values())} / "
+    coverage = "; ".join(f"**{a}** (`{({**EXPERIMENTS, **E237})[a]}`): {sum(int(f['seed'].nunique()) for f in arm.values())} / "
                          f"{expected} runs, population {', '.join(sorted({str(f['population'].iloc[0]) for f in arm.values()}))}"
                          for a, arm in arms.items())
     differ = [f"{label(n)} ({v:.3g})" for n, v in agree.items() if not (np.isfinite(v) and v < 1e-9)]
+    b2 = "B2" in arms
     out = [
-        FIRST_LINE,
-        "# E236 block 1: v2 and v1 against each classical baseline (descriptive)",
+        FIRST_LINE if not b2 else ("E237 (ticket imputation-protocol/119), descriptive, no call: B2 beside E236's v2 "
+                                   "and v1 against each classical baseline on Block 1."),
+        "# E236 block 1: v2 and v1 against each classical baseline (descriptive)" if not b2 else
+        "# E237 block 1: B2, v2 and v1 against each classical baseline (descriptive)",
         "Computed with `uv run --python 3.11 python -B scripts/explore/e236_baselines.py > "
         "docs/reports/e236-block1-baselines.md` on the committed reader (`scripts/explore/e236_read.py` as of eca4973"
-        "), reading only `e236-b1-v2` and `e236-b1-v1`. Same definitions as "
+        "), reading only " + " and ".join(f"`{e}`" for e in [*EXPERIMENTS.values(), *(E237.values() if b2 else [])])
+        + ". Same definitions as "
         "[the Block 1 read](e236-block1.md): gap = (A − B) / B of paired fold means (negative is A ahead); median gap = "
         "median over tables of the per-table mean gap; Wilcoxon p = two-sided signed-rank test over those per-table "
         "means, **unadjusted and descriptive** (no Holm, no call: the 16 comparisons against the eight other single "
@@ -188,14 +199,15 @@ def render(arms: Mapping[str, Arm], block1: str, tables: tuple[str, ...] = PRIMA
         "## Per table, impute_score",
         f"Mean over the {len(levels)} rates of paired means: v2 and v1 on the folds they share, each baseline from v2's "
         "runs on v2's folds. `*` = read on fewer levels, or fewer than 15 fold pairs on a level.",
-        markdown(["table", "v2", "v1", *(label(b) for b in BASELINES)], cells),
+        markdown(["table", "v2", "v1", *(label(b) for b in BASELINES), *(["B2"] if b2 else [])], cells),
+        *(["B2's column: its mean on the folds it shares with v2 (all, when both are complete)."] if b2 else []),
     ]
     return "\n\n".join(out) + "\n", bad
 
 
-def read(root: Path, block1: str) -> tuple[str, list[str]]:
+def read(root: Path, block1: str, e237: bool = False) -> tuple[str, list[str]]:
     variants = {f"{table}_{level}" for table in PRIMARY for level in MCAR}
-    arms = {a: load(root, experiment, variants) for a, experiment in EXPERIMENTS.items()}
+    arms = {a: load(root, experiment, variants) for a, experiment in {**EXPERIMENTS, **(E237 if e237 else {})}.items()}
     for a, arm in arms.items():
         runs = sum(int(f["seed"].nunique()) for f in arm.values())
         if runs != len(variants) * len(SEEDS):
@@ -241,18 +253,30 @@ def selftest() -> None:
         assert "| v2 | kNN10 | 0 | 0 | — | — | — |" in text and "| wdbc | 0.7" in text, text
         assert reproduction(fake.replace(rows[("v1", "bar")][6], "9 / 9 / 9", 1), list(rows.values()), cells)
         assert reproduction(fake.replace(f"| {cells[0][1]} |", "| 0.1234 |", 1), list(rows.values()), cells)
+        # --e237: B2's rows and column join, the v2 and v1 output and the check stay as they were.
+        for table in tables:
+            for level in levels:
+                for seed in SEEDS:
+                    _fake_run(root, "e237-b1-b2", f"{table}_{level}", seed, 0.60)
+        with3 = {**arms, "B2": load(root, "e237-b1-b2", variants)}
+        text3, bad3 = render(with3, fake, tables, levels)
+        assert not bad3 and "| B2 | kNN5 | 3 | 6 |" in text3 and text3.splitlines()[0].startswith("E237"), bad3
+        assert "| v2 | kNN5 |" in text3 and [ln for ln in text.splitlines() if ln.startswith("| v")] == [
+            ln for ln in text3.splitlines() if ln.startswith("| v")], "v2/v1 rows changed"
+        assert matrix(with3, results(with3), tables, levels)[0][-1].startswith("0.6"), "B2 column"
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--selftest", action="store_true")
+    parser.add_argument("--e237", action="store_true", help="add E237's B2 (e237-b1-b2) as a third arm")
     args = parser.parse_args(argv)
     if args.selftest:
         selftest()
         print("selftest ok")
         return
-    text, bad = read(args.root, BLOCK1.read_text(encoding="utf-8"))
+    text, bad = read(args.root, BLOCK1.read_text(encoding="utf-8"), args.e237)
     if bad:
         sys.exit("reproduction check FAILED, no report:\n" + "\n".join(bad))
     print(text, end="")
