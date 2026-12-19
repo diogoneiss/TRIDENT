@@ -7333,6 +7333,9 @@ fails when an entry has no row or a row no entry.
   MIMIC-IV tables (checksums as `datasets/external_tables.sha256`), declaring their cohort-level 0.5/99.5 percentile
   clip (`build_mimic.py`) as a limitation; arms v2, v1 and B2, TabPFN v2 plain and with 20% NaN in its context on the
   natural variants; descriptive (ticket).
+- **Amendment 2026-12-19 00:57 GMT-3 (user's go, before any timing number was read):** card 0 stays exclusive to the
+  timing pass while E237 runs beside it on card 1 (card 0's queue daemon stopped until the pass ends); stated beside the
+  timing numbers (ticket).
 - **Conclusion:** (after Blocks 2–4)
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
   `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state

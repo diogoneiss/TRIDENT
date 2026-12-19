@@ -135,6 +135,15 @@ all four blocks, one ADR for the bundle after the read.
   - Cells wait in the queue behind other users' jobs under the daemon's 8 GB rule; the offline TabPFN lane waits the
     same way.
 
+- **Timing pass amended 2026-12-19 00:57 GMT-3, on the user's go, before any timing number was read:** the pass started
+  at 00:34 GMT-3 on card 0 with both cards free, one process at a time as fixed. From 00:57, E237's 168 cells
+  (ticket 119) run beside it on card 1 only: card 0's queue daemon was stopped, so no queue cell enters card 0, which
+  stays exclusive to the timing pass (`exclusive=true` per item still means no other process on card 0); the daemon
+  comes back when the timing lane ends (`/scratch/diogoneiss/explore/e236-offline/card0_after_timing.sh`). The timing
+  items from the second one on therefore share the host (CPU, memory, PCIe) with up to four E237 cells on the other
+  card; the first item (B2, `pendigits_60nan`) ran with the host otherwise idle. Read as before; this condition is
+  stated beside the numbers.
+
 ## Checks (no score)
 
 - `configs/v2.json` parses to the `b2-pretrain` configuration of exploration (row mask 0.15–0.75, PLE 16 bins, GELU,
