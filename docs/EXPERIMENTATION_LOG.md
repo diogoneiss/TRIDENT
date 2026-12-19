@@ -7414,6 +7414,14 @@ fails when an entry has no row or a row no entry.
   call: per scenario and method, the median over variants of B2 − method and per-variant Nadeau–Bengio better/worse/none counts;
   preview (truth, classics, B2, TabPFN v2) then full read, the preview not revised. Read once per stage; FAILED
   items reported, not rerun without the user's go (ticket).
+- **Amendment 2026-12-19 13:37 GMT-3 (before any read; no E238 score seen):** Front 2's GPU fills are checked against
+  the offline CSV of the same fit, `impute/induced/baseline/<m>/impute_score`, rtol 1e-6, atol 0; the full stage is a
+  separate CSV set (truth, B2, ReMasker, MaCoDE), so preview rows are never recomputed; two extra stops per fold
+  (observed test cells equal the sibling's, categorical fills spelt as a truth value); each Front 2 read prints its
+  refit's drift from E236's recorded scores (TabPFN v2 at the preview, ReMasker Block 1 at the full read). Front 1:
+  a stage is also stopped by a call-bearing `impute_score` that is not finite on a fold; a variant with a reported
+  problem (mismatch, FAILED) is excluded and reported once the user names it, n stays the block's full count and the
+  Block 1 Wilcoxon runs over the tables left (ticket).
 - **Results:** (at the reads)
 - **Conclusion:** (at the reads)
 - **Sources:** ticket imputation-protocol/120; `configs/b2.json`; `src/training/macode.py`, `remasker.py`;

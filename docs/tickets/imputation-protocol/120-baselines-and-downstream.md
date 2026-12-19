@@ -80,6 +80,16 @@ reported, never silently used.
 - **Read once per stage,** after every item of that stage has finished. Front 1's stages: MaCoDE Block 1; MaCoDE
   Blocks 2–3; MaCoDE Block 4; ReMasker Blocks 2–3; not-MIWAE. The reader and its selftest are committed before the
   first read. A FAILED item is reported and not rerun without the user's go.
+- **Amendment 2026-12-19 13:37 GMT-3 (before any read; no E238 score seen), how the reader
+  (`scripts/explore/e238_read.py`) applies the two rules above:** a stage is read only when no item is open, missing
+  its B2 run, failing the mean/mode check or the protocol flags, or carrying a call-bearing `impute_score` that is not
+  finite on some fold (a diverged fit still exports, since `check_fills` compares with `equal_nan`; the check prints
+  fold numbers, never a value). An item with such a problem (a mismatch, a FAILED item) is excluded and reported once
+  the user names its variant (`--exclude`): the whole variant leaves the read, so every variant read keeps its 15 fold
+  pairs, and it is listed under Excluded with the reason found; a name with nothing found against it is refused. Until
+  every problem is named the reader prints coverage only (exit 3). Read with exclusions, the tally keeps the block's
+  full variant count as n (16, 8, 4) and the Block 1 Wilcoxon runs over the tables left; both are printed. After the
+  join, a call-bearing variant without 15 finite fold pairs also stops the read.
 
 ## Front 2 · A short downstream reading (descriptive, no call)
 
@@ -115,6 +125,20 @@ reported, never silently used.
   comparable with the 12-table medians of the other methods.
 - **Staged read, fixed now:** a **preview** with truth, the classics, B2 and TabPFN v2 as soon as all their units
   exist; then the **full read** adding MaCoDE and ReMasker. The preview's numbers are not revised by the full read.
+- **Amendment 2026-12-19 13:37 GMT-3 (before any read; no E238 score seen):**
+  - **GPU methods' check, fixed:** each GPU fill (TabPFN v2, ReMasker, MaCoDE) rescored must give the offline CSV
+    of the same fit, `impute/induced/baseline/<m>/impute_score`, at rtol 1e-6, atol 0. The fills and the CSV come
+    from one fit, and the runner wrote only fills that reproduced that score at 1e-6
+    (`fold_fills_export.check_fills`), so GPU nondeterminism cannot enter this check.
+  - **The full stage is a separate CSV set** of truth, B2, ReMasker and MaCoDE per unit (the readers' fits are
+    deterministic and refit there), so no preview row is recomputed and the full tally prints only the two added
+    methods.
+  - **Two further stops per fold**, beyond the ticket's: every observed test cell equals the complete sibling's in
+    the fold's scale, and every categorical fill is spelt as some truth value of its column.
+  - **Drift, as Disclosures promise:** the preview's tally also prints TabPFN v2's drift from E236's recorded
+    `impute_score` (`/scratch/diogoneiss/explore/e236-offline/tabpfn`), the full read's prints the ReMasker Block 1
+    refits' (`e236-offline/remasker`): |E238 − E236| / E236 per (variant, seed, fold), median and max per block, items
+    without five finite pairs named. Computed only at those reads.
 
 ## Disclosures
 

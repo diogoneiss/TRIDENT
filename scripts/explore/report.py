@@ -81,14 +81,37 @@ def dist_score(cells: pd.DataFrame, naive: Mapping[str, float]) -> float:
     return score
 
 
+def per_column_table(run: Path, population: str) -> pd.DataFrame | None:
+    """The run's ``per_column_imputation.csv`` rows on ``population``; None when the run kept none."""
+    path = run / "metrics" / "per_column_imputation.csv"
+    if not path.exists():
+        return None
+    per_column = pd.read_csv(path, dtype={"column": str, "population": str}, keep_default_na=False)
+    return per_column[per_column["population"] == population]
+
+
+def cells_dist_score(cells: pd.DataFrame, per_column: pd.DataFrame, fold: int) -> float | None:
+    """``dist_score`` of one fold's cells (``column``, ``kind``, ``actual``, ``imputed``), the mean/mode distances read
+    from that fold's per-column rows; None when a column has no mean/mode row."""
+    rows = per_column[per_column["fold"] == fold].set_index(["column", "metric"])["value"]
+    naive: dict[str, float] = {}
+    try:
+        for column, kind in cells[["column", "kind"]].drop_duplicates().itertuples(index=False):
+            if kind == NUMERICAL:
+                naive[str(column)] = float(rows[(column, "baseline/mean_mode/mae_num_z")])
+            else:
+                naive[str(column)] = 1.0 - float(rows[(column, "baseline/mean_mode/acc_cat")])
+    except KeyError:
+        return None
+    return dist_score(cells, naive)
+
+
 def fold_dist_scores(run: Path, population: str) -> dict[int, float]:
     """``dist_score`` per fold from the cell ledgers; empty when the run kept no ledger or per-column table."""
-    per_column_path = run / "metrics" / "per_column_imputation.csv"
+    per_column = per_column_table(run, population)
     ledgers = sorted((run / "imputation").glob("imputation_fold_*_cells.csv"))
-    if not per_column_path.exists() or not ledgers:
+    if per_column is None or not ledgers:
         return {}
-    per_column = pd.read_csv(per_column_path, dtype={"column": str, "population": str}, keep_default_na=False)
-    per_column = per_column[per_column["population"] == population]
     scores: dict[int, float] = {}
     for ledger in ledgers:
         match = _LEDGER.search(ledger.name)
@@ -97,18 +120,9 @@ def fold_dist_scores(run: Path, population: str) -> dict[int, float]:
         fold = int(match[1])
         # As strings, NA spellings included: a category named "NA" or "None" must stay a category.
         cells = pd.read_csv(ledger, usecols=["column", "kind", "population", "actual", "imputed"], dtype=str, keep_default_na=False)
-        cells = cells[cells["population"] == population]
-        rows = per_column[per_column["fold"] == fold].set_index(["column", "metric"])["value"]
-        naive: dict[str, float] = {}
-        try:
-            for column, kind in cells[["column", "kind"]].drop_duplicates().itertuples(index=False):
-                if kind == NUMERICAL:
-                    naive[str(column)] = float(rows[(column, "baseline/mean_mode/mae_num_z")])
-                else:
-                    naive[str(column)] = 1.0 - float(rows[(column, "baseline/mean_mode/acc_cat")])
-        except KeyError:
-            continue  # no mean/mode row for a column: leave this fold's dist_score blank, keep the table
-        scores[fold] = dist_score(cells, naive)
+        score = cells_dist_score(cells[cells["population"] == population], per_column, fold)
+        if score is not None:  # no mean/mode row for a column: leave this fold's dist_score blank, keep the table
+            scores[fold] = score
     return scores
 
 
