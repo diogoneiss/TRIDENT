@@ -7343,7 +7343,7 @@ fails when an entry has no row or a row no entry.
 
 ### E237 · Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? (pre-registered 2026-12-18 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-18 GMT-3, on the user's go of 2026-12-18 ("quero avaliar o braço
+- **Status:** done (mixed), read 2026-12-19; pre-registered 2026-12-18 GMT-3, on the user's go of 2026-12-18 ("quero avaliar o braço
   congelado `B2` ... também nos Blocos 1 (144 células) e 3 (24 células)"). Ticket
   [imputation-protocol/119](tickets/imputation-protocol/119-b2-follow-up.md). A follow-up of E236; E236's Outcome is
   unchanged.
