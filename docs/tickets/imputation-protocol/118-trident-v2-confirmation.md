@@ -203,3 +203,14 @@ estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4
     B2 alike: −2.6%, −4.9%, −1.9%, −4.9% (4 / 2 / 0), PM −0.7% (1 / 2 / 0). Side by side on the natural variants,
     PM is ahead of plain TabPFN on all three (`impute_score` 0.892 / 0.816 / 0.690 against 0.896 / 0.849 / 0.764 on
     sofa / cardio / wide); v2's −12.8% against plain TabPFN on `mimic-wide_natural` comes with the context cap.
+- **Timing pass, read 2026-12-19** (`scripts/explore/e236_timing.py`; report [e236-timing.md](../../reports/e236-timing.md)):
+  20 / 20 items, 5 folds each, `exclusive=true` on every item (card 0 alone; E237 on card 1 from 00:57 GMT-3, per the
+  amendment). Median fold, descriptive:
+  - **Training:** the three TRIDENT arms cost the same within 17%: B2 / v1 0.93–1.01×, v2 / v1 0.87–0.92×, B2 / v2
+    1.03–1.17× (v2's 300 pre-training plus 450 decode epochs run slightly faster than B2's 750 decode epochs). The 2×
+    summed fold hours of v2 against v1 in Block 1 came from shared cards, not from the arm. ReMasker trains 4.0–7.0×
+    longer than B2 (61.6 s to 1,347 s per fold).
+  - **Inference:** B2's forward passes take 3.6–7.1 ms per test fold, 25–152 ms for the wider window; TabPFN v2's
+    predict 1.5–10.9 s, 419–1,532× B2's forward passes (55–77× its window); ReMasker's 1.2–3.1× B2's forward passes
+    (0.11–0.25× its window). Imputing one table from scratch (training plus imputing), TabPFN v2 takes 0.08–0.59× B2's
+    time.

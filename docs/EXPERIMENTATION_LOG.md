@@ -7333,6 +7333,10 @@ fails when an entry has no row or a row no entry.
   MIMIC-IV tables (checksums as `datasets/external_tables.sha256`), declaring their cohort-level 0.5/99.5 percentile
   clip (`build_mimic.py`) as a limitation; arms v2, v1 and B2, TabPFN v2 plain and with 20% NaN in its context on the
   natural variants; descriptive (ticket).
+- **Timing pass (read 2026-12-19, [report](reports/e236-timing.md)):** 20 / 20 items, all `exclusive=true`. Training:
+  B2, v1 and v2 cost the same within 17% (B2 / v1 0.93–1.01×, v2 / v1 0.87–0.92×); Block 1's 2× summed hours for v2
+  came from shared cards. ReMasker trains 4.0–7.0× longer than B2. Inference: TabPFN v2's predict is 419–1,532× B2's
+  forward passes; ReMasker's 1.2–3.1×; from scratch (train plus impute) TabPFN v2 takes 0.08–0.59× B2's time (ticket).
 - **Amendment 2026-12-19 00:57 GMT-3 (user's go, before any timing number was read):** card 0 stays exclusive to the
   timing pass while E237 runs beside it on card 1 (card 0's queue daemon stopped until the pass ends); stated beside the
   timing numbers (ticket).
