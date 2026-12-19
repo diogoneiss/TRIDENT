@@ -272,7 +272,7 @@ fails when an entry has no row or a row no entry.
 | E233 | Does the occlusion map hold on H at 20nan and 80nan? E85's design read at H | 2026-12-14 – 2026-12-15 | 20nan supported, 80nan refuted | on H as on K: faithful on 9 of 9 at 20nan (gate AUROC 0.991), 4 of 9 at 80nan with biodeg/kc2/spambase/credit-g not faithful (gate 0.840); kc2_20nan moves from inconclusive (K) to faithful |
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
-| E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 | in progress | |
+| E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 – 2026-12-19 | mixed | v2 vs v1 mixed on Block 1 (p 0.569, 9/34/5), Block 2 mixed, Block 3 refuted, MIMIC-IV tie; ahead of bar, missForest, ReMasker; TabPFN v2 no call; same training cost; led to ADR 0039 (B2 reference) |
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
 
 ## Entries
@@ -7288,7 +7288,7 @@ fails when an entry has no row or a row no entry.
 
 ### E236 · Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? (pre-registered 2026-12-17 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-17 GMT-3. On the user's go of 2026-12-17 ("congelar o TRIDENT v2 =
+- **Status:** done (mixed), closed 2026-12-19; pre-registered 2026-12-17 GMT-3. On the user's go of 2026-12-17 ("congelar o TRIDENT v2 =
   `b2-pretrain` ... partir agora para a bateria confirmatória limpa"). Ticket
   [imputation-protocol/118](tickets/imputation-protocol/118-trident-v2-confirmation.md).
 - **Hypothesis:** the v2 bundle (`configs/v2.json`: H, fold preprocessing, row masking, PLE + GELU, pre-training
@@ -7340,7 +7340,11 @@ fails when an entry has no row or a row no entry.
 - **Amendment 2026-12-19 00:57 GMT-3 (user's go, before any timing number was read):** card 0 stays exclusive to the
   timing pass while E237 runs beside it on card 1 (card 0's queue daemon stopped until the pass ends); stated beside the
   timing numbers (ticket).
-- **Conclusion:** (after Blocks 2–4)
+- **Conclusion:** v2 does not beat v1: mixed on Block 1 (the primary call), mixed on Block 2, refuted on Block 3, tied
+  on MIMIC-IV; both are ahead of the bar, missForest and ReMasker and behind TabPFN v2 without a call. The Block 2
+  ablation pointed at B2 (v2 without pre-training), replicated as a tie in E237; the timing pass found the three
+  arms equally costly to train. The user's decision of 2026-12-19: B2 under the protocol is the imputation reference
+  ([ADR 0039](adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md)); no code default moves.
 - **Sources:** ticket imputation-protocol/118; `configs/v1.json`, `configs/v2.json`; `scripts/explore/cell.py`,
   `card_daemon.sh`, `tabpfn_cell.py`, `scoreboard.py`; MLflow tags `stage=confirm`, `experiment=e236-*`; state
   `/scratch/diogoneiss/explore/e236-*`.

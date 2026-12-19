@@ -1,0 +1,15 @@
+{
+  "DECODE_CHECKPOINT": "loss",
+  "DECODE_CALIBRATION": "none",
+  "FOLD_PREPROCESSING": "fold",
+  "MASK_RULE": "row",
+  "MASK_RATE_MIN": 0.15,
+  "MASK_RATE_MAX": 0.75,
+  "NUMERICAL_EMBEDDING": "ple",
+  "PLE_BINS": 16,
+  "ACTIVATION": "gelu",
+  "EPOCHS_PRE": 0,
+  "EPOCHS_DECODE": 750,
+  "NUMERICAL_HEAD": "mse",
+  "ENCODER_MODE": "full"
+}

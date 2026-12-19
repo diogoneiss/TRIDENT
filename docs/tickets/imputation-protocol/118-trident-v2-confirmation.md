@@ -214,3 +214,7 @@ estimate: 288 runs ≈ 12–16 h. Blocks 2–3 follow in the same queue; Block 4
     predict 1.5–10.9 s, 419–1,532× B2's forward passes (55–77× its window); ReMasker's 1.2–3.1× B2's forward passes
     (0.11–0.25× its window). Imputing one table from scratch (training plus imputing), TabPFN v2 takes 0.08–0.59× B2's
     time.
+
+- **Closed 2026-12-19.** v2 is not promoted. On the user's decision of 2026-12-19, B2 under the protocol is the
+  imputation reference configuration, as a named configuration
+  ([ADR 0039](../../adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md)); no code default moves.
