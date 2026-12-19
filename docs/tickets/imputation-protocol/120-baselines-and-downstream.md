@@ -157,6 +157,15 @@ medusa1, two RTX 5090; not-MIWAE and the classics on its CPUs. The 18 `letter` R
 same RTX 5090), on the user's word of 2026-12-19 ("pode gerar o PEDIDO SLURM para o ReMasker em letter"), with the same
 command and commit, outputs under `/scratch/diogoneiss/explore/e238-slurm-letter/` (rsynced here), and one reference
 item (`vehicle_60nan` s7001) run on both machines. The mean/mode check covers them like every other CSV.
-Estimates filled at launch (amendment).
+- **Launched 2026-12-19 13:05 GMT-3** from a pinned snapshot of commit `5b6207d` (`/scratch/diogoneiss/e238-code`,
+  `git archive`, the main checkout's venv and data linked): one shared GPU queue
+  (`/scratch/diogoneiss/explore/e238-offline/gpu.txt`, 4 workers a card, TabPFN fills first, then the rest dearest
+  first) and 6 CPU workers for not-MIWAE (`cpu_notmiwae.txt`, 2 threads each). Three first items ran alone at 12:59 to
+  time the methods and check the export on a GPU (MaCoDE `letter_60nan` s7001 about 7 min; ReMasker `vehicle_60nan`
+  s7001 311 s, fills exported and self-checked, its mean/mode equal to `e236-b2-b2`'s; not-MIWAE
+  `vehicle_probit_60nan` s7001 about 2.7 min a fold); they are items of the study, not extra runs, and were taken off
+  the queues. No score was read.
+- **Estimate at launch:** about 50 GPU-h single-process (ReMasker about 36, MaCoDE about 12, TabPFN about 2), so about
+  10–13 h on the two cards; not-MIWAE about 40 min; the downstream preview after TabPFN's fills, a few hours of CPU.
 
 ## Outcome
