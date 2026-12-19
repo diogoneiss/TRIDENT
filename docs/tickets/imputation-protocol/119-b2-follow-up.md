@@ -55,4 +55,24 @@ motivated by its Block 2 ablation; it changes nothing in E236's rules or its rec
 
 ## Outcome
 
-(added at the read)
+- **Read once 2026-12-19 06:46 GMT-3**, after all 168 runs finished (`e236_read.py 1 --e237` and `3 --e237`, reader as
+  committed in `eca4973`; reports [Block 1](../../reports/e237-block1.md), [Block 3](../../reports/e237-block3.md),
+  [baselines](../../reports/e237-block1-baselines.md)). Coverage complete: B2 144 / 144 and 24 / 24, no FAILED; TabPFN
+  v2 and ReMasker CSVs complete, TabPFN's mean/mode equal to every run's own. Summed fold hours, Block 1 (shared cards,
+  indicative): B2 11.4, v1 14.3, v2 28.9; Block 3: 4.0, 5.0, 5.6.
+- **Block 1, B2 against v1: mixed.** `impute_score` median gap −0.1%, Wilcoxon p = 0.85, Holm p over the two calls
+  0.939; variants 6 better / 37 none / 5 worse of 48; MAE gate p = 0.922 (v1 ahead, passes), `dist_score` p = 0.034
+  (B2 ahead).
+- **Block 1, B2 against v2: mixed.** Median gap +0.3%, Wilcoxon p = 0.47, Holm p 0.939; 1 / 46 / 1; MAE p = 0.322 (v2
+  ahead, passes), `dist_score` p = 0.0005 (B2 ahead).
+- **Block 1, opponents (Holm over five):** B2 ahead of the bar (−5.2%, Holm p = 0.024; 29 / 13 / 6), missForest
+  (−7.0%, 0.048; 26 / 17 / 5) and ReMasker (8 tables, −12.0%, 0.031; 27 / 4 / 1); no call against `strong_live`
+  (−0.7%, 0.266; 17 / 18 / 13) and TabPFN v2 (+2.5%, 0.054; 3 / 20 / 25; MAE +7.0%, 2 / 8 / 30, panel only). Against
+  TabPFN v2 the gap widens with the rate (+1.5% at 20nan, +4.3% at 80nan, 1 / 1 / 10). Against every single baseline
+  (descriptive): from −4.0% (ICE) to −21.1% (mean_mode), worse on at most 7 of 48 (condexp).
+- **Block 3 (tallies over 8 variants pooled):** B2 against v1 mixed (1 / 7 / 0), against v2 mixed (3 / 5 / 0; MAR
+  2 / 2 / 0), against the bar supported (6 / 2 / 0), against missForest and `strong_live` mixed (5 / 1 / 2 each), against
+  TabPFN v2 mixed (2 / 4 / 2; MAR 0 / 2 / 2, MNAR 2 / 2 / 0).
+- **Reading:** B2 neither beats nor loses to v1 or v2 on accuracy on Blocks 1 and 3, as v2 against v1 in E236; it is
+  the cheapest of the three and the best on `dist_score`. Not a held-out test for B2 (Disclosures).
+

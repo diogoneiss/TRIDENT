@@ -273,7 +273,7 @@ fails when an entry has no row or a row no entry.
 | E234 | Does the occlusion map hold on H at 60nan MCAR? E79's design read at H | 2026-12-15 | supported | on H faithful on 8 of 9 at 60nan MCAR (kc2 inconclusive, credit-g now faithful), gate AUROC 0.916; with E228 and E233 the map holds on H at 20 to 60nan MCAR |
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 | in progress | |
-| E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 | in progress | |
+| E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
 
 ## Entries
 
@@ -7362,7 +7362,14 @@ fails when an entry has no row or a row no entry.
 - **Amendment 2026-12-19 00:34 GMT-3 (user's go, before any E237 cell ran):** resumed; the cells return to the queue
   when E236's timing pass ends, on the same `src/`; the read adds B2 against each Block 1 baseline, descriptive
   (`e236_baselines.py --e237`) (ticket).
-- **Results:** (at the read)
-- **Conclusion:** (at the read)
+- **Results (read once 2026-12-19 06:46 GMT-3;** [Block 1](reports/e237-block1.md), [Block 3](reports/e237-block3.md),
+  [baselines](reports/e237-block1-baselines.md)**):** 168 / 168 runs, no FAILED. Block 1: B2 against v1 **mixed**
+  (−0.1%, Holm p = 0.939, 6 / 37 / 5), against v2 **mixed** (+0.3%, Holm p = 0.939, 1 / 46 / 1); `dist_score` gates
+  favour B2 (p = 0.034 and 0.0005). Opponents: B2 ahead of the bar (Holm p = 0.024), missForest (0.048), ReMasker
+  (0.031); no call against `strong_live` (0.266) or TabPFN v2 (+2.5%, 0.054, 3 / 20 / 25). Block 3: against v1 mixed
+  (1 / 7 / 0), v2 mixed (3 / 5 / 0), bar supported (6 / 2 / 0), TabPFN v2 mixed (2 / 4 / 2). Summed fold hours, Block 1:
+  B2 11.4, v1 14.3, v2 28.9 (indicative).
+- **Conclusion:** B2 ties v1 and v2 on accuracy at the lowest cost and the best `dist_score`; like them it is ahead of
+  the bar, missForest and ReMasker and behind TabPFN v2 without a call. Not held out for B2 (ticket).
 - **Sources:** ticket imputation-protocol/119; `configs/v2.json`; `scripts/explore/cell.py`, `card_daemon.sh`,
   `e236_read.py`; MLflow tags `stage=confirm`, `experiment=e237-*`; state `/scratch/diogoneiss/explore/e237-*`.
