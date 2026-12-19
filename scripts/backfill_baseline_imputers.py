@@ -95,6 +95,7 @@ from src.training.imputation_baselines import (  # noqa: E402
 )
 from src.training.imputation_metrics import CATEGORICAL, NUMERICAL, mean_mode_baselines  # noqa: E402
 from src.training.mirroring import mirror_run_tree  # noqa: E402
+from src.training.types import FOLD_PREPROCESSINGS  # noqa: E402
 
 # The summariser's and the tracker's own helpers, so a backfilled statistic is computed and
 # named exactly as a live run's is.
@@ -402,6 +403,8 @@ def recompute_folds(
     column lists, returns what scores that fold's populations in place of the ADR 0007
     imputers, for a pass that recomputes other baselines.
     """
+    if fold_preprocessing not in FOLD_PREPROCESSINGS:
+        raise ValueError(f"fold_preprocessing must be one of {FOLD_PREPROCESSINGS}, not {fold_preprocessing!r}")
     spec = DatasetSpec.from_name(dataset_name, None)
     dataset = prepare_dataset(spec)
     sibling = load_complete_sibling(spec)

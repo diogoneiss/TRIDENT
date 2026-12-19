@@ -9,8 +9,9 @@ what next). No ticket, ADR, log entry or pre-registration; runs carry `stage=exp
   numerical), `kr-vs-kp` (categorical), `credit-g` (mixed), `mimic-sofa` (clinical, natural gaps). Any rate, 1–2
   seeds.
 - **Confirmation, primary:** the 12 OpenML tables of E197, E198 and E200, on seeds 7001–7003, which no run has used
-  (the user's choice, 2026-12-15). Disclosed: their earlier runs (E197–E201, E211, E216, E221) were read,
-  but no default or v2 choice was made on them.
+  (the user's choice, 2026-12-15). (Amended 2026-12-19: no longer unused. E236 and E237 ran these seeds from
+  2026-12-17 to 2026-12-19, and E238 runs them again; no untouched confirmation seed set remains.) Disclosed: their
+  earlier runs (E197–E201, E211, E216, E221) were read, but no default or v2 choice was made on them.
 - **Confirmation, secondary (seen by earlier decisions, stated as such):** `pendigits`, `letter`, `vehicle`, `biodeg`
   and `mimic-cardio`.
 - The exploration never runs a confirmation table, and a confirmation table never steers a v2 choice.

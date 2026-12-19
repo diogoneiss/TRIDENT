@@ -8,6 +8,8 @@
 context then shows gaps like the queries'). The mean/mode baseline is scored beside it: its numbers must equal the
 exploration cells' own, which proves the folds and cells are the same. One CSV per call under
 /scratch/diogoneiss/explore/tabpfn/, a row per fold, keys as in raw_fold_metrics.csv. Run from the checkout root.
+``TABPFN_FILLS=<dir>`` also writes each fold's induced-cell fills to ``<dir>/<csv stem>_fold<k>.csv``
+(``scripts/experiments/fold_fills_export.py``); a call whose CSV is already done is skipped, fills included.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import os
 import sys
 import time
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -28,8 +30,9 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
-from src.training.imputation_baselines import MeanModeImputer, score_baselines  # noqa: E402
+from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers, fills_directory  # noqa: E402
+from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.tabpfn_baseline import fit_tabpfn_imputers  # noqa: E402
 
 OUT = Path(os.environ.get("TABPFN_OUT", "/scratch/diogoneiss/explore/tabpfn"))
@@ -42,19 +45,13 @@ def main(argv: list[str]) -> None:
     context_nan = float(argv[2]) if len(argv) > 2 else 0.0
     warnings.filterwarnings("ignore", category=UserWarning)
 
-    def scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+    def fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
         naive = MeanModeImputer(numerical, categorical)
         naive.fit(train)
         context = train.mask(np.random.default_rng(2026).random(train.shape) < context_nan) if context_nan else train
         started = time.time()
-        imputers = [naive, *fit_tabpfn_imputers(context, numerical, categorical)]
-        seconds = time.time() - started
-
-        def score(test: pd.DataFrame, cells: pd.DataFrame, means: Mapping[str, float | str]) -> Mapping[str, float]:
-            metrics = {k: float(v) for k, v in score_baselines(imputers, test, cells, means).metrics.items()}
-            return metrics | {"baseline/tabpfn/fit_seconds": seconds}
-
-        return score
+        imputers: list[BaselineImputer] = [naive, *fit_tabpfn_imputers(context, numerical, categorical)]
+        return imputers, {"baseline/tabpfn/fit_seconds": time.time() - started}
 
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{variant}_s{seed}{f'_ctx{round(context_nan * 100)}' if context_nan else ''}.csv"
@@ -62,7 +59,8 @@ def main(argv: list[str]) -> None:
         print(f"SKIP {path.name}: done", flush=True)
         return
     started = time.time()
-    folds = recompute_folds(variant, seed, 5, 0.2, [], fold_scorer=scorer, fold_preprocessing="fold")
+    scorers = FoldScorers(fit, 5, fills_directory("TABPFN_FILLS"), path.stem)
+    folds = recompute_folds(variant, seed, 5, 0.2, [], fold_scorer=scorers, on_fold=scorers.on_fold, fold_preprocessing="fold")
     columns = sorted({key for metrics in folds.values() for key in metrics})
     with path.with_suffix(".partial").open("w", newline="") as stream:
         writer = csv.writer(stream)

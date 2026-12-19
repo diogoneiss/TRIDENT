@@ -11,6 +11,13 @@ One CSV per (variant, seed), ``<out_dir>/<variant>_s<seed>.csv``, one row per fo
 run's ``raw_fold_metrics.csv`` (``impute/<population>/baseline/macode/<metric>``) plus the fit's
 seconds. A finished file is skipped, so a relaunch resumes. Nothing is written to the store.
 Run from the checkout root.
+
+The mean/mode baseline is scored beside it (``baseline/mean_mode/*``), so a CSV can be checked against the TRIDENT runs
+(``scripts/explore/offline_mean_mode_check.py``). ``MACODE_FOLD_PREPROCESSING=fold`` scores the folds of a run under
+``FOLD_PREPROCESSING fold``; ``table``, the default, as E48 did; each row records it as
+``baseline/macode/fold_preprocessing_fold`` (1 or 0). ``MACODE_FILLS=<dir>`` also writes each fold's induced-cell fills
+to ``<dir>/<variant>_s<seed>_fold<k>.csv`` (``scripts/experiments/fold_fills_export.py``); a seed whose CSV is already
+done is skipped, fills included, so give an export a fresh ``<out_dir>``.
 """
 
 from __future__ import annotations
@@ -19,7 +26,7 @@ import csv
 import sys
 import time
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import pandas as pd
@@ -29,24 +36,24 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
-from src.training.imputation_baselines import score_baselines  # noqa: E402
+from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, fold_preprocessing  # noqa: E402
+from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.macode import fit_macode_imputers  # noqa: E402
 
 FOLDS = 5
 RATE = 0.2
+FOLD_PREPROCESSING = fold_preprocessing("MACODE_FOLD_PREPROCESSING")
+FILLS = fills_directory("MACODE_FILLS")
 
 
-def _scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+def _fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
+    naive = MeanModeImputer(numerical, categorical)
+    naive.fit(train)
     started = time.time()
     imputers = fit_macode_imputers(train, numerical, categorical)
-    seconds = time.time() - started
-
-    def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
-        metrics = {key: float(value) for key, value in score_baselines(imputers, test, cells, naive).metrics.items()}
-        return metrics | {"baseline/macode/fit_seconds": seconds}
-
-    return score
+    return [naive, *imputers], {"baseline/macode/fit_seconds": time.time() - started,
+                                "baseline/macode/fold_preprocessing_fold": float(FOLD_PREPROCESSING == "fold")}
 
 
 def main(argv: list[str]) -> int:
@@ -61,7 +68,9 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer)
+        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}")
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=scorers, on_fold=scorers.on_fold,
+                                fold_preprocessing=FOLD_PREPROCESSING)
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:

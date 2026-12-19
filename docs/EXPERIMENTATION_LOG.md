@@ -274,6 +274,7 @@ fails when an entry has no row or a row no entry.
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 – 2026-12-19 | mixed | v2 vs v1 mixed on Block 1 (p 0.569, 9/34/5), Block 2 mixed, Block 3 refuted, MIMIC-IV tie; ahead of bar, missForest, ReMasker; TabPFN v2 no call; same training cost; led to ADR 0039 (B2 reference) |
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
+| E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 | in progress | |
 
 ## Entries
 
@@ -7381,3 +7382,40 @@ fails when an entry has no row or a row no entry.
   the bar, missForest and ReMasker and behind TabPFN v2 without a call. Not held out for B2 (ticket).
 - **Sources:** ticket imputation-protocol/119; `configs/v2.json`; `scripts/explore/cell.py`, `card_daemon.sh`,
   `e236_read.py`; MLflow tags `stage=confirm`, `experiment=e237-*`; state `/scratch/diogoneiss/explore/e237-*`.
+
+### E238 · Stronger baselines on the E236 folds, and a short downstream reading (pre-registered 2026-12-19 GMT-3)
+
+- **Status:** in progress; pre-registered 2026-12-19 GMT-3, on the user's go of 2026-12-19 ("Frente 1 · Mais baselines
+  fortes nas mesmas dobras (fold_preprocessing=fold, seeds 7001–7003)"; "Frente 2 · Avaliação downstream curta
+  (classificação + clustering)"). Ticket
+  [imputation-protocol/120](tickets/imputation-protocol/120-baselines-and-downstream.md). E236's and E237's rules and
+  Outcomes are unchanged; ADR 0039 stands; B2 (`configs/b2.json`) is frozen and not retrained; no configuration or
+  default is chosen from E238.
+- **Hypothesis:** the question is where B2 stands against three further deep rivals refit on E236's folds, and whether
+  its `impute_score` standing carries over to a classifier and a clustering read on the filled test folds.
+- **Scenarios:** Front 1, all rivals refit per training fold under fold preprocessing, seeds 7001–7003, 5 folds, mean/mode
+  logged and checked against the B2 runs at rtol 1e-6 before any read: MaCoDE on Blocks 1–4 (234 items; ticket 07's
+  settings with declared departures: inductive fit, posterior-mean fill, PyTorch's default `dim_feedforward`);
+  ReMasker (paper rule) on Blocks 2–3 (72 items; the 18 `letter` items on the SONIC SLURM cluster), not on Block 4 (the user's decision: ReMasker only on purely numerical tables); not-MIWAE on Block 3
+  `probit_60nan` (12 items, CPU; `notmiwae_mean` primary, draws beside). Fill-only refits for Front 2: ReMasker on Block
+  1's 8 numerical tables at 60/80nan (48), TabPFN v2 on the downstream scenarios (108). Front 2, 108 (variant, seed)
+  units × 5 folds (Block 1 and Block 2 at 60/80nan, Block 3 `probit_60nan`): truth, the five classics, B2 (ledger
+  fills), TabPFN v2, ReMasker, MaCoDE; logistic regression, MLP and random forest fitted on truth-filled non-test rows
+  (macro-F1, PR-AUC), KMeans fitted the same way, the same centroids for every fill (ARI against the truth partition; the user approved this and the descriptive Front 2 on 2026-12-19).
+- **Disclosures:** nothing is held out: every table and seed was read in E236/E237 and B2 was chosen after Block 2;
+  the rivals' settings were seen on Block 2–3 tables under other seeds (E48, E157–E160, E73); these seeds leave no
+  untouched confirmation set; the downstream slice was chosen after reading `impute_score`; GPU refits drift from
+  E236's recorded scores (ticket).
+- **Measures and decision rule (the agent's choice, E236's machinery):** per variant a Nadeau–Bengio 95% interval on
+  15 fold pairs of `impute_score`, B2 against the rival. MaCoDE Block 1: Wilcoxon over the 12 tables' mean relative
+  gaps, alpha 0.05, a family of one, "B2 ahead / behind / no call", tally of 48 beside. Blocks 2–3 (MaCoDE, ReMasker)
+  and not-MIWAE: E236's tally rule. MaCoDE Block 4 descriptive. MAE and `dist_score` beside (`dist_score` missing for
+  MaCoDE's three Block 4 natural variants, which export no fills). Front 2 descriptive, no
+  call: per scenario and method, the median over variants of B2 − method and per-variant Nadeau–Bengio better/worse/none counts;
+  preview (truth, classics, B2, TabPFN v2) then full read, the preview not revised. Read once per stage; FAILED
+  items reported, not rerun without the user's go (ticket).
+- **Results:** (at the reads)
+- **Conclusion:** (at the reads)
+- **Sources:** ticket imputation-protocol/120; `configs/b2.json`; `src/training/macode.py`, `remasker.py`;
+  `scripts/experiments/macode_run.py`, `remasker_run.py`, `not_miwae.py`, `notmiwae_run.py`, `fold_fills_export.py`; `scripts/explore/tabpfn_cell.py`, `offline_mean_mode_check.py`, `e236_read.py`; B2 state `/scratch/diogoneiss/explore/e23[67]-*`;
+  E238 state `/scratch/diogoneiss/explore/e238-offline/`; code commit to be filled at launch.

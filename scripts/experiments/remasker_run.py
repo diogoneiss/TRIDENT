@@ -18,6 +18,12 @@ code's (E157). Each row records it as ``baseline/remasker/remask_paper`` (1 or 0
 A table with categorical columns (E161's MIMIC tables, read from ``$TRIDENT_DATASETS_ROOT``) is fitted on its
 numerical columns alone, its categorical cells filled with the training mode (``baseline/remasker/categorical_mode``
 1); the comparison that matters there is on the numerical cells.
+
+The mean/mode baseline is scored beside it (``baseline/mean_mode/*``), so a CSV can be checked against the TRIDENT runs
+(``scripts/explore/offline_mean_mode_check.py``); each row records ``REMASKER_FOLD_PREPROCESSING`` as
+``baseline/remasker/fold_preprocessing_fold`` (1 or 0). ``REMASKER_FILLS=<dir>`` also writes each fold's induced-cell
+fills to ``<dir>/<variant>_s<seed>_fold<k>.csv`` (``scripts/experiments/fold_fills_export.py``); a seed whose CSV is
+already done is skipped, fills included, so give an export a fresh ``<out_dir>``.
 """
 
 from __future__ import annotations
@@ -27,7 +33,7 @@ import os
 import sys
 import time
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -39,17 +45,17 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
-from src.training.imputation_baselines import BaselineImputer, MeanModeImputer, score_baselines  # noqa: E402
+from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, fold_preprocessing  # noqa: E402
+from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.remasker import fit_remasker_imputers  # noqa: E402
 
 FOLDS = 5
 RATE = 0.2
 REMASK = os.environ.get("REMASKER_REMASK", "reference")
 # ``fold`` scores the folds of a run under ``FOLD_PREPROCESSING fold`` (E236); ``table``, the default, as E157-E161 did.
-FOLD_PREPROCESSING = os.environ.get("REMASKER_FOLD_PREPROCESSING", "table")
-if FOLD_PREPROCESSING not in ("table", "fold"):
-    sys.exit(f"REMASKER_FOLD_PREPROCESSING must be table or fold, not {FOLD_PREPROCESSING!r}")
+FOLD_PREPROCESSING = fold_preprocessing("REMASKER_FOLD_PREPROCESSING")
+FILLS = fills_directory("REMASKER_FILLS")
 
 
 class _WithModes:
@@ -71,21 +77,16 @@ class _WithModes:
         return out
 
 
-def _scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+def _fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
+    naive = MeanModeImputer(numerical, categorical)
+    naive.fit(train)
     started = time.time()
-    imputers = fit_remasker_imputers(train, numerical, (), remask=REMASK)
-    if categorical:
-        modes = MeanModeImputer(numerical, categorical)
-        modes.fit(train)
-        imputers = [_WithModes(imputers[0], modes, categorical)]
+    remasker = fit_remasker_imputers(train, numerical, (), remask=REMASK)[0]
     seconds = time.time() - started
-
-    def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
-        metrics = {key: float(value) for key, value in score_baselines(imputers, test, cells, naive).metrics.items()}
-        return metrics | {"baseline/remasker/fit_seconds": seconds, "baseline/remasker/remask_paper": float(REMASK == "paper"),
-                          "baseline/remasker/categorical_mode": float(bool(categorical))}
-
-    return score
+    method = _WithModes(remasker, naive, categorical) if categorical else remasker
+    return [naive, method], {"baseline/remasker/fit_seconds": seconds, "baseline/remasker/remask_paper": float(REMASK == "paper"),
+                             "baseline/remasker/categorical_mode": float(bool(categorical)),
+                             "baseline/remasker/fold_preprocessing_fold": float(FOLD_PREPROCESSING == "fold")}
 
 
 def main(argv: list[str]) -> int:
@@ -100,7 +101,9 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer, fold_preprocessing=FOLD_PREPROCESSING)
+        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}")
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=scorers, on_fold=scorers.on_fold,
+                                fold_preprocessing=FOLD_PREPROCESSING)
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:
