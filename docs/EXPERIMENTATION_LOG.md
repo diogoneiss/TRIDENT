@@ -7325,8 +7325,8 @@ fails when an entry has no row or a row no entry.
   missForest, `strong_live` and TabPFN v2 mixed (TabPFN 5 / 6 / 5); ablation v1 + row against v1 5 / 7 / 4, B2
   against v1 + row 5 / 11 / 0, v2 against B2 0 / 11 / 5. Block 3 v2 against v1 refuted (1 / 5 / 2 of 8), bar,
   missForest, `strong_live` supported, TabPFN v2 mixed (2 / 4 / 2). **Block 4 (MIMIC-IV, descriptive), read once 2026-12-18 21:19 GMT-3**
-  ([report](reports/e236-block4.md)), 18 / 18 runs per arm, no FAILED: v2, v1 and B2 tie among themselves (v2 against v1
-  0 / 6 / 0, B2 against v2 0 / 6 / 0) at summed fold hours 32.1 / 18.6 / 12.2; v2 ahead of missForest 6 / 0 / 0, the bar
+  ([report](reports/e236-block4.md)), 18 / 18 runs per arm, no FAILED: v2, v1 and B2 nearly tie (v2 against v1
+  0 / 6 / 0, B2 against v2 0 / 6 / 0, B2 against v1 0 / 5 / 1, worse on `mimic-wide-donor_tmatch_20nan` by 0.3%) at summed fold hours 32.1 / 18.6 / 12.2; v2 ahead of missForest 6 / 0 / 0, the bar
   and `strong_live` 3 / 3 / 0 each, TabPFN v2 plain 4 / 1 / 1 (−5.2%), TabPFN v2 PM on the natural variants 1 / 2 / 0
   (−1.0%; MAE +5.3%, PM ahead). Limitations: cohort-level percentile clip; TabPFN's 10,000-row context cap on `mimic-wide`.
 - **Amendment 2026-12-18 10:16 GMT-3 (user's word, before any Block 4 cell ran):** Block 4 runs now on medusa1's
