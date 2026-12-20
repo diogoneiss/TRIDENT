@@ -190,7 +190,7 @@ item (`vehicle_60nan` s7001) run on both machines. The mean/mode check covers th
   `vehicle_probit_60nan` s7001 about 2.7 min a fold); they are items of the study, not extra runs, and were taken off
   the queues. No score was read.
 - **Amendment 2026-12-20 01:50 GMT-3 (the user's go: "aplique a correção"), before any MaCoDE read:** 4 MaCoDE items
-  FAILED on 2026-12-19 23:23–23:24 (`cmc_60nan` s7003, `cmc_80nan` s7001–s7003) with `RuntimeError: element 0 of
+  FAILED on 2026-12-19 23:23–23:24 (`cmc_60nan` s7001, `cmc_80nan` s7001–s7003) with `RuntimeError: element 0 of
   tensors does not require grad` in `loss.backward()`: a training batch with no cell to predict (a small last batch
   whose observed cells the sampler left visible) gave a constant zero loss. `src/training/macode.py` now skips such a
   batch before the step (test `test_a_batch_with_no_cell_to_predict_is_skipped`). It changes no finished item: the skip
