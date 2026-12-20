@@ -195,8 +195,140 @@ item (`vehicle_60nan` s7001) run on both machines. The mean/mode check covers th
   whose observed cells the sampler left visible) gave a constant zero loss. `src/training/macode.py` now skips such a
   batch before the step (test `test_a_batch_with_no_cell_to_predict_is_skipped`). It changes no finished item: the skip
   only happens where the old code crashed, and the random streams are drawn in the same order. The 4 items are rerun
-  from a snapshot of the fix's commit; the other 230 MaCoDE items stand.
+  from a snapshot of the fix's commit; the other 230 MaCoDE items stand. Stamp corrected 2026-12-20: this amendment
+  was committed at 01:47:52 GMT-3 in `69c435b`, not 01:50, before the reruns at 01:48 and the first MaCoDE read at
+  01:49:55 GMT-3.
 - **Estimate at launch:** about 50 GPU-h single-process (ReMasker about 36, MaCoDE about 12, TabPFN about 2), so about
   10–13 h on the two cards; not-MIWAE about 40 min; the downstream preview after TabPFN's fills, a few hours of CPU.
 
 ## Outcome
+
+- **Read once per stage**, each after every item of its stage had finished, from pinned snapshots (`git archive`):
+  not-MIWAE 2026-12-19 13:59 GMT-3 and the Front 2 preview 14:27 GMT-3 from `/scratch/diogoneiss/e238-code-b`
+  (`5ef8ed3`); MaCoDE Blocks 1–4 2026-12-20 01:50, ReMasker Blocks 2 and 3 01:51–01:52 and the Front 2 full read
+  01:55 GMT-3 from `/scratch/diogoneiss/e238-code-c` (`69c435b`, the reader code as in `5ef8ed3`). Commands
+  `uv run --python 3.11 python -B scripts/explore/e238_read.py <macode 1|2|3|4 | remasker 2|3 | notmiwae>` and
+  `scripts/explore/e238_downstream.py tally <preview|full>`. Reports, each copied verbatim below one provenance line:
+  [not-MIWAE](../../reports/e238-notmiwae.md), MaCoDE [Block 1](../../reports/e238-macode-b1.md),
+  [Block 2](../../reports/e238-macode-b2.md), [Block 3](../../reports/e238-macode-b3.md),
+  [Block 4](../../reports/e238-macode-b4.md), ReMasker [Block 2](../../reports/e238-remasker-b2.md),
+  [Block 3](../../reports/e238-remasker-b3.md), downstream [preview](../../reports/e238-downstream-preview.md) and
+  [full](../../reports/e238-downstream-full.md).
+- **Coverage complete, nothing excluded** (`--exclude` never used): MaCoDE 144 / 144, 48 / 48, 24 / 24 and 18 / 18
+  items; ReMasker 48 / 48 and 24 / 24; not-MIWAE 12 / 12; every B2 run present. Every item passes the mean/mode check
+  against its B2 run (rtol 1e-6), the protocol flags and a finite `impute_score` on every fold; every variant has its 15
+  fold pairs. `dist_score` is missing only on MaCoDE's three Block 4 natural variants, by construction. Front 2: 108
+  units in each of the preview and full CSV sets, no FAILED.
+- **Front 1 sign convention:** gap = (B2 − rival) / rival of paired fold means, **negative: B2 ahead**; tallies are
+  better / none / worse for B2 by each variant's Nadeau–Bengio 95% interval.
+
+### Front 1
+
+- **MaCoDE, Block 1: B2 ahead of MaCoDE.** Median of the 12 per-table mean gaps −12.1%, two-sided Wilcoxon p =
+  0.000977 (a family of one); variants better 39 / none 9 / worse 0 of 48 (median over variants −12.8%; −13.9%,
+  −12.8%, −12.1%, −10.8% at 20/40/60/80nan). B2 is never worse; "none" on all four `tic-tac-toe` variants, on
+  `splice` at 20/40/60nan (`splice_80nan` better, −1.4%) and on `cmc_40nan` and `cmc_80nan`. MAE (z), beside: −14.0%,
+  34 / 3 / 3 of 40, the worse ones `wall-robot-navigation` at 20/40/60nan (+22.4%, +20.7%, +10.3%; per table +12.1%).
+  - **Where B2 does not lead: MaCoDE's `dist_score` is better than B2's on 21 of 48 variants** (18 / 9 / 21, median
+    **+8.9%**; +7.2%, +19.4%, +13.2%, +15.0% at 20/40/60/80nan). Per table MaCoDE is ahead on `splice` (+178.4%),
+    `churn` (+85.1%), `climate-model-simulation-crashes` (+68.9%), `tic-tac-toe` (+48.3%), `diabetes` (+35.4%),
+    `wall-robot-navigation` (+31.1%) and `segment` (+7.1%); B2 on `mfeat-zernike` (−44.1%), `cmc` (−36.2%), `texture`
+    (−33.2%), `wdbc` (−31.8%) and `steel-plates-fault` (−13.2%).
+- **MaCoDE, Block 2: B2 ahead,** 15 / 0 / 1 of 16 (median −14.6%); the worse variant is `letter_20nan` (+3.0%). MAE
+  −12.0%, 11 / 3 / 2 (worse on `letter_20nan` +19.5% and `letter_40nan` +5.0%). **`dist_score` does not favour B2:**
+  −0.8%, 3 / 8 / 5, and +19.5% at 80nan (1 / 1 / 2); per table MaCoDE ahead on `letter` (+20.3%), `pendigits` (+7.4%)
+  and `biodeg` (+2.3%), B2 on `vehicle` (−14.9%).
+- **MaCoDE, Block 3: B2 ahead,** 8 / 0 / 0 pooled (`marf_60nan` 4 / 0 / 0, `probit_60nan` 4 / 0 / 0), median −16.5%.
+  MAE −14.3%, 7 / 0 / 1; `dist_score` −9.9%, 5 / 2 / 1; both worse ones on `letter_marf_60nan` (MAE +1.4%,
+  `dist_score` +5.5%).
+- **MaCoDE, Block 4 (MIMIC-IV, descriptive, no call):** `impute_score` −10.7%, 6 / 0 / 0 (natural −10.4%, `tmatch_20nan`
+  −12.8%); MAE −10.4%, 6 / 0 / 0; `dist_score` on the three `tmatch_20nan` variants +3.1%, 0 / 2 / 1 (worse on
+  `mimic-wide-donor_tmatch_20nan`), missing on the natural ones. Caveats as declared: the cohort-level 0.5/99.5
+  percentile clip of `build_mimic.py`; `gender` and `admission_type` are scored only where the evaluation mask hides
+  them.
+- **ReMasker, Block 2: B2 ahead,** 16 / 0 / 0 (median −7.0%; −10.7%, −5.9%, −4.1%, −8.4% at 20/40/60/80nan); MAE
+  −7.5%, 15 / 1 / 0. **`dist_score` at 80nan favours ReMasker: +25.1%, 0 / 2 / 2** (worse on `pendigits_80nan` +56.5%
+  and `letter_80nan` +26.6%; `vehicle_80nan` +23.6% none); over all 16 −5.1%, 7 / 7 / 2.
+- **ReMasker, Block 3: B2 ahead,** 8 / 0 / 0 pooled (`marf_60nan` and `probit_60nan` 4 / 0 / 0 each), median −9.3%
+  (−26.7% MAR, −7.3% MNAR); MAE −15.8%, 8 / 0 / 0; `dist_score` −27.8%, 8 / 0 / 0.
+- **not-MIWAE (mean fill), Block 3 `probit_60nan`: B2 ahead, at the rule's minimum:** 2 / 1 / 1 of 4, median −3.6%.
+  **B2 is worse on `vehicle_probit_60nan`** (0.6364 against 0.6038, +5.4%; MAE +11.3% and `dist_score` +12.3%, both
+  worse) and level on `pendigits_probit_60nan` (+0.5%, none); better on `letter` (−7.8%) and `biodeg` (−8.2%). MAE −4.1%,
+  1 / 2 / 1; `dist_score` −13.4%, 3 / 0 / 1. The draws fill (descriptive): 1 / 2 / 1, median −3.0%, `vehicle` worse
+  again (+4.8%); on `biodeg` it scores 3.6652 against B2's 0.9113 (−75.1%, none), the draws fill's `biodeg` failure
+  of E72–E73.
+
+### Front 2 (descriptive, no call)
+
+- **Sign convention:** per scenario the median over variants of the mean B2 − method, **positive: B2's fill reads
+  better** (macro-F1, PR-AUC, ARI: higher is better), then better / none / worse for B2 by each variant's
+  Nadeau–Bengio interval on 15 (seed, fold) pairs. A median's sign is not the tally; both are quoted.
+- **Preview (truth, the classics, TabPFN v2), logistic PR-AUC and KMeans ARI per scenario** (every learner in the
+  report):
+  - **truth (the ceiling):** B2 is behind truth everywhere and better than it on no variant of any learner. Logistic
+    PR-AUC −0.0997 (0 / 0 / 12) at Block 1 60nan, −0.2438 (0 / 0 / 12) at 80nan, −0.1857 (0 / 0 / 4) at Block 2 60nan,
+    −0.4689 (0 / 0 / 4) at 80nan, −0.1965 (0 / 0 / 4) at Block 3 `probit_60nan`; KMeans ARI −0.4507, −0.7378,
+    −0.2975, −0.6194, −0.4801 (worse on every variant). On both measures the gap widens from 60nan to 80nan in Blocks
+    1 and 2.
+  - **`mean_mode`:** B2 ahead in every cell, worse on no variant; logistic PR-AUC +0.0314 (8 / 4 / 0), +0.0189
+    (5 / 7 / 0), +0.2246 (4 / 0 / 0), +0.0949 (4 / 0 / 0), +0.2222 (4 / 0 / 0).
+  - **`knn10`:** +0.0206 (6 / 5 / 1), +0.0138 (5 / 7 / 0), +0.1610 (4 / 0 / 0), +0.0897 (3 / 1 / 0), +0.1639
+    (4 / 0 / 0); worse on at most 1 variant in any cell.
+  - **`hgb`:** +0.0154 (5 / 6 / 1), +0.0102 (5 / 6 / 1), +0.0518 (2 / 2 / 0), +0.0251 (2 / 2 / 0), +0.0516
+    (3 / 1 / 0); every median positive.
+  - **`missforest`:** +0.0096 (3 / 9 / 0), +0.0036 (2 / 10 / 0), +0.0289 (2 / 2 / 0), +0.0028 (2 / 1 / 1), +0.0285
+    (2 / 2 / 0). Block 2 80nan is its closest scenario: logistic F1 −0.0029 (1 / 3 / 0), worse on one variant for
+    logistic and MLP PR-AUC (2 / 1 / 1); Block 1 80nan logistic F1 3 / 7 / 2.
+  - **`ice`:** +0.0058 (5 / 7 / 0), +0.0154 (5 / 7 / 0), +0.1212 (2 / 2 / 0), +0.0620 (3 / 1 / 0), +0.1256
+    (3 / 1 / 0).
+  - **TabPFN v2: ahead of B2 on PR-AUC in Block 1 and in Block 2 at 80nan.** Block 1 60nan: PR-AUC −0.0048 (1 / 8 / 3)
+    logistic, −0.0037 (0 / 10 / 2) MLP, −0.0052 (0 / 10 / 2) forest; also MLP F1 −0.0030 (0 / 12 / 0) and forest F1
+    −0.0052 (0 / 10 / 2); positive on logistic F1 (+0.0044, 1 / 10 / 1) and KMeans ARI (+0.0104, 0 / 12 / 0). Block 1
+    80nan: PR-AUC −0.0094, −0.0081, −0.0093 (1 / 8 / 3 each), MLP F1 −0.0022 (1 / 9 / 2); positive on logistic F1
+    +0.0022 (4 / 8 / 0), forest F1 +0.0050 (2 / 9 / 1) and ARI +0.0031 (1 / 11 / 0). Block 2 80nan: negative on all six
+    classifier cells (logistic PR-AUC −0.0205, 0 / 3 / 1; MLP and forest PR-AUC −0.0087 and −0.0164, 0 / 3 / 1; F1
+    1 / 3 / 0 each), ARI +0.0099 (1 / 3 / 0). B2 leads TabPFN v2 at Block 2 60nan (logistic PR-AUC +0.0106, 2 / 2 / 0,
+    every cell 2 / 2 / 0) and at Block 3 (+0.0152, 2 / 2 / 0; forest PR-AUC 2 / 1 / 1).
+- **Full read (MaCoDE and ReMasker only, a separate CSV set; no preview row recomputed):**
+  - **MaCoDE:** every median positive. Logistic PR-AUC +0.0325 (7 / 4 / 1), +0.0355 (7 / 4 / 1), +0.0782
+    (4 / 0 / 0), +0.0590 (3 / 1 / 0), +0.0908 (4 / 0 / 0); KMeans ARI +0.0766 (8 / 3 / 1), +0.0473 (7 / 4 / 1),
+    +0.0570 (3 / 1 / 0), +0.0682 (3 / 1 / 0), +0.0655 (3 / 1 / 0). Worse on at most 2 of 12 in Block 1 (forest F1
+    5 / 5 / 2 and forest PR-AUC 4 / 6 / 2 at 60nan, forest F1 4 / 6 / 2 at 80nan; 1 elsewhere) and on 1 of 4 for
+    forest PR-AUC at Block 2 60nan (1 / 2 / 1).
+  - **ReMasker** (Block 1 over its 8 numerical tables, not comparable with the 12-table medians): every median
+    positive. Logistic PR-AUC +0.0160 (1 / 6 / 1) and +0.0328 (3 / 4 / 1) in Block 1, +0.0285 (2 / 2 / 0) and
+    +0.0423 (2 / 2 / 0) in Block 2, +0.0428 (3 / 1 / 0) in Block 3; KMeans ARI +0.0137 (0 / 8 / 0), +0.0262
+    (1 / 7 / 0), +0.0173 (0 / 4 / 0), +0.0281 (1 / 3 / 0), +0.0227 (1 / 3 / 0). Worse on 1 of 8 in most Block 1 cells
+    (2 for forest PR-AUC at 80nan, 1 / 5 / 2); worse on no variant in Blocks 2 and 3.
+- **Drift of the GPU refits from E236's recorded `impute_score`:** zero. TabPFN v2 (preview) median and max 0.00e+00
+  on 360, 120 and 60 fold pairs (Blocks 1, 2, 3); ReMasker Block 1 (full) 0.00e+00 on 240; no item without five finite
+  fold pairs. The drift that Disclosures expected did not occur.
+
+### Disclosures, as they stand after the reads
+
+- **Nothing here is held out** (see Disclosures above): every table and seed was read in E236/E237 and B2 was chosen
+  after Block 2; every result is a replication on seen folds.
+- **4 MaCoDE items FAILED** (`cmc_60nan` s7001, `cmc_80nan` s7001–s7003) on the empty-batch bug; fixed in `69c435b`
+  on the user's go and rerun 2026-12-20 01:48–01:49 GMT-3 from that snapshot, before any MaCoDE read (amendment in
+  Machines and schedule). The first rerun queue also named `cmc_60nan` s7003, which the runner skipped as already done;
+  s7001 went in a second queue.
+- **The 18 `letter` ReMasker items ran on the SONIC SLURM cluster** (`/scratch/diogoneiss/explore/e238-slurm-letter`).
+  Its reference item `vehicle_60nan` s7001 was identical to medusa1's except `fit_seconds`: the CSV and the 5 fills
+  files byte-identical.
+- **The MaCoDE and ReMasker "Blocks 2 and 3" stages were printed twice by the reader**, once per block mode
+  (`macode 2`, `macode 3`, `remasker 2`, `remasker 3`), from the same data; no call was redone.
+- **The TabPFN v2 and ReMasker Block 1 refits for Front 2 reproduced E236's recorded `impute_score` exactly** (drift 0
+  on 540 and 240 fold pairs).
+
+### Reading
+
+- On `impute_score` B2 is ahead of MaCoDE (Blocks 1–3, and on all 6 MIMIC-IV variants descriptively), ReMasker
+  (Blocks 2–3, worse on no variant) and not-MIWAE (`probit_60nan`, at the rule's minimum, worse on `vehicle`). It does
+  not lead everywhere beside: MaCoDE's `dist_score` is better on 21 of 48 Block 1 variants (+8.9%) and on more Block 2
+  variants than B2's (3 / 8 / 5), and ReMasker's at Block 2 80nan (+25.1%).
+- Downstream, B2's fill reads better than the five classics, MaCoDE and ReMasker in every scenario's medians but one
+  (missForest's logistic F1 at Block 2 80nan, −0.0029, 1 / 3 / 0), but not better than TabPFN v2's on PR-AUC in Block 1 (worse on 2–3 of 12 per learner) and at Block 2 80nan; and every
+  imputer, B2 included, stays far from truth's ceiling. Descriptive, no call.
+- **Closed 2026-12-20.** No default or configuration is chosen from E238;
+  [ADR 0039](../../adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md) stands and B2 stays the
+  imputation reference configuration.

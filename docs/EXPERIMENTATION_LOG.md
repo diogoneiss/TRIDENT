@@ -274,7 +274,7 @@ fails when an entry has no row or a row no entry.
 | E235 | Does a decoder that can tell a real gap from its own masks read the gap pattern under MNAR, on H? E81's design read at H | 2026-12-15 | A supported, B stands | on H S rises with the tilt (+0.111 at slope 2.0, K had collapsed to +0.005) and not under MCAR; null worse than mask on 7 of 7 MNAR variants: ADR 0014 stands under MNAR on H |
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 – 2026-12-19 | mixed | v2 vs v1 mixed on Block 1 (p 0.569, 9/34/5), Block 2 mixed, Block 3 refuted, MIMIC-IV tie; ahead of bar, missForest, ReMasker; TabPFN v2 no call; same training cost; led to ADR 0039 (B2 reference) |
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
-| E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 | in progress | |
+| E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 – 2026-12-20 | done (B2 ahead of MaCoDE, ReMasker, not-MIWAE) | B2 ahead of MaCoDE (Block 1 p 0.000977, 39/9/0; Blocks 2–3 15/0/1, 8/0/0), ReMasker (16/0/0, 8/0/0) and not-MIWAE (2/1/1, worse on vehicle); MaCoDE's dist_score better on 21/48 Block 1 variants (+8.9%) and 5/16 in Block 2 (3/8/5), ReMasker's at Block 2 80nan (+25.1%); downstream (descriptive) B2's fill reads better than the classics (one missForest median −0.0029), MaCoDE and ReMasker but not TabPFN v2 (ahead on PR-AUC in Block 1 and Block 2 80nan), far from truth; descriptive; ADR 0039 stands |
 
 ## Entries
 
@@ -7385,7 +7385,8 @@ fails when an entry has no row or a row no entry.
 
 ### E238 · Stronger baselines on the E236 folds, and a short downstream reading (pre-registered 2026-12-19 GMT-3)
 
-- **Status:** in progress; pre-registered 2026-12-19 GMT-3, on the user's go of 2026-12-19 ("Frente 1 · Mais baselines
+- **Status:** done (B2 ahead of MaCoDE, ReMasker and not-MIWAE on `impute_score`; Front 2 descriptive), read
+  2026-12-19/20; pre-registered 2026-12-19 GMT-3, on the user's go of 2026-12-19 ("Frente 1 · Mais baselines
   fortes nas mesmas dobras (fold_preprocessing=fold, seeds 7001–7003)"; "Frente 2 · Avaliação downstream curta
   (classificação + clustering)"). Ticket
   [imputation-protocol/120](tickets/imputation-protocol/120-baselines-and-downstream.md). E236's and E237's rules and
@@ -7422,8 +7423,45 @@ fails when an entry has no row or a row no entry.
   a stage is also stopped by a call-bearing `impute_score` that is not finite on a fold; a variant with a reported
   problem (mismatch, FAILED) is excluded and reported once the user names it, n stays the block's full count and the
   Block 1 Wilcoxon runs over the tables left (ticket).
-- **Results:** (at the reads)
-- **Conclusion:** (at the reads)
+- **Amendment 2026-12-20 01:47 GMT-3 (the user's go: "aplique a correção"; committed in `69c435b`), before any MaCoDE
+  read:** 4 MaCoDE items FAILED (`cmc_60nan` s7001, `cmc_80nan` s7001–s7003) on a training batch with no cell to
+  predict (`loss.backward()` on a constant zero loss); `src/training/macode.py` now skips such a batch (`69c435b`),
+  changing no finished item, and the 4 items were rerun from a snapshot of that commit; the other 230 stand (ticket).
+- **Results (read once per stage;** [not-MIWAE](reports/e238-notmiwae.md), MaCoDE
+  [Block 1](reports/e238-macode-b1.md), [2](reports/e238-macode-b2.md), [3](reports/e238-macode-b3.md),
+  [4](reports/e238-macode-b4.md), ReMasker [Block 2](reports/e238-remasker-b2.md), [3](reports/e238-remasker-b3.md),
+  downstream [preview](reports/e238-downstream-preview.md), [full](reports/e238-downstream-full.md)**):** not-MIWAE
+  2026-12-19 13:59 and the preview 14:27 GMT-3 (snapshot `5ef8ed3`); MaCoDE 2026-12-20 01:50, ReMasker 01:51–01:52, the
+  full read 01:55 GMT-3 (snapshot `69c435b`, reader code as in `5ef8ed3`). Coverage complete, nothing excluded.
+  - Front 1 (gap (B2 − rival) / rival, negative: B2 ahead): MaCoDE Block 1 **B2 ahead** (median per-table gap −12.1%,
+    Wilcoxon p = 0.000977, 39 / 9 / 0 of 48; MAE −14.0%, 34 / 3 / 3); but **MaCoDE's `dist_score` is better on 21 of
+    48** (18 / 9 / 21, median +8.9%). Block 2 **B2 ahead** (15 / 0 / 1, −14.6%; worse on `letter_20nan` +3.0%;
+    `dist_score` −0.8%, 3 / 8 / 5, +19.5% at 80nan); Block 3 **B2 ahead** (8 / 0 / 0, −16.5%; `dist_score` −9.9%,
+    5 / 2 / 1); Block 4 descriptive −10.7%, 6 / 0 / 0 (`dist_score` +3.1%, 0 / 2 / 1, on the 3 `tmatch_20nan` variants).
+  - ReMasker Block 2 **B2 ahead** (16 / 0 / 0, −7.0%; MAE −7.5%, 15 / 1 / 0), but **`dist_score` at 80nan +25.1%,
+    0 / 2 / 2**; Block 3 **B2 ahead** (8 / 0 / 0, −9.3%; `dist_score` −27.8%, 8 / 0 / 0).
+  - not-MIWAE (mean fill), `probit_60nan`: **B2 ahead** at the rule's minimum (2 / 1 / 1 of 4, −3.6%), **worse on
+    `vehicle_probit_60nan`** (+5.4%; MAE +11.3%, `dist_score` +12.3%); draws fill (descriptive) 1 / 2 / 1
+    (−3.0%), 3.6652 on `biodeg`.
+  - Front 2 (descriptive, no call; B2 − method, positive: B2's fill reads better; logistic PR-AUC at Block 1 60/80nan,
+    Block 2 60/80nan, Block 3): truth −0.0997, −0.2438, −0.1857, −0.4689, −0.1965, B2 better on no variant (KMeans ARI
+    −0.2975 to −0.7378); `mean_mode` +0.0189 to +0.2246, worse on no variant; MaCoDE +0.0325, +0.0355, +0.0782,
+    +0.0590, +0.0908; ReMasker (8 tables in Block 1) +0.0160, +0.0328, +0.0285, +0.0423, +0.0428. **TabPFN v2 ahead of
+    B2 on PR-AUC in Block 1** (60nan −0.0048, 1 / 8 / 3; 80nan −0.0094, 1 / 8 / 3; worse on 2–3 of 12 per learner)
+    **and at Block 2 80nan** (−0.0205, 0 / 3 / 1); B2 ahead of it at Block 2 60nan (+0.0106) and Block 3 (+0.0152).
+  - Disclosures: the 4 MaCoDE FAILED items fixed and rerun before any MaCoDE read (amendment); the 18 `letter` ReMasker
+    items on SONIC (`e238-slurm-letter`), its reference item `vehicle_60nan` s7001 identical to medusa1's but for
+    `fit_seconds` (CSV and the 5 fills files byte-identical); the "Blocks 2 and 3" stages printed twice (once per block
+    mode) from the same data, no call redone; the TabPFN v2 and ReMasker Block 1 refits reproduced E236's recorded
+    `impute_score` exactly (drift 0 on 540 and 240 fold pairs).
+- **Conclusion:** on `impute_score` B2 is ahead of MaCoDE, ReMasker and not-MIWAE in every called stage (not-MIWAE at
+  the rule's minimum, worse on `vehicle`) and of MaCoDE on MIMIC-IV descriptively; it does not lead on `dist_score`
+  against MaCoDE in Block 1 (21 of 48 worse, +8.9%) or Block 2 (3 / 8 / 5) or ReMasker at Block 2 80nan (+25.1%).
+  Downstream (descriptive), B2's fill reads better than the classics, MaCoDE and ReMasker (every median but
+  missForest's logistic F1 at Block 2 80nan, −0.0029), but behind TabPFN v2's on PR-AUC in Block 1 and at Block 2
+  80nan, and every fill stays far from truth's. Not held out. No default or configuration is chosen from E238;
+  [ADR 0039](adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md) stands (ticket).
 - **Sources:** ticket imputation-protocol/120; `configs/b2.json`; `src/training/macode.py`, `remasker.py`;
-  `scripts/experiments/macode_run.py`, `remasker_run.py`, `not_miwae.py`, `notmiwae_run.py`, `fold_fills_export.py`; `scripts/explore/tabpfn_cell.py`, `offline_mean_mode_check.py`, `e236_read.py`; B2 state `/scratch/diogoneiss/explore/e23[67]-*`;
-  E238 state `/scratch/diogoneiss/explore/e238-offline/`; code commit to be filled at launch.
+  `scripts/experiments/macode_run.py`, `remasker_run.py`, `not_miwae.py`, `notmiwae_run.py`, `fold_fills_export.py`; `scripts/explore/tabpfn_cell.py`, `offline_mean_mode_check.py`, `e236_read.py`, `e238_read.py`, `e238_downstream.py`; B2 state `/scratch/diogoneiss/explore/e23[67]-*`;
+  E238 state `/scratch/diogoneiss/explore/e238-offline/`, `e238-slurm-letter/`; code: launch snapshot of `5b6207d`,
+  readers `5ef8ed3`, MaCoDE fix `69c435b` (snapshots `/scratch/diogoneiss/e238-code`, `-b`, `-c`).
