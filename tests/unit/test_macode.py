@@ -88,3 +88,16 @@ def test_with_a_twin_column_it_beats_the_mean_fill() -> None:
     )
     score = score_baselines(imputers, test, cells, mean_mode_baselines(train, ["a", "b", "c"], [])).metrics
     assert score["baseline/macode/impute_score"] < 0.5
+
+
+def test_a_batch_with_no_cell_to_predict_is_skipped(monkeypatch: pytest.MonkeyPatch) -> None:
+    """E238's cmc items: a batch whose cells are all gaps or all left visible has no loss; it used to crash backward."""
+    import src.training.macode as macode
+
+    monkeypatch.setattr(macode, "BATCH", 1)
+    frame = _numerical(40)
+    frame.iloc[5] = np.nan  # a one-row batch of gaps only: nothing to predict
+    imputer = MacodeImputer(["a", "b", "c"], [], epochs=1, device=CPU)
+    imputer.fit(frame)
+    hidden = np.zeros(frame.shape, dtype=bool)
+    assert np.isfinite(imputer.impute(frame, hidden).to_numpy(dtype=float)).all()

@@ -218,6 +218,8 @@ class MacodeImputer:
                 rate = ((torch.arange(batch.size(0), device=batch.device) % width) + jitter) / width
                 masked = torch.rand(batch.shape, device=batch.device) < rate.unsqueeze(1)
                 target = masked & ~missing
+                if not target.any():  # a small batch with nothing to predict: no loss, no step
+                    continue
                 inputs = batch.masked_fill(masked | missing, 0)
                 predictions = model(inputs)
                 loss = batch.new_zeros((), dtype=torch.float32)
