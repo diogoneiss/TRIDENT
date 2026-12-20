@@ -3,11 +3,15 @@ baseline scored beside each method, and an opt-in export of each fold's per-cell
 
 A runner gives ``FoldScorers`` a ``fit(train, numerical, categorical)`` that returns every imputer to score (mean/mode
 included) and the extra keys its CSV row carries. ``FoldScorers`` is then ``recompute_folds``'s ``fold_scorer`` and
-its ``on_fold``. With a fills directory, each fold's ``induced`` cells (the test fold's real gaps; ``row`` is the
-position in the reset test fold, as in the TRIDENT ledgers) are written to ``<dir>/<stem>_fold<k>.csv``, columns
-``fold,row,column,kind,actual`` and one per method (every imputer but mean/mode). The fills are the very frame the
-scored ``impute`` call returned (``_Recorded``; no second pass, so GPU nondeterminism cannot split them), and the file
-is read back and rescored before it is renamed into place: its ``impute_score`` must equal the one just logged. A variant without induced cells (mimic ``*_natural``) writes none.
+its ``on_fold``. With a fills directory, each fold's cells of one population (``row`` is the position in the reset
+test fold, as in the TRIDENT ledgers) are written to ``<dir>/<stem>_fold<k>.csv``, columns ``fold,row,column,kind,
+actual`` and one per method (every imputer but mean/mode). The population is the one the variant is read on
+(``read_population``): ``induced``, the test fold's real gaps, when the variant has a complete sibling, the default;
+otherwise (mimic ``*_natural``, which has no induced cells) ``masked``, the EVAL_MASK_RATE cells, scored once per fold
+by the runners (no extra rates; a second masked call to the same fold raises rather than overwrite the file). The
+fills are the very frame the scored ``impute`` call returned (``_Recorded``; no second pass, so GPU nondeterminism
+cannot split them), and the file is read back and rescored before it is renamed into place: its ``impute_score`` must
+equal the one just logged.
 """
 
 from __future__ import annotations
@@ -22,8 +26,9 @@ from numpy.typing import NDArray
 
 from scripts.backfill_baseline_imputers import FoldScorer
 from src.training.imputation_baselines import BaselineImputer, score_baselines
+from src.training.data import has_complete_sibling
 from src.training.imputation_metrics import NUMERICAL, score_cells
-from src.training.types import DEFAULT_FOLD_PREPROCESSING, FOLD_PREPROCESSINGS
+from src.training.types import DEFAULT_FOLD_PREPROCESSING, FOLD_PREPROCESSINGS, DatasetSpec
 
 NAIVE = "mean_mode"
 KEYS = ["row", "column", "kind", "actual"]
@@ -38,6 +43,11 @@ def fold_preprocessing(variable: str, environ: Mapping[str, str] = os.environ) -
     if value not in FOLD_PREPROCESSINGS:
         raise SystemExit(f"{variable} must be {' or '.join(FOLD_PREPROCESSINGS)}, not {value!r}")
     return value
+
+
+def read_population(variant: str) -> str:
+    """The population a variant is read on: ``induced`` with a complete sibling, ``masked`` without one."""
+    return "induced" if has_complete_sibling(DatasetSpec.from_name(variant, None)) else "masked"
 
 
 def fills_directory(variable: str, environ: Mapping[str, str] = os.environ) -> Path | None:
@@ -126,8 +136,10 @@ class FoldScorers:
     """``recompute_folds``'s ``fold_scorer`` and ``on_fold`` for one (variant, seed): a new one per seed, since it
     counts folds. ``recompute_folds`` builds a fold's scorer once per fold, in order (no ``done``)."""
 
-    def __init__(self, fit: Fitter, folds: int, fills: Path | None, stem: str) -> None:
-        self.fit, self.folds, self.fills, self.stem = fit, folds, fills, stem
+    def __init__(self, fit: Fitter, folds: int, fills: Path | None, stem: str, population: str = "induced") -> None:
+        if population not in ("induced", "masked"):
+            raise ValueError(f"population must be induced or masked, not {population!r}")
+        self.fit, self.folds, self.fills, self.stem, self.population = fit, folds, fills, stem, population
         self.fold = 0
 
     def __call__(self, train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
@@ -138,11 +150,18 @@ class FoldScorers:
         fitted, extras = self.fit(train, numerical, categorical)
         imputers: list[BaselineImputer] = [i if i.name == NAIVE or self.fills is None else _Recorded(i) for i in fitted]
         methods = [imputer for imputer in imputers if imputer.name != NAIVE]
+        exported = False
 
         def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
+            nonlocal exported
+            export = self.fills is not None and not cells.empty and bool((cells["population"] == self.population).all())
+            if export and exported:
+                raise RuntimeError(f"{self.stem}: a second {self.population} call reached fold {fold}; its fills would overwrite the first")
             metrics = {key: float(value) for key, value in score_baselines(imputers, test, cells, naive).metrics.items()}
-            if self.fills is not None and not cells.empty and (cells["population"] == "induced").all():
+            if export:
+                assert self.fills is not None
                 export_fills(self.fills / f"{self.stem}_fold{fold}.csv", fold, methods, test, cells, naive, metrics)
+                exported = True
             return metrics | dict(extras)
 
         return score

@@ -15,9 +15,10 @@ Run from the checkout root.
 The mean/mode baseline is scored beside it (``baseline/mean_mode/*``), so a CSV can be checked against the TRIDENT runs
 (``scripts/explore/offline_mean_mode_check.py``). ``MACODE_FOLD_PREPROCESSING=fold`` scores the folds of a run under
 ``FOLD_PREPROCESSING fold``; ``table``, the default, as E48 did; each row records it as
-``baseline/macode/fold_preprocessing_fold`` (1 or 0). ``MACODE_FILLS=<dir>`` also writes each fold's induced-cell fills
-to ``<dir>/<variant>_s<seed>_fold<k>.csv`` (``scripts/experiments/fold_fills_export.py``); a seed whose CSV is already
-done is skipped, fills included, so give an export a fresh ``<out_dir>``.
+``baseline/macode/fold_preprocessing_fold`` (1 or 0). ``MACODE_FILLS=<dir>`` also writes each fold's fills of the
+population the variant is read on (``read_population``: induced; masked for a variant without a complete sibling, mimic
+``*_natural``) to ``<dir>/<variant>_s<seed>_fold<k>.csv`` (``scripts/experiments/fold_fills_export.py``); a seed whose
+CSV is already done is skipped, fills included, so give an export a fresh ``<out_dir>``.
 """
 
 from __future__ import annotations
@@ -37,7 +38,7 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
-from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, fold_preprocessing  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, fold_preprocessing, read_population  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.macode import fit_macode_imputers  # noqa: E402
 
@@ -68,7 +69,7 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}")
+        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}", population=read_population(variant))
         folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=scorers, on_fold=scorers.on_fold,
                                 fold_preprocessing=FOLD_PREPROCESSING)
         columns = sorted({key for metrics in folds.values() for key in metrics})

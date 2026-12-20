@@ -332,3 +332,135 @@ item (`vehicle_60nan` s7001) run on both machines. The mean/mode check covers th
 - **Closed 2026-12-20.** No default or configuration is chosen from E238;
   [ADR 0039](../../adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md) stands and B2 stays the
   imputation reference configuration.
+
+## Addendum 2026-12-20 GMT-3: the metrics panel (descriptive complement, pre-registered before any export)
+
+Written 2026-12-20 12:10 GMT-3, after E238 closed (`e6800ab`) and before any fill of the panel was exported or any of
+its measures computed. It adds a descriptive read beside E238; it changes no recorded number, no line above, and
+neither E236's, E237's nor E238's Outcome, nor
+[ADR 0039](../../adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md). No call is made, no Holm
+correction, and no default or configuration is chosen from it.
+
+- **The user's request (2026-12-20), verbatim excerpts:** "quero o painel 100% completo nos 4 blocos para todos os 13
+  baselines"; "não deixe as MIMIC `natural` de fora"; and, for the sliced Wasserstein's categorical columns, "construa
+  as categorias a partir do **vocabulário do fold de treino** (não da tabela inteira), para ficar 100% consistente com
+  `fold_preprocessing=fold`". The brief this answers asked to "fechar o painel completo de métricas de fidelidade ...
+  para todos os 13 baselines lado a lado com o B2" (the brief's wording). "Complete" means every (method, variant,
+  seed, fold) inside each method's designed coverage below; the absences listed there are by design, not gaps.
+- **What it is:** B2 against 13 baselines on six fidelity measures, on E236's folds, seeds 7001–7003, 5 folds,
+  `FOLD_PREPROCESSING fold`, every table and variant of Blocks 1–4 as E236/E237 ran them.
+- **Nothing here is held out:** every table and seed was read in E236, E237 and E238, and B2 was chosen after Block 2;
+  the panel is a description of seen folds and supports no held-out claim.
+
+### B2's cells
+
+B2 is not retrained. Its fills are the fold ledgers `imputation_fold_<k>_cells.csv` of the B2 runs under
+`/scratch/diogoneiss/explore`: Block 1 `e237-b1-b2` (144 runs), Block 2 `e236-b2-b2` (48), Block 3 `e237-b3-b2` (24),
+Block 4 `e236-b4-b2` (18). The population read is `induced`; on the three MIMIC `*_natural` variants, which have no
+complete sibling, it is `masked`.
+
+### The 13 baselines, and where each is absent by design
+
+TabPFN v2 counts as one baseline with two modes (pure everywhere; PM on the MIMIC natural variants), so the 14 columns
+below are 13 baselines.
+
+- **The 9 classics**, all blocks: `mean_mode`, `knn5`, `knn10`, `hgb`, `lgbm`, `missforest`, `ice`, `softimpute`,
+  `condexp`.
+- **ReMasker**, Blocks 1–3 on purely numerical tables only (Block 1's 8 numerical tables). Absent from categorical and
+  mixed tables and from Block 4, by the user's decision (as in E238's Front 1).
+- **MaCoDE**, all blocks.
+- **not-MIWAE**, Block 3 `probit_60nan` only: `notmiwae_mean` is the column; `notmiwae_draws` is printed beside it.
+- **TabPFN v2 pure**, all blocks.
+- **TabPFN v2 PM** (20% NaN in its context, `_ctx20`), the three MIMIC natural variants only.
+
+### Measures and their sources
+
+Six measures: `impute_score`, `rmse_num_z`, `mae_num_z`, `macro_f1_cat`, `dist_score` and `sw_score`; raw SW printed
+beside `sw_score`.
+
+- **`impute_score`, RMSE, MAE, macro-F1 come only from the frozen records.** B2 and the classics: the B2 run's
+  `raw_fold_metrics.csv`, keys `impute/<population>/impute_score` (and `rmse_num_z`, `mae_num_z`, `macro_f1_cat`) for
+  B2 and `impute/<population>/baseline/<name>/<metric>` for each classic. The rivals' records, keys
+  `impute/<population>/baseline/<name>/<metric>`: TabPFN v2 (pure and `_ctx20`)
+  `/scratch/diogoneiss/explore/e236-offline/tabpfn`; ReMasker Block 1 `e236-offline/remasker`, Blocks 2–3
+  `e238-offline/remasker` and `e238-slurm-letter/remasker`; MaCoDE `e238-offline/macode`; not-MIWAE
+  `e238-offline/notmiwae`. The refit CSVs `e238-offline/tabpfn` and `e238-offline/remasker-b1`, like the new exports
+  under `e238-panel/`, supply fills only, gated against these records. No refit supplies any of these four numbers.
+- **`dist_score`** is E236's: marginal W1 on numerical columns and TV on categorical columns, as
+  `scripts/explore/report.py` `cells_dist_score` and `e238_read.rival_dist` compute it.
+- **`dist_score` and SW come from fills.** B2's from its ledger; each method's from a per-cell fills file: the E238
+  fills where they exist (`/scratch/diogoneiss/explore/e238-offline/{macode,remasker,remasker-b1,notmiwae,tabpfn}/fills`,
+  `/scratch/diogoneiss/explore/e238-slurm-letter/remasker/fills`), otherwise a new export below.
+
+### Fills to export (fresh directories)
+
+Each new export goes to its own fresh directory, `/scratch/diogoneiss/explore/e238-panel/<method>/` (the per-fold CSV)
+and `/scratch/diogoneiss/explore/e238-panel/<method>/fills` (the per-cell fills); nothing under `e236-*`, `e237-*`,
+`e238-offline` or `e238-slurm-letter` is written. The refits supply fills only: their score is a gate, never a
+replacement for the recorded one.
+
+- **The classics:** 234 items (every variant and seed of Blocks 1–4), on CPU.
+- **TabPFN v2 pure:** Blocks 1–2 at 20/40nan, Block 3 `marf_60nan`, Block 4 all 6 variants; **TabPFN v2 PM** on the 3
+  MIMIC natural variants.
+- **ReMasker:** Block 1 at 20/40nan (the 8 numerical tables).
+- **MaCoDE:** the 3 MIMIC natural variants (masked cells).
+
+This supersedes, for the panel only, the earlier statement that the `mimic-*_natural` variants write no fills (top of
+this ticket) and E238's note that MaCoDE's `dist_score` is missing there: those lines stand as the record of E238.
+
+### Gate and failure policy
+
+Per (method, variant, seed, fold), before the fills are read:
+
+1. The fills file's cells (row, column) are exactly the B2 ledger's cells of that population and fold, with equal
+   `actual` (numbers at rel tol 1e-9; categories equal as strings).
+2. Rescoring the fills gives the method's recorded `impute_score` for that fold within rel tol 1e-6.
+
+A refit outside 1e-6 but within 0.005 absolute (E182's gate) is read and flagged with its drift. Beyond 0.005, that
+(method, variant, seed) is excluded from `dist_score` and SW and reported; its recorded `impute_score`, RMSE, MAE and
+macro-F1 stay in the panel. Every drift is reported: median and max per method and block.
+A fills file failing check 1 excludes that (method, variant, seed) from `dist_score` and SW and is reported; its
+recorded `impute_score`, RMSE, MAE and macro-F1 stay in the panel.
+
+### SW (sliced 1-Wasserstein), exactly
+
+Adapted to the fold from E182's `scripts/experiments/sliced_run.py` (`directions`, `sliced`):
+
+- **Rows:** the test-fold rows holding at least one scored cell. Each row is built twice: once with the method's fills
+  in its scored cells, once with the truth; its other cells as observed.
+- **Numbers** are in the fold's standardized space (StandardScaler fit on the fold's training rows,
+  `src/training/data.py` `fold_scaled`); the ledgers and fills are already in it.
+- **Categorical columns:** each is one-hot over the **training fold's** observed categories of that column (sorted),
+  plus one `unseen` slot that takes any value not among them (a truth, an observed test value or a fill); the block is
+  divided by √2, so a wrong category is one standardized unit away. The vocabulary is the training fold's, not the
+  whole table's (the user's decision above), so the encoding is consistent with `fold_preprocessing=fold`.
+- **Real gaps** left in those rows (MIMIC natural only: test NaNs that are not scored cells) are set identically in
+  both versions: numbers to 0 (the training mean), categoricals to the all-zero block.
+- **Directions:** 2048 unit vectors drawn from `numpy.random.default_rng([seed, fold]).normal`, each normalised, of
+  width = the numerical column count + Σ over categorical columns of (training categories + 1); the same directions for
+  every method of the fold.
+- **SW** = the mean over directions of the mean |sorted projection of the filled rows − sorted projection of the true
+  rows|. **`sw_score`** = SW(method) / SW(`mean_mode`) on the same fold.
+- **Control:** E182's shuffled-truth control (each column's truths permuted among its scored cells, rng
+  `[seed, fold, 1]`) is printed beside as a sanity row; no gate.
+
+### Summary (descriptive, no call, no Holm)
+
+- Per block and per group (Blocks 1–2: 20/40/60/80nan; Block 3: `marf_60nan`, `probit_60nan`; Block 4: `natural`,
+  `tmatch_20nan`), per method and measure: the median over variants of the per-variant mean relative gap
+  (B2 − method) / method over its 15 fold pairs, and the tally better / none / worse of the per-variant Nadeau–Bengio
+  95% interval (`scripts/explore/report.py` `nadeau_bengio_interval`). "Better" means lower for `impute_score`, RMSE,
+  MAE, `dist_score` and `sw_score`, and higher for macro-F1.
+- Block 1 also: a two-sided Wilcoxon over the tables of the per-table mean relative gap, unadjusted and descriptive,
+  with n printed beside every p (ReMasker has 8 tables; macro-F1 uses only the tables with a categorical column).
+- Output: `docs/reports/e238-metrics-panel.md`, read once, after every item exists, by a reader committed before its
+  first real read.
+
+### Machines
+
+medusa1's two GPUs (8 workers) for the TabPFN, ReMasker and MaCoDE exports, and its CPUs for the classics, all from a
+pinned snapshot (`git archive`) of the one commit holding this addendum, the log amendment,
+`scripts/experiments/classics_run.py` and the fill-export edits (`fold_fills_export.py`, `macode_run.py`,
+`remasker_run.py`, `tabpfn_cell.py` and their test). The queue files in `e238-panel/` (`cpu_classics.txt`, 234 items;
+`gpu.txt`, 192 = 9 MaCoDE + 48 ReMasker + 135 TabPFN; `make_queues.py`; 12:07 GMT-3) came before this addendum and
+are not exports. The reader is committed later, before its first real read.

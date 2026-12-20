@@ -8,7 +8,8 @@
 context then shows gaps like the queries'). The mean/mode baseline is scored beside it: its numbers must equal the
 exploration cells' own, which proves the folds and cells are the same. One CSV per call under
 /scratch/diogoneiss/explore/tabpfn/, a row per fold, keys as in raw_fold_metrics.csv. Run from the checkout root.
-``TABPFN_FILLS=<dir>`` also writes each fold's induced-cell fills to ``<dir>/<csv stem>_fold<k>.csv``
+``TABPFN_FILLS=<dir>`` also writes each fold's fills of the population the variant is read on (``read_population``:
+induced; masked for a variant without a complete sibling, mimic ``*_natural``) to ``<dir>/<csv stem>_fold<k>.csv``
 (``scripts/experiments/fold_fills_export.py``); a call whose CSV is already done is skipped, fills included.
 """
 
@@ -31,7 +32,7 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
-from scripts.experiments.fold_fills_export import FoldScorers, fills_directory  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, read_population  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.tabpfn_baseline import fit_tabpfn_imputers  # noqa: E402
 
@@ -59,7 +60,7 @@ def main(argv: list[str]) -> None:
         print(f"SKIP {path.name}: done", flush=True)
         return
     started = time.time()
-    scorers = FoldScorers(fit, 5, fills_directory("TABPFN_FILLS"), path.stem)
+    scorers = FoldScorers(fit, 5, fills_directory("TABPFN_FILLS"), path.stem, population=read_population(variant))
     folds = recompute_folds(variant, seed, 5, 0.2, [], fold_scorer=scorers, on_fold=scorers.on_fold, fold_preprocessing="fold")
     columns = sorted({key for metrics in folds.values() for key in metrics})
     with path.with_suffix(".partial").open("w", newline="") as stream:

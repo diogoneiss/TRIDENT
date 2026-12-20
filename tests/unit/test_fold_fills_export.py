@@ -131,7 +131,8 @@ def test_fold_preprocessing_is_table_or_fold_only(variable: str) -> None:
 
 
 @pytest.mark.parametrize(("module", "variable"), [("scripts.experiments.macode_run", "MACODE_FOLD_PREPROCESSING"),
-                                                  ("scripts.experiments.notmiwae_run", "NOTMIWAE_FOLD_PREPROCESSING")])
+                                                  ("scripts.experiments.notmiwae_run", "NOTMIWAE_FOLD_PREPROCESSING"),
+                                                  ("scripts.experiments.classics_run", "CLASSICS_FOLD_PREPROCESSING")])
 def test_a_runner_refuses_a_bad_value_before_it_fits(module: str, variable: str, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(Path(__file__).parents[2])  # the runners refuse any other working directory first
     monkeypatch.setenv(variable, "Fold")
@@ -166,3 +167,36 @@ def test_the_mean_mode_check_flags_a_mismatch_and_what_it_could_not_check(tmp_pa
     mismatches, _ = offline_mean_mode_check.check(offline, [arm])
     assert "fold 2 mean_mode/rmse_num_z" in mismatches["toy_60nan"]
     assert offline_mean_mode_check.main([str(offline), str(arm)]) == 1
+
+
+def test_a_masked_export_writes_the_masked_cells_and_nothing_for_induced(fold, tmp_path: Path) -> None:
+    train, test, induced, masked = fold
+    score = FoldScorers(_fit, 5, tmp_path, "toy_s1", population="masked")(train, NUMERICAL, CATEGORICAL)
+    naive = mean_mode_baselines(train, NUMERICAL, CATEGORICAL)
+    score(test, induced, naive)
+    assert not list(tmp_path.iterdir()), "a masked export never writes the induced population"
+    score(test, masked, naive)
+    table = read_fills(tmp_path / "toy_s1_fold1.csv")
+    assert set(zip(table["row"], table["column"])) == set(zip(masked["row"], masked["column"])) and len(table) == len(masked)
+    with pytest.raises(RuntimeError, match="second masked call reached fold 1"):
+        score(test, masked, naive)
+    with pytest.raises(ValueError, match="population must be"):
+        FoldScorers(_fit, 5, tmp_path, "toy_s1", population="Masked")
+
+
+def test_read_population_is_induced_with_a_complete_sibling_and_masked_without() -> None:
+    assert export.read_population("kc2_20nan") == "induced"
+    assert export.read_population("mimic-cardio-toy_natural") == "masked"
+
+
+def test_recompute_folds_exports_a_natural_variants_masked_cells_once_per_fold(tmp_path: Path) -> None:
+    scorers = FoldScorers(_fit, 5, tmp_path, "toy_s7001", population=export.read_population("mimic-cardio-toy_natural"))
+    folds = recompute_folds("mimic-cardio-toy_natural", 7001, 5, 0.2, [], fold_scorer=scorers, on_fold=scorers.on_fold,
+                            fold_preprocessing="fold")
+    assert sorted(p.name for p in tmp_path.iterdir()) == [f"toy_s7001_fold{k}.csv" for k in range(1, 6)]
+    assert all(not any(key.startswith("impute/induced/") for key in metrics) for metrics in folds.values())
+    again = FoldScorers(_fit, 5, tmp_path / "again", "toy_s7001", population="masked")
+    (tmp_path / "again").mkdir()
+    with pytest.raises(RuntimeError, match="second masked call"):
+        recompute_folds("mimic-cardio-toy_natural", 7001, 5, 0.2, [0.4], fold_scorer=again, fold_preprocessing="fold")
+

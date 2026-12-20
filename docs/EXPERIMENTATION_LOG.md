@@ -7427,6 +7427,18 @@ fails when an entry has no row or a row no entry.
   read:** 4 MaCoDE items FAILED (`cmc_60nan` s7001, `cmc_80nan` s7001–s7003) on a training batch with no cell to
   predict (`loss.backward()` on a constant zero loss); `src/training/macode.py` now skips such a batch (`69c435b`),
   changing no finished item, and the 4 items were rerun from a snapshot of that commit; the other 230 stand (ticket).
+- **Amendment 2026-12-20 12:10 GMT-3 (after closure; the user's request: "quero o painel 100% completo nos 4 blocos
+  para todos os 13 baselines"), pre-registered before any export; Status, Results and Conclusion unchanged:** a
+  descriptive metrics panel, B2 against 13 baselines (the 9 classics; ReMasker on numerical tables, Blocks 1–3;
+  MaCoDE; `notmiwae_mean` on `probit_60nan`; TabPFN v2, pure everywhere and PM on the MIMIC natural variants) on
+  `impute_score`, RMSE, MAE, macro-F1 (frozen records only), `dist_score` and `sw_score` (from fills: B2's ledgers, E238's
+  fills, new exports into `/scratch/diogoneiss/explore/e238-panel/`). Each refit's fills are gated against the ledger's
+  cells and the recorded `impute_score` (rtol 1e-6; drift up to 0.005 read and flagged, beyond it excluded from
+  `dist_score` and SW). SW is E182's sliced 1-Wasserstein adapted to the fold, categoricals one-hot over the training
+  fold's vocabulary (the user's decision) plus an unseen slot, divided by √2. Summary: medians of relative gaps,
+  Nadeau–Bengio tallies, and in Block 1 an unadjusted Wilcoxon; no call. Not held out; no recorded number, Outcome or
+  ADR 0039 changes. Report `docs/reports/e238-metrics-panel.md` (ticket
+  [120, Addendum 2026-12-20](tickets/imputation-protocol/120-baselines-and-downstream.md)).
 - **Results (read once per stage;** [not-MIWAE](reports/e238-notmiwae.md), MaCoDE
   [Block 1](reports/e238-macode-b1.md), [2](reports/e238-macode-b2.md), [3](reports/e238-macode-b3.md),
   [4](reports/e238-macode-b4.md), ReMasker [Block 2](reports/e238-remasker-b2.md), [3](reports/e238-remasker-b3.md),
