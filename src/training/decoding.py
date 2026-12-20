@@ -110,6 +110,7 @@ def train_and_evaluate_decoder(
             if hyperparameters.numerical_head == "hl_gauss"
             else None
         ),
+        row_attention=hyperparameters.row_attention,
     ).to(device)
     optimizer = optim.AdamW(
         _decode_parameters(model, hyperparameters),
@@ -136,6 +137,22 @@ def train_and_evaluate_decoder(
     shown = embedder.gaps_as_mask if hyperparameters.decode_gap_token == "mask" else _as_is
     clean_train = embedder.encode(_clean(train_frame), device)
     clean_validation = embedder.encode(_clean(validation_frame), device)
+    # ``ROW_ATTENTION axial_context``: the context rows are training rows with nothing hidden on purpose, their real
+    # gaps shown as the stage shows them. Evaluation reads a fixed bank of them; each training batch reads rows drawn
+    # outside it. Both draw from their own streams, so the masks and orders draw as they do under ``none``.
+    row_view = None
+    if hyperparameters.row_attention == "axial_context":
+        if len(train_frame) - train_batch < 1:
+            raise ValueError(
+                "ROW_ATTENTION axial_context needs a training batch smaller than the training rows: "
+                "lower BATCH or set MIN_STEPS_PER_EPOCH>=2"
+            )
+        row_view = shown(clean_train)
+        bank_rows = np.random.default_rng([seed, fold_ordinal, 1]).choice(
+            len(train_frame), size=min(hyperparameters.row_context_size, len(train_frame)), replace=False
+        )
+        model.set_row_context(row_view[torch.from_numpy(np.sort(bank_rows)).to(device)])
+        context_stream = np.random.default_rng([seed, fold_ordinal, 0])
     hidden_validation = shown(
         embedder.encode(
             evaluation_mask(
@@ -202,14 +219,21 @@ def train_and_evaluate_decoder(
                 parameter.requires_grad_(epoch >= hyperparameters.decode_freeze_epochs)
         hidden_train = shown(train_masker.draw(hyperparameters.mask_probability))
         model.train()
-        order = torch.randperm(len(train_frame)).to(device)
+        order_host = torch.randperm(len(train_frame))
+        order = order_host.to(device)
         running = torch.zeros((), dtype=torch.float64, device=device)
         running_sliced = torch.zeros((), dtype=torch.float64, device=device) if hyperparameters.decode_sw_weight > 0 else None
         steps = 0
         for start in range(0, len(train_frame), train_batch):
             batch = order[start : start + train_batch]
             optimizer.zero_grad()
-            loss, parts = model(hidden_train[batch], clean_train[batch])
+            if row_view is None:
+                loss, parts = model(hidden_train[batch], clean_train[batch])
+            else:
+                row_context = _batch_context(
+                    row_view, context_stream, order_host[start : start + train_batch].numpy(), hyperparameters.row_context_size
+                )
+                loss, parts = model(hidden_train[batch], clean_train[batch], row_context=row_context)
             loss.backward()
             optimizer.step()
             scheduler.after_batch()
@@ -659,12 +683,24 @@ def _class_conditional_scores(prefix: str, metrics, cells: pd.DataFrame, classes
 _FILL_ROWS = 4096
 
 
+def _context_rows(generator: np.random.Generator, rows: int, batch: np.ndarray, size: int) -> np.ndarray:
+    """``ROW_ATTENTION axial_context``: min(size, rows - len(batch)) training rows drawn outside ``batch``."""
+    pool = np.setdiff1d(np.arange(rows), batch, assume_unique=True)
+    return generator.choice(pool, size=min(size, len(pool)), replace=False)
+
+
+def _batch_context(view: EncodedTable, generator: np.random.Generator, batch: np.ndarray, size: int) -> EncodedTable:
+    """The rows of ``view`` a training batch reads under ``axial_context``, never one of its own."""
+    return view[torch.from_numpy(_context_rows(generator, len(view), batch, size)).to(view.cat_indices.device)]
+
+
 def _fill_gaps(model, features: pd.DataFrame, fold: FoldSplit, device: torch.device) -> pd.DataFrame:
     """The kept checkpoint's fill for every gap of the table, whichever split its row is in.
 
     The gaps are shown as ``[MASK]``, as the induced scoring shows them. ``row`` is the row's
     position in the whole table, and ``imputed`` is in the scaled space the model works in, as
-    in the cell ledger. There is no truth here and nothing is scored (``--export_gap_fills``).
+    in the cell ledger. There is no truth here and nothing is scored (``--export_gap_fills``). Under
+    ``ROW_ATTENTION axial_context`` a training row may meet itself in the bank, where its gaps are blocked keys.
     """
     embedder = model.embedder
     cells: list[dict] = []

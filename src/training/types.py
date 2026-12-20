@@ -71,6 +71,9 @@ NUMERICAL_HEADS: tuple[str, ...] = ("mse", "hl_gauss")
 # T15: ``full`` attends over every token, as every run before it; ``mae`` attends over the shown cells
 # only and restores the hidden ones before ``MAE_DECODER_LAYERS`` layers over all (``TabularTransformerEncoder``).
 ENCODER_MODES: tuple[str, ...] = ("full", "mae")
+# Exploration (``TridentDecoder``): ``none``, every run before it, reads one row at a time; ``axial_context`` adds a
+# cross-row attention after the first encoder layer, each column reading the same column of training-fold rows.
+ROW_ATTENTIONS: tuple[str, ...] = ("none", "axial_context")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -320,6 +323,8 @@ class Hyperparameters:
     hl_bins: int = 64
     encoder_mode: str = "full"
     mae_decoder_layers: int = 1
+    row_attention: str = "none"
+    row_context_size: int = 512
     decode_mask_weighting: str = DEFAULT_DECODE_MASK_WEIGHTING
     mask_rule: str = DEFAULT_MASK_RULE
     mask_rate_min: float = 0.15
@@ -406,6 +411,18 @@ class Hyperparameters:
             raise ValueError(f"MAE_DECODER_LAYERS counts layers, so it cannot be {self.mae_decoder_layers}")
         if self.encoder_mode == "mae" and self.c15_arm != "off":
             raise ValueError("ENCODER_MODE mae does not support a C15 arm")
+        if self.row_attention not in ROW_ATTENTIONS:
+            raise ValueError(f"Unknown row attention {self.row_attention!r}; expected one of {', '.join(ROW_ATTENTIONS)}")
+        if self.row_context_size < 1:
+            raise ValueError(f"ROW_CONTEXT_SIZE counts rows, so it cannot be {self.row_context_size}")
+        if self.row_attention == "axial_context":
+            if self.pretraining_epochs > 0:
+                raise ValueError(f"ROW_ATTENTION axial_context is single-stage: set EPOCHS_PRE=0 (got {self.pretraining_epochs})")
+            if self.encoder_mode != "full":
+                raise ValueError("ROW_ATTENTION axial_context needs ENCODER_MODE full")
+            # DECODER_MODE lands with feat/decoder-null-query (58f430c); after that merge, read self.decoder_mode directly.
+            if getattr(self, "decoder_mode", "standard") != "standard":
+                raise ValueError("ROW_ATTENTION axial_context needs DECODER_MODE standard")
         if self.pretrain_gap_token not in PRETRAIN_GAP_TOKENS:
             raise ValueError(
                 f"Unknown pre-training gap token {self.pretrain_gap_token!r}; expected one of {', '.join(PRETRAIN_GAP_TOKENS)}"
@@ -584,6 +601,8 @@ class Hyperparameters:
             hl_bins=int(values.get("HL_BINS", values.get("hl_bins", 64))),
             encoder_mode=str(values.get("ENCODER_MODE", values.get("encoder_mode", "full"))),
             mae_decoder_layers=int(values.get("MAE_DECODER_LAYERS", values.get("mae_decoder_layers", 1))),
+            row_attention=str(values.get("ROW_ATTENTION", values.get("row_attention", "none"))),
+            row_context_size=int(values.get("ROW_CONTEXT_SIZE", values.get("row_context_size", 512))),
             eval_mask_rate=float(values.get("EVAL_MASK_RATE", values.get("eval_mask_rate", 0.2))),
             eval_mask_rates_extra=tuple(
                 float(rate)

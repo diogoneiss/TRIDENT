@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 
 from .embedder import EncodedTable, TabularEmbedder
-from .transformer import TabularTransformerEncoder
+from .transformer import CrossRowAttention, EncoderLayer, TabularTransformerEncoder
 
 # Vocabulary entries that are never a legitimate imputation: the two masking tokens,
 # plus the placeholder a missing cell stringifies to. ``as_category_strings`` in
@@ -20,6 +20,9 @@ SLICED_DIRECTIONS = 512
 HL_SIGMA_RATIO = 0.75
 # The training share left outside a continuous column's bins at each end; those values land in the end bins.
 HL_SUPPORT_TAIL = 0.005
+# ``ROW_ATTENTION axial_context``: query rows per evaluation pass. Exact, since rows never read each other.
+# shortcut: fixed, make it a knob if 1024 x ROW_CONTEXT_SIZE x HEADS x (1 + C) scores do not fit.
+ROW_CHUNK = 1024
 
 
 def hl_gauss_support(values: np.ndarray, bins: int) -> dict[str, np.ndarray]:
@@ -273,6 +276,8 @@ class TridentDecoder(nn.Module):
     hl_centres: torch.Tensor
     hl_bins_used: torch.Tensor
     hl_smooth: torch.Tensor
+    # Built only under ``row_attention="axial_context"``.
+    row_attention: CrossRowAttention
 
     def __init__(
         self,
@@ -285,11 +290,20 @@ class TridentDecoder(nn.Module):
         numerical_head: str = "mse",
         hl_bins: int = 64,
         hl_values: np.ndarray | None = None,
+        row_attention: str = "none",
     ):
         super().__init__()
         self.embedder = embedder
         self.transformer = transformer
         self.lambda_num = lambda_num
+        # ``ROW_ATTENTION``: ``none``, every run before it, reads each row alone. ``axial_context`` puts a
+        # ``CrossRowAttention`` over training-fold rows between the first encoder layer and the rest (``_encode``),
+        # built last so that everything before it draws exactly as under ``none``, which builds nothing more.
+        if row_attention not in ("none", "axial_context"):
+            raise ValueError(f"Unknown row attention {row_attention!r}")
+        if row_attention == "axial_context" and (transformer.mode != "full" or transformer.blocked_key is not None):
+            raise ValueError("ROW_ATTENTION axial_context needs ENCODER_MODE full and no blocked key")
+        self.row_mode = row_attention
         # ``NUMERICAL_HEAD hl_gauss``: each numerical head scores ``hl_bins`` bins fitted on ``hl_values``, the scaled
         # training values (columns, rows), and is trained by cross-entropy with an HL-Gauss target; it fills a cell
         # with the expected bin centre. ``mse``, every run before it, is the scalar head on the squared error.
@@ -386,6 +400,51 @@ class TridentDecoder(nn.Module):
                 for key in embedder.numerical_keys
             }
         )
+        if row_attention == "axial_context":
+            layer = cast(EncoderLayer, transformer.layers[0])
+            self.row_attention = CrossRowAttention(
+                embedder.dimensao, layer.mha.num_heads, layer.dropout1.p,
+                "gelu" if isinstance(layer.ffn.activation, nn.GELU) else "relu",
+            )
+            # The evaluation bank (``set_row_context``) and its first-layer states, cached per weight state. Plain
+            # attributes, never in ``state_dict``; ``train``/``eval`` and ``load_state_dict`` drop the cache.
+            self._bank: EncodedTable | None = None
+            self._bank_states: tuple[torch.Tensor, torch.Tensor] | None = None
+
+    def set_row_context(self, bank: EncodedTable) -> None:
+        """``axial_context``: the fixed rows every evaluation reads, drawn from the training fold only."""
+        if self.row_mode != "axial_context":
+            raise ValueError("Only ROW_ATTENTION axial_context reads a row context")
+        self._bank, self._bank_states = bank, None
+
+    def train(self, mode: bool = True) -> "TridentDecoder":
+        if self.row_mode == "axial_context":
+            self._bank_states = None
+        return super().train(mode)
+
+    def load_state_dict(self, state_dict, strict: bool = True, assign: bool = False):
+        if self.row_mode == "axial_context":
+            self._bank_states = None
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
+    def _first_layer(self, encoded: EncodedTable) -> torch.Tensor:
+        layer = self.transformer.layers[0]
+        return cast(torch.Tensor, layer(self.transformer.pre_norm(self.embedder(encoded)), None))
+
+    def _context_states(self, context: EncodedTable | None) -> tuple[torch.Tensor, torch.Tensor]:
+        """The context rows after the first encoder layer, and (Bc, 1 + C) True where a row does not observe a
+        position, read from the tokens shown (a [MASK] or [NULL]; never [CLS]). In training the caller must pass
+        rows drawn outside the batch: the bank could hold the batch's own rows."""
+        if context is not None:
+            return self._first_layer(context), self.embedder.unobserved(context)
+        if self.training:
+            raise ValueError("ROW_ATTENTION axial_context trains with a context batch drawn outside the batch")
+        if self._bank is None:
+            raise ValueError("ROW_ATTENTION axial_context needs set_row_context before evaluating")
+        if self._bank_states is None:
+            with torch.no_grad():
+                self._bank_states = (self._first_layer(self._bank), self.embedder.unobserved(self._bank))
+        return self._bank_states
 
     def _register_sliced(self, embedder: TabularEmbedder, widest: int) -> None:
         """What the sliced term needs, fixed for the run and never saved: ``sw_score``'s row layout (decoding.py's
@@ -490,11 +549,24 @@ class TridentDecoder(nn.Module):
         logits = out.masked_fill(~self._hl_valid(columns), float("-inf"))
         return (logits.softmax(-1) * self.hl_centres[columns]).sum(-1), logits
 
-    def _encode(self, data) -> torch.Tensor:
-        """Contextual output for every column token, dropping the [CLS] position."""
-        return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
+    def _encode(self, data, row_context: EncodedTable | None = None) -> torch.Tensor:
+        """Contextual output for every column token, dropping the [CLS] position.
 
-    def forward(self, hidden, targets) -> tuple[torch.Tensor, dict]:
+        Under ``axial_context`` the rows of ``data`` read those of ``row_context`` (or the bank's, when it is None in
+        eval) and never each other's: the only cross-row step takes its keys from the context alone.
+        """
+        if self.row_mode == "none":
+            return _contextual(self.embedder, self.transformer, data)[:, 1:, :]
+        encoded = self._as_encoded(data, self.embedder.cls_token.device)
+        states, blocked = self._context_states(row_context)
+        if row_context is None and not self.training and len(encoded) > ROW_CHUNK:
+            return torch.cat([self._encode(encoded[start : start + ROW_CHUNK]) for start in range(0, len(encoded), ROW_CHUNK)])
+        h = self.row_attention(self._first_layer(encoded), states, blocked)
+        for layer in self.transformer.layers[1:]:
+            h = layer(h, None)
+        return cast(torch.Tensor, self.transformer.final_norm(h))[:, 1:, :]
+
+    def forward(self, hidden, targets, row_context: EncodedTable | None = None) -> tuple[torch.Tensor, dict]:
         """Reconstruction loss over the cells hidden from the model.
 
         ``hidden`` is the corrupted view whose ``masked_positions`` say which cells were
@@ -504,7 +576,7 @@ class TridentDecoder(nn.Module):
         device = next(self.parameters()).device
         hidden = self._as_encoded(hidden, device)
         targets = self._as_encoded(targets, device)
-        context = self._encode(hidden)
+        context = self._encode(hidden, row_context)
         mask = hidden.masked_positions  # (batch, n_columns), categorical then numerical
         # Which rows each column hides, from one nonzero over the batch and one host read of
         # the per-column counts. Indexing a column by those rows selects the same cells in
@@ -665,9 +737,9 @@ class TridentDecoder(nn.Module):
     def _as_encoded(self, data, device) -> EncodedTable:
         return data if isinstance(data, EncodedTable) else self.embedder.encode(data, device)
 
-    def predict(self, data) -> DecodedCells:
+    def predict(self, data, row_context: EncodedTable | None = None) -> DecodedCells:
         """Fill every cell of the batch, in the column's own vocabulary."""
-        encoded = self._encode(data)
+        encoded = self._encode(data, row_context)
         categorical_ids = []
         categorical_confidence = []
         for index, key in enumerate(self.embedder.categorical_keys):

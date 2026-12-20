@@ -293,6 +293,7 @@ def test_a_run_records_the_parameters_it_used_and_no_others() -> None:
         "DECODE_SW_WEIGHT", "DECODE_HUBER_DELTA", "FOLD_PREPROCESSING",
         "ACTIVATION", "NUMERICAL_EMBEDDING", "PLE_BINS", "NUMERICAL_HEAD", "HL_BINS",
         "ACTIVATION", "NUMERICAL_EMBEDDING", "PLE_BINS", "ENCODER_MODE", "MAE_DECODER_LAYERS",
+        "ROW_ATTENTION", "ROW_CONTEXT_SIZE",
     }
 
 

@@ -220,6 +220,8 @@ def complete_configuration(values: Hyperparameters, task: str) -> dict[str, obje
             "HL_BINS": values.hl_bins,
             "ENCODER_MODE": values.encoder_mode,
             "MAE_DECODER_LAYERS": values.mae_decoder_layers,
+            "ROW_ATTENTION": values.row_attention,
+            "ROW_CONTEXT_SIZE": values.row_context_size,
         }
     return {
         **shared,

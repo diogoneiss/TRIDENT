@@ -122,6 +122,8 @@ def run_training(request: TrainingRequest) -> TrainingResult:
         raise ValueError("C15_ARM is a classification setting; imputation runs keep it off")
     if task.name != "imputation" and request.hyperparameters.fold_preprocessing != "table":
         raise ValueError("FOLD_PREPROCESSING fold is an imputation setting; classification runs keep it table")
+    if task.name != "imputation" and request.hyperparameters.row_attention != "none":
+        raise ValueError("ROW_ATTENTION is an imputation setting; classification runs keep it none")
     # Read once per run, not per fold, and only when there is something to score against.
     complete_sibling = (
         load_complete_sibling(request.dataset) if task.name == "imputation" else None

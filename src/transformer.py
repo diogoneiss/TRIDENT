@@ -1,5 +1,8 @@
+from typing import cast
+
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 def initialize_weight(x):
     """
@@ -152,3 +155,51 @@ class TabularTransformerEncoder(nn.Module):
         for layer in self.decoder_layers:
             h = layer(h, src_key_padding_mask)
         return self.final_norm(h)
+
+class CrossRowAttention(nn.Module):
+    """``ROW_ATTENTION axial_context``: at each token position t (the [CLS], then every column), the query rows read
+    the context rows' position t through one multi-head cross-attention over the row axis, with the same weights at
+    every t. A context row unobserved at t is not a key there; a column no context row observes reads nothing.
+    Pre-norm, and a tanh(alpha) residual gate at 0 on both the attention and the FFN (Flamingo/ReZero), so at
+    initialisation the module is the identity, bit for bit."""
+
+    def __init__(self, size: int, heads: int, dropout: float, activation: str) -> None:
+        super().__init__()
+        self.heads, self.head_dim, self.dropout_p = heads, size // heads, dropout
+        self.norm_query = nn.LayerNorm(size)
+        self.norm_context = nn.LayerNorm(size)
+        self.wq = nn.Linear(size, size, bias=False)
+        self.wk = nn.Linear(size, size, bias=False)
+        self.wv = nn.Linear(size, size, bias=False)
+        self.out = nn.Linear(size, size, bias=False)
+        for layer in (self.wq, self.wk, self.wv, self.out):
+            initialize_weight(layer)
+        self.attention_gate = nn.Parameter(torch.zeros(1))
+        self.dropout1 = nn.Dropout(dropout)
+        self.norm2 = nn.LayerNorm(size)
+        self.ffn = FeedForwardNetwork(size, size, dropout, activation)  # width DIM, the encoder's activation
+        self.ffn_gate = nn.Parameter(torch.zeros(1))
+        self.dropout2 = nn.Dropout(dropout)
+
+    def forward(self, query: torch.Tensor, context: torch.Tensor, blocked: torch.Tensor) -> torch.Tensor:
+        """``query`` (Bq, T, d), ``context`` (Bc, T, d), ``blocked`` (Bc, T) True where a context row is not a key."""
+        if context.shape[0] == 0:
+            return query
+        positions, size = query.shape[1], query.shape[2]
+
+        def split(x: torch.Tensor) -> torch.Tensor:  # (T, B, d) -> (T, h, B, dh)
+            return x.reshape(positions, x.shape[1], self.heads, self.head_dim).transpose(1, 2)
+
+        q = self.wq(self.norm_query(query)).transpose(0, 1)
+        c = self.norm_context(context).transpose(0, 1)
+        allowed = ~blocked.t()  # (T, Bc), SDPA's boolean mask: True may be attended to
+        empty = ~allowed.any(dim=1)  # a position no context row observes
+        allowed = allowed | empty.unsqueeze(1)  # unblocked before the softmax so nothing is NaN, zeroed after
+        read = F.scaled_dot_product_attention(
+            split(q), split(self.wk(c)), split(self.wv(c)), attn_mask=allowed[:, None, None, :],
+            dropout_p=self.dropout_p if self.training else 0.0,
+        )
+        read = self.out(read.transpose(1, 2).reshape(positions, -1, size)).transpose(0, 1)  # (Bq, T, d)
+        read = read.masked_fill(empty.view(1, positions, 1), 0.0)
+        x = query + torch.tanh(self.attention_gate) * self.dropout1(read)
+        return cast(torch.Tensor, x + torch.tanh(self.ffn_gate) * self.dropout2(self.ffn(self.norm2(x))))

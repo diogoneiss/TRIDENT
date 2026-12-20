@@ -456,6 +456,7 @@ def test_promotion_writes_a_complete_imputation_configuration_where_the_task_wil
         "DECODE_SW_WEIGHT", "DECODE_HUBER_DELTA", "FOLD_PREPROCESSING",
         "ACTIVATION", "NUMERICAL_EMBEDDING", "PLE_BINS", "NUMERICAL_HEAD", "HL_BINS",
         "ACTIVATION", "NUMERICAL_EMBEDDING", "PLE_BINS", "ENCODER_MODE", "MAE_DECODER_LAYERS",
+        "ROW_ATTENTION", "ROW_CONTEXT_SIZE",
     }
     assert promoted["DECODE_PATIENCE"] == 0
     assert promoted["DECODE_CALIBRATION"] == "auto"
