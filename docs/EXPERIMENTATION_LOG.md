@@ -7439,6 +7439,10 @@ fails when an entry has no row or a row no entry.
   Nadeau–Bengio tallies, and in Block 1 an unadjusted Wilcoxon; no call. Not held out; no recorded number, Outcome or
   ADR 0039 changes. Report `docs/reports/e238-metrics-panel.md` (ticket
   [120, Addendum 2026-12-20](tickets/imputation-protocol/120-baselines-and-downstream.md)).
+- **Amendment 2026-12-20 13:54 GMT-3, before the panel's first read:** the reader's rules (gap = mean over paired
+  folds of (B2 − method) / method, not E236–E238's ratio of paired means; whole-item exclusion on any failing fold;
+  the read stops on a fold rebuild that does not reproduce its run; training-fold vocabulary) are fixed in ticket
+  [120](tickets/imputation-protocol/120-baselines-and-downstream.md), with `scripts/explore/e238_panel.py`.
 - **Results (read once per stage;** [not-MIWAE](reports/e238-notmiwae.md), MaCoDE
   [Block 1](reports/e238-macode-b1.md), [2](reports/e238-macode-b2.md), [3](reports/e238-macode-b3.md),
   [4](reports/e238-macode-b4.md), ReMasker [Block 2](reports/e238-remasker-b2.md), [3](reports/e238-remasker-b3.md),

@@ -464,3 +464,27 @@ pinned snapshot (`git archive`) of the one commit holding this addendum, the log
 `remasker_run.py`, `tabpfn_cell.py` and their test). The queue files in `e238-panel/` (`cpu_classics.txt`, 234 items;
 `gpu.txt`, 192 = 9 MaCoDE + 48 ReMasker + 135 TabPFN; `make_queues.py`; 12:07 GMT-3) came before this addendum and
 are not exports. The reader is committed later, before its first real read.
+
+### Amendment 2026-12-20 13:54 GMT-3: the reader's rules, fixed before its first read
+
+The reader (`scripts/explore/e238_panel.py`) is committed with this amendment; no real score has been read. It adds
+these rules, none of which changes a recorded number:
+
+- **Gap:** as written above, the mean over the paired folds of (B2 − method) / method. This is not the ratio of the
+  paired fold means that E236–E238's reports print, so a panel `impute_score` gap can differ slightly from the one
+  in `docs/reports/e236-*`/`e238-*` for the same pair. A variant whose method has a fold at 0 gets a non-finite
+  gap: it is left out of the median and the Wilcoxon, kept in the better / none / worse tally, and listed under
+  "Gap not finite". A variant with no fold pair left (e.g. excluded on all 3 seeds) is listed as "(0)".
+- **Gate granularity:** a check-1 failure, a drift above 0.005 or a non-finite score (recorded or rescored) on any
+  fold excludes the whole (method, variant, seed) from `dist_score` and SW. Drift is absolute,
+  |rescored − recorded|. B2 has no gate (its fills are its own record).
+- **The read stops, printing no score (exit 1),** if a fold rebuild does not reproduce its run (an induced cell
+  observed in the rebuilt test fold, a masked cell's value differing from the ledger's, or mean/mode's RMSE or
+  accuracy differing from the B2 run's, rel 1e-6), or if a fold's column has no mean/mode per-column row for
+  `dist_score`. It refuses (exit 3) while any item is missing, and refuses when the reader or any tracked file
+  under `scripts/` or `src/` differs from the commit.
+- **Vocabulary:** the training fold's rows only (`fold.train_indices`), as the scaler and mean/mode are fit.
+  The real-gap placeholder applies wherever a real gap is left in a scored row (only MIMIC natural has any), and
+  the count is printed.
+- **Fills directory:** the first candidate holding all five folds of an item (E238's before `e238-panel/`), never
+  folds from two directories.
