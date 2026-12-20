@@ -488,3 +488,44 @@ these rules, none of which changes a recorded number:
   the count is printed.
 - **Fills directory:** the first candidate holding all five folds of an item (E238's before `e238-panel/`), never
   folds from two directories.
+
+### Amendment 2026-12-20 18:45 GMT-3: how the exports ran
+
+- **medusa1's card 0 fell off the bus at 15:43 GMT-3** ("Unable to determine the device handle for GPU0: Unknown
+  Error"); from then on no new process on medusa1 could use CUDA. 8 items failed or were stopped at the crash, and
+  17 items that started after it ran silently on the CPU (12 ReMasker, wdbc and climate at 20/40nan; 5 TabPFN,
+  vehicle 20/40nan). Their files were moved unread to `e238-panel/quarantine-cpu-2026-12-20/`; 12 TabPFN items
+  (pendigits, letter) refused the CPU and failed. The queue was stopped at 16:35.
+- On the user's go ("o que caiu pode ser relançado sim", then "pedido slurm!"), the 147 missing GPU items ran on the
+  SONIC SLURM cluster (experiment `e238-panel-slurm`, commit `577fda4`) with two reference items, ReMasker
+  `mfeat-zernike_20nan` 7001 and TabPFN `vehicle_60nan` 7001: both CSVs equal medusa1's except `fit_seconds`, and
+  their 10 fills files are byte-identical. The cluster's 8 OOM failures were resubmitted there and finished. The 147
+  items were copied into `e238-panel/{remasker-b1,tabpfn}/`, where the reader looks.
+- The 9 classics' 234 items ran on medusa1's CPU with no failure.
+
+### Outcome of the metrics panel (2026-12-20, descriptive, no call)
+
+Read once at 18:34 GMT-3 ([report](../../reports/e238-metrics-panel.md)); coverage complete, no item excluded, two
+flagged (TabPFN v2 `letter_20nan` s7002 and `pendigits_40nan` s7002, max drift 3.5e-06 and 7.2e-07); every other
+refit reproduces its record within 4.4e-16 (TabPFN v2 PM 2.2e-08). Gap = mean over paired folds of
+(B2 − method) / method, negative: B2 lower; tallies better / none / worse.
+
+- **RMSE (z):** on the median gap B2 is lower than every classic, ReMasker and MaCoDE in every block. TabPFN v2 is the exception in
+  Block 1 (+2.7%, 3 / 18 / 19; Wilcoxon over tables +2.2%, p 0.0645, n 10) and ties it in Blocks 2–3 (−0.6%,
+  4 / 10 / 2; +0.2%, 3 / 3 / 2); B2 is lower in Block 4 (−5.1%, 4 / 2 / 0; PM −0.8%, 1 / 2 / 0).
+- **`dist_score`:** B2 is not uniformly ahead. In Block 1, HGB (+10.8%, 17 / 8 / 23), LightGBM (+4.1%,
+  16 / 11 / 21) and MaCoDE (+9.4%, 18 / 9 / 21) are ahead of B2 on more variants than behind, and ReMasker is ahead
+  at 80nan (+18.6%); missForest ties (−2.0%, 18 / 15 / 15); TabPFN v2 is behind B2 (−8.1%, 20 / 19 / 9). In Blocks 2–3
+  B2 leads every method on the overall median; within groups the method is ahead of B2 for ReMasker, MaCoDE and
+  missForest at Block 2 80nan (+25.0%, +19.6%, +7.7%) and TabPFN v2 at Block 2 20nan (+13.1%) and Block 3 MAR
+  (+16.9%, 1 / 0 / 3). In Block 4 MaCoDE is ahead of B2 (+17.2%, 0 / 2 / 4; natural +36.0%).
+- **`sw_score`:** same picture. Block 1: B2 ahead of TabPFN v2 (−6.5%, 18 / 23 / 7; Wilcoxon −6.0%, p 0.00684, n 12),
+  missForest (−4.0%, 18 / 18 / 12) and ReMasker (−11.0%); level with MaCoDE (+0.3%, 20 / 8 / 20); behind HGB
+  (+5.3%, 14 / 11 / 23) and LightGBM (+3.2%). Blocks 2–3: B2 ahead of every method on the median (TabPFN v2 −13.7%,
+  11 / 5 / 0 and −8.2%, 4 / 4 / 0; MaCoDE −14.3% and −17.5%; not-MIWAE −17.5%, 3 / 0 / 1); within groups ReMasker,
+  MaCoDE, HGB and LightGBM are ahead of B2 at Block 2 80nan (+18.7%, +10.1%, +2.4%, +2.2%). Block 4: behind MaCoDE (+7.9%, 0 / 2 / 4), level with kNN-5 and LightGBM, ahead of
+  TabPFN v2 (−3.3%) and PM (−5.0%, 3 / 0 / 0).
+- **Reading:** on point accuracy (RMSE) B2 leads every baseline but TabPFN v2 in Block 1; on the two distributional
+  scores its lead is smaller and not uniform: tree imputers (HGB, LightGBM) and MaCoDE keep the marginal and joint
+  distributions as well as or better than B2 on Block 1's tables and MaCoDE on MIMIC. No recorded number, call,
+  Outcome or ADR 0039 changes.

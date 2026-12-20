@@ -7443,6 +7443,13 @@ fails when an entry has no row or a row no entry.
   folds of (B2 − method) / method, not E236–E238's ratio of paired means; whole-item exclusion on any failing fold;
   the read stops on a fold rebuild that does not reproduce its run; training-fold vocabulary) are fixed in ticket
   [120](tickets/imputation-protocol/120-baselines-and-downstream.md), with `scripts/explore/e238_panel.py`.
+- **Metrics panel read 2026-12-20 18:34 GMT-3 (descriptive, [report](reports/e238-metrics-panel.md)):** medusa1's card 0
+  fell at 15:43 and the 147 missing GPU fills ran on SLURM (two references identical); coverage complete, nothing
+  excluded. RMSE (z): B2 lower than every baseline in every block except TabPFN v2 in Block 1 (+2.7%, 3 / 18 / 19).
+  `dist_score` and `sw_score`: B2's lead is smaller and not uniform; in Block 1 HGB, LightGBM and MaCoDE are ahead of
+  B2 on more variants than behind (`dist_score` +10.8%, +4.1%, +9.4%), and MaCoDE is ahead on MIMIC (+17.2%,
+  0 / 2 / 4); B2 is ahead of TabPFN v2 on both (Block 1 `sw_score` −6.5%, 18 / 23 / 7). Ticket
+  [120](tickets/imputation-protocol/120-baselines-and-downstream.md), Outcome of the metrics panel.
 - **Results (read once per stage;** [not-MIWAE](reports/e238-notmiwae.md), MaCoDE
   [Block 1](reports/e238-macode-b1.md), [2](reports/e238-macode-b2.md), [3](reports/e238-macode-b3.md),
   [4](reports/e238-macode-b4.md), ReMasker [Block 2](reports/e238-remasker-b2.md), [3](reports/e238-remasker-b3.md),
