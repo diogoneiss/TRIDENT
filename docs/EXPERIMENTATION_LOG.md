@@ -7501,6 +7501,8 @@ fails when an entry has no row or a row no entry.
   20/40/60/80nan × seeds 7001–7003, 192 cells on the SLURM cluster; B2 reused from `e236-b2-b2` if two reference cells match.
 - **Measures and decision rule:** `impute_score`, E236's tally rule over the 16 variants, B2 against each arm; by rate, MAE,
   `dist_score` and training time beside, no call. Not held out; nothing is chosen from it.
+- **Amendment 2026-12-22 16:55 GMT-3, before any read:** the GELU and pre-training arms moved from the cluster to medusa1
+  (`e239-nogelu-medusa1`, `e239-pre-medusa1`), same commit, grid and seeds; the other two stay on the cluster.
 - **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.
 
 ### E240 · B2 on gas-drift (pre-registered 2026-12-22 GMT-3)

@@ -67,6 +67,8 @@ ARMS: dict[str, tuple[str, object, str]] = {  # arm -> the key it changes, to wh
     "e239-nogelu": ("ACTIVATION", "relu", "GELU"),
     "e239-pre": ("EPOCHS_PRE", 300, "leaving pre-training out"),
 }
+# Moved to medusa1 on 2026-12-22 under their own names, so nothing the cluster syncs can touch them (ticket 121).
+RAN_AS = {"e239-nogelu": "e239-nogelu-medusa1", "e239-pre": "e239-pre-medusa1"}
 VERDICT = {"supported": "SUPPORTED: {} helps", "refuted": "REFUTED: B2 is better without {}",
            "mixed": "MIXED: no detectable effect of {}"}
 GAS_B2 = "e240-b2"
@@ -120,7 +122,8 @@ def ablation_coverage(root: Path, wanted: Sequence[str]) -> tuple[list[str], lis
     reference = finished_runs(root, B2)
     lines, problems = [], []
     for experiment in (B2, V2, *ARMS):
-        runs, status = finished_runs(root, experiment), last_status(root, experiment)
+        source = RAN_AS.get(experiment, experiment)
+        runs, status = finished_runs(root, source), last_status(root, source)
         bad: dict[str, str] = {}
         changes: set[str] = set()
         for v, s in cells:
@@ -137,7 +140,7 @@ def ablation_coverage(root: Path, wanted: Sequence[str]) -> tuple[list[str], lis
                         why = f"configuration differs from B2's in {sorted(found) or 'nothing'}, expected {key} alone"
             if why:
                 bad[f"{v}_s{s}"] = why
-        lines.append(f"- `{experiment}`: {len(cells) - len(bad)} / {len(cells)} cells ready. Not ready: "
+        lines.append(f"- `{source}`: {len(cells) - len(bad)} / {len(cells)} cells ready. Not ready: "
                      + (", ".join(f"{cell} ({why})" for cell, why in bad.items()) or "none") + "."
                      + (f" Recorded configuration against B2's: {'; '.join(sorted(changes))}." if changes else ""))
         problems += [f"{len(bad)} cells of `{experiment}`"] if bad else []
@@ -160,7 +163,7 @@ def render_ablation(root: Path, wanted: Sequence[str] | None = None) -> tuple[st
     lines, problems = ablation_coverage(root, wanted)
     if problems:
         return "\n\n".join([*out, "## 1. Coverage", "\n".join([*lines, _closing(problems)])]) + "\n", False
-    arms = {experiment: _with_seconds(load_arm(root, experiment, wanted)) for experiment in (B2, V2, *ARMS)}
+    arms = {experiment: _with_seconds(load_arm(root, RAN_AS.get(experiment, experiment), wanted)) for experiment in (B2, V2, *ARMS)}
     scores = {arm: _measure(arms[B2], arms[arm], "impute_score") for arm in ARMS}
     beside = _measure(arms["e239-pre"], arms[V2], "impute_score")
     if problems := _pair_problems({**scores, f"{V2} (A = e239-pre)": beside}, wanted):
@@ -192,8 +195,8 @@ def render_ablation(root: Path, wanted: Sequence[str] | None = None) -> tuple[st
         rows.append([name, *(_group(found[m], _every, True) for m in measures), _pct(float(np.median(seconds))), ", ".join(thin) or "none"])
     out += ["## 4. Beside, descriptive: median gap · better / none / worse",
             markdown(["A vs B", *(NAMES[m] for m in measures), "training seconds (median gap)", "variants short of 15 pairs"], rows),
-            f"Training seconds are indicative only: `{B2}` and `{V2}` ran on medusa1 and the arms on the SLURM cluster, all "
-            "on shared cards, so a gap mixes the component with the machine."]
+            f"Training seconds are indicative only, all from shared cards. `{B2}`, `{V2}`, `e239-nogelu` and `e239-pre` ran on "
+            "medusa1, `e239-norow` and `e239-nople` on the SLURM cluster, where a gap also mixes in the machine."]
 
     tables = tuple(dict.fromkeys(table_of(v) for v in wanted))
     out += ["## 5. By table, descriptive: impute_score median gap · better / none / worse",
@@ -341,6 +344,7 @@ def render_gas(root: Path, stage: int) -> tuple[str, bool]:
 
 def _fake_cell(root: Path, experiment: str, variant: str, seed: int, quality: float, config: Mapping[str, object],
                status: str | None = "done") -> Path:
+    experiment = RAN_AS.get(experiment, experiment)
     _fake_run(root, experiment, variant, seed, quality, ledgers=True)
     run = finished_runs(root, experiment)[(variant, seed)]
     (run / "hyperparameters.json").write_text(json.dumps(config))
@@ -371,7 +375,7 @@ def selftest() -> None:
         last = _fake_cell(root, "e239-pre", "biodeg_60nan", 7003, 0.70, {**config, "EPOCHS_PRE": 300}, status="FAILED")
         text, read = render_ablation(root, wanted)
         assert not read and "biodeg_60nan_s7003 (FAILED)" in text and "## 2." not in text, text  # a run on disk does not outrank it
-        with (root / "e239-pre" / "progress.log").open("a") as log:
+        with (root / RAN_AS["e239-pre"] / "progress.log").open("a") as log:
             log.write("2026-12-22 03:30:33 -0300 done biodeg_60nan_s7003\n")
         (last / "hyperparameters.json").write_text(json.dumps({**config, "EPOCHS_PRE": 300, "ACTIVATION": "relu"}))
         text, read = render_ablation(root, wanted)
