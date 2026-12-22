@@ -103,3 +103,36 @@ Median gap (f1-ra − f1-b2) / f1-b2, Wilcoxon over variants, Nadeau–Bengio be
   variants checked). The rerun of kc2_60nan differs from the queue's by about 1e-7, that of spambase_60nan by −0.08%
   in induced impute_score, −1.6% in induced MAE and −1.1% in masked impute_score. Cause not looked for. The gates above
   are therefore the rerun's, not the queue cells' own.
+
+## 2026-12-22 — Without gates: DROP again; F1 closed
+
+`f1-ra-ungated` (B2 + `ROW_ATTENTION=axial_context_ungated`: the same layer, plain residuals, Xavier weights, no gate)
+against the same `f1-b2`, 18 variants, seed 11, medusa1, code 9cade24, 2026-12-21 23:31 to 2026-12-22 01:11 GMT-3, 18
+of 18 cells. Read with `scripts/explore/f1_smoke_read.py`; outputs `read_vs_b2.md` and `read_vs_gated.md` in
+`/scratch/diogoneiss/explore/f1u-queue/`.
+
+Median gap (ungated − B2) / B2, Wilcoxon over variants, Nadeau–Bengio better / none / worse:
+
+| measure | median | p | NB |
+|---|---|---|---|
+| impute_score | −0.23% | 0.58 | 0 / 18 / 0 |
+| RMSE (z) | −0.19% | 0.33 | 0 / 15 / 0 |
+| MAE (z) | +0.26% | 1.00 | 0 / 15 / 0 |
+| macro-F1 (higher better) | +0.29% | 0.56 | 0 / 10 / 0 |
+| dist_score | +1.38% | 0.90 | 0 / 18 / 0 |
+| sw_score | −0.03% | 0.61 | 0 / 18 / 0 |
+| training time | +82% | 8e-06 | 0 / 7 / 11 (549.7 against 363.8 min in total, 1.51×; card load differed, indicative) |
+
+- **Keep rule: DROP**, on all four conditions: impute_score −0.23% (needs ≤ −1%), kc2_20nan +5.4% (limit +3%), MAE
+  +0.26% and dist_score +1.38% (both must be ≤ 0).
+- **Where it moves is kc2 alone** (522 rows): −9.5% at 60nan, −4.7% at 80nan, +5.4% at 20nan, none separated by
+  Nadeau–Bengio. One seed on the smallest table; not read as a gain.
+- **Against TabPFN v2 seed 11:** impute_score −0.67% (B2 −0.50%), NB 4 / 12 / 2; MAE +5.9% (B2 +5.6%), NB 0 / 6 / 9.
+- **What the pair of runs says:** the first smoke left open whether the layer would help with its gates open. Forced open
+  it still does not, so the closed gates were not what hid a gain. One seed, one context size (512), one position
+  (between layers 1 and 2).
+- **Launch notes.** 17 cells were first started from the wrong checkout and refused before training (`wrong-cwd/`). The
+  18 runs were logged to this worktree's own `mlflow.db`, not to the leader's store (the queue line lacked
+  `MLFLOW_TRACKING_URI`); the reads use the files under `explore/`, so no number depends on it.
+
+**F1 is closed**; the branch is not merged.
