@@ -85,7 +85,7 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
   `gas-drift 1`; `gas-drift 2`). It prints coverage only while a cell or item is open, FAILED or failing a check, so a FAILED cell or a
   mismatching CSV stops the read until the user decides. The two gas-drift reads do not depend on each other's items.
 
-- **Amendment 2026-12-22 16:55 GMT-3, no score of E239 or E240 read, no cell of these two arms finished anywhere:** the user
+- **Amendment 2026-12-22 16:44 GMT-3, no score of E239 or E240 read, no cell of these two arms finished anywhere:** the user
   asked to speed the queue up ("eu quero acelerar a fila! veja o que podemos adiantar"). The two arms still waiting on the cluster,
   `e239-nogelu` and `e239-pre`, run on medusa1 (rebooted at 15:51, both cards back) as `e239-nogelu-medusa1` and
   `e239-pre-medusa1`: same commit (`82837bd`, the snapshot E240 ran from), configurations, grid and seeds, 4 cells a card,
