@@ -7514,4 +7514,7 @@ fails when an entry has no row or a row no entry.
   refit on the same folds.
 - **Measures and decision rule:** `impute_score`, E236's tally rule over the 4 variants, per opponent; read twice (TabPFN v2
   and live baselines first, MaCoDE and ReMasker after). Not a fresh table (disclosures in the ticket).
+- **Results, second read (2026-12-22 17:30 GMT-3), taken first because its items were in:** B2 ahead of MaCoDE (4 / 0 / 0 of 4, median
+  `impute_score` gap −32.0%) and of ReMasker (3 / 1 / 0, −20.3%; level at 80nan, where ReMasker's MAE is better). Tables in
+  `docs/reports/e240-gas-drift-macode-remasker.md`. The TabPFN v2 and live-baseline read is pending.
 - **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.

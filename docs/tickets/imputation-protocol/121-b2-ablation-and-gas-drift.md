@@ -101,4 +101,13 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
 
 ## Outcome
 
-(pending)
+**E240, second registered read (2026-12-22 17:30 GMT-3; MaCoDE and ReMasker; taken before the TabPFN v2 read, which still waits for
+its items).** All 12 cells and 24 items in, every check passed. Full tables:
+[`docs/reports/e240-gas-drift-macode-remasker.md`](../../reports/e240-gas-drift-macode-remasker.md).
+
+- **B2 against MaCoDE: supported (B2 ahead)**, better / none / worse 4 / 0 / 0 of 4; median `impute_score` gap −32.0%.
+- **B2 against ReMasker: supported (B2 ahead)**, 3 / 1 / 0 of 4; median gap −20.3%, shrinking with the rate: −55.9% at 20nan, −30.1% at
+  40nan, −10.4% at 60nan, +4.2% (no detectable difference) at 80nan, where ReMasker's MAE is better (B2 +14.1%, worse).
+- MAE against MaCoDE is close: median −4.2%, 2 / 2 / 0.
+
+(E240's first read and E239: pending)
