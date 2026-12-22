@@ -1,4 +1,4 @@
-"""Exploration key ``ROW_ATTENTION``: ``none``, every run before it, and ``axial_context``.
+"""Exploration key ``ROW_ATTENTION``: ``none``, every run before it, ``axial_context`` and ``axial_context_ungated``.
 
 Under ``axial_context`` each query row, after the first encoder layer, reads the same token position of a set of
 training-fold context rows through ``CrossRowAttention``; a context row unobserved at a position is not a key there.
@@ -6,7 +6,7 @@ The guarantees tested here: rows of a query batch never read each other, a train
 hidden cell's truth never reaches a prediction, and nothing shown at a context row's gap is read.
 
 Every leak test opens both residual gates first: at their initial 0 the module is the identity, and every leak
-test would pass vacuously. Each "exactly 0.0" assertion is paired with a control showing the same harness moves.
+test would pass vacuously. The ungated mode has none to open. Every test runs under both modes. Each "exactly 0.0" assertion is paired with a control showing the same harness moves.
 """
 
 import importlib.util
@@ -34,7 +34,15 @@ from src.utils import preprocess_table
 from test_training_decoding import _complete_frame, _dataset, _fold, _hyperparameters, _pretrained, _run
 
 CPU = torch.device("cpu")
-AXIAL = {"EPOCHS_PRE": 0, "ROW_ATTENTION": "axial_context"}
+GATED, UNGATED = "axial_context", "axial_context_ungated"
+AXIAL: dict[str, object] = {"EPOCHS_PRE": 0, "ROW_ATTENTION": GATED}
+
+
+@pytest.fixture(params=[GATED, UNGATED], autouse=True)
+def mode(request, monkeypatch) -> str:
+    """The mode ``AXIAL`` and ``_decoder`` build in this test."""
+    monkeypatch.setitem(AXIAL, "ROW_ATTENTION", request.param)
+    return str(request.param)
 
 
 def _table(rows: int = 24, seed: int = 0) -> pd.DataFrame:
@@ -54,12 +62,15 @@ def _embedder(frame: pd.DataFrame) -> TabularEmbedder:
     return TabularEmbedder(frame, ["c", "d"], ["a", "b"], dimensao=8, hidden_dim=4, numerical_embedding="ple", ple_bins=4)
 
 
-def _decoder(embedder: TabularEmbedder, mode: str = "axial_context", dropout: float = 0.0, **kwargs: object) -> TridentDecoder:
+def _decoder(embedder: TabularEmbedder, mode: str | None = None, dropout: float = 0.0, **kwargs: object) -> TridentDecoder:
     transformer = TabularTransformerEncoder(d_model=8, nhead=2, num_layers=2, dim_feedforward=16, dropout=dropout, activation="gelu")
-    return TridentDecoder(embedder, transformer, row_attention=mode, **kwargs)  # type: ignore[arg-type]
+    return TridentDecoder(embedder, transformer, row_attention=mode or AXIAL["ROW_ATTENTION"], **kwargs)  # type: ignore[arg-type]
 
 
 def _open(model: TridentDecoder) -> TridentDecoder:
+    if not model.row_attention.gated:
+        assert not any("gate" in name for name, _ in model.row_attention.named_parameters())
+        return model
     with torch.no_grad():
         model.row_attention.attention_gate.fill_(1.0)
         model.row_attention.ffn_gate.fill_(1.0)
@@ -105,23 +116,23 @@ def _perturb_row(frame: pd.DataFrame, row: int) -> pd.DataFrame:
 # ---------------------------------------------------------------------------------------------------- T0: config
 
 
-def test_the_keys_are_configuration_keys_with_their_values_checked() -> None:
+def test_the_keys_are_configuration_keys_with_their_values_checked(mode: str) -> None:
     assert (Hyperparameters().row_attention, Hyperparameters().row_context_size) == ("none", 512)
     values = Hyperparameters.from_mapping({**AXIAL, "ROW_CONTEXT_SIZE": 64})
-    assert (values.row_attention, values.row_context_size) == ("axial_context", 64)
+    assert (values.row_attention, values.row_context_size) == (mode, 64)
     for refused in ({"ROW_ATTENTION": "axial"}, {"ROW_CONTEXT_SIZE": 0}, {**AXIAL, "ENCODER_MODE": "mae"}):
         with pytest.raises(ValueError):
             Hyperparameters.from_mapping(refused)
     with pytest.raises(ValueError, match="EPOCHS_PRE=0"):
         Hyperparameters.from_mapping({**AXIAL, "EPOCHS_PRE": 300})
-    assert complete_configuration(values, "imputation")["ROW_ATTENTION"] == "axial_context"
+    assert complete_configuration(values, "imputation")["ROW_ATTENTION"] == mode
     assert complete_configuration(values, "imputation")["ROW_CONTEXT_SIZE"] == 64
     assert "ROW_ATTENTION" not in complete_configuration(values, "classification")
     spec = importlib.util.spec_from_file_location("explore_cell", "scripts/explore/cell.py")
     assert spec is not None and spec.loader is not None
     cell = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cell)
-    cell._check_keys({"ROW_ATTENTION": "axial_context", "ROW_CONTEXT_SIZE": 64})  # exits on an unknown key
+    cell._check_keys({"ROW_ATTENTION": mode, "ROW_CONTEXT_SIZE": 64})  # exits on an unknown key
 
 
 def test_classification_refuses_row_attention(monkeypatch, tmp_path: Path) -> None:
@@ -136,13 +147,13 @@ def test_classification_refuses_row_attention(monkeypatch, tmp_path: Path) -> No
         runner.run_training(request)
 
 
-def test_the_model_refuses_an_unknown_mode_a_mae_encoder_and_an_unset_context() -> None:
+def test_the_model_refuses_an_unknown_mode_a_mae_encoder_and_an_unset_context(mode: str) -> None:
     frame = _table()
     with pytest.raises(ValueError):
         _decoder(_embedder(frame), "axial")
     mae = TabularTransformerEncoder(d_model=8, nhead=2, num_layers=1, dim_feedforward=16, mode="mae")
     with pytest.raises(ValueError):
-        TridentDecoder(_embedder(frame), mae, row_attention="axial_context")
+        TridentDecoder(_embedder(frame), mae, row_attention=mode)
     model = _decoder(_embedder(frame))
     data = _encode(model.embedder, frame)
     with pytest.raises(ValueError, match="set_row_context"):
@@ -184,8 +195,9 @@ def test_the_default_builds_draws_and_computes_what_it_did_before() -> None:
         assert torch.equal(plain(shown, clean)[0], named(shown, clean)[0])
 
 
-def test_axial_builds_the_none_model_first_and_with_closed_gates_computes_what_it_computes() -> None:
-    """Pins the layer split: pre_norm, layers[0], the cross-row step, layers[1:], final_norm."""
+def test_axial_builds_the_none_model_first_and_with_closed_gates_computes_what_it_computes(mode: str) -> None:
+    """Pins the layer split: pre_norm, layers[0], the cross-row step, layers[1:], final_norm. Ungated, the step acts
+    from initialisation; with its two output layers at 0 it is the identity too."""
     frame = _table()
     torch.manual_seed(0)
     plain = _decoder(_embedder(frame), "none").eval()
@@ -197,6 +209,10 @@ def test_axial_builds_the_none_model_first_and_with_closed_gates_computes_what_i
     context = _encode(axial.embedder, _table(seed=3))
     axial.set_row_context(context)
     with torch.no_grad():
+        if mode == UNGATED:
+            assert not torch.equal(_predictions(plain, shown)[1], _predictions(axial, shown, context)[1])
+            for tensor in (axial.row_attention.out.weight, axial.row_attention.ffn.layer2.weight, axial.row_attention.ffn.layer2.bias):
+                tensor.zero_()
         for explicit in (context, None):
             for first, second in zip(_predictions(plain, shown), _predictions(axial, shown, explicit)):
                 assert torch.equal(first, second)
@@ -452,7 +468,12 @@ def test_mutation_query_rows_reading_each_other_is_caught(monkeypatch) -> None:
 # ---------------------------------------------------------------------------------------------------- T5: robustness
 
 
-def test_a_column_no_context_row_observes_reads_nothing_and_stays_finite(monkeypatch) -> None:
+class _Zero(torch.nn.Module):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.zeros_like(x)
+
+
+def test_a_column_no_context_row_observes_reads_nothing_and_stays_finite(monkeypatch, mode: str) -> None:
     # SDPA never sees a position with every key blocked: the CPU kernel returns finite values there, but a GPU math
     # fallback gives NaN, which reaches the gradients even where the forward output is zeroed.
     real = torch.nn.functional.scaled_dot_product_attention
@@ -463,19 +484,25 @@ def test_a_column_no_context_row_observes_reads_nothing_and_stays_finite(monkeyp
 
     monkeypatch.setattr(src.transformer.F, "scaled_dot_product_attention", guarded)
     torch.manual_seed(0)
-    module = CrossRowAttention(8, 2, 0.0, "gelu")
+    module = CrossRowAttention(8, 2, 0.0, "gelu", gated=mode == GATED)
     query, context = torch.randn(4, 5, 8, requires_grad=True), torch.randn(6, 5, 8, requires_grad=True)
     blocked = torch.zeros(6, 5, dtype=torch.bool)
     blocked[:, 2] = True  # position 2: every context row missing
     blocked[[0, 1], 4] = True
-    assert torch.equal(module(query, context, blocked), query)  # closed gates: the identity
-    with torch.no_grad():
-        module.attention_gate.fill_(1.0)
+    if mode == GATED:
+        assert torch.equal(module(query, context, blocked), query)  # closed gates: the identity
+        with torch.no_grad():
+            module.attention_gate.fill_(1.0)
+    ffn = module.ffn
+    if mode == UNGATED:  # the attention alone, as the closed FFN gate leaves it
+        module.ffn = _Zero()
     out = module(query, context, blocked)
     assert torch.equal(out[:, 2], query[:, 2])  # the residual alone there
     assert not torch.equal(out[:, 4], query[:, 4])
-    with torch.no_grad():
-        module.ffn_gate.fill_(1.0)
+    module.ffn = ffn
+    if mode == GATED:
+        with torch.no_grad():
+            module.ffn_gate.fill_(1.0)
     out = module(query, context, blocked)
     out.sum().backward()
     assert torch.isfinite(out).all()
@@ -543,9 +570,9 @@ def _b2(**overrides: object) -> Hyperparameters:
     })
 
 
-def test_a_small_b2_axial_decode_stage_trains_scores_every_population_and_keeps_test_rows_apart() -> None:
-    values = _b2(ROW_ATTENTION="axial_context", ROW_CONTEXT_SIZE=6)
-    assert (values.row_attention, values.pretraining_epochs, values.decode_gap_token) == ("axial_context", 0, "mask")
+def test_a_small_b2_axial_decode_stage_trains_scores_every_population_and_keeps_test_rows_apart(mode: str) -> None:
+    values = _b2(ROW_ATTENTION=mode, ROW_CONTEXT_SIZE=6)
+    assert (values.row_attention, values.pretraining_epochs, values.decode_gap_token) == (mode, 0, "mask")
     dataset, fold = _dataset(), _fold()
     torch.manual_seed(0)
     pretraining = train_pretrainer(dataset, fold, values, CPU, BufferedFoldTracker())
@@ -562,7 +589,9 @@ def test_a_small_b2_axial_decode_stage_trains_scores_every_population_and_keeps_
     assert len(decoded.gap_fills) == int(features.isna().to_numpy().sum())
     model = decoded.model.eval()
     gates = model.row_attention
-    assert float(gates.attention_gate.detach().abs()) > 0 and float(gates.ffn_gate.detach().abs()) > 0  # they get gradient
+    assert gates.gated == (mode == GATED)
+    if gates.gated:
+        assert float(gates.attention_gate.detach().abs()) > 0 and float(gates.ffn_gate.detach().abs()) > 0  # they get gradient
     assert model._bank is not None and len(model._bank) == 6
     # ``--save_model`` pickles the whole model, the bank with it.
     buffer = io.BytesIO()
@@ -582,8 +611,11 @@ def test_a_small_b2_axial_decode_stage_trains_scores_every_population_and_keeps_
         moved.loc[moved_row, "shape"] = {"round": "square", "square": "round"}[moved.loc[moved_row, "shape"]]
         second = _score_induced_missing(model, dataset, moved, _complete_frame(), fold.test_indices, CPU)
     keep = first["row"] != moved_row
-    assert first["imputed"][keep].tolist() == second["imputed"][keep].tolist()
-    assert first["imputed"][~keep].tolist() != second["imputed"][~keep].tolist()
+    for column in ("imputed", "confidence"):
+        assert first[column][keep].astype(str).tolist() == second[column][keep].astype(str).tolist()
+    # The control reads the confidence too: a category's class can stay while its probability moves.
+    read = ["imputed", "confidence"]
+    assert first.loc[~keep, read].astype(str).to_numpy().tolist() != second.loc[~keep, read].astype(str).to_numpy().tolist()
 
 
 def test_the_cross_row_step_has_the_encoders_sizes_and_trains_with_the_heads() -> None:
@@ -594,6 +626,19 @@ def test_the_cross_row_step_has_the_encoders_sizes_and_trains_with_the_heads() -
     assert isinstance(module.ffn.activation, torch.nn.GELU)
     trained = decoding._decode_parameters(model, Hyperparameters.from_mapping(AXIAL))
     assert {id(p) for p in module.parameters()} <= {id(p) for p in trained}  # type: ignore[union-attr]
+
+
+def test_only_the_ungated_step_trains_its_attention_from_the_first_step(mode: str) -> None:
+    """Why the ungated mode exists: behind a gate at 0 the attention's own weights get an exactly zero gradient."""
+    frame = _table()
+    embedder = _embedder(frame)
+    torch.manual_seed(0)
+    model = _decoder(embedder).train()
+    model(embedder.encode(_hidden(frame)), _encode(embedder, frame), row_context=_encode(embedder, _table(rows=12, seed=5)))[0].backward()
+    module = model.row_attention
+    for layer in (module.wq, module.wk, module.wv, module.out, module.ffn.layer1, module.ffn.layer2):
+        assert layer.weight.grad is not None
+        assert bool(layer.weight.grad.abs().sum() > 0) == (mode == UNGATED)
 
 
 def test_evaluation_in_chunks_is_exactly_one_pass(monkeypatch) -> None:

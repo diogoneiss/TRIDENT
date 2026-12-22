@@ -72,8 +72,9 @@ NUMERICAL_HEADS: tuple[str, ...] = ("mse", "hl_gauss")
 # only and restores the hidden ones before ``MAE_DECODER_LAYERS`` layers over all (``TabularTransformerEncoder``).
 ENCODER_MODES: tuple[str, ...] = ("full", "mae")
 # Exploration (``TridentDecoder``): ``none``, every run before it, reads one row at a time; ``axial_context`` adds a
-# cross-row attention after the first encoder layer, each column reading the same column of training-fold rows.
-ROW_ATTENTIONS: tuple[str, ...] = ("none", "axial_context")
+# cross-row attention after the first encoder layer, each column reading the same column of training-fold rows;
+# ``axial_context_ungated`` is that layer with plain residuals instead of gates initialised at 0.
+ROW_ATTENTIONS: tuple[str, ...] = ("none", "axial_context", "axial_context_ungated")
 
 # Which decode epoch an imputation run keeps, accepted by ``Hyperparameters.decode_checkpoint``
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
@@ -415,7 +416,7 @@ class Hyperparameters:
             raise ValueError(f"Unknown row attention {self.row_attention!r}; expected one of {', '.join(ROW_ATTENTIONS)}")
         if self.row_context_size < 1:
             raise ValueError(f"ROW_CONTEXT_SIZE counts rows, so it cannot be {self.row_context_size}")
-        if self.row_attention == "axial_context":
+        if self.row_attention != "none":
             if self.pretraining_epochs > 0:
                 raise ValueError(f"ROW_ATTENTION axial_context is single-stage: set EPOCHS_PRE=0 (got {self.pretraining_epochs})")
             if self.encoder_mode != "full":

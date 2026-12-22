@@ -141,7 +141,7 @@ def train_and_evaluate_decoder(
     # gaps shown as the stage shows them. Evaluation reads a fixed bank of them; each training batch reads rows drawn
     # outside it. Both draw from their own streams, so the masks and orders draw as they do under ``none``.
     row_view = None
-    if hyperparameters.row_attention == "axial_context":
+    if hyperparameters.row_attention != "none":
         if len(train_frame) - train_batch < 1:
             raise ValueError(
                 "ROW_ATTENTION axial_context needs a training batch smaller than the training rows: "

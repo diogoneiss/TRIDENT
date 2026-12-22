@@ -161,9 +161,10 @@ class CrossRowAttention(nn.Module):
     the context rows' position t through one multi-head cross-attention over the row axis, with the same weights at
     every t. A context row unobserved at t is not a key there; a column no context row observes reads nothing.
     Pre-norm, and a tanh(alpha) residual gate at 0 on both the attention and the FFN (Flamingo/ReZero), so at
-    initialisation the module is the identity, bit for bit."""
+    initialisation the module is the identity, bit for bit. ``gated=False`` (``axial_context_ungated``) builds no gate:
+    plain residuals, as in ``EncoderLayer``, so the context is read from the first step."""
 
-    def __init__(self, size: int, heads: int, dropout: float, activation: str) -> None:
+    def __init__(self, size: int, heads: int, dropout: float, activation: str, gated: bool = True) -> None:
         super().__init__()
         self.heads, self.head_dim, self.dropout_p = heads, size // heads, dropout
         self.norm_query = nn.LayerNorm(size)
@@ -174,11 +175,14 @@ class CrossRowAttention(nn.Module):
         self.out = nn.Linear(size, size, bias=False)
         for layer in (self.wq, self.wk, self.wv, self.out):
             initialize_weight(layer)
-        self.attention_gate = nn.Parameter(torch.zeros(1))
+        self.gated = gated
+        if gated:
+            self.attention_gate = nn.Parameter(torch.zeros(1))
         self.dropout1 = nn.Dropout(dropout)
         self.norm2 = nn.LayerNorm(size)
         self.ffn = FeedForwardNetwork(size, size, dropout, activation)  # width DIM, the encoder's activation
-        self.ffn_gate = nn.Parameter(torch.zeros(1))
+        if gated:
+            self.ffn_gate = nn.Parameter(torch.zeros(1))
         self.dropout2 = nn.Dropout(dropout)
 
     def forward(self, query: torch.Tensor, context: torch.Tensor, blocked: torch.Tensor) -> torch.Tensor:
@@ -201,5 +205,8 @@ class CrossRowAttention(nn.Module):
         )
         read = self.out(read.transpose(1, 2).reshape(positions, -1, size)).transpose(0, 1)  # (Bq, T, d)
         read = read.masked_fill(empty.view(1, positions, 1), 0.0)
+        if not self.gated:
+            x = query + self.dropout1(read)
+            return cast(torch.Tensor, x + self.dropout2(self.ffn(self.norm2(x))))
         x = query + torch.tanh(self.attention_gate) * self.dropout1(read)
         return cast(torch.Tensor, x + torch.tanh(self.ffn_gate) * self.dropout2(self.ffn(self.norm2(x))))

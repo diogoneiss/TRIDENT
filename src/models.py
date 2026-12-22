@@ -276,7 +276,7 @@ class TridentDecoder(nn.Module):
     hl_centres: torch.Tensor
     hl_bins_used: torch.Tensor
     hl_smooth: torch.Tensor
-    # Built only under ``row_attention="axial_context"``.
+    # Built only under ``row_attention`` other than ``none``.
     row_attention: CrossRowAttention
 
     def __init__(
@@ -299,9 +299,10 @@ class TridentDecoder(nn.Module):
         # ``ROW_ATTENTION``: ``none``, every run before it, reads each row alone. ``axial_context`` puts a
         # ``CrossRowAttention`` over training-fold rows between the first encoder layer and the rest (``_encode``),
         # built last so that everything before it draws exactly as under ``none``, which builds nothing more.
-        if row_attention not in ("none", "axial_context"):
+        # ``axial_context_ungated`` is the same layer without its two residual gates.
+        if row_attention not in ("none", "axial_context", "axial_context_ungated"):
             raise ValueError(f"Unknown row attention {row_attention!r}")
-        if row_attention == "axial_context" and (transformer.mode != "full" or transformer.blocked_key is not None):
+        if row_attention != "none" and (transformer.mode != "full" or transformer.blocked_key is not None):
             raise ValueError("ROW_ATTENTION axial_context needs ENCODER_MODE full and no blocked key")
         self.row_mode = row_attention
         # ``NUMERICAL_HEAD hl_gauss``: each numerical head scores ``hl_bins`` bins fitted on ``hl_values``, the scaled
@@ -400,11 +401,12 @@ class TridentDecoder(nn.Module):
                 for key in embedder.numerical_keys
             }
         )
-        if row_attention == "axial_context":
+        if row_attention != "none":
             layer = cast(EncoderLayer, transformer.layers[0])
             self.row_attention = CrossRowAttention(
                 embedder.dimensao, layer.mha.num_heads, layer.dropout1.p,
                 "gelu" if isinstance(layer.ffn.activation, nn.GELU) else "relu",
+                gated=row_attention == "axial_context",
             )
             # The evaluation bank (``set_row_context``) and its first-layer states, cached per weight state. Plain
             # attributes, never in ``state_dict``; ``train``/``eval`` and ``load_state_dict`` drop the cache.
@@ -413,17 +415,17 @@ class TridentDecoder(nn.Module):
 
     def set_row_context(self, bank: EncodedTable) -> None:
         """``axial_context``: the fixed rows every evaluation reads, drawn from the training fold only."""
-        if self.row_mode != "axial_context":
+        if self.row_mode == "none":
             raise ValueError("Only ROW_ATTENTION axial_context reads a row context")
         self._bank, self._bank_states = bank, None
 
     def train(self, mode: bool = True) -> "TridentDecoder":
-        if self.row_mode == "axial_context":
+        if self.row_mode != "none":
             self._bank_states = None
         return super().train(mode)
 
     def load_state_dict(self, state_dict, strict: bool = True, assign: bool = False):
-        if self.row_mode == "axial_context":
+        if self.row_mode != "none":
             self._bank_states = None
         return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
