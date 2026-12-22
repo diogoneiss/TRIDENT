@@ -93,6 +93,12 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
   new names only; anything the cluster's copies (103316, 103317) may write is not read. If a card drops again the workers stop,
   and the unfinished cells go back to the user.
 
+- **Amendment 2026-12-22 16:56 GMT-3, no cell of `e239-pre` started on medusa1, no score read:** on the user's word, that arm is split
+  to end sooner. Its 12 20nan cells stay on medusa1 (`e239-pre-medusa1`); the 36 at 40, 60 and 80nan go to the SLURM cluster as
+  `e239-pre-slurm`, in three jobs. `vehicle_20nan` 7001 also runs there as `e239-ref-pre`, because `e239-ref` had no pre-training stage
+  to compare: its difference from medusa1's cell is reported, and if any score column differs, the arm's machine split is a caveat of
+  its call. The reader joins both directories and refuses a cell finished in both.
+
 ## Outcome
 
 (pending)
