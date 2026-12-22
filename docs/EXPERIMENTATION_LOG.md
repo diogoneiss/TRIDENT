@@ -276,7 +276,7 @@ fails when an entry has no row or a row no entry.
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
 | E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 – 2026-12-20 | done (B2 ahead of MaCoDE, ReMasker, not-MIWAE) | B2 ahead of MaCoDE (Block 1 p 0.000977, 39/9/0; Blocks 2–3 15/0/1, 8/0/0), ReMasker (16/0/0, 8/0/0) and not-MIWAE (2/1/1, worse on vehicle); MaCoDE's dist_score better on 21/48 Block 1 variants (+8.9%) and 5/16 in Block 2 (3/8/5), ReMasker's at Block 2 80nan (+25.1%); downstream (descriptive) B2's fill reads better than the classics (one missForest median −0.0029), MaCoDE and ReMasker but not TabPFN v2 (ahead on PR-AUC in Block 1 and Block 2 80nan), far from truth; descriptive; ADR 0039 stands |
 | E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | in progress | |
-| E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | in progress | |
+| E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
 
 ## Entries
 
@@ -7507,7 +7507,7 @@ fails when an entry has no row or a row no entry.
 
 ### E240 · B2 on gas-drift (pre-registered 2026-12-22 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** B2 stays ahead of the live baselines and TabPFN v2 on a 128-column table, as the older decoder did
   (E210, E222).
 - **Scenarios:** `gas-drift` MCAR 20/40/60/80nan × seeds 7001–7003, 12 B2 cells on medusa1; TabPFN v2, MaCoDE and ReMasker
@@ -7516,5 +7516,10 @@ fails when an entry has no row or a row no entry.
   and live baselines first, MaCoDE and ReMasker after). Not a fresh table (disclosures in the ticket).
 - **Results, second read (2026-12-22 17:30 GMT-3), taken first because its items were in:** B2 ahead of MaCoDE (4 / 0 / 0 of 4, median
   `impute_score` gap −32.0%) and of ReMasker (3 / 1 / 0, −20.3%; level at 80nan, where ReMasker's MAE is better). Tables in
-  `docs/reports/e240-gas-drift-macode-remasker.md`. The TabPFN v2 and live-baseline read is pending.
+  `docs/reports/e240-gas-drift-macode-remasker.md`.
+- **Results, first read (2026-12-22 19:12 GMT-3):** B2 ahead of the bar (4 / 0 / 0 of 4, median `impute_score` gap −26.3%), missForest and
+  `strong_live` (2 / 2 / 0, −9.8% each) and TabPFN v2 (4 / 0 / 0, −17.7%). Its MAE is worse than TabPFN v2's at 20–60nan (median +22.4%,
+  0 / 1 / 3) and than missForest's at 20 and 40nan. Tables in `docs/reports/e240-gas-drift-tabpfn-classics.md`.
+- **Conclusion:** on this table B2 leads every opponent on `impute_score`, by fewer large errors; the typical error of TabPFN v2 and,
+  at low rates, missForest is smaller. One table, not fresh.
 - **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.

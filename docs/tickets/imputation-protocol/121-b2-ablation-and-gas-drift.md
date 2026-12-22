@@ -110,4 +110,18 @@ its items).** All 12 cells and 24 items in, every check passed. Full tables:
   40nan, −10.4% at 60nan, +4.2% (no detectable difference) at 80nan, where ReMasker's MAE is better (B2 +14.1%, worse).
 - MAE against MaCoDE is close: median −4.2%, 2 / 2 / 0.
 
-(E240's first read and E239: pending)
+**E240, first registered read (2026-12-22 19:12 GMT-3; live baselines and TabPFN v2).** All 12 TabPFN v2 items in, every check
+passed. Full tables: [`docs/reports/e240-gas-drift-tabpfn-classics.md`](../../reports/e240-gas-drift-tabpfn-classics.md). E240 is closed.
+
+| B2 against | call | better / none / worse | median `impute_score` gap | median MAE gap (better / none / worse) |
+|---|---|---|---|---|
+| the bar | supported | 4 / 0 / 0 | −26.3% | −7.7% (2 / 2 / 0) |
+| missForest | supported | 2 / 2 / 0 | −9.8% | +27.1% (1 / 1 / 2) |
+| `strong_live` | supported | 2 / 2 / 0 | −9.8% | +27.1% (1 / 1 / 2) |
+| TabPFN v2 | supported | 4 / 0 / 0 | −17.7% | +22.4% (0 / 1 / 3) |
+
+- **The win is on squared error, not on absolute error:** B2's MAE is worse than TabPFN v2's at 20, 40 and 60nan (+43.9%, +28.3%,
+  +16.5%) and level at 80nan; worse than missForest's at 20 and 40nan. `dist_score` against TabPFN v2: +9.8%, 0 / 3 / 1.
+- Against missForest B2 is level at 20 and 40nan and ahead at 60 and 80nan (−14.1%, −39.6%).
+
+(E239: pending)
