@@ -152,13 +152,18 @@ in the old decoder (E231), so B2 may be worse than they were on those variants.
    | `EPOCHS_PRE` | 300 | 0 |
    | `EPOCHS_DECODE` | 450 | 750 |
 
-2. **The 20 `*.imputation.json` files are deleted** (last present in commit `81d9fee`). The lookup stays: a file exists
-   again only if someone runs a search with `--promote_best`.
+2. **The 20 `*.imputation.json` files are deleted** (last present in commit `81d9fee`). The lookup stays, so
+   two files would still override B2 on their variant: one written by a search with `--promote_best`, and a shared
+   `<variant>.json` written for classification, which imputation reads when it has none of its own. Neither exists
+   today.
 3. **`configs/v1.json` now names every key it used to inherit**, so v1 still resolves to what E236 ran; the same test
    pins v1 and v2.
 4. **Superseded as imputation defaults:** ADR 0013's pre-training and decode length, 0015 decision 2, 0027 decision 2,
    the promoted files of 0005, 0018, 0019, 0036 and 0037, and 0024's "K stays the default". ADR 0004's pre-training
-   stage and per-epoch mask rule stay available, no longer by default. Classification and both regression fixtures do
+   stage and per-epoch mask rule stay available, no longer by default; `EPOCHS_PRE`, `ACTIVATION` and
+   `NUMERICAL_EMBEDDING` have no flag, so the old defaults are reached through an override mapping
+   (`scripts/explore/cell.py config=v1`, plus `DECODE_CHECKPOINT=induced DECODE_CALIBRATION=auto
+   FOLD_PREPROCESSING=table`), not through `main.py`. Classification and both regression fixtures do
    not move.
 
 What to watch:

@@ -1,0 +1,58 @@
+# B2 one component at a time on Block 2 (E239), and B2 on gas-drift (E240); pre-registered 2026-12-22 GMT-3
+
+Written and committed before any cell of either study ran. Follows [119](119-b2-follow-up.md) and
+[120](120-baselines-and-downstream.md); changes nothing in their Outcomes. B2 is [`configs/b2.json`](../../../configs/b2.json).
+
+- **The user's go (2026-12-22), verbatim excerpts:** "gosto da ideia de fazer o 1 e 2 [Huber, ablation], assim como rodar em
+  outras tabelas que nao rodamos ... nomao ou gas drift, escolha uma delas para rodar tb"; "quero rodar em paralelo na
+  medusa (aqui) e no slurm". The choice of gas-drift, the arms and the rules below are the agent's.
+- Both use E236's folds and protocol: 5 folds, seeds 7001–7003, `EVAL_MASK_RATE` 0.2, `FOLD_PREPROCESSING fold`,
+  `stage=confirm`, Nadeau–Bengio per-variant intervals on `impute_score`.
+- **Tally rule** (E236's, `tally_call`), over n variants for A against B: supported if A is better on ≥ n/2 and worse on
+  ≤ 1; refuted if worse on more than better; mixed otherwise.
+- A FAILED cell is reported and not rerun without the user's go. Each study is read once, when all its cells are done,
+  with a reader committed with its selftest before that read.
+
+## E239 · Ablation of B2, on the SLURM cluster
+
+E236's Block 2 ablation moved several components at once (v1+row to B2 changed PLE, GELU, pre-training and the decode
+length together). Here each arm is B2 with one key changed:
+
+| experiment | change to `config=b2` | question |
+|---|---|---|
+| `e239-norow` | `MASK_RULE=dynamic` | per-row mask rates |
+| `e239-nople` | `NUMERICAL_EMBEDDING=linear` | piecewise-linear embedding |
+| `e239-nogelu` | `ACTIVATION=relu` | GELU |
+| `e239-pre` | `EPOCHS_PRE=300` | adding pre-training back, same 750 decode epochs |
+
+- **Grid:** `pendigits`, `letter`, `vehicle`, `biodeg` × MCAR 20/40/60/80nan × 3 seeds: 48 cells an arm, 192 in all.
+- **B2 itself is reused** from `e236-b2-b2` (medusa1), gated by two reference cells on the cluster, `e239-ref`
+  `vehicle_60nan` and `pendigits_60nan`, seed 7001. If every score column of both equals medusa1's, B2 is reused; if not, B2's
+  48 cells also run on the cluster (`e239-b2`) and are the ones compared.
+- **Calls, one per arm, tally rule over the 16 variants with A = B2, B = the arm.** Supported: the component helps (for
+  `e239-pre`: leaving pre-training out helps). Refuted: B2 is better without that choice. Mixed: no detectable effect.
+- **Beside, no call:** the same tallies by rate; MAE, `dist_score`, training seconds; `e239-pre` against v2
+  (`e236-b2-v2`), which differ only in decode epochs (750 against 450).
+- **Not held out:** B2 was chosen on Block 2 and every table here has been read. The study explains B2; it chooses
+  nothing. One change at a time does not measure interactions.
+
+## E240 · B2 on gas-drift, on medusa1
+
+A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 has run on.
+
+- **Grid:** `gas-drift` MCAR 20/40/60/80nan × 3 seeds: 12 B2 cells (`e240-b2`, `config=b2`).
+- **Opponents, same folds:** the live baselines of the run (every classic, the bar, `strong_live`); TabPFN v2; MaCoDE and
+  ReMasker (paper re-mask), each 12 offline items under fold preprocessing, with fills, in
+  `/scratch/diogoneiss/explore/e240-offline/`. Mean/mode must equal the runs' own (rtol 1e-6) or the CSV is excluded.
+- **Calls, tally rule over the 4 variants, A = B2:** against the bar, missForest, `strong_live`, TabPFN v2, MaCoDE,
+  ReMasker. MAE, RMSE, `dist_score` and the single classics beside, no call.
+- **Two reads:** B2, live baselines and TabPFN v2 once those are complete; MaCoDE and ReMasker once theirs are. No call is
+  redone in the second.
+- **Disclosures:** the older decoder had already beaten TabPFN v2 (E210, E222) and the bar (E222) on this table, on seeds
+  42, 7 and 13, and the table was used for development, so this is not a fresh table and a win was expected when it was
+  chosen. `nomao` was the alternative; it was left out because eight anomalous rows dominate its squared error at 60 and
+  80nan (E191). Four variants of one table say nothing about other wide tables.
+
+## Outcome
+
+(pending)

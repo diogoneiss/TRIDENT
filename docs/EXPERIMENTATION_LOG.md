@@ -275,6 +275,8 @@ fails when an entry has no row or a row no entry.
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 – 2026-12-19 | mixed | v2 vs v1 mixed on Block 1 (p 0.569, 9/34/5), Block 2 mixed, Block 3 refuted, MIMIC-IV tie; ahead of bar, missForest, ReMasker; TabPFN v2 no call; same training cost; led to ADR 0039 (B2 reference) |
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
 | E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 – 2026-12-20 | done (B2 ahead of MaCoDE, ReMasker, not-MIWAE) | B2 ahead of MaCoDE (Block 1 p 0.000977, 39/9/0; Blocks 2–3 15/0/1, 8/0/0), ReMasker (16/0/0, 8/0/0) and not-MIWAE (2/1/1, worse on vehicle); MaCoDE's dist_score better on 21/48 Block 1 variants (+8.9%) and 5/16 in Block 2 (3/8/5), ReMasker's at Block 2 80nan (+25.1%); downstream (descriptive) B2's fill reads better than the classics (one missForest median −0.0029), MaCoDE and ReMasker but not TabPFN v2 (ahead on PR-AUC in Block 1 and Block 2 80nan), far from truth; descriptive; ADR 0039 stands |
+| E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | in progress | |
+| E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | in progress | |
 
 ## Entries
 
@@ -7488,3 +7490,26 @@ fails when an entry has no row or a row no entry.
   `scripts/experiments/macode_run.py`, `remasker_run.py`, `not_miwae.py`, `notmiwae_run.py`, `fold_fills_export.py`; `scripts/explore/tabpfn_cell.py`, `offline_mean_mode_check.py`, `e236_read.py`, `e238_read.py`, `e238_downstream.py`; B2 state `/scratch/diogoneiss/explore/e23[67]-*`;
   E238 state `/scratch/diogoneiss/explore/e238-offline/`, `e238-slurm-letter/`; code: launch snapshot of `5b6207d`,
   readers `5ef8ed3`, MaCoDE fix `69c435b` (snapshots `/scratch/diogoneiss/e238-code`, `-b`, `-c`).
+
+### E239 · B2 one component at a time on Block 2 (pre-registered 2026-12-22 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** each of B2's choices (row mask, PLE, GELU, no pre-training) helps on its own; E236's Block 2 ablation
+  moved PLE, GELU, pre-training and decode length together, so it cannot say.
+- **Scenarios:** four arms, each `configs/b2.json` with one key changed (`MASK_RULE=dynamic`,
+  `NUMERICAL_EMBEDDING=linear`, `ACTIVATION=relu`, `EPOCHS_PRE=300`); `pendigits`, `letter`, `vehicle`, `biodeg` × MCAR
+  20/40/60/80nan × seeds 7001–7003, 192 cells on the SLURM cluster; B2 reused from `e236-b2-b2` if two reference cells match.
+- **Measures and decision rule:** `impute_score`, E236's tally rule over the 16 variants, B2 against each arm; by rate, MAE,
+  `dist_score` and training time beside, no call. Not held out; nothing is chosen from it.
+- **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.
+
+### E240 · B2 on gas-drift (pre-registered 2026-12-22 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 stays ahead of the live baselines and TabPFN v2 on a 128-column table, as the older decoder did
+  (E210, E222).
+- **Scenarios:** `gas-drift` MCAR 20/40/60/80nan × seeds 7001–7003, 12 B2 cells on medusa1; TabPFN v2, MaCoDE and ReMasker
+  refit on the same folds.
+- **Measures and decision rule:** `impute_score`, E236's tally rule over the 4 variants, per opponent; read twice (TabPFN v2
+  and live baselines first, MaCoDE and ReMasker after). Not a fresh table (disclosures in the ticket).
+- **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.
