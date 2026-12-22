@@ -59,6 +59,14 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
   and flags. Two reference items (`vehicle_60nan` 7001, one per method) must equal `e238-offline`'s, apart from seconds.
   Everything else in E240 stays on medusa1.
 
+- **Amendment 2026-12-22 02:27 GMT-3, no E239 cell finished and no score read:** the four E239 jobs (started 01:30 to 01:36,
+  8 CPUs each) trained fold 1 and then stalled in the live baselines. LightGBM and missForest open 8 threads per cell, 32
+  on 8 CPUs, and OpenMP's idle threads spin. Reproduced on medusa1: four fits pinned to 8 cores did not end in 90 s; with
+  `OMP_WAIT_POLICY=PASSIVE` they took 19 s, and the fills were identical to an unpinned run's. The jobs are to be cancelled
+  and the same lists resubmitted whole, with that variable; commit, configurations and rules do not change.
+- **Reference items of `e240-slurm`:** both equal `e238-offline`'s in every column but seconds, and all ten fills files
+  byte for byte.
+
 ## Outcome
 
 (pending)
