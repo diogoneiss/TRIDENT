@@ -67,6 +67,16 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
 - **Reference items of `e240-slurm`:** both equal `e238-offline`'s in every column but seconds, and all ten fills files
   byte for byte.
 
+- **Amendment 2026-12-22 12:30 GMT-3, no score of E240 read:** medusa1's card 0 dropped off the bus at about 12:23
+  ("Unable to determine the device handle for GPU0"), as on 2026-12-20, and no new process can open CUDA on either card. The
+  12 B2 cells had finished at 11:03. Of the 12 TabPFN v2 items, `gas-drift_20nan` 7001 died after two folds with a CUDA error, ten failed
+  at start (TabPFN refuses to run on the CPU, so none left a CSV), and `gas-drift_40nan` 7001 was already running on card 1
+  and is left to finish there. The 11 lost items wait for the user's word: the SLURM cluster (lists
+  `/scratch/diogoneiss/explore/e240-lists/tabpfn-{7001,7002,7003}.txt`, output `e240-slurm/tabpfn/`, commit `82837bd`) or a
+  rebooted medusa1. If they run on the cluster, the two fills files that `gas-drift_20nan` 7001 left in `e240-offline/tabpfn/fills` are the
+  reference: the cluster's must equal them. The first read still waits for all 12 items.
+- **`e239-ref`:** both cells equal `e236-b2-b2`'s in every column but seconds, so B2 is reused and `e239-b2` does not run.
+
 ## Outcome
 
 (pending)
