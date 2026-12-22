@@ -53,6 +53,12 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
   chosen. `nomao` was the alternative; it was left out because eight anomalous rows dominate its squared error at 60 and
   80nan (E191). Four variants of one table say nothing about other wide tables.
 
+- **Amendment 2026-12-22 01:23 GMT-3, before any MaCoDE or ReMasker item ran:** on the user's word ("acho que faz sentido
+  rodar macode e remasker na gas drift no slurm tambem"), those 24 items run on the SLURM cluster, not medusa1. State goes to
+  `/scratch/diogoneiss/explore/e240-slurm/{macode,remasker}/` instead of `e240-offline/`; same commit (`82837bd`), runners
+  and flags. Two reference items (`vehicle_60nan` 7001, one per method) must equal `e238-offline`'s, apart from seconds.
+  Everything else in E240 stays on medusa1.
+
 ## Outcome
 
 (pending)
