@@ -1,0 +1,60 @@
+=== BASE MODEL (X_j,X_k,X_o in {0,1,2}; M_j~pi_j(x_k), M_k~pi_k(x_j), M_o~pi_o(x_o)) ===
+pi_j(x_k) = [0.25 0.55 0.85]  pi_k(x_j) = [0.8 0.5 0.3]  pi_o(x_o) = [0.2 0.4 0.7]
+corr(X_j,X_k) = 0.507
+pattern probabilities P(M_j,M_k): [[0.2067, 0.3328], [0.2239, 0.2367]]
+
+--- I. Is pi_j(x_k) identified from rows where X_k is observed? ---
+P(M_j=1 | x_k, M_k=0)            = [0.25 0.55 0.85]   true pi_j = [0.25 0.55 0.85]   max|diff| = 2.22e-16
+P(M_j=1 | x_k, x_o, M_k=0,M_o=0) max|diff| vs pi_j(x_k) = 1.11e-16
+X_j law among X_k-observed rows  = [0.2181 0.2015 0.5804]  vs all rows = [0.4695 0.1735 0.357 ]  (selection on X_j is real, yet harmless for pi_j)
+missing-covariate 'propensity' P(M_j=1 | M_k=1) = 0.4156 = E[pi_j(X_k)|M_k=1]; a scalar, not pi_j(x_k)
+
+--- II. Case (a): partner observed ---
+others observed (cond. on x_k, x_o): max|p(x_j|.,M=(1,0,0)) - p(x_j|.,M=(0,0,0))| = 1.11e-16;  vs complete-data p(x_j|.) = 0.2999
+X_o also a real gap (cond. on x_k only): max|p(x_j|.,M=(1,0,1)) - p(x_j|.,M=(0,0,1))| = 1.11e-16;  vs complete-data p(x_j|.) = 0.3596
+    same target vs rows with X_o OBSERVED-but-hidden (M=(0,0,0), x_o marginalised): max diff = 0.2706  (means given x_k: target [1.0545 1.6704 1.6515], surrogate [0.594  1.4655 1.8059])
+
+--- III. Case (b): partner also a real gap ---
+   [others observed (cond. on x_o)] E3 (all rows with X_j observed, weight pi_k(x_j) * E[odds_j(X_k)|x_j,.,cc]): max|law - target| = 1.11e-16
+[others observed (cond. on x_o)]
+   N1         max|law - target| over x_o = 2.33e-01   conditional means [0.1861 0.2837 1.3068]   (target [0.6008 0.5791 1.0561])
+   N2         max|law - target| over x_o = 4.04e-01   conditional means [0.688  0.9201 1.8437]   (target [0.6008 0.5791 1.0561])
+   E1         max|law - target| over x_o = 1.11e-16   conditional means [0.6008 0.5791 1.0561]   (target [0.6008 0.5791 1.0561])
+   E2         max|law - target| over x_o = 1.11e-16   conditional means [0.6008 0.5791 1.0561]   (target [0.6008 0.5791 1.0561])
+   E2-Jensen  max|law - target| over x_o = 1.50e-01   conditional means [0.483  0.5001 1.3147]   (target [0.6008 0.5791 1.0561])
+   [X_o also a gap (marginal)] E3 (all rows with X_j observed, weight pi_k(x_j) * E[odds_j(X_k)|x_j,.,cc]): max|law - target| = 2.22e-16
+[X_o also a gap (marginal)]
+   target p(x_j|M=(1,1,1))                          law = [0.514  0.1692 0.3168]  mean = 0.8028  max|diff| = 0.00e+00
+   N1 rows (0,1,1) unweighted                       law = [0.6618 0.1275 0.2108]  mean = 0.5490  max|diff| = 1.48e-01
+   N2 rows (0,0,1) unweighted                       law = [0.2108 0.1624 0.6267]  mean = 1.4159  max|diff| = 3.10e-01
+   E1 rows (0,0,1) x odds_j(x_k)odds_k(x_j)         law = [0.514  0.1692 0.3168]  mean = 0.8028  max|diff| = 0.00e+00
+   E2 rows (0,1,1) x E[odds_j(X_k)|x_j,cc]          law = [0.514  0.1692 0.3168]  mean = 0.8028  max|diff| = 2.22e-16
+   E2-Jensen rows (0,1,1) x odds_j(E[X_k|x_j,cc])   law = [0.4811 0.2062 0.3128]  mean = 0.8317  max|diff| = 3.70e-02
+   E2 weights w(x_j) = [0.6545 1.1186 1.2668] ; odds of missing-covariate propensity (constant) = 0.7112 -> reproduces N1
+
+--- III-bis. N1 bias vanishes iff X_j indep X_k given what is visible ---
+X_j indep X_k | X_o, conditioning on x_o: max|N1 - target| = 1.11e-16
+same table, X_o also a gap (not conditioned): max|N1 - target| = 0.0499
+
+=== IV. VIOLATIONS ===
+V1 self-censoring (M_j also on X_j): case (a) max|target - hidden-cell| = 0.6098  (means differ by up to 1.2194)
+V2 shared latent row effect: marginal P(M_j=1|x_k) = [0.25  0.55  0.815]  but P(M_j=1|x_k,M_k=0) = [0.1203 0.4786 0.7561]
+   case (a) max|target - hidden-cell| = 0.2778
+   case (b) E1 with the 'identified' odds: max|E1 - target| = 0.1581 ; N1: 0.2459
+V3 M_j depends on (X_k, M_k): case (a) max|target - hidden-cell| = 1.11e-16 (still exact); case (b) E1 with odds from partner-observed rows: max|E1 - target| = 0.0426
+
+=== V. POSITIVITY ===
+pi_j(x_k=2)=0.85: max odds_j=      5.7  population ESS fraction of E1 = 0.3270 | mean target 0.6586  N1 0.3032  E1 0.6586  E2 0.6586 | share of (1,1) gaps with x_k=2: 0.235 | case (a): share of gaps at x_k=2 0.385 vs share of training rows there 0.0718
+pi_j(x_k=2)=0.99: max odds_j=     99.0  population ESS fraction of E1 = 0.0276 | mean target 0.6774  N1 0.2814  E1 0.6774  E2 0.6774 | share of (1,1) gaps with x_k=2: 0.264 | case (a): share of gaps at x_k=2 0.421 vs share of training rows there 0.0051
+pi_j(x_k=2)=0.999: max odds_j=    999.0  population ESS fraction of E1 = 0.0028 | mean target 0.6786  N1 0.2800  E1 0.6786  E2 0.6786 | share of (1,1) gaps with x_k=2: 0.266 | case (a): share of gaps at x_k=2 0.423 vs share of training rows there 0.0005
+pi_j(x_k=2)=1.0: max odds_j=      1.2  population ESS fraction of E1 = 0.5983 | mean target 0.6787  N1 0.2798  E1 0.5035  E2 0.5035 | share of (1,1) gaps with x_k=2: 0.266 | case (a): share of gaps at x_k=2 0.424 vs share of training rows there 0.0000
+
+=== VI. SEVERAL DRIVERS: M_j ~ pi_j(x_k, x_l), M_k ~ pi_k(x_j), M_l ~ pi_l(x_k) ===
+general identity p(x|M=m) = p(x|M=0) * prod_{i in m} odds_i(x_pa(i)) / const : worst max|diff| over 8 patterns = 1.11e-16
+pi_j(x_k,x_l) from rows with BOTH drivers observed: max|diff| = 5.55e-17
+missing-covariate propensity P(M_j=1|x_k, M_k=0, M_l=1) = [0.2247 0.448  0.8411]  ; complete-data E[pi_j(x_k,X_l)|x_k] = [0.2277 0.4372 0.8354]  (a valid probability; not pi_j(x_k,x_l) = [[0.15, 0.3, 0.5], [0.3, 0.5, 0.7], [0.45, 0.7, 0.9]] )
+  max|law - target|: (1,0,0) all drivers observed         unweighted 1.11e-16
+  max|law - target|: (1,1,0) driver k a gap, l visible    unweighted 3.22e-01 | E1 (complete rows x product of odds) 1.11e-16 | E2 (one-level expected odds) 2.22e-16
+  max|law - target|: (1,0,1) driver l a gap, k visible    unweighted 1.23e-01 | E1 (complete rows x product of odds) 1.11e-16 | E2 (one-level expected odds) 1.11e-16 | weight = odds of missing-covariate propensity 1.23e-01
+  max|law - target|: (1,1,1) both drivers gaps            unweighted 4.05e-01 | E1 (complete rows x product of odds) 1.11e-16 | E2 (one-level expected odds) 4.58e-02 | E2 nested E[odds_j*odds_l|.]/E[odds_l|.] 1.11e-16
+share of rows complete on j's driver set {k,l}: 0.2146 ; complete on j,k,l: 0.1052

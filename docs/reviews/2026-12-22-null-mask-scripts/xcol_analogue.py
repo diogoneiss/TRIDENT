@@ -78,7 +78,7 @@ def run(Z: np.ndarray, M: np.ndarray, split_seed: int, reps: int, cols: list[int
         ta = Zgap[np.ix_(te, others)]
         tb = np.hstack([ta, M[np.ix_(te, others)].astype(float)])
         truth = Z[te, j]
-        kw = dict(max_iter=150, learning_rate=0.1, random_state=0)
+        kw = dict(max_iter=150, learning_rate=0.1, random_state=0, early_stopping=False)  # the default turns on above 10,000 samples
         pa = HistGradientBoostingRegressor(**kw).fit(xa, y).predict(ta)
         pb = HistGradientBoostingRegressor(**kw).fit(xb, y).predict(tb)
         pc = HistGradientBoostingRegressor(**kw).fit(xc, Z[tr, j]).predict(ta)

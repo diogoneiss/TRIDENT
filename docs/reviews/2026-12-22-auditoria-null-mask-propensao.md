@@ -268,6 +268,8 @@ O que isso muda no plano:
 
 ### 5.3 Variantes (11)
 
+**Atualizado em 5.8:** os pares por posição da `electricity` são quase independentes dado o resto da linha (correlação parcial 0,02, 0,16 e 0,05). Eles medem a leitura do padrão e não deixam viés residual para um estimador corrigir. As variantes abaixo ficam como estão, porque são as do portão; um segundo grupo com pares dependentes entra para medir o resíduo. **A lista de pares é provisória:** `transfer`, `vicprice` e `vicdemand` ficam num valor só em 38,5% das linhas (o início da série). Só nas linhas em que variam, a correlação parcial é 0,81 para `nswdemand`–`vicdemand`, 0,33 para `nswprice`–`vicprice` e 0,31 para `date`–`transfer` (0,51 na amostra toda, em parte efeito desse regime); `period`–`nswdemand` tem 0,50 e não usa as colunas com massa. Fixar os pares na tabela completa antes de gerar.
+
 | Papel | Variantes |
 |---|---|
 | Alvo, portadora | `electricity_nsc2p0_s<seed>_60nan`, `electricity_nsc2p0_s<seed>_40nan`, com os gêmeos `electricity_nsc0p0_s<seed>_60nan` e `_40nan` |
@@ -327,6 +329,7 @@ Decide a `electricity` a 60%, slope 2,0.
 - **Viés:** o `nsc_read.py` imprime o viés com sinal sobre as células, em que colunas com vieses opostos se cancelam, e a média por coluna do viés absoluto. A condição "viés menor" do Go lê a segunda.
 - **Intervalo:** pareado por dobra, Nadeau–Bengio.
 - **Poder, e por que há um desfecho "inconclusivo".** Com 2 seeds (10 pares) a meia-largura é 1,34 DP pareado; com 4 seeds, 1,15: seeds a mais compram pouco. Com o DP assumido de 1–2%, isso dá 1,3–2,7% no contraste absoluto e 1,9–3,8% no primário (dois contrastes independentes). O análogo prevê −7% líquido, mas um efeito verdadeiro da metade disso pode cair dentro do intervalo só por poder.
+- **Pilotos locais não contam** (regra escrita em 2026-12-22, antes de qualquer piloto rodar): rodadas no Windows (RTX 3050, tabela subamostrada, sorteio e seed de 21 em diante, MLflow desligado) servem para ver se o caminho funciona e quanto custa o regime `[NULL]`. Não entram no portão, não mudam nenhum limiar acima, e o número de seeds continua vindo só do ruído B2 contra B2 da Etapa 0.
 - **Número de seeds:** 2 (11 e 12). Pode subir para 4 (11–14) só se o piso de ruído da Etapa 0 pedir, e essa escolha é feita **antes de ler qualquer escore `nsc`**. Depois disso, nenhuma extensão.
 
 Desfechos:
@@ -354,7 +357,7 @@ Desfechos:
 ### 5.6 O que um Go compra para o artigo
 
 - O braço da Etapa 1 é o desenho de dois tokens que a seção 4.11 chama de incremental (Knockout, MaskTab, AID-MAE). Um Go **não** é "arquitetura nova publicável".
-- A contribuição defensável seria dupla: um degrau **identificado** de MNAR numa avaliação em escada (MCAR, MAR, MNAR sem autocensura, self-masking, driver latente, esconder o meio), dizendo em cada degrau o que os dados identificam; e, no estimador, a correção por razão de chances para células de parceiro ausente com leitura em poucos passes. A segunda parte ainda não tem desenho nem teste.
+- A contribuição defensável seria dupla: um degrau **identificado** de MNAR numa avaliação em escada (MCAR, MAR, MNAR sem autocensura, self-masking, driver latente, esconder o meio), dizendo em cada degrau o que os dados identificam; e, no estimador, algo que ataque o viés que sobra depois dos dois tokens nas células de parceiro ausente. **Atualizado em 5.8:** a segunda parte agora tem derivação, três candidatos e evidência local (análogo e dois pilotos), mas nenhum código de modelo; a identidade e imputadores válidos para este mecanismo já estão publicados, e o baseline encadeado com indicadores é a régua.
 - Com No-Go, o degrau continua valendo como avaliação: mostra que o B2 já lê o padrão diluído, e a escada entra no artigo sem método novo.
 
 ### 5.7 Sensibilidade, sem portão
@@ -362,6 +365,142 @@ Desfechos:
 - **Self-masking** (`probit`, slopes 0,5 e 2,0), o **dial de seleção** (4.7) e o **TRIDENT-SM** (6-A) ficam como curvas de sensibilidade: quanto o preenchimento muda se a ausência depender do próprio valor. Sem alegação de acurácia e sem regra de Go.
 - O primeiro olhar continua sendo de zero GPU: nos ledgers do B2 (`nq-smoke-b2`, seed 11), inclinar os resíduos observados por $e^{\hat a_j r}$, com $\hat a_j$ o slope da regressão logística do indicador de lacuna em $\hat\mu_j$, e registrar o viés com sinal. Usar `actual_original_units` / `imputed_original_units` e repadronizar uma vez. Slope 2,0: `uv run --python 3.11 python datasets/generate_mnar.py --bases kc2 spambase --pct 0.6 --slope 2.0` (passar `--bases` sempre: o padrão reescreve `biodeg` e `vehicle`).
 - **Driver latente** (MAR numa gravidade $U$, depois apagar $U$) e **esconder o meio** são os degraus mais próximos da clínica e não são identificados: entram só como robustez do B2 contra os rivais, sem método.
+
+### 5.8 Desenho da correção para parceiro ausente (2026-12-22): derivação, o que rodou localmente e o que muda
+
+Trabalho de desenho feito enquanto a Etapa 0 espera o servidor. Cada número vem de um de três lugares, sempre nomeado: **brinquedo** (quadratura, enumeração ou simulação com resposta conhecida), **análogo** (HGB, não é o B2) ou **piloto** (o B2 real, local, fora do portão). Nenhum código de modelo foi escrito. Uma revisão adversarial desta seção derrubou duas conclusões da primeira versão; o que mudou está marcado.
+
+Scripts, em [2026-12-22-null-mask-scripts](2026-12-22-null-mask-scripts/): `nsc_toy.py` (par, self-masking e MCAR por quadratura), `nsc_odds_analogue.py` (o análogo), as saídas citadas em `outputs/`, o lançador e a leitura dos pilotos em `pilot/` e, em `groundwork/`, as conferências independentes (quadratura e simulação de 4 milhões de linhas, brinquedo discreto, o peso do token único com um e dois pares, correlações parciais da `electricity`).
+
+#### O que o treino por células escondidas estima
+
+Par $(j,k)$: $P(M_j=1\mid X)=\pi_j(x_k)$, $P(M_k=1\mid X)=\pi_k(x_j)$, indicadores independentes dado $X$; $z$ é o resto visível da linha, **com o seu padrão real de lacunas**. Para qualquer evento $C$ feito de valores visíveis e do padrão dos outros indicadores,
+
+$$\frac{p(x_j\mid C, M_j=1)}{p(x_j\mid C, M_j=0)} = \frac{\text{odds}(M_j=1\mid x_j, C)}{\text{odds}(M_j=1\mid C)}.$$
+
+O treino aprende a lei com $M_j=0$ e a leitura pede a lei com $M_j=1$: coincidem se, e só se, a razão de chances de $M_j$ não depende de $x_j$ dado $C$.
+
+- **Parceiro observado:** a razão de chances é $\pi_j(x_k)$, não depende de $x_j$. O treino é **exato**. A lei certa não é a condicional de dados completos: as duas carregam o fator $1-\pi_k(x_j)$, porque "o parceiro foi observado nesta linha" informa sobre $x_j$.
+- **Parceiro também ausente:** falta o fator $r(x_j,z)=\dfrac{E[\pi_j(X_k)\mid x_j,z]}{E[1-\pi_j(X_k)\mid x_j,z]}$, a razão de chances de $M_j$ dado **o próprio valor**. Sem o parceiro à vista, o mecanismo vira um self-masking induzido pela dependência do par. A diferença para o self-masking de verdade é que o fator é identificado: é o termo de seleção do Caminho 1 e do TRIDENT-SM, sem a hipótese não testável.
+- **Quando o fator importa:** $r$ só varia com $x_j$ se a lei do parceiro depende do alvo **dado o resto da linha**. São precisas as duas coisas: o resto não explicar o alvo por inteiro, e o par continuar dependente depois de condicionar no resto. Com o par condicionalmente independente o viés é zero por mais fraco que seja o contexto.
+
+Pesos que tornam o treino exato para um par (quadratura, enumeração num brinquedo discreto e simulação, em três derivações independentes):
+
+| Peso | Linhas de treino | Valor | Precisa do indicador de lacuna real? |
+|---|---|---|---|
+| **A** | alvo observado, parceiro lacuna real | $r(x_j,z)$ | sim |
+| **D** | alvo observado, parceiro não visível (lacuna real ou escondido pelo amostrador) | $r\cdot\dfrac{\pi_k(x_j)}{\pi_k(x_j)+h\,(1-\pi_k(x_j))}$, $h$ a taxa com que o amostrador escondeu aquela linha | não, com um par só |
+| B | ambos observados, os dois escondidos | $\text{odds}_j(x_k)\cdot\text{odds}_k(x_j)$ | sim |
+
+- **Correção da primeira versão:** o peso D estava escrito como $\pi_k\cdot r$, que só é exato se o parceiro for escondido em toda instância. Com o amostrador por linha ele inclina demais (brinquedo: +0,78 contra +0,71 pedido). O fator $\pi_k/(\pi_k+h(1-\pi_k))$ é a probabilidade de o parceiro não visível ser uma lacuna real.
+- **Com dois ou mais pares o peso D deixa de ser exato.** O token único não distingue as lacunas reais dos outros pares das células escondidas, e sobra um fator que nenhum peso do par $(j,k)$ contém: resíduo de 0,02 a 0,07 DP no brinquedo de dois pares, inclusive com o parceiro visível. Dois tokens com o peso A são exatos em todo padrão.
+- **O que se estima:** $\pi_j$ por regressão de $M_j$ em $x_k$ nas linhas em que $x_k$ foi observado (identificado apesar da seleção, porque $M_j \perp (X_j, M_k)\mid X_k$); $r$ pela média das chances sob a lei do parceiro dado o alvo visível, que é o caso "parceiro observado" com os papéis trocados, ou por regressão das chances nas linhas em que os dois foram observados.
+- **Chances no valor previsto do parceiro erram** por Jensen no brinquedo (+0,60 contra +0,71). **Chances no valor realizado têm variância infinita** em slope forte; promediadas, tamanho efetivo de 48% (correlação 0,6, slope 2,0).
+- **O peso B não converge** em slope 2,0: produto de duas chances em linhas que quase não existem onde as lacunas duplas moram.
+- **Positividade fraca não aparece no diagnóstico.** Em slope forte a estimativa não paramétrica de $r$ fica enviesada na direção de "sem correção" com tamanho efetivo de aparência saudável.
+- **Par muito colinear:** com correlação 0,9 e slope 2,0 o peso não tem variância finita (tamanho efetivo praticamente zero; o número depende do corte). A slope 1,0 é 16% e a slope 0,5 é 64%.
+
+Quando as hipóteses falham (brinquedo): sob MCAR todo peso é constante dentro do grupo; sob MAR num sempre-observado o peso A é constante dado o contexto; sob self-masking nada é identificado e a correção anda 4% do caminho com correlação 0,3, 16% com 0,6 e metade com 0,9, sem passar do ponto; com uma causa comum oculta dos dois indicadores o próprio caso "parceiro observado" quebra e os pesos **sobrecorrigem** (visto só em slope 0,7; em 2,0 a integral não convergiu). Com vários drivers por coluna o peso vira um produto de chances e cadeias de drivers ausentes pedem tratamento conjunto: fora dos pares, só as identidades foram conferidas.
+
+O E65 não testou nada disto: ele inclinava a **probabilidade de esconder** por uma propensão que nunca lê o valor da própria célula, com a loss sem peso. Os pesos acima multiplicam a loss e dependem do valor do alvo.
+
+#### O que rodou no análogo
+
+Células com o parceiro também ausente, 60%, slope 2,0. "Viés" é a mediana por coluna do valor absoluto do viés, em DP. RMSE relativo aos dois tokens na variante com mecanismo; entre parênteses, líquido do gêmeo MCAR. `electricity`: amostra de 15.000 linhas, uma máscara (semente 4242), duas partições treino/teste. Sintética: 12.000 linhas gaussianas, correlação 0,6 no par e 0,2 fora, duas partições.
+
+| Braço | `electricity`, pares dependentes: viés | RMSE | `electricity`, pares por posição: viés | RMSE | Sintética: viés | RMSE |
+|---|---|---|---|---|---|---|
+| Token único (análogo do B2) | 0,41 | +10,7% | 0,27 | +13,2% | 0,89 | +35,8% |
+| Dois tokens | 0,27 | 0 | 0,07 | 0 | 0,41 | 0 |
+| Dois tokens + peso A, propensão oráculo | 0,08 | **−5,0%** (−5,2%) | 0,05 | +0,4% (+0,9%) | 0,23 | −7,8% (−7,7%) |
+| Dois tokens + peso A, propensão estimada | 0,09 | −4,9% (−4,7%) | 0,05 | +0,7% (+0,9%) | 0,23 | −7,8% (−7,8%) |
+| Idem, chances no valor previsto | 0,09 | −5,0% (−5,0%) | 0,04 | +0,6% (+0,6%) | 0,09 | −10,3% (−10,5%) |
+| Idem, sem conhecer os pares | 0,08 | −3,8% | 0,05 | +0,6% (+1,7%) | 0,23 | −7,6% (−7,9%) |
+| Token único + peso D (sem indicador) | 0,15 | −4,1% (−2,8%) | 0,08 | +1,3% (+3,2%) | 0,30 | −3,4% (−3,8%) |
+| Token único + cabeça de padrão com peso | 0,07 | −1,6% | 0,04 | +4,8% (+5,4%) | 0,21 | −7,2% (−7,0%) |
+| Encadeado com indicadores (rota publicada, sem peso) | 0,11 | **−7,1%** | 0,04 | +2,0% | 0,16 | **−12,1%** |
+
+- **Pares dependentes** na `electricity`: `nswdemand`–`vicdemand`, `date`–`transfer`, `nswprice`–`vicprice` (correlação parcial 0,61, 0,51 e 0,27), contra 0,02, 0,16 e 0,05 nos pares por posição. `transfer`, `vicprice` e `vicdemand` têm 38,5% das linhas num valor só. Com outra semente de máscara (7) nos pares dependentes: peso A oráculo −5,3%, estimado −3,5%, peso D −4,7%, encadeado −6,8%.
+- **Gêmeo MCAR:** os pesos ficam inertes (tamanho efetivo de 0,98 a 1,00, salvo o braço que não conhece os pares, 0,90; RMSE entre −1,4% e +0,7% dos dois tokens nessas células). O encadeado fica de +1,7% a +3,0% atrás dos dois tokens no gêmeo da `electricity` em todas as células, e 3,6% à frente na sintética.
+- **Em todas as células** das colunas (o que a regra do 5.5 lê), pares dependentes: peso A oráculo −4,3%, peso D −3,5%, encadeado −7,5% contra os dois tokens; dois tokens −7,8% contra o token único.
+- **A cabeça de padrão sem peso chega perto dos dois tokens** nos pares dependentes (0,0%) e na sintética (+0,9%); nos pares por posição fica 4,9% atrás.
+- **Os sorteios do parceiro entregam só parte da inclinação.** Na sintética, o peso com as chances no valor verdadeiro do parceiro (indisponível na prática) deixa viés de 0,10; os pesos promediados, 0,23. Os braços "oráculo" e "estimado" partilham esses sorteios, então o que os limita é a preditiva do parceiro, não a propensão. Por isso as chances no valor previsto, que o brinquedo condena, saem melhor na sintética.
+- **O RMSE sozinho não distingue os mecanismos.** Sob self-masking na sintética (hipótese falsa) os mesmos braços baixam o RMSE de 8% a 11%, tanto quanto sob o mecanismo de pares; só o viés separa (corte de 13% contra 44%).
+- **O ganho do encadeado nas células de parceiro ausente vem de condicionar no parceiro preenchido**, não de treinar no mesmo padrão em que lê. O encadeado é o único braço sem células escondidas a mais no treino; o controle (dois tokens treinados sem esconder nada a mais) fica em −0,9% contra os dois tokens nas duas tabelas e não mexe no viés (0,25 contra 0,27; 0,40 contra 0,41), contra −7,1% e −12,1% do encadeado. Fora dessas células o controle explica boa parte da vantagem dele (parceiro observado: −3,4% contra −1,8% na `electricity`), e no gêmeo o controle ganha dos dois tokens por 1,5% a 2,2%: no HGB, esconder células a mais custa.
+- Diferenças de 1 a 2 pontos entre braços estão dentro da variação entre sementes de máscara medida pela revisão (cerca de 1 ponto a 12.000 linhas).
+
+#### Pilotos, B2 real
+
+RTX 3050, 750 épocas, `electricity` subamostrada a 5.000 linhas, 60%, slope 2,0, sorteio e seed 21, MLflow desligado; 5 pares de dobra cada; fora do portão.
+
+**Piloto 1, pares por posição** (o desenho do 5.3):
+
+| Contraste (colunas do mecanismo, `nsc_read.py`) | Δ RMSE, NB 95% | Viés: B2 → braço |
+|---|---|---|
+| `null` coluna a coluna contra B2, variante `nsc` | −5,5% [−11,0%, +0,4%] | −0,18 → −0,07 |
+| o mesmo no gêmeo MCAR (o imposto do regime `[NULL]`) | +2,1% [−0,6%, +4,9%] | −0,01 → −0,01 |
+| **líquido do gêmeo (contraste primário)** | **−7,5% [−12,5%, −2,1%]** | |
+| só células com parceiro também ausente (64%) | −7,9% [−15,8%, +0,8%] | −0,30 → −0,12 |
+| só células com parceiro observado (36%) | −0,4% [−6,7%, +6,3%] | +0,04 → +0,01 |
+| dentro do modelo `null`: coluna a coluna contra tudo-`[MASK]` | −34,9% [−52,0%, −11,6%] | −0,87 → −0,07 |
+
+- **O Transformer lê o padrão, com a assinatura da teoria:** ganho e queda de viés nas células de parceiro ausente, nada com o parceiro observado. O líquido de −7,5% coincide com o que o análogo previa a 60% e slope 2,0 (−7,3%, seção 5.2).
+- **O regime `[NULL]` cobra cerca de 2 pontos sob MCAR**, o mesmo tamanho medido na receita antiga. O intervalo ainda inclui zero.
+- **O desfecho do piloto seria "leitura real, mas com imposto"**: o primário exclui zero a favor e o absoluto não exclui. É um sorteio só, com 5 pares de dobra, numa subamostra: não entra no portão e não substitui a Etapa 1.
+- **O headline do modelo `null` não serve nesta família** (RMSE 1,60 contra 1,09): mostrar todas as lacunas como `[MASK]` a um modelo treinado com `[NULL]` está fora da forma de treino. Toda leitura do braço `null` tem de ser a coluna a coluna.
+- Em todas as colunas (inclusive `day` e `transfer`, `report.py`), `impute_score` na variante `nsc` e no gêmeo: B2 0,822 e 0,833; braço `null` coluna a coluna 0,789 e 0,850; HGB do painel 0,817 e 0,851. **Na variante `nsc` o B2 fica atrás do HGB** e o braço `null` passa à frente dos dois; no gêmeo o B2 lidera.
+- Custo local: 24 a 29 minutos por célula na RTX 3050, com a CPU dividida.
+
+**Piloto 2, pares dependentes:**
+
+| Contraste (colunas do mecanismo, `nsc_read.py`) | Δ RMSE, NB 95% | Viés: B2 → braço |
+|---|---|---|
+| `null` coluna a coluna contra B2, variante `nsc` | −5,3% [−10,2%, −0,2%] | −0,45 → −0,34 |
+| o mesmo no gêmeo MCAR (o imposto do regime `[NULL]`) | +2,7% [−0,7%, +6,2%] | −0,01 → −0,02 |
+| **líquido do gêmeo (contraste primário)** | **−7,8% [−13,1%, −2,2%]** | |
+| só células com parceiro também ausente (70%) | −6,5% [−11,6%, −1,0%] | −0,62 → −0,45 |
+| só células com parceiro observado (30%) | +1,9% [−4,0%, +8,1%] | −0,05 → −0,08 |
+
+- **Com os pares dependentes a leitura do padrão tem o mesmo tamanho** (−7,8% líquidos contra −7,5% no piloto 1), e aqui o ganho absoluto exclui zero. Os dois pilotos não são réplicas independentes: partilham linhas, seed e dobras, e o gêmeo é a mesma rodada lida em dois conjuntos de colunas.
+- **Sobra muito viés depois dos dois tokens:** −0,45 DP nas células de parceiro ausente, contra −0,12 no piloto 1. Os dois tokens tiram cerca de 27% do viés do token único aqui, contra cerca de 62% no piloto 1. O tamanho bate com o que a derivação prevê para pares dependentes e com o análogo (0,27 contra 0,07), mas nada aqui mostra que esse resíduo é o fator identificado e não outra coisa (capacidade, cauda das colunas com massa num valor).
+- **O imposto do `[NULL]`** lido nas colunas deste grupo é +2,7%, com intervalo que inclui zero. É a mesma rodada do gêmeo do piloto 1 (slope 0 não depende dos pares), não uma segunda medida.
+- Em todas as colunas (`impute_score`): B2 0,810, braço `null` 0,777, HGB do painel 0,786. De novo o B2 fica atrás do HGB na variante `nsc` e o braço `null` passa à frente.
+- Um sorteio, 5 pares de dobra, subamostra: fora do portão, como o piloto 1.
+
+#### Decisões
+
+1. **A margem de parada falhou como foi escrita e a conclusão que tirei dela estava errada.** Escrita antes de rodar, ela pedia que o peso A com propensão oráculo cortasse o viés pela metade e baixasse o RMSE em 2% líquidos na `electricity`. Com os pares por posição isso não aconteceu (viés 0,07 → 0,05, RMSE +0,9%). A primeira versão desta seção concluiu "descartada"; a revisão mostrou que nesses pares não havia o que corrigir. **Com pares dependentes, escolhidos depois de ver esse resultado, a mesma margem passa** nas duas sementes de máscara (viés 0,27 → 0,08; RMSE −5,2%). É evidência exploratória, não o teste pré-fixado.
+2. **A escolha dos pares decide o que o experimento mede.** Pares por posição medem só a leitura do padrão (o ganho dos dois tokens). Pares com correlação parcial alta medem também o viés que sobra depois dos dois tokens, que é onde um estimador novo teria o que mostrar.
+3. **O encadeado com indicadores é a régua.** É a rota publicada para este mecanismo e, no análogo, ganha dos pesos sempre que há algo a corrigir (−7% e −12% contra −5% e −8%), sem propensão e sem peso. Entra como baseline obrigatório nas variantes `nsc`, e qualquer correção de um passe tem de ser comparada com ele.
+4. **O peso D vale como alternativa sem `[NULL]`, com ressalvas.** No análogo, nos pares dependentes, ganha dos dois tokens (−4,1%) usando só o token único; nos pares por posição recupera a maior parte do ganho deles sem os alcançar. Não é exato com mais de um par e só foi rodado com os pares dados.
+
+#### Novidade, revista depois da busca
+
+- **A identidade não é nova.** Malinsky et al. (2022, corolário 2) e Sadinle e Reiter (2017, eq. 3) já dão a lei das lacunas como a lei de um padrão mais observado inclinada pela razão de chances; Beesley et al. (2021) têm a versão por célula.
+- **Imputadores válidos para este mecanismo já existem**: equações encadeadas com indicadores de lacuna como preditores (Beesley et al. 2021; Ren et al. 2023, FCS-NSC), um encadeado com florestas (Phung et al. 2025) e um modelo latente profundo com identificação sob no-self-censoring condicional (Xie et al. 2026). Chegam à mesma lei **sem peso**, condicionando no valor imputado do parceiro dentro de um laço de Gibbs.
+- **Peso por razão de chances de propensão na loss de imputação** existe para MAR (Shannon et al. 2026), onde o peso é função das entradas e some com um modelo flexível. Aqui o peso depende do próprio alvo e muda o ótimo.
+- **O que não foi achado:** um reconstrutor mascarado amortizado, de um passe, cujo peso é a razão de chances promediada sob a preditiva do próprio modelo para o parceiro (peso A), ou a versão sem indicador (peso D). É uma alegação estreita: a mesma lei que o encadeado atinge, em um passe, ao preço de estimar propensões. Dizer "primeiro imputador válido sob MNAR sem autocensura", ou "primeiro profundo", seria falso.
+- Limites da busca: 22 consultas, vários artigos lidos só por resumo ou trecho, sem Google Scholar nem grafo de citações. "Não achado" não é prova de ausência.
+
+#### Três candidatos para o estimador, nenhum implementado
+
+| Candidato | O que muda no B2 | Passes na leitura | Estado |
+|---|---|---|---|
+| Dois tokens + peso A | `[NULL]` como contexto, peso na loss nas linhas de parceiro ausente, propensões estimadas | um por coluna com lacuna | análogo: −5% nos pares dependentes |
+| Token único + peso D | só o peso na loss; arquitetura intacta | um | análogo: −4%; aproximado com vários pares |
+| **Encadeado amortizado em dois estágios** | estágio 1 preenche as lacunas com sorteios; estágio 2 treina com os valores preenchidos mais um marcador "era lacuna", escondendo células observadas | dois ou mais | só o análogo em HGB (o braço encadeado); nada no Transformer |
+
+O terceiro é a rota publicada com o Transformer no lugar das regressões. Não usa propensão nem peso, é o melhor braço do análogo, e dá a `[NULL]` e ao preenchimento papéis diferentes em dois estágios, que era o pedido original desta auditoria. O custo é a leitura em mais de um passe e a novidade menor.
+
+O que qualquer um deles pede no código de treino (lido no `explore/nsc-mnar`, não escrito): loss com peso por célula (hoje ela soma e divide pela contagem conjunta das colunas); a taxa de mascaramento da linha, que o amostrador sorteia e não devolve; uma decisão sobre a validação, porque o checkpoint do B2 é escolhido pela loss sem peso numa máscara de células observadas, que é justamente a lei que a correção abandona; e propensões sem conhecer os pares.
+
+#### O que muda no plano
+
+- **5.3, variantes:** gerar as variantes `nsc` da `electricity` também com `--pairs` escolhidos por correlação parcial na tabela completa, antes de qualquer rodada. Hoje o gerador dá o mesmo nome às duas escolhas de pares e recusa a segunda; falta um marcador no nome.
+- **5.4, Etapa 1:** acrescentar o baseline encadeado com indicadores nas variantes `nsc`.
+- **5.5:** o portão continua sendo o dos pares por posição, como fixado. Os pares dependentes entram como segundo grupo, com a sua própria leitura, a fixar antes de rodar no servidor.
+- **5.6:** a frase "correção por razão de chances com leitura em poucos passes" sai como estava. O que a evidência local sustenta é: dois tokens leem o padrão; onde o par é dependente sobra viés; três candidatos o atacam, e o mais forte no análogo é o encadeado.
+- **Análogo na tabela inteira:** os scripts agora desligam o `early_stopping` do HGB, que liga sozinho acima de 10.000 amostras e mudaria os braços com o tamanho da tabela.
 
 ---
 
@@ -403,7 +542,10 @@ Sobre o portão proposto:
 
 ## 7. Não verificado
 
-- O controle `nsc` no B2: os números da seção 5.2 são de um análogo com HGB, em uma amostra de 15.000 linhas de `electricity`, dois sorteios de treino e teste.
+- O controle `nsc` no B2 em escala: os números das seções 5.2 e 5.8 são de um análogo com HGB numa amostra de 15.000 linhas de `electricity` (uma ou duas máscaras, duas partições), e de dois pilotos locais do B2 real numa subamostra de 5.000 linhas, um sorteio cada, 5 pares de dobra. Nada rodou na tabela inteira, nas seeds 11 e 12, nem no servidor.
+- Os três candidatos do 5.8 (peso A, peso D, encadeado em dois estágios) no Transformer: nenhum foi implementado. O peso D e o peso A só rodaram no análogo com os pares dados; o encadeado só como HGB.
+- Os pares dependentes da `electricity` foram escolhidos depois de ver o resultado dos pares por posição; `transfer`, `vicprice` e `vicdemand` têm 38,5% das linhas num valor só, o que pode inflar o efeito ali.
+- A busca de trabalhos anteriores do 5.8: vários artigos lidos por resumo ou trecho; as citações de 2025 e 2026 (Phung, Xie, Yang, Shannon) não foram conferidas no original.
 - O análogo em `mimic-sofa-donor` (a tabela não está neste checkout) e a escolha dos pares clínicos.
 - Por que o braço de dois tokens piora em `kc2` no análogo: a explicação da seção 5.2 (pouco viés a corrigir, indicadores custam) é leitura minha dos números, sem teste.
 - A separação "parceiro observado / parceiro ausente" foi medida só no análogo, na `electricity` a 60%.

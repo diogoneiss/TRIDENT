@@ -1,0 +1,181 @@
+Mean of x_j (complete-data SD units) where the partner is a gap too; 60% missing; exact up to the grid.
+
+rho 0.3, slope 0.5
+    asked                                            +0.3618
+    one token                                        -0.0056
+    two tokens                                       +0.1701
+    two tokens, weight r                             +0.3618
+    two tokens, odds at the partner's value          +0.3618
+    two tokens, plug-in at the mean                  +0.3531
+    two tokens, odds capped at 20                    +0.3606
+    complete pairs, both odds                        +0.3618
+    ess: weight r                                    +0.9586
+    ess: odds at the partner's value                 +0.5273
+    ess: odds capped at 20                           +0.5413
+    ess: complete pairs                              +0.1937
+    share of rows: partner a gap, column seen        +0.2310
+    share of rows: complete pair                     +0.1690
+    share of rows: both gaps                         +0.3690
+    partner seen at -1: asked minus hidden           +0.0000
+    partner seen at +0: asked minus hidden           +0.0000
+    partner seen at +1: asked minus hidden           -0.0000
+rho 0.3, slope 1.0
+    asked                                            +0.5442
+    one token                                        -0.0038
+    two tokens                                       +0.2989
+    two tokens, weight r                             +0.5442
+    two tokens, odds at the partner's value          +0.5442
+    two tokens, plug-in at the mean                  +0.5188
+    two tokens, odds capped at 20                    +0.5075
+    complete pairs, both odds                        +0.5442
+    ess: weight r                                    +0.9143
+    ess: odds at the partner's value                 +0.0047
+    ess: odds capped at 20                           +0.2584
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.2174
+    share of rows: complete pair                     +0.1826
+    share of rows: both gaps                         +0.3826
+    partner seen at -1: asked minus hidden           +0.0000
+    partner seen at +0: asked minus hidden           -0.0000
+    partner seen at +1: asked minus hidden           -0.0000
+rho 0.3, slope 2.0
+    asked                                            +0.6557
+    one token                                        +0.0015
+    two tokens                                       +0.4206
+    two tokens, weight r                             +0.6550
+    two tokens, odds at the partner's value          +0.6550
+    two tokens, plug-in at the mean                  +0.6528
+    two tokens, odds capped at 20                    +0.5674
+    complete pairs, both odds                        +0.6519
+    ess: weight r                                    +0.8893
+    ess: odds at the partner's value                 +0.0000
+    ess: odds capped at 20                           +0.1409
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.2036
+    share of rows: complete pair                     +0.1964
+    share of rows: both gaps                         +0.3964
+    partner seen at -1: asked minus hidden           +0.0000
+    partner seen at +0: asked minus hidden           -0.0000
+    partner seen at +1: asked minus hidden           -0.0000
+rho 0.6, slope 0.5
+    asked                                            +0.4306
+    one token                                        -0.1362
+    two tokens                                       +0.0450
+    two tokens, weight r                             +0.4306
+    two tokens, odds at the partner's value          +0.4306
+    two tokens, plug-in at the mean                  +0.4152
+    two tokens, odds capped at 20                    +0.4280
+    complete pairs, both odds                        +0.4306
+    ess: weight r                                    +0.8356
+    ess: odds at the partner's value                 +0.5334
+    ess: odds capped at 20                           +0.5486
+    ess: complete pairs                              +0.1344
+    share of rows: partner a gap, column seen        +0.2220
+    share of rows: complete pair                     +0.1780
+    share of rows: both gaps                         +0.3780
+    partner seen at -1: asked minus hidden           -0.0000
+    partner seen at +0: asked minus hidden           +0.0000
+    partner seen at +1: asked minus hidden           +0.0000
+rho 0.6, slope 1.0
+    asked                                            +0.6179
+    one token                                        -0.2142
+    two tokens                                       +0.1154
+    two tokens, weight r                             +0.6179
+    two tokens, odds at the partner's value          +0.6179
+    two tokens, plug-in at the mean                  +0.5508
+    two tokens, odds capped at 20                    +0.5319
+    complete pairs, both odds                        +0.6179
+    ess: weight r                                    +0.6435
+    ess: odds at the partner's value                 +0.0055
+    ess: odds capped at 20                           +0.2837
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.1942
+    share of rows: complete pair                     +0.2058
+    share of rows: both gaps                         +0.4058
+    partner seen at -1: asked minus hidden           +0.0000
+    partner seen at +0: asked minus hidden           +0.0000
+    partner seen at +1: asked minus hidden           -0.0000
+rho 0.6, slope 2.0
+    asked                                            +0.7103
+    one token                                        -0.2716
+    two tokens                                       +0.2197
+    two tokens, weight r                             +0.7087
+    two tokens, odds at the partner's value          +0.7087
+    two tokens, plug-in at the mean                  +0.5972
+    two tokens, odds capped at 20                    +0.4956
+    complete pairs, both odds                        +0.7058
+    ess: weight r                                    +0.4813
+    ess: odds at the partner's value                 +0.0000
+    ess: odds capped at 20                           +0.1716
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.1644
+    share of rows: complete pair                     +0.2356
+    share of rows: both gaps                         +0.4356
+    partner seen at -1: asked minus hidden           -0.0000
+    partner seen at +0: asked minus hidden           -0.0000
+    partner seen at +1: asked minus hidden           +0.0000
+rho 0.9, slope 0.5
+    asked                                            +0.4949
+    one token                                        -0.2704
+    two tokens                                       -0.0884
+    two tokens, weight r                             +0.4949
+    two tokens, odds at the partner's value          +0.4949
+    two tokens, plug-in at the mean                  +0.4854
+    two tokens, odds capped at 20                    +0.4906
+    complete pairs, both odds                        +0.4949
+    ess: weight r                                    +0.6350
+    ess: odds at the partner's value                 +0.5463
+    ess: odds capped at 20                           +0.5619
+    ess: complete pairs                              +0.0922
+    share of rows: partner a gap, column seen        +0.2128
+    share of rows: complete pair                     +0.1872
+    share of rows: both gaps                         +0.3872
+    partner seen at -1: asked minus hidden           -0.0000
+    partner seen at +0: asked minus hidden           +0.0000
+    partner seen at +1: asked minus hidden           +0.0000
+rho 0.9, slope 1.0
+    asked                                            +0.6776
+    one token                                        -0.4422
+    two tokens                                       -0.1092
+    two tokens, weight r                             +0.6776
+    two tokens, odds at the partner's value          +0.6776
+    two tokens, plug-in at the mean                  +0.6045
+    two tokens, odds capped at 20                    +0.5321
+    complete pairs, both odds                        +0.6776
+    ess: weight r                                    +0.1582
+    ess: odds at the partner's value                 +0.0070
+    ess: odds capped at 20                           +0.3251
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.1695
+    share of rows: complete pair                     +0.2305
+    share of rows: both gaps                         +0.4305
+    partner seen at -1: asked minus hidden           -0.0000
+    partner seen at +0: asked minus hidden           -0.0000
+    partner seen at +1: asked minus hidden           +0.0000
+rho 0.9, slope 2.0
+    asked                                            +0.7366
+    one token                                        -0.5927
+    two tokens                                       -0.0801
+    two tokens, weight r                             +0.7340
+    two tokens, odds at the partner's value          +0.7340
+    two tokens, plug-in at the mean                  +0.4510
+    two tokens, odds capped at 20                    +0.3393
+    complete pairs, both odds                        +0.7324
+    ess: weight r                                    +0.0004
+    ess: odds at the partner's value                 +0.0000
+    ess: odds capped at 20                           +0.2424
+    ess: complete pairs                              +0.0000
+    share of rows: partner a gap, column seen        +0.1180
+    share of rows: complete pair                     +0.2820
+    share of rows: both gaps                         +0.4820
+    partner seen at -1: asked minus hidden           +0.0000
+    partner seen at +0: asked minus hidden           +0.0000
+    partner seen at +1: asked minus hidden           +0.0000
+
+The assumption fails: self-masking (each gap follows its own value), the same estimator applied blindly.
+rho 0.3, slope 2.0: asked +0.6557 | one token -0.8269 | two tokens -0.7675 | weight r -0.7124 | complete pairs -0.7419
+rho 0.6, slope 2.0: asked +0.7103 | one token -0.7828 | two tokens -0.6212 | weight r -0.4081 | complete pairs -0.5159
+rho 0.9, slope 2.0: asked +0.7366 | one token -0.7337 | two tokens -0.3729 | weight r +0.2038 | complete pairs -0.0615
+
+MCAR (slope 0): every weight is constant.
+asked +0.0000 | two tokens +0.0000 | weight r -0.0000 | ess 1.000

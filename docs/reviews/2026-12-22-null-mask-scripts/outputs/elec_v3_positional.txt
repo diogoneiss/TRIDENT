@@ -1,0 +1,100 @@
+datasets/processed_datasets/electricity/electricity_00nan.csv: n=15000 d=7 mechanism=pair pct=0.6 slope=2.0 reps=2 splits=2 draws=20 clip=0.02 mask_seed=4242
+columns: date period nswprice nswdemand vicprice vicdemand transfer
+
+== pair (250s) ==
+effective sample size of the weights, as a share of the partner-gap training rows (median over columns): real 0.215, oracle 0.463, est 0.455, plug 0.325, learn 0.389, w2 0.496, A+D 0.444
+  partner missing:
+    A         rmse median 0.7837 | vs A +0.0% | vs B +13.2% | |bias| median 0.270 | bias per column -0.19 -0.35 -0.35 -0.32 -0.09 -0.22
+    B         rmse median 0.6541 | vs A -11.7% | vs B +0.0% | |bias| median 0.074 | bias per column +0.01 -0.07 -0.23 -0.09 -0.08 -0.03
+    B+real    rmse median 0.6817 | vs A -8.0% | vs B +0.9% | |bias| median 0.055 | bias per column +0.05 -0.08 -0.08 -0.03 -0.06 -0.00
+    B+oracle  rmse median 0.6684 | vs A -10.5% | vs B +0.4% | |bias| median 0.046 | bias per column +0.03 -0.10 -0.16 -0.03 -0.06 -0.02
+    B+est     rmse median 0.6682 | vs A -11.0% | vs B +0.7% | |bias| median 0.048 | bias per column +0.03 -0.10 -0.17 -0.03 -0.06 -0.02
+    B+plug    rmse median 0.6737 | vs A -10.1% | vs B +0.6% | |bias| median 0.043 | bias per column +0.03 -0.10 -0.11 -0.01 -0.06 -0.02
+    B+learn   rmse median 0.6659 | vs A -10.9% | vs B +0.6% | |bias| median 0.048 | bias per column +0.03 -0.09 -0.16 -0.03 -0.06 -0.02
+    B+w2      rmse median 0.6644 | vs A -10.5% | vs B -0.1% | |bias| median 0.042 | bias per column +0.03 -0.05 -0.17 -0.04 -0.07 -0.01
+    A+D       rmse median 0.6680 | vs A -9.0% | vs B +1.3% | |bias| median 0.080 | bias per column -0.01 -0.06 -0.21 -0.08 -0.08 -0.10
+    A+head    rmse median 0.6952 | vs A -7.2% | vs B +4.9% | |bias| median 0.071 | bias per column +0.00 -0.07 -0.25 -0.07 -0.08 -0.01
+    A+head w  rmse median 0.7009 | vs A -6.8% | vs B +4.8% | |bias| median 0.042 | bias per column +0.02 -0.11 -0.12 -0.01 -0.06 -0.01
+    chain     rmse median 0.6528 | vs A -7.7% | vs B +2.0% | |bias| median 0.039 | bias per column +0.01 -0.06 -0.02 +0.04 -0.06 -0.04
+  partner seen:
+    A         rmse median 0.5551 | vs A +0.0% | vs B +1.3% | |bias| median 0.027 | bias per column -0.03 -0.01 +0.08 -0.09 -0.02 -0.02
+    B         rmse median 0.5474 | vs A -1.3% | vs B +0.0% | |bias| median 0.031 | bias per column -0.05 +0.02 +0.04 -0.06 -0.01 -0.01
+    B+real    rmse median 0.5474 | vs A -0.9% | vs B +0.2% | |bias| median 0.028 | bias per column -0.03 +0.03 +0.04 -0.05 -0.01 -0.01
+    B+oracle  rmse median 0.5486 | vs A -1.2% | vs B +0.2% | |bias| median 0.032 | bias per column -0.04 +0.03 +0.03 -0.05 -0.01 -0.01
+    B+est     rmse median 0.5458 | vs A -0.7% | vs B +0.0% | |bias| median 0.024 | bias per column -0.03 +0.02 +0.03 -0.05 -0.01 -0.01
+    B+plug    rmse median 0.5447 | vs A -1.4% | vs B -0.0% | |bias| median 0.030 | bias per column -0.03 +0.03 +0.05 -0.05 -0.01 -0.01
+    B+learn   rmse median 0.5453 | vs A -1.7% | vs B -0.2% | |bias| median 0.035 | bias per column -0.04 +0.03 +0.06 -0.06 -0.01 -0.01
+    B+w2      rmse median 0.5422 | vs A -2.3% | vs B -0.3% | |bias| median 0.034 | bias per column -0.04 +0.04 +0.03 -0.05 -0.02 -0.01
+    A+D       rmse median 0.5661 | vs A +0.6% | vs B +1.4% | |bias| median 0.034 | bias per column -0.04 -0.00 +0.08 -0.09 -0.02 -0.02
+    A+head    rmse median 0.5459 | vs A -0.1% | vs B +0.2% | |bias| median 0.021 | bias per column -0.02 +0.03 +0.08 +0.03 -0.02 +0.00
+    A+head w  rmse median 0.5459 | vs A -0.2% | vs B +0.2% | |bias| median 0.019 | bias per column -0.01 +0.02 +0.08 +0.03 -0.02 +0.00
+    chain     rmse median 0.5246 | vs A -2.0% | vs B -1.5% | |bias| median 0.025 | bias per column -0.04 -0.01 +0.10 -0.04 -0.01 -0.02
+  all:
+    A         rmse median 0.7201 | vs A +0.0% | vs B +9.1% | |bias| median 0.171 | bias per column -0.12 -0.22 -0.21 -0.24 -0.07 -0.14
+    B         rmse median 0.6343 | vs A -8.3% | vs B +0.0% | |bias| median 0.043 | bias per column -0.01 -0.03 -0.14 -0.08 -0.05 -0.02
+    B+real    rmse median 0.6528 | vs A -5.7% | vs B +0.7% | |bias| median 0.038 | bias per column +0.02 -0.04 -0.04 -0.04 -0.04 -0.01
+    B+oracle  rmse median 0.6432 | vs A -7.7% | vs B +0.4% | |bias| median 0.039 | bias per column +0.00 -0.05 -0.09 -0.04 -0.04 -0.02
+    B+est     rmse median 0.6432 | vs A -7.9% | vs B +0.7% | |bias| median 0.041 | bias per column +0.01 -0.05 -0.10 -0.04 -0.04 -0.02
+    B+plug    rmse median 0.6466 | vs A -7.3% | vs B +0.5% | |bias| median 0.032 | bias per column +0.01 -0.05 -0.06 -0.03 -0.04 -0.01
+    B+learn   rmse median 0.6412 | vs A -7.9% | vs B +0.4% | |bias| median 0.042 | bias per column +0.00 -0.04 -0.09 -0.04 -0.04 -0.01
+    B+w2      rmse median 0.6394 | vs A -8.0% | vs B -0.2% | |bias| median 0.028 | bias per column +0.00 -0.02 -0.10 -0.04 -0.05 -0.01
+    A+D       rmse median 0.6431 | vs A -6.1% | vs B +1.4% | |bias| median 0.061 | bias per column -0.03 -0.04 -0.11 -0.09 -0.06 -0.07
+    A+head    rmse median 0.6631 | vs A -4.9% | vs B +3.2% | |bias| median 0.035 | bias per column -0.00 -0.03 -0.14 -0.04 -0.05 -0.01
+    A+head w  rmse median 0.6669 | vs A -4.8% | vs B +3.1% | |bias| median 0.025 | bias per column +0.01 -0.06 -0.05 +0.00 -0.04 -0.00
+    chain     rmse median 0.6216 | vs A -5.4% | vs B +1.1% | |bias| median 0.027 | bias per column -0.01 -0.04 +0.02 +0.01 -0.04 -0.03
+
+== twin (241s) ==
+effective sample size of the weights, as a share of the partner-gap training rows (median over columns): real 0.995, oracle 0.999, est 0.998, plug 0.985, learn 0.911, w2 0.999, A+D 0.990
+  partner missing:
+    A         rmse median 0.7181 | vs A +0.0% | vs B -0.8% | |bias| median 0.028 | bias per column -0.03 -0.05 +0.02 +0.02 +0.03 +0.00
+    B         rmse median 0.7216 | vs A +0.8% | vs B +0.0% | |bias| median 0.023 | bias per column -0.03 -0.05 +0.02 +0.03 +0.02 +0.00
+    B+real    rmse median 0.7210 | vs A +0.6% | vs B -0.2% | |bias| median 0.022 | bias per column -0.02 -0.05 +0.02 +0.02 +0.01 +0.00
+    B+oracle  rmse median 0.7204 | vs A +0.6% | vs B -0.2% | |bias| median 0.022 | bias per column -0.02 -0.05 +0.02 +0.03 +0.02 +0.00
+    B+est     rmse median 0.7205 | vs A +0.7% | vs B -0.2% | |bias| median 0.026 | bias per column -0.02 -0.05 +0.03 +0.03 +0.02 -0.00
+    B+plug    rmse median 0.7227 | vs A +0.8% | vs B +0.2% | |bias| median 0.025 | bias per column -0.02 -0.05 +0.03 +0.04 +0.02 +0.00
+    B+learn   rmse median 0.7213 | vs A +0.5% | vs B -0.2% | |bias| median 0.024 | bias per column -0.03 -0.06 +0.02 +0.03 +0.01 -0.01
+    B+w2      rmse median 0.7213 | vs A +0.6% | vs B -0.2% | |bias| median 0.022 | bias per column -0.02 -0.05 +0.02 +0.03 +0.01 -0.01
+    A+D       rmse median 0.7165 | vs A -0.1% | vs B -0.9% | |bias| median 0.025 | bias per column -0.04 -0.05 +0.03 +0.02 +0.01 -0.01
+    A+head    rmse median 0.7192 | vs A +0.2% | vs B -0.6% | |bias| median 0.024 | bias per column -0.02 -0.04 +0.01 +0.03 +0.02 +0.02
+    A+head w  rmse median 0.7192 | vs A +0.2% | vs B -0.6% | |bias| median 0.023 | bias per column -0.02 -0.04 +0.01 +0.04 +0.02 +0.01
+    chain     rmse median 0.7603 | vs A +5.1% | vs B +6.5% | |bias| median 0.037 | bias per column -0.02 -0.05 +0.05 +0.03 +0.05 -0.00
+  partner seen:
+    A         rmse median 0.7307 | vs A +0.0% | vs B -0.4% | |bias| median 0.030 | bias per column +0.00 +0.06 -0.03 -0.07 +0.03 -0.01
+    B         rmse median 0.7335 | vs A +0.4% | vs B +0.0% | |bias| median 0.034 | bias per column +0.01 +0.05 -0.04 -0.06 +0.03 -0.00
+    B+real    rmse median 0.7308 | vs A +0.1% | vs B -0.1% | |bias| median 0.036 | bias per column +0.01 +0.05 -0.03 -0.06 +0.04 -0.01
+    B+oracle  rmse median 0.7325 | vs A +0.2% | vs B +0.4% | |bias| median 0.033 | bias per column +0.01 +0.06 -0.03 -0.06 +0.03 -0.01
+    B+est     rmse median 0.7314 | vs A +0.3% | vs B +0.1% | |bias| median 0.035 | bias per column +0.01 +0.06 -0.04 -0.06 +0.03 -0.00
+    B+plug    rmse median 0.7332 | vs A -0.1% | vs B +0.3% | |bias| median 0.036 | bias per column +0.00 +0.05 -0.04 -0.06 +0.03 -0.00
+    B+learn   rmse median 0.7327 | vs A +0.4% | vs B +0.4% | |bias| median 0.030 | bias per column +0.01 +0.05 -0.03 -0.05 +0.03 -0.00
+    B+w2      rmse median 0.7316 | vs A +0.4% | vs B +0.4% | |bias| median 0.038 | bias per column +0.01 +0.06 -0.04 -0.06 +0.04 -0.01
+    A+D       rmse median 0.7467 | vs A -0.1% | vs B -0.2% | |bias| median 0.025 | bias per column +0.01 +0.05 -0.03 -0.07 +0.02 +0.01
+    A+head    rmse median 0.7332 | vs A +0.4% | vs B -0.0% | |bias| median 0.043 | bias per column -0.01 +0.07 -0.07 -0.10 +0.01 -0.02
+    A+head w  rmse median 0.7333 | vs A +0.4% | vs B -0.0% | |bias| median 0.043 | bias per column -0.01 +0.07 -0.07 -0.10 +0.01 -0.02
+    chain     rmse median 0.7280 | vs A -0.7% | vs B -0.9% | |bias| median 0.030 | bias per column +0.02 +0.05 -0.02 -0.04 +0.04 +0.00
+  all:
+    A         rmse median 0.7239 | vs A +0.0% | vs B -0.4% | |bias| median 0.011 | bias per column -0.02 -0.01 -0.00 -0.02 +0.03 -0.00
+    B         rmse median 0.7296 | vs A +0.4% | vs B +0.0% | |bias| median 0.010 | bias per column -0.01 -0.01 -0.00 -0.01 +0.02 -0.00
+    B+real    rmse median 0.7259 | vs A +0.3% | vs B -0.2% | |bias| median 0.007 | bias per column -0.01 -0.01 -0.00 -0.01 +0.02 -0.00
+    B+oracle  rmse median 0.7280 | vs A +0.3% | vs B -0.0% | |bias| median 0.008 | bias per column -0.01 -0.01 +0.00 -0.01 +0.02 -0.00
+    B+est     rmse median 0.7273 | vs A +0.4% | vs B -0.1% | |bias| median 0.008 | bias per column -0.01 -0.01 -0.00 -0.01 +0.02 -0.00
+    B+plug    rmse median 0.7269 | vs A +0.5% | vs B +0.2% | |bias| median 0.005 | bias per column -0.01 -0.01 -0.00 -0.00 +0.02 -0.00
+    B+learn   rmse median 0.7284 | vs A +0.5% | vs B -0.2% | |bias| median 0.007 | bias per column -0.01 -0.01 +0.00 -0.00 +0.02 -0.00
+    B+w2      rmse median 0.7267 | vs A +0.4% | vs B -0.1% | |bias| median 0.008 | bias per column -0.01 -0.01 -0.00 -0.01 +0.02 -0.01
+    A+D       rmse median 0.7247 | vs A -0.5% | vs B -1.0% | |bias| median 0.013 | bias per column -0.02 -0.01 +0.01 -0.02 +0.02 -0.00
+    A+head    rmse median 0.7262 | vs A +0.3% | vs B -0.2% | |bias| median 0.018 | bias per column -0.02 +0.01 -0.02 -0.02 +0.02 +0.00
+    A+head w  rmse median 0.7260 | vs A +0.3% | vs B -0.2% | |bias| median 0.015 | bias per column -0.02 +0.01 -0.02 -0.01 +0.02 -0.00
+    chain     rmse median 0.7553 | vs A +2.8% | vs B +2.9% | |bias| median 0.005 | bias per column -0.00 -0.01 +0.02 +0.00 +0.04 -0.00
+
+== net of the twin, partner-missing cells: median over columns of (arm / B on the mechanism) - (arm / B on the twin) ==
+    A         +14.4% (per column +12.1% +19.6% +4.8% +23.5% -36.9% +16.6%) | on the twin vs B -0.8%
+    B         +0.0% (per column +0.0% +0.0% +0.0% +0.0% +0.0% +0.0%) | on the twin vs B +0.0%
+    B+real    +1.4% (per column +8.0% +1.4% +0.6% +1.3% +31.6% +1.0%) | on the twin vs B -0.2%
+    B+oracle  +0.9% (per column +2.7% +2.3% -1.0% +1.1% +0.0% +0.7%) | on the twin vs B -0.2%
+    B+est     +0.9% (per column +1.9% +2.7% -0.9% +1.7% +0.1% +0.2%) | on the twin vs B -0.2%
+    B+plug    +0.6% (per column +3.6% +2.0% -1.4% +0.8% -0.8% +0.4%) | on the twin vs B +0.2%
+    B+learn   +1.7% (per column +1.8% +1.5% +2.6% +1.4% +22.4% -0.0%) | on the twin vs B -0.2%
+    B+w2      +0.6% (per column +2.8% +0.9% -1.3% -0.3% +27.9% +0.4%) | on the twin vs B -0.2%
+    A+D       +3.2% (per column +3.6% +2.7% +0.8% +2.2% +45.6% +3.7%) | on the twin vs B -0.9%
+    A+head    +5.5% (per column +6.3% +7.3% +2.4% +5.5% -36.9% +5.5%) | on the twin vs B -0.6%
+    A+head w  +5.4% (per column +6.8% +8.6% +1.1% +5.4% -36.9% +5.3%) | on the twin vs B -0.6%
+    chain     -3.2% (per column -0.9% -2.6% -8.3% -3.8% -15.4% +0.0%) | on the twin vs B +6.5%

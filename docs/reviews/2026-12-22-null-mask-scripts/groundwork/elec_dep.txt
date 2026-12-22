@@ -1,0 +1,24 @@
+['date', 'period', 'nswprice', 'nswdemand', 'vicprice', 'vicdemand', 'transfer'] 15000
+pearson / partial (residual-on-residual) for every pair, sorted by |partial|:
+   nswdemand  vicdemand pearson +0.667 partial +0.613
+   vicdemand   transfer pearson -0.560 partial -0.592
+        date   transfer pearson +0.403 partial +0.512
+      period  nswdemand pearson +0.446 partial +0.441
+        date  vicdemand pearson +0.058 partial +0.330
+    nswprice   vicprice pearson +0.283 partial +0.269
+   nswdemand   transfer pearson -0.269 partial +0.203
+      period  vicdemand pearson +0.191 partial -0.176
+    nswprice  nswdemand pearson +0.310 partial +0.160
+        date   nswprice pearson -0.152 partial -0.128
+      period   transfer pearson -0.111 partial -0.088
+    nswprice   transfer pearson -0.280 partial -0.074
+    nswprice  vicdemand pearson +0.315 partial +0.066
+    vicprice  vicdemand pearson +0.116 partial +0.048
+   nswdemand   vicprice pearson +0.073 partial -0.047
+        date  nswdemand pearson +0.068 partial -0.041
+        date   vicprice pearson +0.005 partial +0.036
+      period   nswprice pearson +0.110 partial -0.021
+        date     period pearson +0.003 partial +0.019
+    vicprice   transfer pearson -0.071 partial +0.014
+      period   vicprice pearson +0.020 partial +0.006
+largest single-value share: {'date': 0.002, 'period': 0.023, 'nswprice': 0.009, 'nswdemand': 0.001, 'vicprice': 0.385, 'vicdemand': 0.385, 'transfer': 0.386}
