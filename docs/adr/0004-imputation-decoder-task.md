@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** imputation trains one decode stage by
+default, with no pre-training and per-row mask rates.
+
 Accepted (2026-09-10). **Amended by ADR [0025](0025-an-offline-secondary-metric-panel.md)
 (2026-10-19):** decision 6's metrics stay the run's own and `impute_score` the only primary; a
 secondary panel is computed offline beside them.

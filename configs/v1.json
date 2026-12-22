@@ -1,5 +1,12 @@
 {
   "DECODE_CHECKPOINT": "loss",
   "DECODE_CALIBRATION": "none",
-  "FOLD_PREPROCESSING": "fold"
+  "FOLD_PREPROCESSING": "fold",
+  "MASK_RULE": "dynamic",
+  "NUMERICAL_EMBEDDING": "linear",
+  "ACTIVATION": "relu",
+  "EPOCHS_PRE": 300,
+  "EPOCHS_DECODE": 450,
+  "NUMERICAL_HEAD": "mse",
+  "ENCODER_MODE": "full"
 }

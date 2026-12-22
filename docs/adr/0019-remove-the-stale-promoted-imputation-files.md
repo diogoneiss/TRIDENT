@@ -2,6 +2,9 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** the two files it kept are removed too.
+
 Accepted on 2026-10-16. The user decided after study
 [imputation-retune/01](../tickets/imputation-retune/01-retune-promoted-files.md) (E39), which
 closes task T19. It amends [ADR 0005](0005-reduced-optuna-search-for-imputation.md): three of its

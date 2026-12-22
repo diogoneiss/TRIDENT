@@ -7,6 +7,11 @@ protocolo de imputação v2 ... e registrando o `B2` ... como a configuração d
 os padrões de código da classificação nem quebrar os fixtures"), after E236 (Blocks 1–4 and its timing pass) and E237
 were read. One ADR for the bundle.
 
+**Amended 2026-12-22 (GMT-3): B2 under the protocol is now the code's imputation default, and the 20 promoted files
+are removed** (the user: "nossa premissa é uma config unica", "não precisa nem do estudo", "primeiro b2 como padrão da
+imputação"). See [Amendment](#amendment-2026-12-22-b2-is-the-imputation-default). The paragraph below describes the
+ADR as accepted on 2026-12-19.
+
 **What it changes in code: nothing but a named configuration.** It adds `configs/b2.json` and a test that it resolves
 to the configuration E237 ran. No code default moves, for either task: the imputation task defaults
 (`src/training/types.py`, `_TASK_DEFAULTS["imputation"]`), the 20 promoted files under `datasets/hiperparams/`, and
@@ -125,7 +130,49 @@ variant.
   exists; TabPFN's 10,000-row context cap binds on `mimic-wide`.
 - **One GPU model** (RTX 5090), one timing seed and rate.
 
+## Amendment, 2026-12-22: B2 is the imputation default
+
+The user decided both of the first two items under "Not decided" together, and waived the study ADR 0024 asks for
+before a default change toward H. The reason is the premise, one configuration for every table, not a new result: no
+run compares B2 with the promoted files, whose bigger encoder had gained 5–6% on `pendigits_20nan` and `letter_20nan`
+in the old decoder (E231), so B2 may be worse than they were on those variants.
+
+1. **`_TASK_DEFAULTS["imputation"]` holds B2's keys** over ADR 0014's gap token and ADR 0013's schedule, so
+   `main.py --task imputation` trains what `config=b2` trains, on every table
+   (`tests/unit/test_named_configs.py`). What moved:
+
+   | key | before | now |
+   |---|---|---|
+   | `DECODE_CHECKPOINT` | induced (K) | loss (H) |
+   | `DECODE_CALIBRATION` | auto | none |
+   | `FOLD_PREPROCESSING` | table | fold |
+   | `MASK_RULE` | dynamic | row, rates U(0.15, 0.75) |
+   | `NUMERICAL_EMBEDDING` | linear | ple, `PLE_BINS` 16 |
+   | `ACTIVATION` | relu | gelu |
+   | `EPOCHS_PRE` | 300 | 0 |
+   | `EPOCHS_DECODE` | 450 | 750 |
+
+2. **The 20 `*.imputation.json` files are deleted** (last present in commit `81d9fee`). The lookup stays: a file exists
+   again only if someone runs a search with `--promote_best`.
+3. **`configs/v1.json` now names every key it used to inherit**, so v1 still resolves to what E236 ran; the same test
+   pins v1 and v2.
+4. **Superseded as imputation defaults:** ADR 0013's pre-training and decode length, 0015 decision 2, 0027 decision 2,
+   the promoted files of 0005, 0018, 0019, 0036 and 0037, and 0024's "K stays the default". ADR 0004's pre-training
+   stage and per-epoch mask rule stay available, no longer by default. Classification and both regression fixtures do
+   not move.
+
+What to watch:
+- **Old study scripts** (`scripts/experiments/`) that take the task defaults or a promoted file now resolve to B2.
+  Rerun or resume one from the commit its ticket names; E229 is still marked in progress.
+- **Runs in MLflow** before and after this date differ under the same plain command. Compare on the logged parameters
+  (`MASK_RULE`, `EPOCHS_PRE`), not on "default".
+- **The Optuna search** still samples `PROB_MASCARA`, which row masking ignores, and `--search_space full` samples
+  `EPOCHS_PRE` from 20 to 60. Not changed here.
+- `--decode_mask_weighting propensity` now needs `--mask_rule dynamic` beside it.
+
 ## Not decided
+
+The first two items were decided on 2026-12-22 (above) and are kept as written on 2026-12-19.
 
 - **B2 and the protocol as the code's imputation defaults.** It would set `_TASK_DEFAULTS["imputation"]` to B2's keys
   plus the protocol. ADR 0024 says a default change toward H "would need its own study, an ADR and the usual gate",

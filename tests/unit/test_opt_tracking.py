@@ -458,16 +458,16 @@ def test_promotion_writes_a_complete_imputation_configuration_where_the_task_wil
         "ACTIVATION", "NUMERICAL_EMBEDDING", "PLE_BINS", "ENCODER_MODE", "MAE_DECODER_LAYERS",
     }
     assert promoted["DECODE_PATIENCE"] == 0
-    assert promoted["DECODE_CALIBRATION"] == "auto"
+    assert promoted["DECODE_CALIBRATION"] == "none"
     assert promoted["DECODER_HEADS"] == "batched"
     # Held at the task's defaults by the reduced profile (vehicle is all numerical, so the
     # loss balance is held too), and written out rather than left to the reader.
     assert promoted["DIM"] == 128
-    assert promoted["EPOCHS_PRE"] == 300
-    assert promoted["EPOCHS_DECODE"] == 450
+    assert promoted["EPOCHS_PRE"] == 0
+    assert promoted["EPOCHS_DECODE"] == 750
     assert promoted["PRETRAIN_OBJECTIVE"] == "embedding_normalized"
     assert promoted["DECODE_GAP_TOKEN"] == "mask"
-    assert promoted["DECODE_CHECKPOINT"] == "induced"
+    assert promoted["DECODE_CHECKPOINT"] == "loss"
     assert promoted["LAMBDA_NUM"] == 1.0
     assert promoted["LR_SCHEDULER"] == "cosine"
     # The sampled values are the winning trial's (0.4 beats 0.9 when minimising).
@@ -500,7 +500,7 @@ def test_an_imputation_study_holds_and_promotes_the_task_defaults_unless_flags_s
 
     promoted = json.loads(promoted_path.read_text())
     assert (promoted["PRETRAIN_OBJECTIVE"], promoted["EPOCHS_DECODE"], promoted["LR_SCHEDULER"]) == (
-        "embedding_normalized", 450, "cosine",
+        "embedding_normalized", 750, "cosine",
     )
     runs = _runs_by_name(MlflowClient(tracking_uri=mlflow_backend))
     assert {run.data.tags["lr_scheduler"] for run in runs.values()} == {"cosine"}

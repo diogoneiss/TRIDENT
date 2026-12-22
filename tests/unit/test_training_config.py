@@ -488,13 +488,12 @@ def test_decoder_heads_are_batched_unless_a_run_asks_for_the_per_column_path() -
         Hyperparameters.from_mapping({"DECODER_HEADS": "fused"})
 
 
-def test_an_imputation_run_trains_the_configuration_e30_chose_unless_told_otherwise(
+def test_an_imputation_run_trains_b2_unless_told_otherwise(
     tmp_path, monkeypatch
 ) -> None:
-    """ADR 0013: where its configuration names no value, an imputation run pre-trains on the
-    normalised embedding target, decodes for 450 epochs and follows the per-epoch cosine
-    schedule, the configuration study E30 found never worse than the old one on any of the
-    21 variants. Classification keeps the dataclass defaults, so it stays bit-identical.
+    """ADR 0039 (amended 2026-12-22): where its configuration names no value, an imputation run
+    trains B2 (``tests/unit/test_named_configs.py`` pins every key): one stage of 750 decode epochs
+    on the per-epoch cosine schedule. Classification keeps the dataclass defaults, bit-identical.
     """
     monkeypatch.chdir(tmp_path)
     parser = build_training_parser()
@@ -505,8 +504,9 @@ def test_an_imputation_run_trains_the_configuration_e30_chose_unless_told_otherw
         parser.parse_args(["--dataset_name", "vehicle_00nan"])
     ).hyperparameters
     assert (default.pretraining_objective, default.decode_epochs, default.lr_scheduler) == (
-        "embedding_normalized", 450, "cosine",
+        "embedding_normalized", 750, "cosine",
     )
+    assert default.pretraining_epochs == 0
     assert classification == Hyperparameters()
 
     # An override mapping (an Optuna trial, a study runner) gets the same values for every
@@ -515,7 +515,7 @@ def test_an_imputation_run_trains_the_configuration_e30_chose_unless_told_otherw
         Namespace(dataset_name="vehicle_00nan", task="imputation", hyperparams_override={"DIM": 64})
     ).hyperparameters
     assert (overridden.dimension, overridden.pretraining_objective, overridden.decode_epochs) == (
-        64, "embedding_normalized", 450,
+        64, "embedding_normalized", 750,
     )
     assert overridden.lr_scheduler == "cosine"
 
@@ -589,19 +589,18 @@ def test_the_selection_diagnostics_are_imputation_flags_and_off_unless_asked() -
             validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", flag]))
 
 
-def test_the_decode_checkpoint_is_chosen_on_the_validation_gaps_unless_a_run_asks_for_the_loss() -> None:
-    """ADR 0015: an imputation run keeps the decode epoch whose validation rows' own gaps score
-    best, which E34 found better on 3 of 21 variants and worse on none. ``--decode_checkpoint
-    loss`` is every run before it; a mapping read without a task keeps the dataclass's ``loss``,
-    and classification has no decode stage to choose in."""
+def test_the_decode_checkpoint_is_the_losss_epoch_unless_a_run_asks_for_the_validation_gaps() -> None:
+    """ADR 0039 (amended 2026-12-22): an imputation run keeps the epoch of the lowest loss on the fixed
+    validation mask, which reads no gap's truth. ``--decode_checkpoint induced`` is the default of
+    ADR 0015, the oracle bound; classification has no decode stage to choose in."""
     parser = build_training_parser()
     imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
 
     default = resolve_training_request(parser.parse_args(imputation)).hyperparameters
-    old = resolve_training_request(parser.parse_args([*imputation, "--decode_checkpoint", "loss"])).hyperparameters
+    old = resolve_training_request(parser.parse_args([*imputation, "--decode_checkpoint", "induced"])).hyperparameters
 
-    assert default.decode_checkpoint == "induced"
-    assert old.decode_checkpoint == "loss"
+    assert default.decode_checkpoint == "loss"
+    assert old.decode_checkpoint == "induced"
     assert Hyperparameters.from_mapping({}).decode_checkpoint == "loss"
     assert resolve_training_request(parser.parse_args(["--dataset_name", "credit-g_20nan"])).hyperparameters == Hyperparameters()
     with pytest.raises(SystemExit, match="decode_checkpoint"):
@@ -615,15 +614,14 @@ def test_the_decode_checkpoint_is_chosen_on_the_validation_gaps_unless_a_run_ask
         Hyperparameters.from_mapping({"DECODE_CHECKPOINT": "median"})
 
 
-def test_the_imputation_output_is_calibrated_by_the_missing_rate_unless_a_run_says_otherwise() -> None:
-    """ADR 0027: imputation runs default to ``auto``, which the runner resolves by the table's
-    measured missing rate. ``none`` is every run before it and the dataclass default, so a mapping
-    read without a task keeps it, and classification has no output to calibrate."""
+def test_the_imputation_output_is_not_calibrated_unless_a_run_asks() -> None:
+    """ADR 0039 (amended 2026-12-22): ``none``, since calibration reads the validation gaps' truth. ``auto``,
+    the default of ADR 0027, is resolved by the runner from the table's measured missing rate."""
     parser = build_training_parser()
     imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
 
-    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.decode_calibration == "auto"
-    for choice in ("none", "gaps"):
+    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.decode_calibration == "none"
+    for choice in ("auto", "gaps"):
         asked = resolve_training_request(parser.parse_args([*imputation, "--decode_calibration", choice]))
         assert asked.hyperparameters.decode_calibration == choice
     assert Hyperparameters.from_mapping({}).decode_calibration == "none"
@@ -727,11 +725,12 @@ def test_the_encoder_has_no_final_norm_unless_a_run_asks_for_one() -> None:
 
 def test_the_decode_mask_weighting_is_an_imputation_flag_uniform_by_default() -> None:
     """E65: ``--decode_mask_weighting`` defaults to every run before it ("uniform"), takes
-    "propensity", applies to imputation only, and refuses anything else."""
+    "propensity" (with ``--mask_rule dynamic``: the default row rule has no weighting), applies to
+    imputation only, and refuses anything else."""
     parser = build_training_parser()
     imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
     assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.decode_mask_weighting == "uniform"
-    asked = resolve_training_request(parser.parse_args([*imputation, "--decode_mask_weighting", "propensity"]))
+    asked = resolve_training_request(parser.parse_args([*imputation, "--decode_mask_weighting", "propensity", "--mask_rule", "dynamic"]))
     assert asked.hyperparameters.decode_mask_weighting == "propensity"
     with pytest.raises(SystemExit, match="decode_mask_weighting"):
         validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", "--decode_mask_weighting", "propensity"]))
@@ -741,15 +740,17 @@ def test_the_decode_mask_weighting_is_an_imputation_flag_uniform_by_default() ->
         Hyperparameters.from_mapping({"DECODE_MASK_WEIGHTING": "random"})
 
 
-def test_the_mask_rule_is_an_imputation_flag_dynamic_by_default() -> None:
-    """``--mask_rule`` defaults to every run before it ("dynamic"); its rates are applied together,
+def test_the_mask_rule_is_an_imputation_flag_row_by_default() -> None:
+    """``--mask_rule`` defaults to "row" (ADR 0039, amended 2026-12-22); its rates are applied together,
     so a pair above the default maximum resolves; it refuses bad bounds, propensity, and classification."""
     parser = build_training_parser()
     imputation = ["--dataset_name", "credit-g_20nan", "--task", "imputation"]
     default = resolve_training_request(parser.parse_args(imputation)).hyperparameters
-    assert (default.mask_rule, default.mask_rate_min, default.mask_rate_max, default.row_mask_rates) == ("dynamic", 0.15, 0.75, None)
+    assert (default.mask_rule, default.mask_rate_min, default.mask_rate_max, default.row_mask_rates) == ("row", 0.15, 0.75, (0.15, 0.75))
+    dynamic = resolve_training_request(parser.parse_args([*imputation, "--mask_rule", "dynamic"])).hyperparameters
+    assert dynamic.row_mask_rates is None
     asked = resolve_training_request(
-        parser.parse_args([*imputation, "--mask_rule", "row", "--mask_rate_min", "0.8", "--mask_rate_max", "0.9"])
+        parser.parse_args([*imputation, "--mask_rate_min", "0.8", "--mask_rate_max", "0.9"])
     ).hyperparameters
     assert asked.row_mask_rates == (0.8, 0.9)
     with pytest.raises(SystemExit, match="mask_rule"):

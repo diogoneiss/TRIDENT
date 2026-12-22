@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** the checkpoint is the loss's epoch. `induced`
+stays available as the oracle bound.
+
 Accepted (2026-10-03, 19:20 GMT-3). The user decided this after study
 [imputation-token-shape/04](../tickets/imputation-token-shape/04-checkpoint-and-calibration.md)
 (E34), which measured task T07. Like ADRs 0006 and 0012 to 0014, it is a deliberate exception to

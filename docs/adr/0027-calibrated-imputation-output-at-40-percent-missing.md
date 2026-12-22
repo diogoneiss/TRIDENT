@@ -2,6 +2,9 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** the output is not calibrated by default.
+
 Accepted (2026-10-17, about 22:45 GMT-3). The user decided this after E44's confirmation, choosing
 "ADR: padrão a partir de 40nan" among the options for reviving T20 (the
 [proposal](../proposals/calibration-as-imputation-output.md), parked on 2026-10-16). Like ADRs

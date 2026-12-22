@@ -1,5 +1,9 @@
 # ADR 0037: The bigger encoder on pendigits and letter at 40 and 60nan
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** its promoted files are removed; every table
+trains one configuration.
+
 - **Status:** **accepted 2026-11-03** by the user ("sim, de acordo"), from E113 and E116
   ([imputation-protocol/46](../tickets/imputation-protocol/46-bigger-encoder-large-tables.md),
   [47](../tickets/imputation-protocol/47-bigger-encoder-confirmation.md)); verified 10:43 GMT-3.

@@ -1,5 +1,9 @@
 # ADR 0036: A large batch and a longer decode on pendigits and letter at 20 and 40nan
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** its promoted files are removed; every table
+trains one configuration.
+
 - **Status:** **accepted 2026-10-31** by the user ("aprovo, Extenda"), as proposed: the four
   variants, pendigits_60nan left out. Proposed the same day from E104's Outcome
   ([imputation-protocol/41](../tickets/imputation-protocol/41-large-batch-rule.md)), whose ticket

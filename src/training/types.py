@@ -76,7 +76,7 @@ ENCODER_MODES: tuple[str, ...] = ("full", "mae")
 # and ``--decode_checkpoint``. ``loss`` is the epoch of the lowest loss on the fixed validation
 # mask, every run before the choice and the dataclass default; ``induced`` is the epoch whose
 # validation rows' own gaps score best against the complete sibling, the population the headline
-# scores, which the imputation task defaults to (``task_defaults``, ADR 0015). A run with no
+# scores (ADR 0015; the imputation task's default until ADR 0039's amendment of 2026-12-22). A run with no
 # complete sibling has no gaps to score and keeps the loss's epoch. ``masked`` is the epoch whose
 # fixed validation mask scores best by ``impute_score`` (E43): it reads observed cells only, so
 # it needs no complete table and is the criterion a deployed model can use.
@@ -98,8 +98,8 @@ DEFAULT_DECODE_METRIC = "impute_score"
 # (``src/training/calibration.py``), accepted by ``Hyperparameters.decode_calibration`` and
 # ``--decode_calibration``. ``none`` is every run before ADR 0027 and the dataclass default;
 # ``gaps`` calibrates the induced output at the kept checkpoint; ``auto`` calibrates where the
-# table's measured missing rate reaches ``CALIBRATION_MISSING_RATE``, the imputation task's
-# default (ADR 0027). The runner resolves ``auto`` to ``gaps`` or ``none`` once per run, and a run
+# table's measured missing rate reaches ``CALIBRATION_MISSING_RATE`` (ADR 0027; the imputation task's
+# default until ADR 0039's amendment of 2026-12-22). The runner resolves ``auto`` to ``gaps`` or ``none`` once per run, and a run
 # with no complete sibling has no gaps to fit on and keeps ``none``.
 DECODE_CALIBRATIONS: tuple[str, ...] = ("none", "gaps", "auto")
 DEFAULT_DECODE_CALIBRATION = "none"
@@ -217,21 +217,29 @@ IMPUTATION = _TASK_SPECS["imputation"]
 # What a task trains with where its configuration names no value, under the config-file
 # names, layered beneath every source a run reads (the defaults, a promoted file, an override
 # mapping) and beneath the flags. Classification has none, so it keeps the dataclass defaults
-# below and stays bit-identical. Imputation trains the configuration study E30 found never
-# worse than the old one on any of the 21 variants (ADR 0013), with its gaps shown as [MASK]
-# in the decode stage, which study E32 found better on 11 of them and worse on none (ADR 0014),
-# and its checkpoint chosen on the validation rows' own gaps, which E34 found better on 3 and
-# worse on none (ADR 0015), and its output calibrated on those gaps at 40% missing and above,
-# which E40 and E44 found never worse (ADR 0027).
+# below and stays bit-identical. Imputation trains B2, one configuration for every table, under
+# the deployable protocol (ADR 0039, amended 2026-12-22): the keys of ``configs/b2.json`` over
+# the gaps shown as [MASK] in the decode stage (ADR 0014) and the ``cosine`` schedule (ADR 0013).
+# ``PRETRAIN_OBJECTIVE`` acts only where a run sets ``EPOCHS_PRE`` above 0.
 _TASK_DEFAULTS: Mapping[str, Mapping[str, object]] = {
     "classification": {},
     "imputation": {
         "PRETRAIN_OBJECTIVE": "embedding_normalized",
-        "EPOCHS_DECODE": 450,
         "LR_SCHEDULER": "cosine",
         "DECODE_GAP_TOKEN": "mask",
-        "DECODE_CHECKPOINT": "induced",
-        "DECODE_CALIBRATION": "auto",
+        "DECODE_CHECKPOINT": "loss",
+        "DECODE_CALIBRATION": "none",
+        "FOLD_PREPROCESSING": "fold",
+        "MASK_RULE": "row",
+        "MASK_RATE_MIN": 0.15,
+        "MASK_RATE_MAX": 0.75,
+        "NUMERICAL_EMBEDDING": "ple",
+        "PLE_BINS": 16,
+        "ACTIVATION": "gelu",
+        "EPOCHS_PRE": 0,
+        "EPOCHS_DECODE": 750,
+        "NUMERICAL_HEAD": "mse",
+        "ENCODER_MODE": "full",
     },
 }
 

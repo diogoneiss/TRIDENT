@@ -103,13 +103,14 @@ def load_hyperparameters(args: argparse.Namespace) -> tuple[Hyperparameters, str
         hyperparameters = dataclasses.replace(hyperparameters, decode_calibration=decode_calibration)
     # ``--decode_freeze_epochs`` and ``--decode_encoder_lr_scale`` win the same way (E50), and so
     # do ``--decode_mask_weighting`` (E65), ``--decode_sw_weight`` (imputation-protocol/73) and ``--decode_huber_delta`` (99).
-    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "decode_mask_weighting", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta", "fold_preprocessing"):
+    for flag in ("decode_freeze_epochs", "decode_encoder_lr_scale", "embedding_lookup", "min_steps_per_epoch", "train_rows", "decode_sw_weight", "decode_huber_delta", "fold_preprocessing"):
         value = getattr(args, flag, None)
         if value is not None:
             hyperparameters = dataclasses.replace(hyperparameters, **{flag: value})
     # ``--mask_rule``, ``--mask_rate_min`` and ``--mask_rate_max`` win the same way, in one replace,
-    # so ``--mask_rate_min 0.8 --mask_rate_max 0.9`` never meets the default maximum on the way.
-    mask_rule = {flag: getattr(args, flag) for flag in MASK_RULE_FLAGS if getattr(args, flag, None) is not None}
+    # so ``--mask_rate_min 0.8 --mask_rate_max 0.9`` never meets the default maximum on the way, nor
+    # ``--decode_mask_weighting propensity --mask_rule dynamic`` the default ``row``.
+    mask_rule = {flag: getattr(args, flag) for flag in ("decode_mask_weighting", *MASK_RULE_FLAGS) if getattr(args, flag, None) is not None}
     if mask_rule:
         hyperparameters = dataclasses.replace(hyperparameters, **mask_rule)
     # ``--decode_epochs`` wins the same way (ADR 0013).
@@ -542,8 +543,8 @@ def build_training_parser() -> argparse.ArgumentParser:
             "Imputation only: which cells the pre-training and decode stages hide in their training "
             "rows each epoch. 'row' draws each row's rate from U(MASK_RATE_MIN, MASK_RATE_MAX) and "
             "hides each observed cell at it (PROB_MASCARA ignored); validation and scored masks keep "
-            "the dynamic rule. Not with --decode_mask_weighting propensity. Overrides MASK_RULE. "
-            "Default: dynamic, every run before it."
+            "the dynamic rule. Not with --decode_mask_weighting propensity, which needs 'dynamic'. "
+            "Overrides MASK_RULE. Default: row (ADR 0039, 2026-12-22); dynamic is every default before it."
         ),
     )
     parser.add_argument(
@@ -566,7 +567,7 @@ def build_training_parser() -> argparse.ArgumentParser:
             "Imputation only: where the numerical scaler and the categorical vocabulary are fit. "
             "'fold' fits both on each fold's training rows, so no statistic of a validation or test "
             "row reaches the model; a category only those rows hold reads as [MASK]. Overrides "
-            "FOLD_PREPROCESSING. Default: table, every run before it."
+            "FOLD_PREPROCESSING. Default: fold (ADR 0039, 2026-12-22); table is every default before it."
         ),
     )
     parser.add_argument(
@@ -575,8 +576,8 @@ def build_training_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "Imputation only: how many epochs the decode stage trains. Overrides EPOCHS_DECODE "
-            "from the hyperparameter file. Default: 450 since ADR 0013; 150 is the decode "
-            "stage of every run before it."
+            "from the hyperparameter file. Default: 750 since 2026-12-22 (ADR 0039), 450 from ADR 0013 "
+            "to then, 150 before it."
         ),
     )
     parser.add_argument(
@@ -629,10 +630,10 @@ def build_training_parser() -> argparse.ArgumentParser:
         default=None,
         choices=DECODE_CHECKPOINTS,
         help=(
-            "Imputation only: which decode epoch the run keeps. 'induced' (the default since "
-            "ADR 0015) keeps the epoch whose validation rows' own gaps score best against the "
-            "complete table; 'loss' keeps the epoch of the lowest loss on the fixed validation "
-            "mask, as every run before it; 'masked' keeps the epoch whose fixed validation mask "
+            "Imputation only: which decode epoch the run keeps. 'induced' (the default from ADR 0015 "
+            "to 2026-12-22) keeps the epoch whose validation rows' own gaps score best against the "
+            "complete table; 'loss' (the default, ADR 0039) keeps the epoch of the lowest loss on the "
+            "fixed validation mask; 'masked' keeps the epoch whose fixed validation mask "
             "scores best by impute_score, which needs no complete table (E43). A variant without "
             "a complete table falls back from 'induced' to 'loss'. Overrides DECODE_CHECKPOINT "
             "from the hyperparameter file."
@@ -646,9 +647,9 @@ def build_training_parser() -> argparse.ArgumentParser:
         help=(
             "Imputation only: whether the induced output is calibrated on the validation rows' "
             "own gaps at the kept checkpoint (numbers shrunk toward the training mean, unsure "
-            "categories answered with the mode). 'auto' (the default since ADR 0027) calibrates "
+            "categories answered with the mode). 'auto' (the default from ADR 0027 to 2026-12-22) calibrates "
             "where the table misses at least 30%% of its feature cells; 'gaps' always does; "
-            "'none' never does, as every run before it. A variant without a complete table is "
+            "'none' (the default, ADR 0039) never does. A variant without a complete table is "
             "never calibrated. The masked population is never calibrated. Overrides "
             "DECODE_CALIBRATION from the hyperparameter file."
         ),

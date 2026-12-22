@@ -167,14 +167,14 @@ Exactly one of `--dataset_name` or `--all` is required.
 - `--score_induced_checkpoint`: Also keep the decode epoch whose validation rows' own gaps score best and score the test split there too, as `impute/*/induced_checkpoint/*`, with `decode/induced_checkpoint_epoch` and `decode/loss_checkpoint_epoch`; a diagnostic that never ranks folds ([ticket](docs/tickets/imputation-token-shape/04-checkpoint-and-calibration.md)). Requires `--task imputation`
 - `--score_calibrated`: Also score the induced test cells after a calibration fitted on the validation rows' own gaps (numbers shrunk toward the training mean, low-confidence categories answered with the mode), as `impute/induced/calibrated/*`; a diagnostic, scored only on a run whose output is not already calibrated (`--decode_calibration`). Requires `--task imputation`
 - `--score_column_wise`: Also score the dataset's own missing cells one gap column at a time, that column's gaps as `[MASK]` and every other gap as `[NULL]`, the row shape the decode stage trains on; logged as `impute/induced/column_wise/*`, a diagnostic that never ranks folds (task T02, [ticket](docs/tickets/imputation-token-shape/01-column-wise-scoring.md)). Requires `--task imputation`
-- `--decode_epochs`: How many epochs the decode stage trains. Overrides `EPOCHS_DECODE`. Requires `--task imputation`. Default: `450` since [ADR 0013](docs/adr/0013-imputation-defaults-from-the-confirmatory-study.md); `--pretrain_objective embedding --decode_epochs 150 --lr_scheduler cosine_legacy --decode_gap_token null --decode_checkpoint loss --decode_calibration none` gives an imputation run the defaults it had before ADRs 0013 to 0015
+- `--decode_epochs`: How many epochs the decode stage trains. Overrides `EPOCHS_DECODE`. Requires `--task imputation`. Default: `750` since 2026-12-22 ([ADR 0039](docs/adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md), whose amendment lists the defaults before it), `450` from [ADR 0013](docs/adr/0013-imputation-defaults-from-the-confirmatory-study.md) to then
 - `--encoder_final_norm`: How the encoder ends: `none` (default, every run before the choice) or `layer`, a LayerNorm after the last encoder layer, the usual closing of a pre-norm transformer. Both tasks; overrides `ENCODER_FINAL_NORM` ([ticket](docs/tickets/imputation-architecture/01-architecture-screening.md))
 - `--pretrain_gap_token`: What the pre-training stage shows the model at a row's real gap: `null` (default, every run before the choice) shows the `[NULL]` token; `mask` shows `[MASK]`, as the decode stage does since [ADR 0014](docs/adr/0014-gaps-shown-as-mask-in-the-decode-stage.md). A gap never enters the loss either way. Accepted for both tasks; overrides `PRETRAIN_GAP_TOKEN` ([ticket](docs/tickets/imputation-token-shape/06-pretraining-gaps-as-mask.md))
-- `--decode_checkpoint`: Imputation only: which decode epoch the run keeps. `induced` (default since [ADR 0015](docs/adr/0015-decode-checkpoint-chosen-on-the-validation-gaps.md)) keeps the epoch whose validation rows' own gaps score best against the complete table; `loss` keeps the epoch of the lowest loss on the fixed validation mask, as every run before it. A variant without a complete table falls back to `loss`, and the `decode_checkpoint` tag records the criterion used. Overrides `DECODE_CHECKPOINT`
+- `--decode_checkpoint`: Imputation only: which decode epoch the run keeps. `loss` (default, [ADR 0039](docs/adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md)) keeps the epoch of the lowest loss on the fixed validation mask; `induced` (default from [ADR 0015](docs/adr/0015-decode-checkpoint-chosen-on-the-validation-gaps.md) to 2026-12-22) keeps the epoch whose validation rows' own gaps score best against the complete table, an oracle bound. A variant without a complete table falls back to `loss`, and the `decode_checkpoint` tag records the criterion used. Overrides `DECODE_CHECKPOINT`
 - `--decode_metric`: Imputation only. Which score the decode stage's selections rank by: the epoch the `induced` and `masked` checkpoints keep, and the validation key a search ranks its trials by. `impute_score` (default, every run before the choice) is the cell-by-cell error ratio; `dist_score` is the distributional score of `src/training/distribution_metrics.py`, the per-column Wasserstein distance (numbers) and category total variation (categories) as a ratio to the mean/mode fill, and the run then logs `dist_score`, `wd_num_z` and `tv_cat` beside `impute_score`. `impute_score_classcond` divides by the class-conditional mean/mode fill instead, a reporting scale that keeps the default's epoch (E181, [imputation-protocol/70](docs/tickets/imputation-protocol/70-class-conditional-score.md)). `sw_score` keeps the epoch with the lowest sliced Wasserstein score of the validation rows; it ranks checkpoints only, is not logged, and a search cannot rank by it. In E183 ([imputation-protocol/72](docs/tickets/imputation-protocol/72-sliced-checkpoint.md)) it made the output's sw_score better on 15 of 26 MCAR variants and worse on none, at an impute_score worse on 6 (up to +0.042 on credit-g_80nan); off by default. Overrides `DECODE_METRIC`. See [imputation-protocol/51](docs/tickets/imputation-protocol/51-decode-metric.md); `impute_score` stays the primary metric (ADR 0025)
 - `--decode_sw_weight`: Imputation only. The weight on a sliced Wasserstein term added to the decode stage's training loss: between the batch's rows that hold a hidden cell as the model fills them (a category's softmax probabilities) and as they truly are, in `sw_score`'s row layout, over 512 fixed directions. Training batches only; the validation loss, the loss checkpoint, the plateau scheduler and patience keep the reconstruction loss. Logs `decode/train_sliced` when above 0. Overrides `DECODE_SW_WEIGHT`. Default: `0.0`, no term (ticket imputation-protocol/73)
 - `--decode_huber_delta`: Imputation only. Above 0, the decode stage's numerical loss is twice the Huber loss at this delta, in the scaled units the model trains in: the squared error for a residual inside delta, linear beyond it. It is the loss on validation too, so the loss checkpoint, the plateau scheduler and patience read it; the logged `mse` stays the squared error. Overrides `DECODE_HUBER_DELTA`. Default: `0.0`, the squared error (ticket imputation-protocol/99)
-- `--decode_calibration`: Imputation only: whether the induced output is calibrated on the validation rows' own gaps at the kept checkpoint (numbers shrunk toward the training mean, low-confidence categories answered with the mode). `auto` (default since [ADR 0027](docs/adr/0027-calibrated-imputation-output-at-40-percent-missing.md)) calibrates where the table misses at least 30% of its feature cells; `gaps` always does; `none` never does, as every run before it. A variant without a complete table is never calibrated; the masked population never is. The `decode_calibration` tag records what the run applied, and a calibrated run keeps its uncalibrated scores under `impute/induced/uncalibrated/*`. Overrides `DECODE_CALIBRATION`
+- `--decode_calibration`: Imputation only: whether the induced output is calibrated on the validation rows' own gaps at the kept checkpoint (numbers shrunk toward the training mean, low-confidence categories answered with the mode). `none` (default, [ADR 0039](docs/adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md)) never does; `auto` (default from [ADR 0027](docs/adr/0027-calibrated-imputation-output-at-40-percent-missing.md) to 2026-12-22) calibrates where the table misses at least 30% of its feature cells; `gaps` always does. A variant without a complete table is never calibrated; the masked population never is. The `decode_calibration` tag records what the run applied, and a calibrated run keeps its uncalibrated scores under `impute/induced/uncalibrated/*`. Overrides `DECODE_CALIBRATION`
 - `--decode_gap_token`: Imputation only: what the decode stage shows the model at a row's real gap. `mask` (default since [ADR 0014](docs/adr/0014-gaps-shown-as-mask-in-the-decode-stage.md)) shows `[MASK]`, the token the induced scoring presents every gap as, so the stage trains on the row shape it is scored in; `null` shows the `[NULL]` token, as every run before it. A gap never enters the loss either way. Overrides `DECODE_GAP_TOKEN`
 - `--decode_patience`: Stop the decode stage once its validation loss has not improved for this many epochs, keeping the best epoch; the schedule still spans the configured epochs. Overrides `DECODE_PATIENCE`. Requires `--task imputation`. Default: `0`, every epoch trains
 - `--decoder_heads`: How the decoder applies its per-column heads: `batched` (default since 2026-10-01, [ADR 0012](docs/adr/0012-batched-decoder-heads-by-default.md): the same arithmetic in a few operations, 1.4x to 1.6x faster a cell, equal up to rounding, so a different training draw) or `per_column` (one operation per column, which reproduces every earlier run to the last digit). Overrides `DECODER_HEADS`
@@ -227,7 +227,7 @@ A run resolves its hyperparameters in this order and logs the source it used as 
 1. **Programmatic override**: the mapping an Optuna trial or `--retrain_best` passes (`config_source = override`).
 2. **Task-keyed file** (`--task imputation` only): `datasets/hiperparams/{base_dataset}/{dataset_name}.imputation.json`.
 3. **Shared file**: `datasets/hiperparams/{base_dataset}/{dataset_name}.json`, read by both tasks.
-4. **Default values**: the `Hyperparameters` defaults when no file exists.
+4. **Default values**: the task's defaults when no file exists. Imputation's are B2, the one configuration used for every table (`configs/b2.json`, [ADR 0039](docs/adr/0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md)); no imputation file is promoted today, so every imputation run trains it unless told otherwise.
 
 `--lr_scheduler` overrides `LR_SCHEDULER` from any of these. An Optuna study never writes
 these files on its own: its running best and final best stay inside its results directory
@@ -272,11 +272,11 @@ Every key is optional and defaulted, so a file written before a key existed keep
 
 #### Training Configuration
 
-- `EPOCHS_PRE`: Number of pre-training epochs
+- `EPOCHS_PRE`: Number of pre-training epochs (default: `300`; `0` for imputation, which trains in one stage)
 - `EPOCH_FINE`: Number of fine-tuning epochs
 - `BATCH`: Batch size
 - `DROPOUT`: Dropout probability
-- `PROB_MASCARA`: Masking probability during pre-training
+- `PROB_MASCARA`: Masking probability during pre-training (ignored under `MASK_RULE row`, the imputation default)
 
 #### Optimization
 
@@ -289,13 +289,13 @@ Every key is optional and defaulted, so a file written before a key existed keep
 
 #### Imputation (`--task imputation` only)
 
-- `EPOCHS_DECODE`: Number of decode-stage epochs, see `--decode_epochs` (default: `450`; `150` before ADR 0013)
+- `EPOCHS_DECODE`: Number of decode-stage epochs, see `--decode_epochs` (default: `750`; `450` before 2026-12-22, `150` before ADR 0013)
 - `LR_DECODE`: Decode-stage learning rate (default: `0.001`)
 - `DECODE_PATIENCE`: Decode-stage early-stopping patience in epochs, see `--decode_patience` (default: `0`, off)
 - `DECODER_HEADS`: `batched` or `per_column`, see `--decoder_heads` (default: `batched`)
 - `DECODE_GAP_TOKEN`: `mask` or `null`, see `--decode_gap_token` (default: `mask`; `null` before ADR 0014)
-- `DECODE_CALIBRATION`: `auto`, `gaps` or `none`, see `--decode_calibration` (default: `auto`; `none` before ADR 0027)
-- `DECODE_CHECKPOINT`: `induced` or `loss`, see `--decode_checkpoint` (default: `induced`; `loss` before ADR 0015)
+- `DECODE_CALIBRATION`: `auto`, `gaps` or `none`, see `--decode_calibration` (default: `none`; `auto` from ADR 0027 to 2026-12-22)
+- `DECODE_CHECKPOINT`: `induced` or `loss`, see `--decode_checkpoint` (default: `loss`; `induced` from ADR 0015 to 2026-12-22)
 - `DECODE_METRIC`: `impute_score`, `dist_score`, `impute_score_classcond` or `sw_score`, see `--decode_metric` (default: `impute_score`)
 - `DECODE_SW_WEIGHT`: The weight on the decode loss's sliced Wasserstein term, finite and at least 0, see `--decode_sw_weight` (default: `0.0`, off)
 - `DECODE_HUBER_DELTA`: The delta of the decode stage's Huber numerical loss, finite and at least 0, see `--decode_huber_delta` (default: `0.0`, the squared error)
@@ -329,7 +329,7 @@ TRIDENT/
 
 ## The Imputation Task
 
-`--task imputation` keeps pre-training exactly as it is and replaces classifier fine-tuning with a **decode stage**: per-column heads reconstruct the actual value of every hidden cell. A categorical head scores only the column's real categories, so it can never answer `[MASK]`, `[NULL]` or the placeholder a missing cell stringifies to; a numerical head predicts a scalar in scaled space.
+`--task imputation` replaces classifier fine-tuning with a **decode stage**, and by default trains that stage alone, with no pre-training (`EPOCHS_PRE` 0): per-column heads reconstruct the actual value of every hidden cell. A categorical head scores only the column's real categories, so it can never answer `[MASK]`, `[NULL]` or the placeholder a missing cell stringifies to; a numerical head predicts a scalar in scaled space.
 
 ```bash
 # Imputation on a variant with injected gaps, scored against its complete sibling
@@ -339,7 +339,7 @@ uv run main.py --dataset_name credit-g_20nan --task imputation --cv_folds 3 --lr
 uv run main.py --dataset_name credit-g_20nan --task imputation --cv_folds 3 --score_null_path
 ```
 
-The decode stage has no published runs to preserve, so prefer `--lr_scheduler cosine` over the legacy default.
+Imputation follows the `cosine` schedule by default.
 
 ### What gets scored
 

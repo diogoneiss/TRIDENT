@@ -158,14 +158,14 @@ def test_under_table_the_vocabulary_still_holds_every_category(monkeypatch, tmp_
     assert pretraining.model.embedder.unseen_as_mask is False
 
 
-def test_the_flag_is_an_imputation_flag_table_by_default() -> None:
+def test_the_flag_is_an_imputation_flag_fold_by_default() -> None:
     from src.training.config import build_training_parser, resolve_training_request, validate_parsed_args
 
     parser = build_training_parser()
     imputation = ["--dataset_name", "vehicle_00nan", "--task", "imputation"]
-    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.fold_preprocessing == "table"
-    asked = resolve_training_request(parser.parse_args([*imputation, "--fold_preprocessing", "fold"]))
-    assert asked.hyperparameters.fold_preprocessing == "fold"
+    assert resolve_training_request(parser.parse_args(imputation)).hyperparameters.fold_preprocessing == "fold"
+    asked = resolve_training_request(parser.parse_args([*imputation, "--fold_preprocessing", "table"]))
+    assert asked.hyperparameters.fold_preprocessing == "table"
     with pytest.raises(SystemExit, match="fold_preprocessing"):
         validate_parsed_args(parser.parse_args(["--dataset_name", "vehicle_00nan", "--fold_preprocessing", "fold"]))
     with pytest.raises(ValueError, match="fold preprocessing"):

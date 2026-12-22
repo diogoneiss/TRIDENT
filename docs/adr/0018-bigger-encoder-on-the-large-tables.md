@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** its promoted files are removed; every table
+trains one configuration.
+
 Accepted (2026-10-07, 09:15 GMT-3). The user decided this after studies
 [imputation-architecture/01](../tickets/imputation-architecture/01-architecture-screening.md) (E37)
 and [imputation-architecture/02](../tickets/imputation-architecture/02-bigger-encoder-by-table-size.md)

@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** no pre-training and 750 decode epochs. The
+`cosine` schedule stays.
+
 Accepted (2026-10-01, late evening GMT-3). The user decided this after the confirmatory study
 [imputation-pretraining/07](../tickets/imputation-pretraining/07-confirmatory-21-variants.md)
 (E30), which settled task T00. It is a deliberate exception to the rule that old behaviour stays

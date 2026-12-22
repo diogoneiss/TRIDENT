@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** no promoted imputation file remains. The
+lookup and `--promote_best` stay.
+
 Accepted (2026-09-10). Charted and decided on the wayfinder map at
 [`docs/wayfinder/imputation-optuna-reduced/map.md`](../wayfinder/imputation-optuna-reduced/map.md);
 every numbered decision below links the ticket that holds its full reasoning and the

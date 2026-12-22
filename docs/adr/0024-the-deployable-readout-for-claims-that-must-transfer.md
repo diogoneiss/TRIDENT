@@ -2,6 +2,10 @@
 
 ## Status
 
+**Superseded as the imputation default on 2026-12-22 by the amendment of ADR
+[0039](0039-the-imputation-protocol-and-b2-as-its-reference-configuration.md):** H is the default readout; K stays available as
+the oracle bound.
+
 Accepted. The plan of 2026-10-17 proposed it, and the user accepted every recommendation on
 2026-10-16 at about 22:45 GMT-3: option B of this ADR, D9 and D10. It was to stay "proposed" until
 E43 chose between M and H. E43 (ticket
