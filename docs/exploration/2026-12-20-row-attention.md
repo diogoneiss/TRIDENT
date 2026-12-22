@@ -62,3 +62,44 @@ batches read contexts of 51 and 256 rows, and the evaluation bank is all 307 row
 **Next:** the exploration set on the GPU, B2 vs B2 + axial_context, 1–2 seeds. Small tables need
 `MIN_STEPS_PER_EPOCH=2`. Below about 768 training rows, the training context (`N_train - BATCH`) is smaller than the
 evaluation bank.
+
+## 2026-12-21 — The smoke on the GPU: DROP, and the gates never opened
+
+`f1-ra` (B2 + `ROW_ATTENTION=axial_context`, context 512) against `f1-b2` (B2), the 18 exploration variants, seed 11,
+medusa1, code 4a918ed, 19:31–22:00 GMT-3, 36 of 36 cells, no failure. No variant needed `MIN_STEPS_PER_EPOCH=2`. Peak
+VRAM about 2.4 GB for spambase (57 columns). Read with `scripts/explore/f1_smoke_read.py`; the output is
+`/scratch/diogoneiss/explore/f1-gates-diag/f1_full_read.md`.
+
+Median gap (f1-ra − f1-b2) / f1-b2, Wilcoxon over variants, Nadeau–Bengio better / none / worse:
+
+| measure | median | p | NB |
+|---|---|---|---|
+| impute_score | +0.06% | 0.80 | 0 / 17 / 1 (kr-vs-kp_20nan +2.9%) |
+| RMSE (z) | +0.10% | 0.76 | 0 / 15 / 0 |
+| MAE (z) | +0.00% | 0.98 | 0 / 15 / 0 |
+| macro-F1 (higher better) | +1.55% | 0.28 | 0 / 10 / 0 |
+| dist_score | −0.16% | 0.83 | 0 / 18 / 0 |
+| sw_score | −0.18% | 0.58 | 0 / 18 / 0 |
+| training time | +34% | 8e-06 | 0 / 9 / 9 (474.5 against 363.8 min in total, 1.30×; 3–4 cells per card) |
+
+- **Keep rule: DROP.** The median impute_score gain is absent (needs ≤ −1%) and kc2_20nan is +8.3% (limit +3%).
+- **Against TabPFN v2 seed 11** (mean/mode equal on all 18): impute_score +0.23% (f1-ra) and −0.50% (f1-b2), both NB
+  3 / 12 / 3; MAE +5.2% and +5.6%, NB 0 / 6 / 9 and 0 / 7 / 8.
+- **The gates stayed at 0.** Two cells rerun with `save_model` (`f1-gates-diag`, MLflow off), kept checkpoint of each fold:
+
+| fold | spambase_60nan attention | spambase_60nan FFN | kc2_60nan attention | kc2_60nan FFN |
+|---|---|---|---|---|
+| 1 | +0.0025 | +0.0046 | +0.0011 | +0.0073 |
+| 2 | −0.0037 | −0.0065 | −0.0021 | −0.0062 |
+| 3 | +0.0018 | +0.0040 | −0.0002 | +0.0056 |
+| 4 | +0.0043 | −0.0013 | −0.0018 | −0.0039 |
+| 5 | +0.0040 | −0.0046 | +0.0002 | +0.0067 |
+
+  (tanh of each gate.) The sign changes between folds. LR_DECODE is 1e-3 and the mean validation loss bottoms near epoch
+  450 (spambase) and 273 (kc2), so AdamW had thousands and hundreds of steps: room to open them, had the gradient kept
+  one direction. So the smoke shows that training found no use for the layer as built; it does not test what an open
+  gate would do.
+- **`axial_context` is not reproducible on the GPU; `none` is** (`f1-b2` equals `b1-ple` string for string on the 7
+  variants checked). The rerun of kc2_60nan differs from the queue's by about 1e-7, that of spambase_60nan by −0.08%
+  in induced impute_score, −1.6% in induced MAE and −1.1% in masked impute_score. Cause not looked for. The gates above
+  are therefore the rerun's, not the queue cells' own.
