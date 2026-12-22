@@ -2,6 +2,7 @@
 leaves, never from the store.
 
     uv run --python 3.11 python -B scripts/explore/report.py <experiment> [--against <reference>] [--root DIR]
+        [--read column_wise] [--against-read column_wise]
 
 Per (variant, seed) the newest run directory holding ``metrics/cv_summary.json``. Each variant is read on ``induced``
 (its real gaps) when the run scored them, else on ``masked``. The table holds the fold means of the model (the run's
@@ -11,6 +12,15 @@ distributional score (src/training/distribution_metrics.py), recomputed from the
 ``--against``: per variant, the relative change (A - B) / B of the paired means, pairing folds by seed and fold; per
 metric, the median change over variants, how many moved by more than 1% either way, and a two-sided Wilcoxon
 signed-rank p over variants; per variant, a Nadeau-Bengio corrected 95% interval on the impute_score differences.
+
+``--read column_wise`` (``--against-read`` for the reference): the model's scores on the induced gaps are the
+column-wise ones (``impute/induced/column_wise/*`` and the ledger's ``induced_column_wise`` cells, the run's
+``score_column_wise``): each column's gaps asked as ``[MASK]`` with every other gap left ``[NULL]``, the row shape a
+``DECODE_GAP_TOKEN null`` model trains on, where its headline shows every gap as ``[MASK]`` at once. The cells are
+the headline's, so the baselines stay the induced ones and the two reads pair. A run that scored induced gaps
+without ``score_column_wise`` is refused, and so is a calibrated one (``DECODE_CALIBRATION gaps``), whose headline
+and baselines are on calibrated fills while this read is not; a variant with no induced gaps is read on ``masked``
+either way. Variants are keyed by name: a draw named in the variant (``_s11_``) is its own row.
 """
 
 from __future__ import annotations
@@ -35,6 +45,8 @@ METRICS = ("impute_score", "rmse_num_z", "mae_num_z", "macro_f1_cat", "dist_scor
 HIGHER_IS_BETTER = frozenset({"macro_f1_cat"})
 BASELINES = ("mean_mode", "hgb", "missforest")
 SOURCES = ("model", *BASELINES)
+HEADLINE, COLUMN_WISE = "headline", "column_wise"
+READS = (HEADLINE, COLUMN_WISE)
 _CELL = re.compile(r"^(.+)_s(\d+)$")
 _LEDGER = re.compile(r"_fold_(\d+)_cells\.csv$")
 
@@ -106,8 +118,10 @@ def cells_dist_score(cells: pd.DataFrame, per_column: pd.DataFrame, fold: int) -
     return dist_score(cells, naive)
 
 
-def fold_dist_scores(run: Path, population: str) -> dict[int, float]:
-    """``dist_score`` per fold from the cell ledgers; empty when the run kept no ledger or per-column table."""
+def fold_dist_scores(run: Path, population: str, *, cells_population: str | None = None) -> dict[int, float]:
+    """``dist_score`` per fold from the cell ledgers; empty when the run kept no ledger or per-column table.
+    ``cells_population`` names another read of ``population``'s cells (``induced_column_wise``): the fills are
+    its ledger rows, the mean/mode distances ``population``'s, the only ones the per-column table carries."""
     per_column = per_column_table(run, population)
     ledgers = sorted((run / "imputation").glob("imputation_fold_*_cells.csv"))
     if per_column is None or not ledgers:
@@ -120,33 +134,39 @@ def fold_dist_scores(run: Path, population: str) -> dict[int, float]:
         fold = int(match[1])
         # As strings, NA spellings included: a category named "NA" or "None" must stay a category.
         cells = pd.read_csv(ledger, usecols=["column", "kind", "population", "actual", "imputed"], dtype=str, keep_default_na=False)
-        score = cells_dist_score(cells[cells["population"] == population], per_column, fold)
+        score = cells_dist_score(cells[cells["population"] == (cells_population or population)], per_column, fold)
         if score is not None:  # no mean/mode row for a column: leave this fold's dist_score blank, keep the table
             scores[fold] = score
     return scores
 
 
-def fold_metrics(run: Path, seed: int) -> tuple[str, pd.DataFrame]:
-    """The run's population and one row per fold: ``seed``, ``fold`` and ``<source>/<metric>`` where logged."""
+def fold_metrics(run: Path, seed: int, *, read: str = HEADLINE) -> tuple[str, pd.DataFrame]:
+    """The run's population and one row per fold: ``seed``, ``fold`` and ``<source>/<metric>`` where logged. With
+    ``read`` column-wise the model's scores on induced gaps are the column-wise read's (module docstring)."""
     raw = pd.read_csv(run / "metrics" / "raw_fold_metrics.csv")
     population = "induced" if "impute/induced/impute_score" in raw.columns else "masked"
+    column_wise = read == COLUMN_WISE and population == "induced"
+    if column_wise and "impute/induced/column_wise/impute_score" not in raw.columns:
+        raise ValueError(f"{run}: no column-wise scores; the run was not given score_column_wise")
+    if column_wise and "impute/induced/uncalibrated/impute_score" in raw.columns:
+        raise ValueError(f"{run}: the headline is calibrated and the column-wise read is not, so the two do not pair")
     frame = pd.DataFrame({"seed": seed, "fold": raw["fold"].astype(int)})
     for source in SOURCES:
-        stem = f"impute/{population}" + ("" if source == "model" else f"/baseline/{source}")
+        stem = f"impute/{population}" + (("/column_wise" if column_wise else "") if source == "model" else f"/baseline/{source}")
         for metric in METRICS:
             if f"{stem}/{metric}" in raw.columns:
                 frame[f"{source}/{metric}"] = raw[f"{stem}/{metric}"].astype(float)
-    dist = fold_dist_scores(run, population)
+    dist = fold_dist_scores(run, population, cells_population="induced_column_wise" if column_wise else None)
     if dist:
         frame["model/dist_score"] = frame["fold"].map(dist).astype(float)
     return population, frame
 
 
-def load(root: Path, experiment: str) -> dict[str, tuple[str, pd.DataFrame]]:
+def load(root: Path, experiment: str, *, read: str = HEADLINE) -> dict[str, tuple[str, pd.DataFrame]]:
     """Per variant, its population and the fold rows of every seed. A variant read on two populations is refused."""
     by_variant: dict[str, list[tuple[str, pd.DataFrame]]] = {}
     for (variant, seed), run in sorted(finished_runs(root, experiment).items()):
-        by_variant.setdefault(variant, []).append(fold_metrics(run, seed))
+        by_variant.setdefault(variant, []).append(fold_metrics(run, seed, read=read))
     loaded: dict[str, tuple[str, pd.DataFrame]] = {}
     for variant, parts in by_variant.items():
         populations = {population for population, _ in parts}
@@ -210,7 +230,11 @@ def _mean(frame: pd.DataFrame, column: str) -> float:
     return float(frame[column].mean()) if column in frame.columns else float("nan")
 
 
-def report(experiment: str, loaded: Mapping[str, tuple[str, pd.DataFrame]]) -> str:
+def _read_note(read: str) -> str:
+    return " (induced gaps read column-wise)" if read == COLUMN_WISE else ""
+
+
+def report(experiment: str, loaded: Mapping[str, tuple[str, pd.DataFrame]], *, read: str = HEADLINE) -> str:
     rows = []
     for variant, (population, frame) in sorted(loaded.items()):
         for source in SOURCES:
@@ -218,10 +242,13 @@ def report(experiment: str, loaded: Mapping[str, tuple[str, pd.DataFrame]]) -> s
             if source != "model" and not np.isfinite(values[0]):
                 continue
             rows.append([variant, population, str(frame["seed"].nunique()), str(len(frame)), source, *map(_number, values)])
-    return f"## {experiment}: fold means\n\n" + markdown(["variant", "population", "seeds", "folds", "source", *METRICS], rows)
+    return f"## {experiment}{_read_note(read)}: fold means\n\n" + markdown(["variant", "population", "seeds", "folds", "source", *METRICS], rows)
 
 
-def comparison(experiment: str, reference: str, a: Mapping[str, tuple[str, pd.DataFrame]], b: Mapping[str, tuple[str, pd.DataFrame]]) -> str:
+def comparison(
+    experiment: str, reference: str, a: Mapping[str, tuple[str, pd.DataFrame]], b: Mapping[str, tuple[str, pd.DataFrame]],
+    *, reads: tuple[str, str] = (HEADLINE, HEADLINE),
+) -> str:
     rows, notes = [], []
     by_metric: dict[str, list[float]] = {metric: [] for metric in METRICS}
     for variant in sorted(set(a) & set(b)):
@@ -244,7 +271,7 @@ def comparison(experiment: str, reference: str, a: Mapping[str, tuple[str, pd.Da
     header = ["variant", "fold pairs", *(f"Δ {metric}" for metric in METRICS), "impute_score A−B, NB 95%"]
     return "\n\n".join(
         [
-            f"## {experiment} against {reference}: (A − B) / B of paired means",
+            f"## {experiment}{_read_note(reads[0])} against {reference}{_read_note(reads[1])}: (A − B) / B of paired means",
             markdown(header, rows),
             "\n".join(summarise(metric, by_metric[metric]) for metric in METRICS),
             *(["\n".join(notes)] if notes else []),
@@ -257,18 +284,20 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("experiment")
     parser.add_argument("--against", help="reference experiment, the B of (A - B) / B")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    parser.add_argument("--read", choices=READS, default=HEADLINE, help="how the experiment's induced gaps are read")
+    parser.add_argument("--against-read", choices=READS, default=HEADLINE, help="the same for the reference")
     args = parser.parse_args(argv)
-    loaded = load(args.root, args.experiment)
+    loaded = load(args.root, args.experiment, read=args.read)
     if not loaded:
         print(f"no finished runs under {args.root / args.experiment}")
         return
-    print(report(args.experiment, loaded))
+    print(report(args.experiment, loaded, read=args.read))
     if args.against:
-        reference = load(args.root, args.against)
+        reference = load(args.root, args.against, read=args.against_read)
         if not reference:
             print(f"\nno finished runs under {args.root / args.against}")
             return
-        print("\n" + comparison(args.experiment, args.against, loaded, reference))
+        print("\n" + comparison(args.experiment, args.against, loaded, reference, reads=(args.read, args.against_read)))
 
 
 if __name__ == "__main__":

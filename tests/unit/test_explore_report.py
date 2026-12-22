@@ -29,6 +29,14 @@ def _cells(population: str = "induced") -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _column_wise_cells() -> pd.DataFrame:
+    """The induced cells as the column-wise read filled them: every number exact, the categories as before."""
+    cells = _cells("induced_column_wise")
+    numerical = cells["kind"] == "numerical"
+    cells.loc[numerical, "imputed"] = cells.loc[numerical, "actual"]
+    return cells
+
+
 def _naive(cells: pd.DataFrame) -> dict[str, float]:
     """The mean/mode fill's per-column MAE and error rate, as per_column_imputation.csv carries them."""
     size = cells[cells["column"] == "size"]["actual"].astype(float)
@@ -37,8 +45,11 @@ def _naive(cells: pd.DataFrame) -> dict[str, float]:
 
 
 def _write_run(
-    root: Path, experiment: str, variant: str, seed: int, stamp: str, scores: list[float], *, induced: bool = True, finished: bool = True
+    root: Path, experiment: str, variant: str, seed: int, stamp: str, scores: list[float], *, induced: bool = True, finished: bool = True,
+    column_wise: float | None = None,
 ) -> Path:
+    """``column_wise``: the run also scored its induced gaps column-wise, that much below the headline score, with
+    every numerical fill of that read exact."""
     run = root / experiment / f"{variant}_s{seed}" / "results" / variant / stamp
     (run / "metrics").mkdir(parents=True)
     (run / "imputation").mkdir()
@@ -49,8 +60,12 @@ def _write_run(
         p = f"impute/{population}"
         row |= {f"{p}/impute_score": score, f"{p}/rmse_num_z": 2 * score, f"{p}/mae_num_z": score, f"{p}/macro_f1_cat": 0.5}
         row |= {f"{p}/baseline/mean_mode/impute_score": 1.0, f"{p}/baseline/hgb/impute_score": 0.9}
+        if column_wise is not None:
+            row |= {"impute/induced/column_wise/impute_score": score - column_wise, "impute/induced/column_wise/mae_num_z": score / 2}
         rows.append(row)
         cells = _cells(population)
+        if column_wise is not None:
+            cells = pd.concat([cells, _column_wise_cells()], ignore_index=True)
         cells.to_csv(run / "imputation" / f"imputation_fold_{fold}_cells.csv", index=False)
     pd.DataFrame(rows).to_csv(run / "metrics" / "raw_fold_metrics.csv", index=False)
     naive = _naive(_cells())
@@ -160,3 +175,63 @@ def test_an_experiment_without_finished_runs_says_so(tmp_path: Path, capsys: pyt
     _write_run(tmp_path, "e", "toy_60nan", 1, "20261201_000000", [0.5], finished=False)
     report.main(["e", "--root", str(tmp_path)])
     assert "no finished runs" in capsys.readouterr().out
+
+
+def test_the_column_wise_read_takes_the_model_from_its_own_keys_and_cells_and_the_baselines_from_induced(tmp_path: Path) -> None:
+    run = _write_run(tmp_path, "e", "toy_60nan", 1, "20261201_000000", [0.5, 0.7], column_wise=0.1)
+
+    population, frame = report.fold_metrics(run, 1, read=report.COLUMN_WISE)
+
+    assert population == "induced"  # the same cells: only the model's read changes
+    assert list(frame["model/impute_score"]) == pytest.approx([0.4, 0.6])
+    assert list(frame["model/mae_num_z"]) == pytest.approx([0.25, 0.35])
+    assert "model/rmse_num_z" not in frame.columns  # never the headline's number under another read's name
+    assert list(frame["hgb/impute_score"]) == [0.9, 0.9]
+    # The per-column table has mean/mode rows for ``induced`` only; the column-wise cells are scored against them.
+    expected = distribution_scores(_column_wise_cells(), BASELINES)["dist_score"]
+    assert expected < distribution_scores(_cells(), BASELINES)["dist_score"]
+    assert list(frame["model/dist_score"]) == pytest.approx([expected, expected])
+    headline = report.fold_metrics(run, 1)[1]  # the same run on its headline: its own keys and its own cells
+    assert list(headline["model/impute_score"]) == [0.5, 0.7]
+    whole = distribution_scores(_cells(), BASELINES)["dist_score"]
+    assert list(headline["model/dist_score"]) == pytest.approx([whole, whole])
+
+
+def test_a_run_without_column_wise_scores_is_refused_and_one_without_induced_gaps_is_read_on_masked(tmp_path: Path) -> None:
+    headline_only = _write_run(tmp_path, "e", "toy_60nan", 1, "20261201_000000", [0.5])
+    natural = _write_run(tmp_path, "e", "toy_natural", 1, "20261201_000000", [0.5], induced=False)
+
+    with pytest.raises(ValueError, match="score_column_wise"):
+        report.fold_metrics(headline_only, 1, read=report.COLUMN_WISE)
+    population, frame = report.fold_metrics(natural, 1, read=report.COLUMN_WISE)
+    assert population == "masked" and list(frame["model/impute_score"]) == [0.5]
+
+    calibrated = _write_run(tmp_path, "e", "toy_40nan", 1, "20261201_000000", [0.5], column_wise=0.1)
+    raw = pd.read_csv(calibrated / "metrics" / "raw_fold_metrics.csv").assign(**{"impute/induced/uncalibrated/impute_score": 0.6})
+    raw.to_csv(calibrated / "metrics" / "raw_fold_metrics.csv", index=False)
+    with pytest.raises(ValueError, match="calibrated"):
+        report.fold_metrics(calibrated, 1, read=report.COLUMN_WISE)
+    assert list(report.fold_metrics(calibrated, 1)[1]["model/impute_score"]) == [0.5]
+
+
+def test_the_cli_pairs_a_column_wise_read_with_a_headline_reference(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    for seed in (1, 2):
+        _write_run(tmp_path, "null", "toy_60nan", seed, "20261201_000000", [0.5, 0.6, 0.7, 0.8, 0.9], column_wise=0.07)
+        _write_run(tmp_path, "b2", "toy_60nan", seed, "20261201_000000", [0.5, 0.6, 0.7, 0.8, 0.9])
+
+    report.main(["null", "--against", "b2", "--root", str(tmp_path), "--read", "column_wise"])
+    out = capsys.readouterr().out
+
+    assert "## null (induced gaps read column-wise): fold means" in out
+    assert "| toy_60nan | induced | 2 | 10 | model | 0.6300 |" in out
+    assert "## null (induced gaps read column-wise) against b2: (A − B) / B of paired means" in out
+    assert "| toy_60nan | 10 | -10.0% |" in out and "-0.0700 [-0.0700, -0.0700]" in out
+
+    report.main(["null", "--against", "b2", "--root", str(tmp_path)])
+    assert "## null against b2: (A − B) / B of paired means" in capsys.readouterr().out
+
+    report.main(["b2", "--against", "null", "--root", str(tmp_path), "--against-read", "column_wise"])
+    out = capsys.readouterr().out
+    assert "## b2: fold means" in out
+    assert "## b2 against null (induced gaps read column-wise): (A − B) / B of paired means" in out
+    assert "| toy_60nan | 10 | +11.1% |" in out
