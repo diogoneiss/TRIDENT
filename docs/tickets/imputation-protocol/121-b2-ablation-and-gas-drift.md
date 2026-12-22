@@ -77,6 +77,14 @@ A wide, all-numerical table (13,895 rows, 128 columns), wider than any table B2 
   reference: the cluster's must equal them. The first read still waits for all 12 items.
 - **`e239-ref`:** both cells equal `e236-b2-b2`'s in every column but seconds, so B2 is reused and `e239-b2` does not run.
 
+- **Amendment 2026-12-22 15:50 GMT-3, no score of E239 or E240 read:** on the user's word, the 11 lost TabPFN v2 items run on
+  the SLURM cluster (`e240-slurm/tabpfn/`, started 13:31 to 13:37). The cluster's fills of `gas-drift_20nan` 7001 folds 1 and 2
+  equal medusa1's byte for byte, and `gas-drift_40nan` 7001 had finished on medusa1 at 12:29, so that item is read from
+  `e240-offline/tabpfn/` and the other 11 from `e240-slurm/tabpfn/`.
+- **Reader, committed with its selftest before either study's read:** `scripts/explore/e239_e240_read.py` (`ablation`;
+  `gas-drift 1`; `gas-drift 2`). It prints coverage only while a cell or item is open, FAILED or failing a check, so a FAILED cell or a
+  mismatching CSV stops the read until the user decides. The two gas-drift reads do not depend on each other's items.
+
 ## Outcome
 
 (pending)
