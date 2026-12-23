@@ -293,7 +293,7 @@ fails when an entry has no row or a row no entry.
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | done | B2's settings hold: of 32 comparisons on impute_score 1 favours a change, 7 go against; 4 layers lead on the distributional scores of the two large tables (descriptive) |
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | done | Descriptive: B2 ahead of not-MIWAE in `impute_score` on all 7 MNAR variants (median −7.6%), 5/2/0 in MAE and 6/1/0 in `dist_score`; less biased at every slope on biodeg |
-| E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
+| E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | done | Descriptive: keeping the epoch by sw_score barely moves B2 on Block 3 (sw_score −1.6%, 1/7/0; dist_score −2.3%, 1/7/0; impute_score +0.1%, 0/7/1) |
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | done | Descriptive: downstream, B2's fills read better than GAIN's in every group's median (worse on at most 1 variant); against HyperImpute mostly level, better on more variants than worse |
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
@@ -7737,10 +7737,12 @@ fails when an entry has no row or a row no entry.
 
 ### E257 · X35's selector on Block 3 (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** `DECODE_CHECKPOINT=masked DECODE_METRIC=sw_score` on Block 3, 24 runs, cluster.
 - **Measures and decision rule:** against `e237-b3-b2` in `sw_score`, `dist_score`, `impute_score`, MAR and MNAR apart; no call.
+- **Results:** Read once 2026-12-23 16:07 GMT-3 at `6a8f7f9` ([report](reports/e257-sw-selector-block3.md)). Against `e237-b3-b2` over 8 variants, median gap and better / none / worse: `sw_score` −1.6%, 1/7/0 (MAR 0/4/0, MNAR 1/3/0); `dist_score` −2.3%, 1/7/0 (MAR 0/4/0, MNAR 1/3/0); `impute_score` +0.1%, 0/7/1 (MAR 0/3/1, MNAR 0/4/0). Ahead on `letter_probit_60nan`, behind on `letter_marf_60nan` in `impute_score` (+2.0%).
+- **Conclusion:** Descriptive, no call. On MAR and MNAR at 60nan the selector's distributional gain is small and separates on one variant of eight, at almost no cost in `impute_score`. E248 carries the call, on Block 1.
 - **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
 
 ### E258 · Downstream of HyperImpute's and GAIN's fills (pre-registered 2026-12-23 GMT-3)

@@ -86,4 +86,14 @@ Each is read once, when all its runs have ended, by a reader committed with its 
 - `LAYERS=4` is ahead on both distributional scores on `pendigits` and `letter`. It was picked on tables and seeds already read, so it is a lead, not a result.
 - Seconds are one seed on shared GPUs: indicative.
 
-E255 and E257: open.
+**E257, read once 2026-12-23 16:07 GMT-3 at `6a8f7f9`** ([report](../../reports/e257-sw-selector-block3.md)), descriptive. B2 with the epoch kept by `sw_score` against B2 (`e237-b3-b2`), median gap and better / none / worse (NB 1/4; 2/7 gives the same counts):
+
+| measure | all 8 | MAR (4) | MNAR (4) |
+|---|---|---|---|
+| `sw_score` | −1.6%, 1/7/0 | −1.6%, 0/4/0 | −2.6%, 1/3/0 |
+| `dist_score` | −2.3%, 1/7/0 | −2.6%, 0/4/0 | −2.3%, 1/3/0 |
+| `impute_score` | +0.1%, 0/7/1 | +0.2%, 0/3/1 | +0.1%, 0/4/0 |
+
+- The one variant ahead is `letter_probit_60nan` (`sw_score` −4.5%, `dist_score` −3.6%); the one behind is `letter_marf_60nan` in `impute_score` (+2.0%).
+
+E255: open.
