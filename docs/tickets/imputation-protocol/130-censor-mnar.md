@@ -1,6 +1,6 @@
 # 130: Censor-MNAR on the large tables (E261, `t100`): a second self-censoring family for H1d
 
-- **Status:** pre-registered, not read; amended before any cell ran (`gas-drift` left out, below). **Opened:** 2026-12-23. The design is the user's message of that morning; a line marked
+- **Status:** done, read once 2026-12-23 (P1 supported, **P2 refuted against both opponents**, P3 supported); `gas-drift` was left out before any cell ran (below). **Opened:** 2026-12-23. The design is the user's message of that morning; a line marked
   *pinned* fills something the message left open and was the agent's choice, made before any cell ran.
 - **Question:** when the lowest or highest values of a column go missing with certainty, does B2 still beat the classics and TabPFN v2,
   and does it pull its fills toward the observed side less than they do?
@@ -112,4 +112,38 @@
 
 ## Outcome
 
-Open.
+**Read once 2026-12-23 19:19 GMT-3 at `22eb7b8`** ([report](../../reports/e261-censor-mnar.md)). 57 + 57 + 144 items, none failed, every gate passed; 53 B2 cells come from the
+cluster and 4 from medusa1, by the rule pinned above. A first start at 19:18 stopped on a missing file link before printing anything (its output was empty); the
+links were added and the same command was run.
+
+| rule | call | counts |
+|---|---|---|
+| P1, B2's aligned bias above 0 | **supported** | 14 of 14 Censor variants, +0.53 to +1.47 standard deviations |
+| P2, `impute_score` against `bar` | **refuted** | 0 better / 2 none / 6 worse of 8 |
+| P2, `impute_score` against TabPFN v2 | **refuted** | 0 / 1 / 7 of 8 |
+| P3, not-MIWAE adds less bias than MIWAE | **supported** | 6 / 0 / 0 of the 6 primary variants that pass the filter |
+
+B2's gap on `impute_score`, positive when B2 is behind:
+
+| variant | `bar` | TabPFN v2 | variant | `bar` | TabPFN v2 |
+|---|---|---|---|---|---|
+| `letter` 40 | +1.4% | +7.2% | `texture` 40 | +11.1% | +9.5% |
+| `letter` 60 | +1.3% | +5.6% | `texture` 60 | +21.8% | +17.8% |
+| `pendigits` 40 | +3.5% | +2.4% | `wall-robot-navigation` 40 | +0.5% | +0.6% |
+| `pendigits` 60 | +0.1%, none | −0.1%, none | `wall-robot-navigation` 60 | +0.1%, none | +0.3% |
+
+- **Co-primaries, same rule:** `sw_score` 0/3/5 against `bar` and 2/1/5 against TabPFN v2; `dist_score` 0/2/6 and 1/2/5. All four read refuted.
+- **Outside the call** (MIMIC and q = 0.25, 6 variants), `impute_score`: 1/0/5 against `bar` and 1/1/4 against TabPFN v2. The one ahead is `texture` at q = 0.25
+  (−5.5% and −9.5%). On MIMIC the gaps are at most +0.5%.
+- **The mechanism costs B2 its lead:** (B2 − opponent), Censor minus MCAR, is worse on 8 of 8 primary pairs against `bar` and on 6 of 8 against TabPFN v2 (none on
+  `wall-robot-navigation`). On the MCAR partners B2's mean is below `bar`'s on all eight.
+- **P4:** the mechanism moves not-MIWAE least on all 8 primary pairs. By mean rank HGB (4.4), TabPFN v2 (4.9) and LightGBM (5.2) come before B2 (5.6); the other
+  classics and MIWAE move more. B2 does not lean less than its strongest opponents here.
+- **P3 beside:** `w_j` has the right sign on 64% to 100% of the censored columns of the primary variants. `pendigits` and `texture` at 60nan are filtered out (MIWAE over 1.0).
+- **P5:** on the right-censored columns Censor shifts B2 by +1.15 (`letter`) and +1.31 (`pendigits`), against +0.27 and +0.16 under `probit_60nan`.
+- **P6:** the LOD reference, told the side, beats B2 on `impute_score` on 13 of 14 variants (none on `texture` at q = 0.25).
+
+**Limits.** Five tables, seeds and tables read before, new gaps. Several methods sit near the mean/mode fill (1.0) on `pendigits` at 60nan and on
+`wall-robot-navigation`. A likely reason, not tested: censoring shrinks the observed spread that the fold's scaler divides by (B2's bias on
+`pendigits` at 60nan is 1.3 in the complete table's units and 40 in the scaler's), so few columns may carry the score there. not-MIWAE's
+missingness model has the form of self-censoring, which favours it here; under `probit` B2 was ahead of it (E256).

@@ -297,7 +297,7 @@ fails when an entry has no row or a row no entry.
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | done | Descriptive: downstream, B2's fills read better than GAIN's in every group's median (worse on at most 1 variant); against HyperImpute mostly level, better on more variants than worse |
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
-| E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | in progress | |
+| E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | P1 supported; P2 refuted; P3 supported | Under deterministic censoring B2 falls behind bar (0/2/6 of 8) and TabPFN v2 (0/1/7) on impute_score; not-MIWAE adds less bias than MIWAE on 6 of 6 |
 
 ## Entries
 
@@ -7779,7 +7779,7 @@ fails when an entry has no row or a row no entry.
 
 ### E261 · Censor-MNAR on the large tables (`t100`, pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (P1 supported; P2 refuted; P3 supported)
 - **Hypothesis:** H1d on a second self-censoring family: when a column's lowest or highest values go missing with certainty, every imputer
   leans toward the observed side; the question is whether B2 still beats `bar` and TabPFN v2, and leans less.
 - **Scenarios:** B2 (`configs/b2.json`, readout H) and TabPFN v2 on 23 new variants of `letter`, `pendigits`, `gas-drift`, `texture`,
@@ -7792,6 +7792,12 @@ fails when an entry has no row or a row no entry.
   P4 to P6 descriptive (ranking of shifts, against `probit_60nan`, against the LOD reference). Nadeau–Bengio at 1/4; 2/7 and t beside.
 - **Amendment 2026-12-23, before any cell ran:** `gas-drift` waits, by the user's word. Five tables: 19 new variants, 8 primary, 14 Censor.
   P1 over 14; P2 supported if better on at least 4 of 8 and worse on at most 1. B2 and TabPFN v2 run on the cluster, the rest on medusa1's CPU.
-- **Results:** open.
-- **Conclusion:** open.
+- **Results:** Read once 2026-12-23 19:19 GMT-3 at `22eb7b8` ([report](reports/e261-censor-mnar.md)). P1 supported: B2's aligned bias above 0 on 14 of 14.
+  P2 refuted twice: `impute_score`, better / none / worse of 8, 0/2/6 against `bar` (gaps +0.1% to +21.8%) and 0/1/7 against TabPFN v2 (−0.1% to +17.8%);
+  `sw_score` 0/3/5 and 2/1/5, `dist_score` 0/2/6 and 1/2/5. Outside the call, MIMIC and q = 0.25: 1/0/5 and 1/1/4. Censor minus MCAR, B2 loses ground on 8 of 8
+  against `bar` and 6 of 8 against TabPFN v2. P3 supported: not-MIWAE adds less bias than MIWAE on 6 of 6. Mean rank of the shift: not-MIWAE 1.0, HGB 4.4,
+  TabPFN v2 4.9, LightGBM 5.2, B2 5.6.
+- **Conclusion:** B2's advantage does not extend to deterministic censoring: on the primary variants its lead over `bar` under MCAR turns into a loss, and it leans to the observed
+  side slightly more than gradient boosting and TabPFN v2 by mean rank. H1d holds for `probit` (E244, E251 mixed) and not for this family. Modelling the mechanism helps here: not-MIWAE
+  moves least everywhere among the primary pairs. Five tables, seeds read before.
 - **Sources:** ticket [130](tickets/imputation-protocol/130-censor-mnar.md); `datasets/generate_censor.py`, `datasets/censor_manifest.json`.
