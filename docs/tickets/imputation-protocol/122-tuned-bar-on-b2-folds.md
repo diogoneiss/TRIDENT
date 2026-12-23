@@ -64,6 +64,9 @@ E237)"). They **replace** the block calls marked "agent's choice", the masked ba
 - **Disclosure:** the thresholds were given after this ticket had stated that Block 1 could not be "supported" under E237's, and with E237's
   29 / 13 / 6 against the untuned bar known. With them it still can: at most 29 wins (≥ 26 needed) and at least 6 losses (≤ 6 allowed),
   so only if tuning adds no loss and removes at most 3 wins. This supersedes the "cannot be supported" sentence below.
+- **Where the thresholds come from (note of 2026-12-22 23:16 GMT-3, before the read):** the user states that ≥ 26 / ≤ 6 were already frozen in
+  the wiki's commit `eac6645` (`projects/trident/protocol-b2-reads.md`) before E241 started, and were missing from this ticket's first
+  version only because that file is not on medusa1. The wiki is not on this machine, so the agent has not checked the commit or its date.
 
 ## Checks before the read (no score printed)
 
