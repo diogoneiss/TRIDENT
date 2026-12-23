@@ -295,7 +295,7 @@ fails when an entry has no row or a row no entry.
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | in progress | |
 | E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | in progress | |
-| E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | in progress | |
+| E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | in progress | |
 
 ## Entries
@@ -7734,10 +7734,12 @@ fails when an entry has no row or a row no entry.
 
 ### E259 · Three diagnostics on saved results (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** offline, no training.
 - **Measures and decision rule:** breakdowns; no call.
+- **Results:** S32: 3 / 20 / 25 of 48 against TabPFN v2, median gap +2.4%, rising from +1.5% at 20nan to +4.3% at 80nan (1 / 1 / 10); worst tables `wdbc` (+12.3%) and `mfeat-zernike` (+6.1%). S34: no loss or score on the validation mask was recorded; `impute/masked/impute_score` on the test rows separates the 8 variants above 1.0 (all four rates of `climate-model-simulation-crashes`, and 80nan of `tic-tac-toe`, `cmc`, `diabetes`, `splice`) with AUC 1.00. B-17: better than the class-conditional mean/mode on 9 of 16, worse on 3, all at 80nan.
+- **Conclusion:** Descriptive. Hiding observed cells showed, on these 48 MCAR variants, where B2 falls behind mean/mode. It was looked for after the fact and not tested under MAR or MNAR.
 - **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
 
 ### E260 · HyperImpute on Block 4's transplants (pre-registered 2026-12-23 GMT-3)

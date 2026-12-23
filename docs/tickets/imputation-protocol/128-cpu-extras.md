@@ -38,4 +38,10 @@ clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fi
 
 ## Outcome
 
-(open)
+**E259, read once 2026-12-23 03:03 GMT-3 at `e5a5112`** ([report](../../reports/e259-diagnostics.md)), descriptive:
+
+- **S32:** B2 is better than TabPFN v2 on `texture` 40, 60 and 80nan only (3 / 20 / 25 of 48). The gap grows with the rate, +1.5% at 20nan to +4.3% at 80nan.
+- **S34:** the masked test cells' score ranks the 8 variants above 1.0 over the other 40 (AUC 1.00). MCAR only, and looked for after the fact.
+- **B-17:** 9 / 4 / 3 of 16 against the class-conditional mean/mode; the three worse are `tic-tac-toe`, `cmc` and `splice` at 80nan.
+
+E258 and E260: open.
