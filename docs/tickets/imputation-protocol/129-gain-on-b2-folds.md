@@ -35,6 +35,11 @@ directory `/scratch/diogoneiss/explore/e253-gain/`, fills exported, mean/mode eq
 As E242 ([123](123-hyperimpute-on-b2-folds.md), with its amendment): Wilcoxon over Block 1's 12 tables on `impute_score`, Holm over HyperImpute and GAIN, raw p and 5p
 beside; the 48-variant tally; Blocks 2 and 3 by the tally rule; `dist_score`, `sw_score` and MAE beside without a call; a second reading with failed folds at 1.0 if any.
 
+## Before the read (03:37 GMT-3; agent's choices)
+
+- Grid: 1,080 of 1,080 folds, 0 failed, at most 189 s per fold; `loss_alpha` 100 in all; mean/mode equal to B2's on the 72 variants.
+- HyperImpute's Block 1 p is recomputed and must print as 0.0522, the value of its own read; Holm then runs over the two raw p. No other number of E242 changes.
+
 ## Outcome
 
 (open)

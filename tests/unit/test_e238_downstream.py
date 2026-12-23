@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[2]))
 
 from scripts.explore import e238_downstream  # noqa: E402
+from scripts.explore.e236_read import level_of  # noqa: E402
 
 
 def test_selftest() -> None:
@@ -21,10 +22,19 @@ def test_units() -> None:
 def test_units_e252() -> None:
     found = e238_downstream.units_e252()
     assert len(set(found)) == 117 and not set(found) & set(e238_downstream.units())
-    groups = [e238_downstream.GROUPS[e238_downstream.level_of(v)] for v, _ in found]
+    groups = [e238_downstream.GROUPS[level_of(v)] for v, _ in found]
     assert groups[:12] == ["MAR"] * 12 and groups[12:21] == ["MIMIC"] * 9 and set(groups[21:]) == {"20nan", "40nan"}
     assert [found[i] for i in (0, 11, 12, 20, 21)] == [
         ("letter_marf_60nan", 7001), ("vehicle_marf_60nan", 7003), ("mimic-wide-donor_tmatch_20nan", 7001),
         ("mimic-cardio-donor_tmatch_20nan", 7003), ("letter_20nan", 7001)]
     assert [e238_downstream.block_of(v) for v, _ in found].count(3) == 12
     assert [e238_downstream.block_of(v) for v, _ in found].count(4) == 9
+
+
+def test_units_e258() -> None:
+    found = e238_downstream.units_e258()
+    assert len(set(found)) == 225 and found[:117] == e238_downstream.units_e252()
+    assert set(found[117:]) == set(e238_downstream.units())
+    assert [found[i] for i in (117, 118, 120, -1)] == [
+        ("letter_60nan", 7001), ("letter_60nan", 7002), ("letter_80nan", 7001), ("climate-model-simulation-crashes_80nan", 7003)]
+    assert sum("gain" in e238_downstream.methods_of("e258", v) for v, _ in found) == 216

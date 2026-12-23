@@ -36,6 +36,15 @@ clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fi
 - **S32:** rows and columns split at the median of the 12 tables (1,970.5 rows, 22 columns). **B-17** adds a 95% interval against 1, the class fill's own score.
 - **Disclosure:** the agent that wrote the reader printed five per-fold `impute_score` values of B2 on `cmc_20nan`, seed 7001, by accident. E237 had already read that run.
 
+## Amendment 2026-12-23 03:37 GMT-3, before any E258 unit ran and before E260's read (agent's choices)
+
+- **E258, check of the refit:** B2 and the truth are fitted again in each unit and must equal E238's or E252's stored readings at 1e-9, the forest's PR-AUC at 1e-4. The forest adds its
+  trees in thread order, so near-ties can swap: E238's own two passes differ by 8e-7 on one fold of `splice_80nan`, and no refit could match both at 1e-9.
+- **E258, groups:** 20nan and 40nan pool Blocks 1 and 2, as in E252; 60nan and 80nan stay split by block, as in E238. The old t rule is printed beside. The joined table
+  shows each method's mean and B2's counts at 1/4, pairing the older methods with this refit of B2.
+- **E258, a unit that stops at a check:** it is looked into and named; the read waits for all 225, or for an amendment here that leaves it out.
+- **E260:** RMSE and macro-F1 are printed too, with NB 1/4, NB 2/7 and the old t.
+
 ## Outcome
 
 **E259, read once 2026-12-23 03:03 GMT-3 at `e5a5112`** ([report](../../reports/e259-diagnostics.md)), descriptive:

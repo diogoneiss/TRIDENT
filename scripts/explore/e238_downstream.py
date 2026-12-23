@@ -34,6 +34,19 @@ e238_panel.fills_dir finds, the classics' too, under the same checks: a classic 
 against the CSV of the same fit, beside its fills. CSVs go to ``$E252_DOWNSTREAM_OUT/csv/``. The tally prints the units'
 coverage first and exits 3, with no score, while one of the 117 is missing or incomplete; it also refuses while
 scripts/ or src/ differ from the commit. Needs ``TRIDENT_DATASETS_ROOT`` (MIMIC). Every measure is higher-is-better.
+
+E258 (ticket 128) is the fourth, ``e258``: HyperImpute's fills (transductive) and GAIN's (inductive; none on MIMIC) on E252's
+117 units and E238's 108.
+
+    uv run --python 3.11 python -B scripts/explore/e238_downstream.py units --stage e258
+    uv run --python 3.11 python -B scripts/explore/e238_downstream.py run <variant> <seed> --stage e258
+    uv run --python 3.11 python -B scripts/explore/e238_downstream.py tally e258 > docs/reports/e258-downstream.md
+
+A unit reads each fill against the CSV beside it and fits only truth, B2 and the two. B2's and the truth's readings must equal
+the ones in the unit's E252 CSV, or in both its E238 CSVs, within 1e-9: that shows the new columns are comparable with the
+old ones. A unit without those CSVs is refused. CSVs go to ``$E258_DOWNSTREAM_OUT/csv/``. ``coverage`` prints E252's counts,
+then E258's, and exits 3 while anything of either is missing. The tally exits 3 while a unit is missing, 1 when a unit's
+B2 or truth is not the earlier one, both without a score; then it prints B2 against the two and a table of every method.
 """
 
 from __future__ import annotations
@@ -55,6 +68,7 @@ import socket  # noqa: E402
 import sys  # noqa: E402
 import warnings  # noqa: E402
 from collections.abc import Callable, Mapping, Sequence  # noqa: E402
+from itertools import product  # noqa: E402
 from typing import Any  # noqa: E402
 from unittest.mock import patch  # noqa: E402
 
@@ -75,8 +89,9 @@ sys.path.insert(0, str(REPO))
 
 from scripts.experiments.fold_fills_export import KEYS, NAIVE, fold_fills, read_fills  # noqa: E402
 from scripts.experiments.imputer_utility import _pr_auc  # noqa: E402
-from scripts.experiments.report_common import table_of  # noqa: E402
+from scripts.experiments.report_common import table_of, verdict  # noqa: E402
 from scripts.experiments.sliced_run import _ledger  # noqa: E402
+from scripts.explore import e238_panel  # noqa: E402
 from scripts.explore.e236_read import PRIMARY, SECONDARY, SEEDS, level_of, numerical_only  # noqa: E402
 from scripts.explore.e238_panel import FOLDS, Item, _folds_complete, b2_complete, fills_dir, provenance  # noqa: E402
 from scripts.explore.e238_read import B2_ARMS  # noqa: E402
@@ -92,6 +107,7 @@ from src.training.types import DatasetSpec, FoldSplit, PreparedDataset  # noqa: 
 
 OUT = Path(os.environ.get("E238_DOWNSTREAM_OUT", "/scratch/diogoneiss/explore/e238-offline/downstream"))
 E252_OUT = Path(os.environ.get("E252_DOWNSTREAM_OUT", "/scratch/diogoneiss/explore/e252-downstream"))
+E258_OUT = Path(os.environ.get("E258_DOWNSTREAM_OUT", "/scratch/diogoneiss/explore/e258-downstream"))
 OFFLINE = Path("/scratch/diogoneiss/explore/e238-offline")
 SLURM_LETTER = Path("/scratch/diogoneiss/explore/e238-slurm-letter")
 E236_OFFLINE = Path("/scratch/diogoneiss/explore/e236-offline")  # E236's recorded TabPFN and ReMasker scores
@@ -105,7 +121,10 @@ DEAREST = ("splice", "letter", "texture", "pendigits", "wall-robot-navigation", 
 CLASSICS = (NAIVE, "knn10", "hgb", "missforest", "ice")
 GPU = ("tabpfn", "remasker", "macode")
 STAGES = {"preview": ("truth", *CLASSICS, "b2", "tabpfn"), "full": ("truth", "b2", "remasker", "macode"),
-          "e252": ("truth", *CLASSICS, "b2", "tabpfn", "remasker", "macode")}
+          "e252": ("truth", *CLASSICS, "b2", "tabpfn", "remasker", "macode"), "e258": ("truth", "b2", "hyperimpute", "gain")}
+EXTERNAL = {"hyperimpute": "HyperImpute (transductive)", "gain": "GAIN (inductive)"}
+SAME = 1e-9  # how far a refitted B2 or truth reading may be from the one stored by E238 or E252
+SAME_FOREST_PRAUC = 1e-4  # the forest adds its trees in thread order: the last bits move and near-ties swap in PR-AUC (ticket 128)
 DRIFT = {"preview": "tabpfn", "full": "remasker"}  # the refit whose drift from E236 each read reports
 LEARNERS = ("logistic", "mlp", "forest")
 MEASURES = (*((learner, measure) for learner in LEARNERS for measure in ("f1", "prauc")), ("kmeans", "ari"))
@@ -141,8 +160,25 @@ def units_e252() -> list[tuple[str, int]]:
             for variant in sorted(part, key=lambda v: (DEAREST_READERS.index(table_of(v)), v)) for seed in SEEDS]
 
 
+def units_e258() -> list[tuple[str, int]]:
+    """E252's units in their order, then E238's by the readers' cost, since no classic is refitted here either."""
+    return units_e252() + sorted(units(), key=lambda unit: (DEAREST_READERS.index(table_of(unit[0])), unit))
+
+
+def group_of(variant: str) -> str:
+    """The group a unit was read in: ticket 126's four, or E238's block and level."""
+    return GROUPS.get(level_of(variant)) or f"Block {block_of(variant)} · {level_of(variant)}"
+
+
+def earlier_csvs(variant: str, seed: int) -> dict[str, Path]:
+    """The unit's finished CSVs by stage: E252's one, or E238's two."""
+    homes = {"e252": E252_OUT} if level_of(variant) in GROUPS else {stage: OUT / stage for stage in ("preview", "full")}
+    return {stage: home / "csv" / f"{variant}_s{seed}.csv" for stage, home in homes.items()}
+
+
 def methods_of(stage: str, variant: str) -> tuple[str, ...]:
-    return tuple(m for m in STAGES[stage] if m != "remasker" or numerical_only(table_of(variant)))
+    return tuple(m for m in STAGES[stage] if (m != "remasker" or numerical_only(table_of(variant)))
+                 and (m != "gain" or block_of(variant) != 4))
 
 
 def gpu_root(method: str, variant: str) -> Path:
@@ -165,6 +201,28 @@ def e252_files(item: Item, methods: Sequence[str], run_dir: Path, root: Path) ->
         found[method] = directory, (directory.parent / f"{item.name}.csv" if method in GPU
                                     else run_dir / "metrics" / "raw_fold_metrics.csv")
     return found
+
+
+def e258_files(item: Item, methods: Sequence[str], root: Path) -> dict[str, tuple[Path, Path]]:
+    """HyperImpute's and GAIN's fills directory, and the CSV ``external_imputer_run.py score`` wrote beside it."""
+    homes = {"hyperimpute": "e260-hyperimpute-mimic" if item.block == 4 else "e242-hyperimpute", "gain": "e253-gain"}
+    found = {m: (root / homes[m] / "csv" / "fills", root / homes[m] / "csv" / f"{item.name}.csv") for m in methods if m in homes}
+    for method, (directory, _) in found.items():
+        if not all((directory / f"{item.name}_fold{k}.csv").exists() for k in FOLDS):
+            raise FileNotFoundError(f"{method}: {directory} does not hold the five fills of {item.name}")
+    return found
+
+
+def refit_gap(found: pd.DataFrame, earlier: pd.DataFrame) -> float:
+    """The largest absolute difference between two frames' readings of B2 and the truth, those ``found`` holds; infinite when
+    a row or a value is on one side only. The forest's PR-AUC counts only beyond ``SAME_FOREST_PRAUC``."""
+    keys, methods = ["fold", "learner", "method"], set(found["method"]) & {"truth", "b2"}
+    a, b = (frame.loc[frame["method"].isin(methods), [*keys, "f1", "prauc", "ari"]].set_index(keys).sort_index() for frame in (found, earlier))
+    if not a.index.equals(b.index) or not a.isna().equals(b.isna()):
+        return float("inf")
+    apart = (a - b).abs()
+    apart.loc[(apart.index.get_level_values("learner") == "forest") & (apart["prauc"] <= SAME_FOREST_PRAUC).to_numpy(), "prauc"] = 0.0
+    return float(apart.max().max())
 
 
 def _same(a: Sequence[object], b: Sequence[object], kinds: Sequence[object]) -> NDArray[np.bool_]:
@@ -307,11 +365,16 @@ def fold_unit(prepared: PreparedDataset, sibling: pd.DataFrame, fold: FoldSplit,
 def run(variant: str, seed: int, stage: str, only: Sequence[str] | None = None) -> None:
     methods = methods_of(stage, variant) if only is None else ("truth", *only)
     # a restricted run (timing, debugging) never lands where a finished unit is looked for
-    base = E252_OUT if stage == "e252" else OUT / stage
+    base = {"e252": E252_OUT, "e258": E258_OUT}.get(stage, OUT / stage)
     path = (base if only is None else base.with_name(f"{base.name}-subset")) / "csv" / f"{variant}_s{seed}.csv"
     if path.exists():
         print(f"SKIP {path.name}", flush=True)
         return
+    earlier: dict[str, pd.DataFrame] = {}
+    for name, record in (earlier_csvs(variant, seed) if stage == "e258" else {}).items():
+        if why := _unit_problem(record, variant, seed, name):
+            raise SystemExit(f"{variant} {seed}: its {name} CSV is needed first: {why}")
+        earlier[name] = pd.read_csv(record)
     warnings.filterwarnings("ignore")
     missforest.THREADS = THREADS
     block = block_of(variant)
@@ -324,12 +387,16 @@ def run(variant: str, seed: int, stage: str, only: Sequence[str] | None = None) 
     run_dir = finished_runs(DEFAULT_ROOT, B2_ARM[block])[(variant, seed)]
     raw = dict(pd.read_csv(run_dir / "metrics" / "raw_fold_metrics.csv").set_index("fold").iterrows())
     origin = (e252_files(Item(variant, seed, block), methods, run_dir, DEFAULT_ROOT) if stage == "e252" else
+              e258_files(Item(variant, seed, block), methods, DEFAULT_ROOT) if stage == "e258" else
               {m: (gpu_root(m, variant) / "fills", gpu_root(m, variant) / f"{variant}_s{seed}.csv") for m in GPU if m in methods})
     offline = {m: dict(pd.read_csv(record).set_index("fold").iterrows()) for m, (_, record) in origin.items()}
     rows: list[dict[str, object]] = []
     for k, fold in enumerate(build_folds(whole.frame, whole.label_column, 5, seed), start=1):
         files = {m: (read_fills(origin[m][0] / f"{variant}_s{seed}_fold{k}.csv"), offline[m][k]) for m in offline}
         found = fold_unit(fold_scaled(whole, fold), sibling, fold, _ledger(run_dir, k), raw[k], files, methods, seed, n_classes)
+        for name, frame in earlier.items():
+            if (gap := refit_gap(pd.DataFrame(found).assign(fold=k), frame[frame["fold"] == k])) > SAME:
+                raise ValueError(f"{variant} {seed} fold {k}: B2 or the truth reads unlike its {name} CSV, by up to {gap:.2e}")
         rows += [{"variant": variant, "seed": seed, "fold": k, "block": block, "level": level_of(variant)} | row for row in found]
         print(f"fold {k}: checks passed ({', '.join(m for m in methods if m != 'truth')})", flush=True)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -339,17 +406,21 @@ def run(variant: str, seed: int, stage: str, only: Sequence[str] | None = None) 
     print(f"DONE {path}", flush=True)
 
 
-def _tally_cell(scenario: pd.DataFrame, method: str, learner: str, measure: str, ratios: Sequence[float] = (0.25,)) -> str:
-    """The median over variants of the mean B2 - method, then one better / none / worse count per test/train ratio."""
+def _tally_cell(scenario: pd.DataFrame, method: str, learner: str, measure: str, ratios: Sequence[float] = (0.25,),
+                old_t: bool = False) -> str:
+    """The median over variants of the mean B2 - method, then one better / none / worse count per test/train ratio, and with
+    ``old_t`` one by the plain t interval with every seed agreeing."""
     side = scenario[scenario["learner"] == learner].set_index(["variant", "seed", "fold"])
     paired = pd.concat([side.loc[side["method"] == "b2", measure], side.loc[side["method"] == method, measure]],
                        axis=1, keys=["b2", "other"], join="inner").dropna()
     means: list[float] = []
-    calls: dict[float, list[str]] = {ratio: [] for ratio in ratios}
+    calls: dict[float | str, list[str]] = {rule: [] for rule in (*ratios, *(("old t",) if old_t else ()))}
     for _, group in paired.groupby(level="variant"):
         for ratio in ratios:
             mean, low, high = nadeau_bengio_interval(group["b2"] - group["other"], ratio)
             calls[ratio].append("better" if low > 0 else "worse" if high < 0 else "none")
+        if old_t:  # verdict's "better" is below zero, and these measures are higher-is-better: method minus B2
+            calls["old t"].append(verdict([(part["other"] - part["b2"]).to_numpy(dtype=float) for _, part in group.groupby(level="seed")]).call)
         means.append(mean)
     return f"{np.median(means):+.4f} " + " · ".join(
         f"({one.count('better')}/{one.count('none')}/{one.count('worse')})" for one in calls.values()) if means else "—"
@@ -423,15 +494,15 @@ def tally(stage: str) -> None:
     print(drift(method, refits, lambda variant: gpu_root(method, variant), E236_OFFLINE / method))
 
 
-def input_coverage(root: Path) -> tuple[str, bool]:
-    """Per method of E252, the units whose record and five fills exist: names, headers and folds only, no score."""
+def input_coverage(root: Path, stage: str = "e252") -> tuple[str, bool]:
+    """Per method of E252 or E258, the units whose record and five fills exist: names, headers and folds only, no score."""
     runs = {block: finished_runs(root, arm) for block, arm in B2_ARM.items()}
     wanted: dict[str, int] = {}
     missing: dict[str, list[str]] = {}
-    for variant, seed in units_e252():
+    for variant, seed in units_e252() if stage == "e252" else units_e258():
         item = Item(variant, seed, block_of(variant))
         run_dir = runs[item.block].get((variant, seed))
-        for method in methods_of("e252", variant)[1:]:  # the truth is the complete sibling
+        for method in methods_of(stage, variant)[1:]:  # the truth is the complete sibling
             wanted[method] = wanted.get(method, 0) + 1
             if run_dir is None or not b2_complete(run_dir, item):
                 ok = False
@@ -439,7 +510,7 @@ def input_coverage(root: Path) -> tuple[str, bool]:
                 ok = True
             else:
                 try:
-                    directory, record = e252_files(item, [method], run_dir, root)[method]
+                    directory, record = (e252_files(item, [method], run_dir, root) if stage == "e252" else e258_files(item, [method], root))[method]
                     ok = _folds_complete(record, f"{P}/baseline/{method}/impute_score") and all(
                         method in pd.read_csv(directory / f"{item.name}_fold{k}.csv", nrows=0).columns for k in FOLDS)
                 except FileNotFoundError:
@@ -451,12 +522,22 @@ def input_coverage(root: Path) -> tuple[str, bool]:
     return text + "".join(f"\n\nMissing, {m}: {', '.join(names)}." for m, names in missing.items()), not missing
 
 
-def _unit_problem(path: Path, variant: str, seed: int) -> str | None:
+def coverage_e258(root: Path) -> tuple[str, bool]:
+    """E258's inputs, the earlier CSVs its units are checked against, and its finished units; no score is read."""
+    text, ready = input_coverage(root, "e258")
+    pairs = units_e258()
+    earlier = sum(all(path.exists() for path in earlier_csvs(*unit).values()) for unit in pairs)
+    ended = sum((E258_OUT / "csv" / f"{v}_s{s}.csv").exists() for v, s in pairs)
+    text += f"\n\nE258 units whose E252 or E238 CSVs exist: {earlier} / {len(pairs)}\nE258 units with a CSV: {ended} / {len(pairs)}"
+    return text, ready and earlier == ended == len(pairs)
+
+
+def _unit_problem(path: Path, variant: str, seed: int, stage: str = "e252") -> str | None:
     """Why a finished unit's CSV cannot be read; every (fold, learner, method) once, every measure finite."""
     if not path.exists():
         return "missing"
     frame = pd.read_csv(path)
-    expected = sorted((k, learner, method) for k in FOLDS for learner in (*LEARNERS, "kmeans") for method in methods_of("e252", variant))
+    expected = sorted((k, learner, method) for k in FOLDS for learner in (*LEARNERS, "kmeans") for method in methods_of(stage, variant))
     if (sorted(zip(frame["fold"], frame["learner"], frame["method"])) != expected
             or not ((frame["variant"] == variant) & (frame["seed"] == seed)).all()):
         return "incomplete"
@@ -491,6 +572,65 @@ def tally_e252(csv_dir: Path) -> tuple[str, int]:
                          [[method, str(scenario.loc[scenario["method"] == method, "variant"].nunique()),
                            *(_tally_cell(scenario, method, learner, measure, RATIOS) for learner, measure in MEASURES)]
                           for method in STAGES["e252"] if method != "b2" and method in set(scenario["method"])]), ""]
+    return "\n".join(out), 0
+
+
+def tally_e258() -> tuple[str, int]:
+    """The report and its exit code: 3, with the coverage only, while a unit or its earlier CSVs cannot be read; 1, naming the
+    units, when B2 or the truth does not read as it did."""
+    paths = {(v, s): {"e258": E258_OUT / "csv" / f"{v}_s{s}.csv", **earlier_csvs(v, s)} for v, s in units_e258()}
+    missing = {unit: whys for unit, looked in paths.items()
+               if (whys := [f"{stage} {why}" for stage, path in looked.items() if (why := _unit_problem(path, *unit, stage))])}
+    names = [*GROUPS.values(), *sorted({group_of(v) for v, _ in paths} - set(GROUPS.values()))]
+    rows = []
+    for name in names:
+        mine = [unit for unit in paths if group_of(unit[0]) == name]
+        rows.append([name, f"{sum(unit not in missing for unit in mine)} / {len(mine)}"])
+    out = ["## Coverage", "", markdown(["group", "units"], rows), ""]
+    if missing:
+        out += [f"**Not read:** {len(paths) - len(missing)} / {len(paths)} units; no score is shown until all exist. Not there: "
+                + ", ".join(f"{v} {s} ({', '.join(whys)})" for (v, s), whys in missing.items()) + "."]
+        return "\n".join(out), 3
+    own: list[pd.DataFrame] = []
+    old: list[pd.DataFrame] = []
+    gaps: dict[str, float] = {}
+    for (v, s), looked in paths.items():
+        own.append(pd.read_csv(looked["e258"]))
+        for stage, path in looked.items():
+            if stage != "e258":
+                frame = pd.read_csv(path)
+                gaps[f"{v} {s} ({stage})"] = refit_gap(own[-1], frame)
+                old.append(frame[~frame["method"].isin(("truth", "b2"))])  # those come once, from E258's own CSV
+    if apart := [name for name, gap in gaps.items() if gap > SAME]:
+        out += [f"**Not read:** B2 or the truth does not read as in the earlier CSV within {SAME:g}: {', '.join(apart)}."]
+        return "\n".join(out), 1
+    read = pd.concat([*own, *old], ignore_index=True)
+    groups = read["variant"].map(group_of)
+    head = [f"{learner} {measure}" for learner, measure in MEASURES]
+    out += [f"B2's and the truth's readings, refitted here, equal E238's and E252's stored ones on every unit (largest difference {max(gaps.values()):.1e}; "
+            f"the forest's PR-AUC, whose last bits depend on thread order, within {SAME_FOREST_PRAUC:g}).", "",
+            "Every measure is higher-is-better. Descriptive, no call. HyperImpute is transductive: it is fitted on the training rows stacked on the "
+            "test rows, without the label. GAIN is inductive, as B2 is, and has no fills on MIMIC.", "",
+            "# B2 against HyperImpute (transductive) and GAIN (inductive)", "",
+            "Median over the group's variants of the mean B2 − method (positive: B2's fill reads better), then B2 better / none / worse over 15 "
+            "(seed, fold) pairs a variant by the Nadeau–Bengio 95% interval at test/train 1/4 · the same at 2/7 · the old t (plain t interval, every seed agreeing).", ""]
+    for name in names:
+        scenario = read[groups == name]
+        out += [f"## {name} ({scenario['variant'].nunique()} variants)", "",
+                markdown(["B2 against", *head], [[label, *(_tally_cell(scenario, m, *pair, RATIOS, old_t=True) for pair in MEASURES)]
+                                                 for m, label in EXTERNAL.items() if m in set(scenario["method"])]), ""]
+    out += ["# Every method of E238 and E252 with HyperImpute (transductive) and GAIN (inductive)", "",
+            "The method's mean over its variants, seeds and folds, then B2 better / none / worse against it at 1/4. ReMasker has numerical tables "
+            "only: where its variants are fewer than B2's, its mean is not comparable with the other means; its counts are paired and stand.", ""]
+    for name in names:
+        scenario = read[groups == name]
+        rows = []
+        for m in (m for m in (*STAGES["e252"], *EXTERNAL) if m in set(scenario["method"])):
+            mine_rows = scenario[scenario["method"] == m]
+            cells = [f"{mine_rows.loc[mine_rows['learner'] == learner, measure].mean():.4f}"
+                     + ("" if m == "b2" else " " + _tally_cell(scenario, m, learner, measure).split(" ", 1)[1]) for learner, measure in MEASURES]
+            rows.append([EXTERNAL.get(m, m), str(mine_rows["variant"].nunique()), *cells])
+        out += [f"## {name}, every method", "", markdown(["method", "variants", *head], rows), ""]
     return "\n".join(out), 0
 
 
@@ -622,7 +762,9 @@ def selftest() -> None:
     assert "vehicle_60nan_s7001 (4 of 5 folds), letter_80nan_s7001 (no pair)" in text and "3 items expected" in text, text
     print("selftest tally and drift ok")
     _selftest_e252()
-    print("selftest e252 ok\nselftest passed")
+    print("selftest e252 ok", flush=True)
+    _selftest_e258()
+    print("selftest e258 ok\nselftest passed")
 
 
 def _selftest_one_unit(root: Path) -> None:
@@ -786,6 +928,230 @@ def _selftest_e252() -> None:
             good.to_csv(path, index=False)
 
 
+def _selftest_e258_run(root: Path) -> None:
+    """Three fabricated units through the real folds, checks and readers. HyperImpute and GAIN are given the fills and records of
+    methods E252 or E238's full stage also reads, so their readings must come out equal to those methods'."""
+    here, real_model, real_tables = sys.modules[__name__], _model, e238_panel._fake_tables
+    donor = "mimic-sofa-donor_tmatch_20nan"
+
+    def tables(rng: np.random.Generator) -> dict[str, tuple[pd.DataFrame, pd.DataFrame | None, list[str], list[str]]]:
+        made = real_tables(rng)
+        return made | {donor: made["cmc_20nan"]}
+
+    def small_model(learner: str, seed: int) -> Any:
+        return real_model(learner, seed).set_params(**({"n_estimators": 10, "n_jobs": 1} if learner == "forest" else {}))
+
+    items = {Item("cmc_20nan", 7001, 1): {"hyperimpute": "macode", "gain": "knn10"}, Item(donor, 7002, 4): {"hyperimpute": "macode"},
+             Item("vehicle_probit_60nan", 7003, 3): {"hyperimpute": "macode", "gain": "remasker"}}
+    with patch.object(e238_panel, "_fake_tables", tables):
+        prepared = e238_panel._fabricate(root, {item.block: [item.variant] for item in items})
+    complete = {v: t[1] for v, t in tables(np.random.default_rng(0)).items()}
+    e252, e258, e238 = root / "e252", root / "e258", root / "e238"
+    for item, twins in items.items():
+        run_dir = finished_runs(root, B2_ARM[item.block])[(item.variant, item.seed)]
+        for method in (m for m in GPU if m in methods_of("e252", item.variant)):  # the panel's records lie apart from its fills
+            _, record = e252_files(item, [method], run_dir, root)[method]
+            if not record.exists():
+                record.write_bytes(e238_panel.record_path(method, item, root).read_bytes())
+        for method, twin in twins.items():
+            fills, record = e252_files(item, [twin], run_dir, root)[twin]
+            home = root / {"gain": "e253-gain"}.get(method, "e260-hyperimpute-mimic" if item.block == 4 else "e242-hyperimpute") / "csv"
+            (home / "fills").mkdir(parents=True, exist_ok=True)
+            scores = pd.read_csv(record)
+            scores.set_axis([c.replace(f"/{twin}/", f"/{method}/") for c in scores.columns], axis=1).to_csv(home / f"{item.name}.csv", index=False)
+            for k in FOLDS:
+                table = pd.read_csv(fills / f"{item.name}_fold{k}.csv", dtype=str, keep_default_na=False)
+                table[["fold", *KEYS, twin]].rename(columns={twin: method}).to_csv(home / "fills" / f"{item.name}_fold{k}.csv", index=False)
+
+    def attempt(item: Item) -> str:
+        """What stopped the unit, or "" when it wrote its CSV; a stopped unit writes none."""
+        try:
+            run(item.variant, item.seed, "e258")
+        except (SystemExit, ValueError, FileNotFoundError) as stop:
+            assert not list((e258 / "csv").glob(f"{item.name}.*")), stop
+            return str(stop)
+        return ""
+
+    threads = missforest.THREADS
+    with (patch.multiple(here, DEFAULT_ROOT=root, OUT=e238, E252_OUT=e252, E258_OUT=e258, OFFLINE=root / "e238-offline", _model=small_model,
+                         prepare_dataset=lambda spec: prepared[spec.dataset_name], load_complete_sibling=lambda spec: complete[spec.dataset_name],
+                         units_e258=lambda: [(item.variant, item.seed) for item in items]), contextlib.redirect_stdout(io.StringIO())):
+        for item in items:
+            assert "CSV is needed first: missing" in attempt(item)
+        for item, twins in items.items():
+            stage = "full" if item.block == 3 else "e252"
+            run(item.variant, item.seed, stage)
+            earlier = earlier_csvs(item.variant, item.seed)
+            assert stage in earlier, earlier
+            stored = pd.read_csv(earlier[stage])
+            if stage == "full":  # the preview refits the classics, which no fabricated record holds: B2's rows stand for theirs
+                assert "its preview CSV is needed first: missing" in attempt(item)
+                earlier["preview"].parent.mkdir(parents=True)
+                pd.concat([stored[stored["method"] == ("truth" if m == "truth" else "b2")].assign(method=m) for m in STAGES["preview"]]).to_csv(
+                    earlier["preview"], index=False)
+            for stage, path in earlier.items():
+                kept, frame = path.read_bytes(), pd.read_csv(path)
+                for method, by in (("b2", 1e-6), ("truth", -1e-6)):
+                    row = frame.index[(frame["method"] == method) & (frame["learner"] == "mlp") & (frame["fold"] == 2)][0]
+                    moved = frame.copy()
+                    moved.loc[row, "prauc"] += by
+                    moved.to_csv(path, index=False)
+                    assert f"fold 2: B2 or the truth reads unlike its {stage} CSV, by up to 1.00e-06" in attempt(item)
+                frame.iloc[1:].to_csv(path, index=False)
+                assert f"its {stage} CSV is needed first: incomplete" in attempt(item)
+                path.write_bytes(kept)
+            for method, (fills, record) in e258_files(item, tuple(twins), root).items():
+                spoilt = fills / f"{item.name}_fold1.csv"
+                kept = spoilt.read_bytes()
+                table = pd.read_csv(spoilt, dtype=str, keep_default_na=False)
+                first = int(np.flatnonzero(table["kind"] == NUMERICAL)[0])
+                table[method] = [str(float(x) + 1.0) if i == first else x for i, x in enumerate(table[method])]
+                table.to_csv(spoilt, index=False)
+                assert f"{method}: rescored impute_score off its logged value" in attempt(item)
+                spoilt.unlink()
+                assert "does not hold the five fills" in attempt(item)
+                assert f"Missing, {method}: {item.name}." in input_coverage(root, "e258")[0]
+                spoilt.write_bytes(kept)
+            assert attempt(item) == ""
+            found = pd.read_csv(e258 / "csv" / f"{item.name}.csv")
+            assert set(found["method"]) == {"truth", "b2", *twins} and len(found) == 5 * 4 * (2 + len(twins))
+            order = ["fold", "learner"]
+            for method, twin in ({"truth": "truth", "b2": "b2"} | twins).items():
+                a, b = (frame.loc[frame["method"] == m, [*order, "f1", "prauc", "ari", "n_cells"]].sort_values(order, ignore_index=True)
+                        for frame, m in ((found, method), (stored, twin)))
+                pd.testing.assert_frame_equal(a, b, check_exact=True)
+        text, ready = coverage_e258(root)
+        assert ready and "| b2 | 3 / 3 |" in text and "| hyperimpute | 3 / 3 |" in text and "| gain | 2 / 2 |" in text and "Missing" not in text, text
+        assert "CSVs exist: 3 / 3\n" in text and "with a CSV: 3 / 3" in text, text
+        for path in (root / "e253-gain" / "csv" / "fills" / "cmc_20nan_s7001_fold3.csv", e258 / "csv" / "cmc_20nan_s7001.csv"):
+            kept = path.read_bytes()
+            path.unlink()
+            assert not coverage_e258(root)[1], path
+            path.write_bytes(kept)
+        (e238 / "preview" / "csv" / "vehicle_probit_60nan_s7003.csv").unlink()
+        text, ready = coverage_e258(root)
+        assert not ready and "CSVs exist: 2 / 3\n" in text and "with a CSV: 3 / 3" in text, text
+        finished = e258 / "csv" / "cmc_20nan_s7001.csv"
+        finished.write_text("kept")
+        run("cmc_20nan", 7001, "e258")
+        assert finished.read_text() == "kept"  # a finished unit is skipped
+    missforest.THREADS = threads
+
+
+def _selftest_e258_rules() -> None:
+    """``refit_gap`` on every measure and on what one side lacks; a cell's pairing and its old t; the exit codes of ``main``."""
+    here = sys.modules[__name__]
+    one = pd.DataFrame({"fold": 1, "learner": ["mlp", "kmeans"] * 2, "method": ["b2", "b2", "truth", "truth"], "f1": [0.5, np.nan] * 2,
+                        "prauc": [0.5, np.nan] * 2, "ari": [np.nan, 0.5] * 2})
+    assert refit_gap(one, one.sample(frac=1.0, random_state=0)) == 0.0
+    assert np.isclose(refit_gap(one, one.assign(ari=one["ari"] + 0.25)), 0.25)
+    for learner, by, wanted in (("forest", 5e-5, 0.0), ("forest", 2e-4, 2e-4), ("logistic", 5e-5, 5e-5)):
+        tree = one.replace({"learner": {"mlp": learner}})
+        assert np.isclose(refit_gap(tree, tree.assign(prauc=tree["prauc"] + by)), wanted, atol=1e-12)
+    assert refit_gap(one, one.iloc[1:]) == refit_gap(one, one.assign(f1=np.nan)) == float("inf")
+
+    # B2 moves far more over the pairs than its gap to the method, so only the right pairing sees the gap; and the third seed
+    # disagrees, which only the old t minds: every fold's mean and the pooled interval are above zero
+    b2 = np.random.default_rng(0).permutation(15) / 10
+    for last, old in ((0.004, "(1/0/0)"), (-0.0001, "(0/1/0)")):
+        gap = np.repeat([0.005, 0.005, last], 5) + np.tile([0.0, 0.00001, 0.0, 0.00001, 0.0], 3)
+        index = pd.DataFrame([{"variant": "v", "seed": s, "fold": k, "learner": "mlp"} for s, k in product(SEEDS, FOLDS)])
+        rows = pd.concat([index.assign(method="b2", f1=b2), index.assign(method="gain", f1=b2 - gap).iloc[::-1]])
+        assert _tally_cell(rows, "gain", "mlp", "f1", RATIOS, old_t=True) == f"{gap.mean():+.4f} (1/0/0) · (1/0/0) · {old}"
+
+    def code(*argv: str) -> object:
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                main(list(argv))
+            except SystemExit as stop:
+                return stop.code
+        return None
+
+    with patch.multiple(here, provenance=lambda argv: ("# t\n\nRead now, 4 processes.", ""), tally_e258=lambda: ("", 1)):
+        assert code("tally", "e258") == 1
+    for e252, e258 in product((True, False), repeat=2):
+        with patch.multiple(here, units_e252=lambda: [], input_coverage=lambda root: ("", e252), coverage_e258=lambda root: ("", e258)):
+            assert code("coverage") == (0 if e252 and e258 else 3)
+
+
+def _selftest_e258() -> None:
+    """The rules and the unit runs above, then the tally over 225 fabricated units whose gaps to B2 are set by hand."""
+    here = sys.modules[__name__]
+    _selftest_e258_rules()
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        _selftest_e258_run(root / "run")
+        # the three rules apart: HyperImpute between the 1/4 and 2/7 margins (better, none, better), GAIN inside both on the
+        # other side (none, none, worse by the old t)
+        noise = np.tile([-1.0, 1.0, -1.0, 1.0, 0.0], 3)
+        quarter, sevenths = (noise.std(ddof=1) * 2.1448 * np.sqrt(1 / 15 + ratio) for ratio in RATIOS)
+        edge, inside = 0.01 * (noise + (quarter + sevenths) / 2), -0.01 * (noise + 0.99 * quarter)
+        pairs = units_e258()
+        names = list(dict.fromkeys(group_of(v) for v, _ in pairs))
+        with patch.multiple(here, OUT=root / "e238", E252_OUT=root / "e252", E258_OUT=root / "e258"):
+            for variant, seed in pairs:
+                at, n = slice(5 * SEEDS.index(seed), 5 * SEEDS.index(seed) + 5), names.index(group_of(variant)) + 1
+                gap: dict[str, Any] = {"hyperimpute": edge[at], "gain": inside[at], "truth": -0.2, "knn10": 0.01 * n, "macode": -0.01 * n, "remasker": 0.1}
+                for stage, path in {"e258": root / "e258" / "csv" / f"{variant}_s{seed}.csv", **earlier_csvs(variant, seed)}.items():
+                    parts = []
+                    for method, learner in product(methods_of(stage, variant), (*LEARNERS, "kmeans")):
+                        shown = ("ari",) if learner == "kmeans" else ("f1", "prauc")
+                        gap["missforest"] = np.array([0.0, 0.0, 0.0, 0.0, 0.2 if learner == "mlp" else 0.1])  # skewed: a mean, per learner
+                        parts.append(pd.DataFrame({"fold": FOLDS, "method": method, "learner": learner,
+                                                   **{m: 0.5 - gap.get(method, 0.0) if m in shown else np.nan for m in ("f1", "prauc", "ari")}}))
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    pd.concat(parts).assign(variant=variant, seed=seed).to_csv(path, index=False)
+            text, code = tally_e258()
+            assert code == 0 and "every unit (largest difference 0.0e+00; the forest's PR-AUC" in text, text
+            sizes = {"MAR": 4, "MIMIC": 3, "20nan": 16, "40nan": 16, "Block 1 · 60nan": 12, "Block 1 · 80nan": 12, "Block 2 · 60nan": 4,
+                     "Block 2 · 80nan": 4, "Block 3 · probit_60nan": 4}
+            assert set(names) == set(sizes) and names[:4] == list(GROUPS.values()), names
+            numerical = {name: len({v for v, _ in pairs if group_of(v) == name and numerical_only(table_of(v))}) for name in names}
+            sections = {part.split("\n", 1)[0]: part.splitlines() for part in text.split("\n## ")}
+            for n, name in enumerate(names, start=1):
+                m = sizes[name]
+                won, even, lost = f"({m}/0/0)", f"(0/{m}/0)", f"(0/0/{m})"
+                against, every = sections[f"{name} ({m} variants)"], sections[f"{name}, every method"]
+                assert f"| HyperImpute (transductive) | {' | '.join([f'{edge.mean():+.4f} {won} · {even} · {won}'] * 7)} |" in against, against
+                expected = {"truth": f"0.7000 {lost}", "b2": "0.5000", "mean_mode": f"0.5000 {even}", "tabpfn": f"0.5000 {even}",
+                            "knn10": f"{0.5 - 0.01 * n:.4f} {won}", "macode": f"{0.5 + 0.01 * n:.4f} {lost}",
+                            "HyperImpute (transductive)": f"{0.5 - edge.mean():.4f} {won}"}
+                if name == "MIMIC":
+                    assert not any(line.startswith(("| GAIN", "| remasker")) for line in against + every), every
+                else:
+                    assert f"| GAIN (inductive) | {' | '.join([f'{inside.mean():+.4f} {even} · {even} · {lost}'] * 7)} |" in against, against
+                    expected["GAIN (inductive)"] = f"{0.5 - inside.mean():.4f} {even}"
+                for method, cell in expected.items():
+                    assert f"| {method} | {m} | {' | '.join([cell] * 7)} |" in every, (method, cell, every)
+                skewed = [f"{x} {even}" for x in ("0.4800", "0.4800", "0.4600", "0.4600", "0.4800", "0.4800", "0.4800")]
+                assert f"| missforest | {m} | {' | '.join(skewed)} |" in every, every
+                if name != "MIMIC":
+                    r = numerical[name]
+                    assert f"| remasker | {r} | {' | '.join([f'0.4000 ({r}/0/0)'] * 7)} |" in every, every
+                assert sum(line.startswith("| ") for line in every) == 1 + (10 if name == "MIMIC" else 12), every  # each method once
+
+            unit = ("letter_60nan", 7002)
+            for path, why in ((root / "e258" / "csv" / "letter_60nan_s7002.csv", "e258 missing"), (earlier_csvs(*unit)["full"], "full missing")):
+                kept = path.read_bytes()
+                path.unlink()
+                text, code = tally_e258()
+                path.write_bytes(kept)
+                assert code == 3 and "224 / 225 units" in text and f"letter_60nan 7002 ({why})" in text and "| Block 2 · 60nan | 11 / 12 |" in text, text
+                assert "0.5000" not in text and "+0." not in text and "knn10" not in text, text
+            frame = pd.read_csv(path)
+            frame.assign(f1=frame["f1"] + 1e-6 * (frame["method"] == "b2")).to_csv(path, index=False)
+            text, code = tally_e258()
+            assert code == 1 and "within 1e-09: letter_60nan 7002 (full)." in text and "0.5000" not in text and "+0." not in text, text
+        with (patch.multiple(here, E258_OUT=root / "nowhere", provenance=lambda argv: ("# t\n\nRead now, 4 processes.", "not committed")),
+              contextlib.redirect_stdout(io.StringIO()) as printed):
+            try:
+                main(["tally", "e258"])
+            except SystemExit as stop:
+                assert stop.code == "read refused: not committed" and not printed.getvalue(), stop
+            else:
+                raise AssertionError("selftest: uncommitted code was not refused")
+
+
 def main(argv: list[str]) -> None:
     if argv[:1] == ["--selftest"]:
         selftest()
@@ -794,7 +1160,7 @@ def main(argv: list[str]) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("units")
     listing.add_argument("--stage", choices=tuple(STAGES), default="preview")
-    commands.add_parser("coverage")  # E252's
+    commands.add_parser("coverage")  # E252's, then E258's
     one = commands.add_parser("run")
     one.add_argument("variant")
     one.add_argument("seed", type=int)
@@ -804,25 +1170,30 @@ def main(argv: list[str]) -> None:
     read.add_argument("stage", choices=tuple(STAGES))
     args = parser.parse_args(argv)
     if args.command == "units":
-        print("\n".join(f"{variant} {seed}" for variant, seed in (units_e252() if args.stage == "e252" else units())))
+        print("\n".join(f"{variant} {seed}" for variant, seed in {"e252": units_e252, "e258": units_e258}.get(args.stage, units)()))
     elif args.command == "coverage":
         inputs, ready = input_coverage(DEFAULT_ROOT)
         ended = [f"{v} {s}" for v, s in units_e252() if (E252_OUT / "csv" / f"{v}_s{s}.csv").exists()]
         print(f"{inputs}\n\nE252 units with a CSV: {len(ended)} / {len(units_e252())}")
-        raise SystemExit(0 if ready and len(ended) == len(units_e252()) else 3)
+        text, ready_e258 = coverage_e258(DEFAULT_ROOT)
+        print(f"\n## E258\n\n{text}")
+        raise SystemExit(0 if ready and ready_e258 and len(ended) == len(units_e252()) else 3)
     elif args.command == "run":
         only = args.methods.split(",") if args.methods else None
-        if only is not None and not set(only) <= set(STAGES["preview"]) | set(STAGES["full"]):
+        known = STAGES["e258"] if args.stage == "e258" else (*STAGES["preview"], *STAGES["full"])
+        if only is not None and not set(only) <= set(known):
             raise SystemExit(f"unknown method in {args.methods}")
         run(args.variant, args.seed, args.stage, only)
-    elif args.stage == "e252":
+    elif args.stage in ("e252", "e258"):
         head, refused = provenance(["e238_downstream.py", *argv])
         if refused:
             raise SystemExit(f"read refused: {refused}")
         # the panel's "Read <when> from commit <c>, command <argv>, <n> processes." without its own title and pool size
         origin = head.split("\n\n", 1)[1].rsplit(", ", 1)[0]
-        text, code = tally_e252(E252_OUT / "csv")
-        print(f"# E252: the short downstream reading on MAR, MIMIC transplants and MCAR 20/40nan (ticket 126)\n\n{origin}.\n\n{text}")
+        title, (text, code) = (("E252: the short downstream reading on MAR, MIMIC transplants and MCAR 20/40nan (ticket 126)", tally_e252(E252_OUT / "csv"))
+                               if args.stage == "e252" else
+                               ("E258: the short downstream reading of HyperImpute's (transductive) and GAIN's (inductive) fills (ticket 128)", tally_e258()))
+        print(f"# {title}\n\n{origin}.\n\n{text}")
         raise SystemExit(code)
     else:
         tally(args.stage)
