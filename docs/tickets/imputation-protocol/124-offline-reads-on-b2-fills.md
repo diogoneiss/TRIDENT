@@ -78,6 +78,16 @@ The user gave the protocol's formula. It **replaces** the paragraph "Separated" 
 - No table or seed is fresh: B2 was chosen after E236's Block 2 ablation, and every score behind these fills has been read. The bias shift (E244) and
   the dispersion ratio and mixture (E245) have not been computed for B2.
 
+## Choices of the committed readers (agent's, written 2026-12-23 02:49 GMT-3, before any of these reads)
+
+The ticket left these open; the readers of commit `8977b5b` fix them.
+
+- **E243:** the gap of the call is E238's, the mean over the 15 folds of (B2 − opponent) / opponent; the ratio of the means is beside, without a call.
+- **E244 (and E251):** when the conditions of supported and refuted both hold, the call is refuted. A tie in |mean Δ| is not first. A classic whose fill fails the
+  gate loses that seed only and is ranked on its remaining folds; if B2's own ledger fails, nothing is read.
+- **E245:** |r − 1| is taken per fold and paired by fold. Supported means B2 closer to 1 with p < 0.05, refuted TabPFN v2 closer with p < 0.05, mixed otherwise.
+- **The reads run from a clean worktree at the commit,** because other files of the main checkout are being edited; every report names its commit.
+
 ## Outcome
 
 (open)
