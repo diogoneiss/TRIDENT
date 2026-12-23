@@ -39,6 +39,18 @@ Written and committed before any of these reads. Nothing is trained: B2's fills 
 - **Call, 4 tables:** supported if B2 is first on at least 3 and separated on at least 2; refuted if behind on at least 2; mixed otherwise.
 - **Beside, no call:** a second ranking that adds TabPFN v2, ReMasker and MaCoDE; the share of columns filled below the truth.
 
+### Amendment 2026-12-23 02:07 GMT-3, before the read, no value seen: E244's exact rule (also E251's)
+
+The user gave the protocol's formula. It **replaces** the paragraph "Separated" and "behind" above. No absolute value is taken fold by fold.
+
+- **Rank** the 10 methods (B2 and the nine classics) by |mean Δ|, Δ being the shift and the mean over the 15 (seed, fold) values.
+- **Orient** each method's fold values by the sign of its **own** mean: sign(mean Δ) × Δ of the fold; their mean is |mean Δ|.
+- **Difference per fold:** classic − B2 of the oriented values, with the Nadeau–Bengio interval. Above 0, B2 is closer to zero.
+- **Separated:** B2 is first and the interval against the **second-ranked** method lies above 0.
+- **Behind:** **some** of the nine classics has a smaller |mean Δ| than B2 and an interval that lies below 0.
+- The thresholds of the calls do not change (E244: first on ≥ 3 of 4 and separated on ≥ 2; E251: first on ≥ 4 of 5 and separated on ≥ 2; refuted when behind on
+  ≥ 2, in both).
+
 ## E245 · X27 (S2): dispersion of the fills, and an equal-weight mixture, against TabPFN v2
 
 - **Quantity:** r, the spread of the fills over the spread of the truth: per numerical column the ratio of standard deviations over the scored cells,

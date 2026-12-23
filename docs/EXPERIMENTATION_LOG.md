@@ -7575,6 +7575,8 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** induced `impute_score`. Block 1: Wilcoxon over the 12 tables, Holm over the protocol's 5 opponents (5p as
   its upper bound until all are read), the 48-variant tally beside; Blocks 2 and 3: at least half better and at most 1 worse;
   `dist_score`, `sw_score` and MAE beside; a second read with failed folds at 1.0 if any fold fails.
+- **Amendment 2026-12-23 02:07 GMT-3, before the read:** the user set the Holm family to the opponents this batch runs, HyperImpute and GAIN (HyperImpute alone if GAIN stops at its S0);
+  raw p and 5p beside, the latter descriptive.
 - **Sources:** ticket [123](tickets/imputation-protocol/123-hyperimpute-on-b2-folds.md); `docs/reports/hyperimpute-s0.md`.
 
 ### E243 · B2 against the best strong classic on distribution (X28) (pre-registered 2026-12-23 GMT-3)
@@ -7591,6 +7593,8 @@ fails when an entry has no row or a row no entry.
 - **Hypothesis:** under MNAR every imputer falls below the truth; B2 falls least.
 - **Scenarios:** no training; `probit_60nan` against `60nan` on `biodeg`, `vehicle`, `pendigits`, `letter`; B2 and the nine classics, in units of the complete table's training-row spread.
 - **Measures and decision rule:** supported if B2 ranks first on at least 3 of 4 tables and is separated on at least 2; refuted if behind on at least 2; a ranking with TabPFN v2, ReMasker and MaCoDE beside.
+- **Amendment 2026-12-23 02:07 GMT-3, before the read:** the protocol's formula: rank by |mean Δ|, orient each method's fold values by the sign of its own mean, no fold-wise absolute value;
+  separated is against the second-ranked method, behind is against any classic closer to zero.
 - **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
 
 ### E245 · Dispersion and an equal-weight mixture against TabPFN v2 (X27 / S2) (pre-registered 2026-12-23 GMT-3)
@@ -7631,6 +7635,8 @@ fails when an entry has no row or a row no entry.
 - **Hypothesis:** B2's gap to the strong classics is the same under MAR as when the same columns lose cells uniformly.
 - **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `marfctl_60nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM; tuned baselines on the controls, medusa1's CPU.
 - **Measures and decision rule:** fold-paired (B2 − `strong`, the best of the strong classics and TabPFN v2) under `marf_60nan` minus the same under `marfctl_60nan`, per table; `bar` secondary.
+- **Amendment 2026-12-23 02:07 GMT-3, before the read:** the protocol's rule: supported (MAR costs B2 ground) if worse on at least 2 tables and better on none; no cost detected (low power) if
+  worse on none; mixed otherwise; no refuted.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E250 · MNAR at 80nan (X32) (pre-registered 2026-12-23 GMT-3)
@@ -7647,6 +7653,7 @@ fails when an entry has no row or a row no entry.
 - **Hypothesis:** E244's, on five new pairs.
 - **Scenarios:** 33 B2 runs and 33 TabPFN v2 fits on 11 variants of `biodeg`, `vehicle`, `kc2`, `spambase`, SLURM, whatever E244 says; the classics' fills on medusa1's CPU. `kc2` and `spambase` are exploration tables.
 - **Measures and decision rule:** supported if B2 ranks first on at least 4 of 5 pairs and is separated on at least 2; refuted if behind on at least 2; B2 against `bar` on the 5 `probit` variants, tally rule; the slope curve on `biodeg_60nan` beside.
+- **Amendment 2026-12-23 02:07 GMT-3, before the read:** ranking, separated and behind as amended in E244.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E252 · Downstream reading on MAR, MIMIC and low rates (X36) (pre-registered 2026-12-23 GMT-3)

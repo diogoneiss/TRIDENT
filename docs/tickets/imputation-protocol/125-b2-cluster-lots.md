@@ -46,6 +46,18 @@ seeds 7001–7003, five folds, `fold_preprocessing=fold`, read at H. Every TabPF
 - **Reading (agent's choice; the message gives no thresholds):** per table, below 0, above 0 or no difference by the interval; the four counts are
   reported with the tally rule's word.
 
+### Amendment 2026-12-23 02:07 GMT-3, before any read: E249's own rule, without a "refuted"
+
+The user gave the protocol's rule. It **replaces** the "Reading (agent's choice)" above, for (B2 − `strong`) and, as the secondary, for (B2 − `bar`), each on
+`marf_60nan` minus `marfctl_60nan`. A table is "worse" when the interval of that difference lies above 0, "better" when below.
+
+- **supported** (MAR costs B2 ground): worse on at least 2 of the 4 tables and better on none;
+- **no cost detected (low power)**: worse on none; there is no "refuted";
+- **mixed**: every other case.
+
+`strong` includes TabPFN v2, as written. The user confirmed E250's tally rule, E248's rule (`sw_score` primary, `impute_score` and `dist_score` beside) and
+E252's 96 units at 20 and 40nan.
+
 ## E250 · X32: MNAR at 80nan
 
 - **Runs:** B2 and TabPFN v2 on `{vehicle,biodeg,pendigits,letter}_probit_80nan` (12 + 12). `datasets/generate_mnar.py --pct 0.8` wrote the four tables today.
@@ -57,7 +69,7 @@ seeds 7001–7003, five folds, `fold_preprocessing=fold`, read at H. Every TabPF
 - **The author's decision C, fixed before E244 is read:** the 33 B2 runs are done whatever E244 says; with them 33 TabPFN v2 fits (add-on F).
 - **Runs, 11 variants × 3 seeds:** `biodeg_probit_20nan`, `vehicle_probit_20nan`, `kc2_probit_20nan`, `kc2_20nan`, `kc2_probit_60nan`, `kc2_60nan`, `spambase_probit_60nan`,
   `spambase_60nan`, `biodeg_probit0p25_60nan`, `biodeg_probit1p0_60nan`, `biodeg_probit2p0_60nan`. The classics' fills come from `classics_run.py` on medusa1's CPU.
-- **Primary:** E244's signed bias shift, unit, ranking and definitions, on the 5 new pairs (`biodeg`, `vehicle` and `kc2` at 20nan; `kc2` and `spambase` at 60nan):
+- **Primary:** E244's signed bias shift, unit, ranking and definitions (as amended in [124](124-offline-reads-on-b2-fills.md)), on the 5 new pairs (`biodeg`, `vehicle` and `kc2` at 20nan; `kc2` and `spambase` at 60nan):
   supported if B2 is first on at least 4 and separated on at least 2; refuted if behind on at least 2; mixed otherwise.
 - **Secondary:** B2 against `bar` on the 5 `probit` variants, the tally rule. Secondary: the shift along the slope on `biodeg_60nan` (0.25, 0.5, 1.0, 2.0), no call.
   B2 against TabPFN v2 is descriptive.

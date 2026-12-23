@@ -42,6 +42,17 @@ Written and committed before any item of the grid ran and before any HyperImpute
   fill's), and both are printed. The scorer refuses an item with a failed fold today; that path is written, tested and committed before
   the read, only if a fold fails. A failed fold is not rerun without the user's go.
 
+### Amendment 2026-12-23 02:07 GMT-3, before the read, no score seen (216 items scored into files, none opened)
+
+The user's correction of the family: "NÃO use família de 5 como primária para este lote, porque `mice` e `DiffPuter` não estão neste pacote." It **replaces**
+the Holm rule above:
+
+- **Family:** the opponents this batch actually runs, HyperImpute and GAIN: the smaller p times 2, the larger times 1 (and never below the smaller's). If GAIN
+  stops at its S0 and its grid does not run, the family is HyperImpute alone.
+- **If HyperImpute is read before GAIN's fate is known (agent's choice):** p ≥ 0.05 is "no call" and 2p < 0.05 is "B2 ahead" or "behind" whatever GAIN gives;
+  in between, the call waits for GAIN and is written then, by the rule above.
+- **Beside:** the raw p, and 5p as a descriptive reference only, without a call.
+
 ## Checks before the read (no score printed)
 
 - 216 items ended; every ok fold's `fills.csv` holds each missing test cell once, finite or a training category.
