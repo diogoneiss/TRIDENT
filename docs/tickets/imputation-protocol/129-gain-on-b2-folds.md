@@ -42,4 +42,13 @@ beside; the 48-variant tally; Blocks 2 and 3 by the tally rule; `dist_score`, `s
 
 ## Outcome
 
-(open)
+Read once, 2026-12-23 03:38 GMT-3, at `0f11940`: [report](../../reports/e253-gain.md). 1,080 folds, 0 failed.
+
+| block | better / none / worse | call |
+|---|---|---|
+| 1 | 44 / 4 / 0 of 48 | **B2 ahead**: raw p 0.000488, Holm p 0.000977, median table gap −24.2% |
+| 2 | 16 / 0 / 0 of 16 | **supported** |
+| 3 | 8 / 0 / 0 of 8 | **supported** |
+
+- HyperImpute's Block 1 after Holm: p 0.0522, **no call**, as in [123](123-hyperimpute-on-b2-folds.md).
+- Beside: `dist_score` 34 / 9 / 5 and `sw_score` 33 / 13 / 2 on Block 1; better on every variant of Blocks 2 and 3.

@@ -53,4 +53,20 @@ clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fi
 - **S34:** the masked test cells' score ranks the 8 variants above 1.0 over the other 40 (AUC 1.00). MCAR only, and looked for after the fact.
 - **B-17:** 9 / 4 / 3 of 16 against the class-conditional mean/mode; the three worse are `tic-tac-toe`, `cmc` and `splice` at 80nan.
 
-E258 and E260: open.
+**E260, read once 2026-12-23 03:38 GMT-3 at `0f11940`** ([report](../../reports/e260-hyperimpute-mimic.md)), descriptive: B2 better in `impute_score` on the three
+(`mimic-sofa` −23.8%, `mimic-cardio` −18.0%, `mimic-wide` −15.1%); `sw_score` worse on `mimic-wide` (+11.9%).
+
+**Sinkhorn, S0 of 2026-12-23 02:31 to 03:33 GMT-3** (`/scratch/diogoneiss/explore/sinkhorn-s0/s0.json`): clean (11 folds, finite fills, 500 of 500 updates, no NaN), mean/mode equal to B2's at
+1e-6, `spambase_20nan` RMSE 0.938 against 0.998 for mean/mode, slowest fold 14 minutes. **The grid does not fit:** 5.0 h on 28 workers, limit 2 h. It stops here.
+
+| variant, fold 1, one thread | seconds |
+|---|---|
+| `climate-model-simulation-crashes_20nan` | 23 |
+| `letter_80nan` | 251 |
+| `letter_40nan` | 545 |
+| `texture_60nan` | 782 |
+
+About half of the time went to the system returning and asking again for memory. With two allocator variables set (`MALLOC_MMAP_THRESHOLD_`, `MALLOC_TRIM_THRESHOLD_`) three folds gave
+byte-identical fills in 245 to 270 s, which would project to 1.5 to 1.9 h, not measured under 28 workers.
+
+E258: open.

@@ -289,14 +289,14 @@ fails when an entry has no row or a row no entry.
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
-| E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | in progress | |
+| E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | supported | B2 ahead of GAIN on Block 1 (Holm p 0.00098, 44/4/0) and supported on Blocks 2 (16/0/0) and 3 (8/0/0); HyperImpute's Block 1 stays without a call |
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | in progress | |
 | E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | in progress | |
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
-| E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | in progress | |
+| E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 
 ## Entries
 
@@ -7686,10 +7686,12 @@ fails when an entry has no row or a row no entry.
 
 ### E253 · B2 against GAIN on Blocks 1–3 (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (supported)
 - **Hypothesis:** B2 imputes better than GAIN (`loss_alpha` 100, 10,000 iterations, inductive) on the same folds.
 - **Scenarios:** 216 items (Blocks 1–3, seeds 7001–7003, five folds) on medusa1's CPU; S0 green, −0.24% against the official code.
 - **Measures and decision rule:** E242's: Wilcoxon over 12 tables on `impute_score`, Holm over HyperImpute and GAIN; tallies on Blocks 2 and 3; other scores beside.
+- **Results:** 216 items, 1,080 folds, 0 failed. Block 1: median table gap −24.2%, raw p 0.000488, Holm p 0.000977, 44 / 4 / 0 of 48. Block 2 16 / 0 / 0, Block 3 8 / 0 / 0 (MAR and MNAR 4 / 0 / 0 each). HyperImpute after Holm: p 0.0522, no call. Beside, `dist_score` 34 / 9 / 5 and `sw_score` 33 / 13 / 2 on Block 1; GAIN is closer to the truth's distribution on `climate-model-simulation-crashes` and `splice` at some rates.
+- **Conclusion:** **B2 ahead on Block 1, supported on Blocks 2 and 3.** GAIN runs with the corrected `loss_alpha` of 100 and without tuning.
 - **Sources:** ticket [129](tickets/imputation-protocol/129-gain-on-b2-folds.md).
 
 ### E254 · Sensitivity of B2 to its hyperparameters (pre-registered 2026-12-23 GMT-3)
@@ -7744,8 +7746,10 @@ fails when an entry has no row or a row no entry.
 
 ### E260 · HyperImpute on Block 4's transplants (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** `tmatch_20nan` on 3 donor tables, 9 items, medusa1 CPU, transductive.
 - **Measures and decision rule:** B2 against it in `impute_score`, MAE, `dist_score`, `sw_score`; no call.
+- **Results:** 9 items, 45 folds, 0 failed. `impute_score`: `mimic-sofa` −23.8%, `mimic-cardio` −18.0%, `mimic-wide` −15.1%, all better; MAE the same way (−17 to −30%). `dist_score`: better on `mimic-wide`, none on the other two. `sw_score`: better on `mimic-cardio`, none on `mimic-sofa`, worse on `mimic-wide`.
+- **Conclusion:** Descriptive, no call. HyperImpute scores above 1.0, behind mean/mode, on all three.
 - **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).

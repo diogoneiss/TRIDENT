@@ -40,6 +40,13 @@ B2's configuration does not change on them.** The user's go of 2026-12-23: "adic
 
 Each is read once, when all its runs have ended, by a reader committed with its selftest before. Lists and SHA-256 manifests: `/scratch/diogoneiss/explore/e254-lists/`.
 
+## Choices of the committed reader (agent's, written 2026-12-23 03:03 GMT-3, before any read)
+
+- A run counts only if its recorded configuration is B2's plus exactly its arm's change. A failed check or a missing or FAILED run keeps that study unread.
+- **E254:** seconds compare seed 7001 only, the one `e254-ref` has: the median fold's decoder loop, read from the run's log. `total_seconds` also times the live baselines, which only the
+  first run on a host pays for.
+- **E256:** `biodeg_60nan` has no not-MIWAE run, so the page shows E244's signed bias on each MNAR variant, not its shift; slope 0.5 comes from E237 and E238.
+
 ## Outcome
 
 (open)
