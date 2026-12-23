@@ -294,7 +294,7 @@ fails when an entry has no row or a row no entry.
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | in progress | |
 | E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
-| E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | in progress | |
+| E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | done | Descriptive: downstream, B2's fills read better than GAIN's in every group's median (worse on at most 1 variant); against HyperImpute mostly level, better on more variants than worse |
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 
@@ -7728,10 +7728,12 @@ fails when an entry has no row or a row no entry.
 
 ### E258 · Downstream of HyperImpute's and GAIN's fills (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** E238's 108 units and E252's 117, medusa1 CPU.
 - **Measures and decision rule:** macro-F1, PR-AUC, ARI against B2, medians and tallies; no call.
+- **Results:** 225 of 225 units, 0 stopped; the refitted B2 and truth equal the stored ones. Seven readings (LR, MLP and RF by macro-F1 and PR-AUC, KMeans by ARI), nine groups of variants. Against GAIN: every median positive, worse on at most 1 variant of a group; MAR and MNAR logistic macro-F1 +0.208 and +0.227, 4 / 0 / 0 each. Against HyperImpute: medians from −0.0075 to +0.0578, worse on at most 3 of 16 variants (40nan, MLP macro-F1, 5 / 8 / 3); on MNAR 2 or 3 better of 4 and none worse.
+- **Conclusion:** Descriptive, no call, no Holm. HyperImpute is transductive and GAIN inductive; GAIN has no fills on MIMIC.
 - **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
 
 ### E259 · Three diagnostics on saved results (pre-registered 2026-12-23 GMT-3)
