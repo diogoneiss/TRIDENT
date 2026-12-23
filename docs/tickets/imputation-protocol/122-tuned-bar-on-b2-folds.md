@@ -64,7 +64,7 @@ E237)"). They **replace** the block calls marked "agent's choice", the masked ba
 - **Disclosure:** the thresholds were given after this ticket had stated that Block 1 could not be "supported" under E237's, and with E237's
   29 / 13 / 6 against the untuned bar known. With them it still can: at most 29 wins (≥ 26 needed) and at least 6 losses (≤ 6 allowed),
   so only if tuning adds no loss and removes at most 3 wins. This supersedes the "cannot be supported" sentence below.
-- **Where the thresholds come from (note of 2026-12-22 23:16 GMT-3, before the read):** the user states that ≥ 26 / ≤ 6 were already frozen in
+- **Where the thresholds come from (note of 2026-12-22 23:15 GMT-3, before the read):** the user states that ≥ 26 / ≤ 6 were already frozen in
   the wiki's commit `eac6645` (`projects/trident/protocol-b2-reads.md`) before E241 started, and were missing from this ticket's first
   version only because that file is not on medusa1. The wiki is not on this machine, so the agent has not checked the commit or its date.
 
@@ -98,4 +98,18 @@ E237)"). They **replace** the block calls marked "agent's choice", the masked ba
 
 ## Outcome
 
-Pending.
+**Read once on 2026-12-22 23:43 GMT-3** with the reader at `d8f988c`: 168 of 168 items done, none failed; mean/mode equal to B2's runs on all 56
+variants (`offline_mean_mode_check.py`, exit 0). About 54 worker-hours, 2h28 of wall time. Report: `docs/reports/e241-tuned-bar.md`.
+
+- **Primary, Block 1, double requirement against the oracle tuned bar, NB 1/4: MIXED**, win / neither / loss **21 / 18 / 9** of 48. Beside it,
+  the fair comparison with H (masked bar): 21 / 20 / 7, which the same thresholds would also call mixed. At 2/7: 21 / 21 / 6 and 20 / 23 / 5.
+- **Secondary, Block 1, Wilcoxon over the 12 tables against the oracle tuned bar alone: no call** (median table gap −3.0%, p = 0.077).
+  Against the masked bar, beside: −3.2%, p = 0.042, B2 ahead.
+- **Secondary, Block 3, double requirement: SUPPORTED**, 6 / 2 / 0 of 8 with either bar; MNAR 4 / 0 / 0, MAR 2 / 2 / 0.
+- **What tuning changed against E237's 29 / 13 / 6:** 8 wins lost (`churn` at every rate, `cmc` 20 and 40nan, `diabetes_40nan`,
+  `tic-tac-toe_40nan`) and 3 losses added with the oracle bar (`churn_80nan`, `diabetes_60nan`, `diabetes_80nan`), 1 with the masked bar
+  (`diabetes_60nan`).
+- **Where the 9 losses are:** `splice` at every rate, `diabetes` 60 and 80nan, `climate-model-simulation-crashes_20nan`, `tic-tac-toe_80nan`,
+  `churn_80nan`. B2 wins every rate of `texture`, `mfeat-zernike` and `wall-robot-navigation`.
+- In three of the losses (`climate` 20nan, `tic-tac-toe` 80nan and, with the masked bar, `splice` 80nan) the bar is mean/mode itself:
+  there B2 is worse than imputing the mean or mode.

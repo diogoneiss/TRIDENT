@@ -277,7 +277,7 @@ fails when an entry has no row or a row no entry.
 | E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 – 2026-12-20 | done (B2 ahead of MaCoDE, ReMasker, not-MIWAE) | B2 ahead of MaCoDE (Block 1 p 0.000977, 39/9/0; Blocks 2–3 15/0/1, 8/0/0), ReMasker (16/0/0, 8/0/0) and not-MIWAE (2/1/1, worse on vehicle); MaCoDE's dist_score better on 21/48 Block 1 variants (+8.9%) and 5/16 in Block 2 (3/8/5), ReMasker's at Block 2 80nan (+25.1%); downstream (descriptive) B2's fill reads better than the classics (one missForest median −0.0029), MaCoDE and ReMasker but not TabPFN v2 (ahead on PR-AUC in Block 1 and Block 2 80nan), far from truth; descriptive; ADR 0039 stands |
 | E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | done | None on its own: four mixed calls (row mask 5/7/4, better at 80nan and worse at 20–40nan; PLE 4/12/0; GELU 0/16/0; no pre-training 1/15/0 at 41% less training time) |
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
-| E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | in progress | |
+| E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | done | Block 1 mixed (21/18/9 of 48 against the oracle tuned bar, 21/20/7 against the deployable one; Wilcoxon p 0.077 and 0.042); Block 3 supported (6/2/0) |
 
 ## Entries
 
@@ -7532,7 +7532,7 @@ fails when an entry has no row or a row no entry.
 
 ### E241 · Tuned simple baselines on B2's folds (S3 / X29, pre-registered 2026-12-22 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** B2 (H) stays ahead of the simple baselines when each has a validation tuning budget, on Blocks 1 and 3.
 - **Scenarios:** `baseline_budget_run.py` (kNN, HGB, LightGBM grids of ADR 0022) under `BUDGET_FOLD_PREPROCESSING=fold`, on the folds of
   `e237-b1-b2` (12 tables × MCAR 20/40/60/80nan) and `e237-b3-b2` (4 tables × `marf_60nan`, `probit_60nan`), seeds 7001–7003:
@@ -7544,4 +7544,11 @@ fails when an entry has no row or a row no entry.
 - **Amendment 2026-12-22 21:55 GMT-3, before the read, no score seen:** the user gave section S3's thresholds. The call is against the oracle
   tuned bar, the masked one beside. Block 1: supported with ≥ 26 wins and ≤ 6 losses of 48, refuted with ≥ 16 losses or ≤ 12 wins.
   Block 3: supported with ≥ 4 wins and ≤ 1 loss of 8, refuted with more losses than wins. Block 1 needs at least 44 variants.
+- **Results (read once, 2026-12-22 23:43 GMT-3; 168 of 168 items):** Block 1, double requirement against the oracle tuned bar: win / neither /
+  loss 21 / 18 / 9 of 48, **mixed**; against the masked bar 21 / 20 / 7. Wilcoxon over the 12 tables: oracle bar −3.0%, p = 0.077, no call;
+  masked bar −3.2%, p = 0.042. Block 3: 6 / 2 / 0 of 8 with either bar, **supported** (MNAR 4 / 0 / 0, MAR 2 / 2 / 0). Tables in
+  `docs/reports/e241-tuned-bar.md`.
+- **Conclusion:** the hypothesis holds on Block 3 and only in part on Block 1. Tuning takes 8 of B2's 29 wins over the untuned bar, on
+  small, mixed or categorical tables (`churn`, `cmc`, `diabetes`, `tic-tac-toe`); on tables with many related numerical columns B2
+  keeps its lead at every rate.
 - **Sources:** ticket [122](tickets/imputation-protocol/122-tuned-bar-on-b2-folds.md); ADR 0022.
