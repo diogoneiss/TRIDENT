@@ -9,7 +9,7 @@
 The five folds are ``recompute_folds``'s own, always under fold preprocessing ``fold``. ``export`` writes each fold's
 training and test rows to ``<work>/<variant>_s<seed>_fold<k>/`` (no label, no validation rows, no truth, no list of
 scored cells); a fold already exported is left as it is. ``run`` exports what is absent and calls the project's worker
-on each fold directory (its output in ``worker.log``); a fold whose ``result.json`` is ok is skipped, a failed one gives
+on each fold directory (its output in ``worker.log``), stopped after ``--limit`` seconds (3600); a fold whose ``result.json`` is ok is skipped, a failed one gives
 exit 1. Neither computes a score.
 
 ``naive`` writes ``<out>/<variant>_s<seed>.csv`` with the mean/mode columns only, for
@@ -157,7 +157,7 @@ def read_result(directory: Path) -> dict[str, Any]:
     return result
 
 
-def run(work: Path, project: Path, variant: str, seed: int, folds: Sequence[int], threads: int) -> int:
+def run(work: Path, project: Path, variant: str, seed: int, folds: Sequence[int], threads: int, limit: float = 3600) -> int:
     export(work, variant, seed, folds)
     project = project.resolve()
     environment = {**os.environ, **dict.fromkeys(_BLAS, str(threads)), "CUDA_VISIBLE_DEVICES": "",
@@ -170,8 +170,12 @@ def run(work: Path, project: Path, variant: str, seed: int, folds: Sequence[int]
             continue
         (directory / "result.json").unlink(missing_ok=True)  # an earlier failure must not stand for this attempt
         with (directory / "worker.log").open("w") as log:  # cwd: what a library drops there stays out of the checkout
-            code = subprocess.run([str(project / ".venv" / "bin" / "python"), "-I", str(project / "worker.py"), str(directory)],
-                                  env=environment, cwd=directory, stdout=log, stderr=subprocess.STDOUT).returncode
+            try:
+                code = subprocess.run([str(project / ".venv" / "bin" / "python"), "-I", str(project / "worker.py"), str(directory)],
+                                      env=environment, cwd=directory, stdout=log, stderr=subprocess.STDOUT, timeout=limit).returncode
+            except subprocess.TimeoutExpired:  # the worker was killed; an answer cut short must not stand
+                code = -1
+                (directory / "result.json").write_text(json.dumps({"status": "failed", "error": f"over {limit:g} s"}) + "\n")
         result = read_result(directory)
         if code == 0 and result["status"] == "ok":
             print(f"DONE {directory.name}: {result['seconds_impute']:.1f} s, {result['peak_rss_mb']:.0f} MB", flush=True)
@@ -337,11 +341,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             sub.add_argument("--folds", type=_folds, default=list(FOLDS))
         if command == "run":
             sub.add_argument("--threads", type=int, default=1)
+            sub.add_argument("--limit", type=float, default=3600)
     args = parser.parse_args(argv)
     if args.command == "export":
         export(args.work, args.variant, args.seed, args.folds)
     elif args.command == "run":
-        return run(args.work, args.project, args.variant, args.seed, args.folds, args.threads)
+        return run(args.work, args.project, args.variant, args.seed, args.folds, args.threads, args.limit)
     elif args.command == "score":
         score(args.work, args.out, args.imputer, args.variant, args.seed)
     else:

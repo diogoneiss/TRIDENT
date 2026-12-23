@@ -278,6 +278,7 @@ fails when an entry has no row or a row no entry.
 | E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | done | None on its own: four mixed calls (row mask 5/7/4, better at 80nan and worse at 20–40nan; PLE 4/12/0; GELU 0/16/0; no pre-training 1/15/0 at 41% less training time) |
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
 | E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | done | Block 1 mixed (21/18/9 of 48 against the oracle tuned bar, 21/20/7 against the deployable one; Wilcoxon p 0.077 and 0.042); Block 3 supported (6/2/0) |
+| E242 | Where does B2 stand against HyperImpute (transductive, package defaults) on Blocks 1–3 (X34)? | 2026-12-23 | in progress | |
 
 ## Entries
 
@@ -7552,3 +7553,16 @@ fails when an entry has no row or a row no entry.
   small, mixed or categorical tables (`churn`, `cmc`, `diabetes`, `tic-tac-toe`); on tables with many related numerical columns B2
   keeps its lead at every rate.
 - **Sources:** ticket [122](tickets/imputation-protocol/122-tuned-bar-on-b2-folds.md); ADR 0022.
+
+### E242 · B2 against HyperImpute on Blocks 1–3 (X34, pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 (inductive, one configuration) stays level with or ahead of HyperImpute, which chooses learners per column and sees
+  the test rows' observed cells.
+- **Scenarios:** HyperImpute 0.1.17, package defaults, stacked training and test rows (transductive), CPU pool, on the folds of
+  `e237-b1-b2`, `e236-b2-b2` and `e237-b3-b2`, seeds 7001–7003: 216 items on medusa1's CPU. B2 is not retrained. An xgboost repair is
+  active and its uses counted.
+- **Measures and decision rule:** induced `impute_score`. Block 1: Wilcoxon over the 12 tables, Holm over the protocol's 5 opponents (5p as
+  its upper bound until all are read), the 48-variant tally beside; Blocks 2 and 3: at least half better and at most 1 worse;
+  `dist_score`, `sw_score` and MAE beside; a second read with failed folds at 1.0 if any fold fails.
+- **Sources:** ticket [123](tickets/imputation-protocol/123-hyperimpute-on-b2-folds.md); `docs/reports/hyperimpute-s0.md`.

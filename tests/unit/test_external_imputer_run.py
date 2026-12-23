@@ -240,3 +240,9 @@ def test_dist_and_sw_scores_are_the_panels_own(draws: Path, tmp_path: Path) -> N
         assert mine["impute/induced/baseline/fake/dist_score"] == pytest.approx(theirs[k].dist_score, rel=1e-9)
         assert mine["impute/induced/baseline/fake/sw_score"] == pytest.approx(theirs[k].sw_score, rel=1e-9)
         assert mine["impute/induced/baseline/fake/dist_score"] < 0.9  # draws are not the mean/mode's 1.0
+
+
+def test_a_worker_over_the_limit_is_stopped_and_recorded_as_failed(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    project = _project(tmp_path / "project", "import time\ntime.sleep(60)\n")
+    assert main(["run", str(tmp_path / "work"), str(project), VARIANT, str(SEED), "--folds", "1", "--limit", "0.5"]) == 1
+    assert "over 0.5 s" in capsys.readouterr().out
