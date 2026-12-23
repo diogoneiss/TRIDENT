@@ -278,10 +278,10 @@ fails when an entry has no row or a row no entry.
 | E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | done | None on its own: four mixed calls (row mask 5/7/4, better at 80nan and worse at 20–40nan; PLE 4/12/0; GELU 0/16/0; no pre-training 1/15/0 at 41% less training time) |
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
 | E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | done | Block 1 mixed (21/18/9 of 48 against the oracle tuned bar, 21/20/7 against the deployable one; Wilcoxon p 0.077 and 0.042); Block 3 supported (6/2/0) |
-| E242 | Where does B2 stand against HyperImpute (transductive, package defaults) on Blocks 1–3 (X34)? | 2026-12-23 | in progress | |
+| E242 | Where does B2 stand against HyperImpute (transductive, package defaults) on Blocks 1–3 (X34)? | 2026-12-23 | done | No call on Block 1 (p 0.052, 21/20/7); supported on Block 2 (8/8/0) and Block 3 (5/2/1); HyperImpute ahead on dist_score and sw_score by count |
 | E243 | Does B2 beat the best strong classic, chosen per run on the score read, on dist_score and sw_score (X28)? | 2026-12-23 | in progress | |
-| E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | in progress | |
-| E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | in progress | |
+| E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | supported | B2's bias moves least on 4 of 4 tables, separated on 2 (pendigits, letter) |
+| E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | supported | B2's fills are less shrunk than TabPFN v2's (Block 1 p 0.0039; Blocks 2 and 3 supported); the mixture gets no call (9 of 40) |
 | E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | in progress | |
 | E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | in progress | |
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | in progress | |
@@ -7574,7 +7574,7 @@ fails when an entry has no row or a row no entry.
 
 ### E242 · B2 against HyperImpute on Blocks 1–3 (X34, pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** B2 (inductive, one configuration) stays level with or ahead of HyperImpute, which chooses learners per column and sees
   the test rows' observed cells.
 - **Scenarios:** HyperImpute 0.1.17, package defaults, stacked training and test rows (transductive), CPU pool, on the folds of
@@ -7585,6 +7585,8 @@ fails when an entry has no row or a row no entry.
   `dist_score`, `sw_score` and MAE beside; a second read with failed folds at 1.0 if any fold fails.
 - **Amendment 2026-12-23 02:07 GMT-3, before the read:** the user set the Holm family to the opponents this batch runs, HyperImpute and GAIN (HyperImpute alone if GAIN stops at its S0);
   raw p and 5p beside, the latter descriptive.
+- **Results:** 216 items, 1,080 folds, 0 failed. Block 1: median table gap −5.7%, p 0.0522 (2p 0.104, 5p 0.261), 21 better / 20 none / 7 worse of 48; worse on all four rates of `wdbc`, `splice` 20 and 40nan, `texture_20nan`. Block 2: 8 / 8 / 0 of 16, all eight on `pendigits` and `letter`. Block 3: 5 / 2 / 1 of 8 (MAR 3 / 1 / 0, MNAR 2 / 1 / 1). Beside, B2's `dist_score` is 10 / 16 / 22 on Block 1, 2 / 6 / 8 on Block 2 and 1 / 1 / 6 on Block 3; `sw_score` 11 / 17 / 20, 3 / 6 / 7 and 1 / 1 / 6. The xgboost repair acted 629 times, on `cmc` and `churn` only.
+- **Conclusion:** **Block 1 no call, Blocks 2 and 3 supported.** p ≥ 0.05, so GAIN's p cannot change Block 1. B2 imputes values at least as well as a transductive AutoML imputer, and its fills are further from the truth's distribution more often than closer.
 - **Sources:** ticket [123](tickets/imputation-protocol/123-hyperimpute-on-b2-folds.md); `docs/reports/hyperimpute-s0.md`.
 
 ### E243 · B2 against the best strong classic on distribution (X28) (pre-registered 2026-12-23 GMT-3)
@@ -7597,20 +7599,24 @@ fails when an entry has no row or a row no entry.
 
 ### E244 · Signed bias shift under MNAR (X26 / S1) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (supported)
 - **Hypothesis:** under MNAR every imputer falls below the truth; B2 falls least.
 - **Scenarios:** no training; `probit_60nan` against `60nan` on `biodeg`, `vehicle`, `pendigits`, `letter`; B2 and the nine classics, in units of the complete table's training-row spread.
 - **Measures and decision rule:** supported if B2 ranks first on at least 3 of 4 tables and is separated on at least 2; refuted if behind on at least 2; a ranking with TabPFN v2, ReMasker and MaCoDE beside.
 - **Amendment 2026-12-23 02:07 GMT-3, before the read:** the protocol's formula: rank by |mean Δ|, orient each method's fold values by the sign of its own mean, no fold-wise absolute value;
   separated is against the second-ranked method, behind is against any classic closer to zero.
+- **Results:** B2 ranks first of 10 on all four tables, separated from the second on `pendigits` (−0.066 [−0.077, −0.056]) and `letter` (−0.032 [−0.041, −0.023]), behind none. Same call in the older unit and at 2/7. With TabPFN v2, ReMasker and MaCoDE added: first on 3, separated on 2, behind on none; TabPFN v2 is level on `biodeg` and `vehicle`.
+- **Conclusion:** **Supported.** B2 loses the least ground, not none: its fills under MNAR still average 0.15 to 0.27 training standard deviations below the truth.
 - **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
 
 ### E245 · Dispersion and an equal-weight mixture against TabPFN v2 (X27 / S2) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (supported)
 - **Hypothesis:** B2's fills keep more of the truth's spread than TabPFN v2's, and their errors are complementary.
 - **Scenarios:** no training; fills of B2 and TabPFN v2 on Blocks 1–3, seeds 7001–7003.
 - **Measures and decision rule:** |r − 1|, Wilcoxon over Block 1's 10 tables with numerical columns; tallies on Blocks 2 and 3; the mixture better than both on at least 13 of 40 variants is complementary, at most 3 is not.
+- **Results:** |r − 1|: Block 1 21 / 18 / 1 of 40, median table difference −0.054, p 0.00391 over 10 tables; Block 2 16 / 0 / 0; Block 3 7 / 1 / 0. Mixture better than both on 9 of 40 (the rule needs 13); against B2 31 / 8 / 1, against TabPFN v2 12 / 22 / 6.
+- **Conclusion:** **Dispersion supported on the three blocks; mixture no call.** Both methods still shrink the spread, more as the rate rises.
 - **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
 
 ### E246 · Descriptives J, K and D17 (pre-registered 2026-12-23 GMT-3)

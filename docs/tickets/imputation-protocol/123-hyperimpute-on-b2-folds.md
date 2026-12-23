@@ -67,4 +67,14 @@ the Holm rule above:
 
 ## Outcome
 
-(open)
+Read once, 2026-12-23 02:52 GMT-3, at `e76d6b8`: [report](../../reports/e242-hyperimpute.md). 216 items, 1,080 folds, 0 failed, one read only.
+
+| block | better / none / worse | call |
+|---|---|---|
+| 1 | 21 / 20 / 7 of 48 | **no call**: p 0.0522 over 12 tables, median gap −5.7%; 2p 0.104, 5p 0.261 |
+| 2 | 8 / 8 / 0 of 16 | **supported** |
+| 3 | 5 / 2 / 1 of 8 | **supported** (MAR 3 / 1 / 0, MNAR 2 / 1 / 1; 5 / 3 / 0 at 2/7) |
+
+- p ≥ 0.05, so Holm with GAIN cannot turn Block 1 into a call.
+- **Beside, against B2:** `dist_score` 10 / 16 / 22, 2 / 6 / 8 and 1 / 1 / 6; `sw_score` 11 / 17 / 20, 3 / 6 / 7 and 1 / 1 / 6 (Blocks 1, 2, 3).
+- B2 is worse on every rate of `wdbc`, on `splice` 20 and 40nan and on `texture_20nan`. The xgboost repair acted 629 times, on `cmc` and `churn` only.

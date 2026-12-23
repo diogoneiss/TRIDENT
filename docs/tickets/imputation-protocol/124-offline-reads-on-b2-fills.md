@@ -93,4 +93,10 @@ The ticket left these open; the readers of commit `8977b5b` fix them.
 
 ## Outcome
 
-(open)
+**E244 (S1), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e244-mnar-bias-shift.md)): **supported**. First on 4 of 4, separated on 2
+(`pendigits`, `letter`), behind on 0. Same counts in the older unit. With the three neural methods added: first on 3, separated on 2, behind on 0.
+
+**E245 (S2), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e245-dispersion-and-mixture.md)): dispersion **supported** on Block 1 (p 0.00391, 21 / 18 / 1),
+Block 2 (16 / 0 / 0) and Block 3 (7 / 1 / 0). Mixture: **no call**, better than both on 9 of 40.
+
+A first attempt at 02:49 stopped before printing anything, because the clean worktree lacked the datasets; no score was seen.
