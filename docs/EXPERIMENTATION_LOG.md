@@ -289,6 +289,7 @@ fails when an entry has no row or a row no entry.
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | in progress | |
+| E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | in progress | |
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | in progress | |
@@ -7670,6 +7671,14 @@ fails when an entry has no row or a row no entry.
 - **Scenarios:** E238's readers and KMeans on 117 more units: `marf_60nan` (12), MIMIC `tmatch_20nan` (9), MCAR 20 and 40nan (96); medusa1's CPU.
 - **Measures and decision rule:** macro-F1, PR-AUC and ARI, B2 against each method, medians and Nadeau–Bengio tallies; no call.
 - **Sources:** ticket [126](tickets/imputation-protocol/126-downstream-mar-mimic-low-rates.md).
+
+### E253 · B2 against GAIN on Blocks 1–3 (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 imputes better than GAIN (`loss_alpha` 100, 10,000 iterations, inductive) on the same folds.
+- **Scenarios:** 216 items (Blocks 1–3, seeds 7001–7003, five folds) on medusa1's CPU; S0 green, −0.24% against the official code.
+- **Measures and decision rule:** E242's: Wilcoxon over 12 tables on `impute_score`, Holm over HyperImpute and GAIN; tallies on Blocks 2 and 3; other scores beside.
+- **Sources:** ticket [129](tickets/imputation-protocol/129-gain-on-b2-folds.md).
 
 ### E254 · Sensitivity of B2 to its hyperparameters (pre-registered 2026-12-23 GMT-3)
 
