@@ -104,6 +104,11 @@
   lists (the 24 `q = 0.25` cells of the four OpenML tables, then six of MIMIC's) run there too, into `e261-b2-medusa1`, unless the
   cluster has already started them. The read takes a cell from `e261-b2` and uses `e261-b2-medusa1` only for those absent there, so a cell
   run twice is chosen without looking at its score.
+- **Pinned 2026-12-23, 11:50 GMT-3, before any score was opened** (the first TabPFN v2 items had finished on the cluster). *P3's call* uses at least
+  half of the primary variants that pass (P2's rule, as 5 of 10 became 4 of 8), at most 1 worse; the reading with a fixed 4 is printed
+  beside. *Absent* above means never finished on the cluster: not started, or started and cancelled; a cell that FAILED there is not
+  replaced. *Manifest note:* `magnesium`, `rbc` and `ptt` of `mimic-wide-donor_censorq25_25nan` hold averages that differ in the last digit, so a few
+  hidden cells (55, 17 and 7) equal the cut up to rounding while `boundary_ties` says 0; no rule depends on it.
 
 ## Outcome
 
