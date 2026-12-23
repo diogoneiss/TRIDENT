@@ -152,4 +152,15 @@ The other OpenML files the lots read (62 in all) are in `/scratch/diogoneiss/exp
 - The one cost is on `letter` against the boosted trees, small next to B2's lead there (0.516 against 0.539 under MAR); the tuned bars repeat it (+0.0078).
 - NB 2/7 gives the same counts. Four tables and wide intervals on `vehicle` and `biodeg`: this is an absence of evidence, not evidence of no cost.
 
-E250 and E251: open.
+**E250, read once 2026-12-23 08:19 GMT-3 at `578d5a0`** ([report](../../reports/e250-mnar-at-80nan.md)): against TabPFN v2 **supported**, against `strong_live` **supported**, against `bar` **mixed**. `impute_score`, B2 − opponent:
+
+| opponent | pendigits | letter | vehicle | biodeg | better / none / worse | median gap |
+|---|---|---|---|---|---|---|
+| TabPFN v2 | −0.035, better | −0.012, better | −0.009 | −0.001 | 2 / 2 / 0 | −1.2% |
+| `strong_live` | −0.113, better | −0.097, better | +0.014 | +0.006 | 2 / 2 / 0 | −4.8% |
+| `bar` | −0.022, better | +0.010, worse | −0.015 | +0.001 | 1 / 2 / 1 | −0.9% |
+
+- MAE beside: 1 / 2 / 1 against TabPFN v2 (worse on `biodeg`, +0.052), 2 / 2 / 0 against `bar` and `strong_live`. NB 2/7 keeps every `impute_score` count.
+- Every method is near the mean/mode fill here: B2 scores 0.745 to 0.975, and on `biodeg` no method reads below 0.969.
+
+E251: open.

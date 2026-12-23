@@ -286,7 +286,7 @@ fails when an entry has no row or a row no entry.
 | E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | done | Descriptive: on mimic-cardio and mimic-wide, gaps in blocks cost TabPFN v2 more than B2 (+0.129 and +0.244 against +0.053 and +0.193); the row dependence costs B2 nothing measurable |
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | supported | Keeping B2's epoch by sw_score on masked observed cells is better in sw_score on 12 of 24 variants and worse on none (median −15.1%), at the threshold; impute_score +0.3%, 1/20/3 |
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | no cost detected (low power) | MAR against its uniform control costs B2 no detected ground to the strongest opponent (worse / none / better 0 / 3 / 1 of 4 tables); against `bar` mixed (1 / 3 / 0, on `letter`) |
-| E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
+| E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | done | Under MNAR at 80nan, B2 supported against TabPFN v2 (2/2/0, −1.2%) and `strong_live` (2/2/0, −4.8%), mixed against `bar` (1/2/1); every method is near the mean/mode fill |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
 | E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | supported | B2 ahead of GAIN on Block 1 (Holm p 0.00098, 44/4/0) and supported on Blocks 2 (16/0/0) and 3 (8/0/0); HyperImpute's Block 1 stays without a call |
@@ -7665,10 +7665,12 @@ fails when an entry has no row or a row no entry.
 
 ### E250 · MNAR at 80nan (X32) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** B2 stays level with or ahead of the live baselines and TabPFN v2 at 80nan under MNAR, as at 60nan.
 - **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `probit_80nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM.
 - **Measures and decision rule:** `impute_score`, E236's tally rule over the 4 tables, one call per opponent (`bar`, `strong_live`, TabPFN v2).
+- **Results:** Read once 2026-12-23 08:19 GMT-3 at `578d5a0` ([report](reports/e250-mnar-at-80nan.md)). `impute_score`, better / none / worse over 4 tables and median gap: TabPFN v2 2/2/0, −1.2% (better on pendigits and letter); `strong_live` 2/2/0, −4.8% (the same two); `bar` 1/2/1, −0.9% (better on pendigits, worse on letter). MAE beside: 1/2/1 against TabPFN v2 (worse on biodeg), 2/2/0 against the other two. NB 2/7 keeps every `impute_score` count.
+- **Conclusion:** At 80nan under MNAR B2 is level with or ahead of TabPFN v2 in `impute_score`, by small margins; the boosted trees stay ahead on letter. Scores run from 0.745 to 0.975 for B2, so little is recovered over the mean/mode fill, least of all on biodeg.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E251 · The MNAR bias on five more pairs, and the slope (X31 / S4) (pre-registered 2026-12-23 GMT-3)
