@@ -287,7 +287,7 @@ fails when an entry has no row or a row no entry.
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | supported | Keeping B2's epoch by sw_score on masked observed cells is better in sw_score on 12 of 24 variants and worse on none (median −15.1%), at the threshold; impute_score +0.3%, 1/20/3 |
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | no cost detected (low power) | MAR against its uniform control costs B2 no detected ground to the strongest opponent (worse / none / better 0 / 3 / 1 of 4 tables); against `bar` mixed (1 / 3 / 0, on `letter`) |
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | done | Under MNAR at 80nan, B2 supported against TabPFN v2 (2/2/0, −1.2%) and `strong_live` (2/2/0, −4.8%), mixed against `bar` (1/2/1); every method is near the mean/mode fill |
-| E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
+| E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | mixed | B2 shifts least on 4 of 5 new pairs but is separated on none; 2/3/0 against bar |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
 | E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | supported | B2 ahead of GAIN on Block 1 (Holm p 0.00098, 44/4/0) and supported on Blocks 2 (16/0/0) and 3 (8/0/0); HyperImpute's Block 1 stays without a call |
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
@@ -7677,11 +7677,13 @@ fails when an entry has no row or a row no entry.
 
 ### E251 · The MNAR bias on five more pairs, and the slope (X31 / S4) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (mixed)
 - **Hypothesis:** E244's, on five new pairs.
 - **Scenarios:** 33 B2 runs and 33 TabPFN v2 fits on 11 variants of `biodeg`, `vehicle`, `kc2`, `spambase`, SLURM, whatever E244 says; the classics' fills on medusa1's CPU. `kc2` and `spambase` are exploration tables.
 - **Measures and decision rule:** supported if B2 ranks first on at least 4 of 5 pairs and is separated on at least 2; refuted if behind on at least 2; B2 against `bar` on the 5 `probit` variants, tally rule; the slope curve on `biodeg_60nan` beside.
 - **Amendment 2026-12-23 02:07 GMT-3, before the read:** ranking, separated and behind as amended in E244.
+- **Results:** 33 of 33 runs and 33 of 33 fits. Shift: B2 first on 4 of 5 pairs, second on `biodeg` 20nan (0.056 against ICE's 0.055), separated on 0, behind on 0. With TabPFN v2 beside, first on 3 and behind it on `spambase` (0.164 against 0.122). Slope on `biodeg_60nan`: rank 2, 1, 1, 1 among the classics from 0.25 to 2, separated only at 1. `impute_score` against `bar` 2 / 3 / 0 (mixed), against TabPFN v2 2 / 3 / 0 (no call). [Report](reports/e251-mnar-bias-more-pairs.md).
+- **Conclusion:** Mixed on both calls. The direction of E244 repeats, without the separation the rule asks for; three of the five pairs are exploration tables.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E252 · Downstream reading on MAR, MIMIC and low rates (X36) (pre-registered 2026-12-23 GMT-3)

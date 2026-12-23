@@ -178,4 +178,18 @@ Does the epoch by `sw_score` close B2's gap on distribution? Both epochs against
 - MAE beside: 1 / 2 / 1 against TabPFN v2 (worse on `biodeg`, +0.052), 2 / 2 / 0 against `bar` and `strong_live`. NB 2/7 keeps every `impute_score` count.
 - Every method is near the mean/mode fill here: B2 scores 0.745 to 0.975, and on `biodeg` no method reads below 0.969.
 
-E251: open.
+**E251, read once 2026-12-23 11:38 GMT-3 at `d6d50f4`** ([report](../../reports/e251-mnar-bias-more-pairs.md)): the bias shift is **mixed** (first on 4 of 5 pairs, separated on 0, behind on 0; the rule asks for 2 separated); B2 against `bar` on `impute_score` is **mixed** (2 / 3 / 0; the rule asks for 3 better). Shift MNAR − MCAR, in training-row SD:
+
+| pair | B2's rank of 10 | B2 | best classic | B2 − best, NB 1/4 |
+|---|---|---|---|---|
+| `biodeg` 20nan | 2 | 0.056 | ICE 0.055 | +0.002 [−0.037, +0.041] |
+| `vehicle` 20nan | 1 | 0.055 | LightGBM 0.066 | −0.010 [−0.047, +0.026] |
+| `kc2` 20nan | 1 | 0.041 | missForest 0.067 | −0.026 [−0.111, +0.059] |
+| `kc2` 60nan | 1 | 0.100 | kNN-5 0.103 | −0.003 [−0.065, +0.059] |
+| `spambase` 60nan | 1 | 0.164 | HGB 0.181 | −0.016 [−0.033, +0.000] |
+
+- Three of the five pairs are on exploration tables (`kc2`, `spambase`). In the older unit B2 is first on 3 of 5 (4th on `spambase`).
+- With TabPFN v2 in the ranking, B2 is first on 3 and behind it on `spambase` (0.164 against 0.122). TabPFN v2 is already low there under MCAR (−0.145 against B2's −0.030), so its bias under MNAR is still the larger one (−0.266 against −0.194).
+- Slope on `biodeg_60nan` (0.25, 0.5, 1, 2): B2's shift grows −0.13, −0.21, −0.33, −0.52; rank among the classics 2, 1, 1, 1, separated from the second only at slope 1. TabPFN v2 shifts slightly less at every slope, no interval excluding 0.
+- `impute_score`: against `bar` better on `kc2` 60nan (−16.4%) and `spambase` (−1.9%), no difference on the three 20nan variants; against TabPFN v2 (no call) better on the same two (−8.6%, −3.6%), 2 / 3 / 0. NB 2/7 keeps every count.
+- Gate: 0 excluded; 37 kNN items flagged for drifts of 1e-6 to 9e-4 against the frozen records, kept by the gate.
