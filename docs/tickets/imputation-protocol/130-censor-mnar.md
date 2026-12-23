@@ -100,6 +100,11 @@
 - **Where:** B2 and TabPFN v2 on the cluster (`e261-b2`, `e261-tabpfn`), at the commit it already holds (`8641f77`: the code these runs use is
   unchanged since), because both cards of medusa1 are taken; its gate passed in E247. Classics and the MIWAE pair on medusa1's CPU.
 
+- **Added 2026-12-23, 10:25 GMT-3, before any cell ran:** if a card of medusa1 frees up first, B2 cells from the tail of the cluster's
+  lists (the 24 `q = 0.25` cells of the four OpenML tables, then six of MIMIC's) run there too, into `e261-b2-medusa1`, unless the
+  cluster has already started them. The read takes a cell from `e261-b2` and uses `e261-b2-medusa1` only for those absent there, so a cell
+  run twice is chosen without looking at its score.
+
 ## Outcome
 
 Open.
