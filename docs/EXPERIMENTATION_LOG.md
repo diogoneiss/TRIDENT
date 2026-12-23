@@ -288,7 +288,7 @@ fails when an entry has no row or a row no entry.
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
-| E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | in progress | |
+| E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
 | E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | in progress | |
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
@@ -7676,10 +7676,12 @@ fails when an entry has no row or a row no entry.
 
 ### E252 · Downstream reading on MAR, MIMIC and low rates (X36) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** E238's readers and KMeans on 117 more units: `marf_60nan` (12), MIMIC `tmatch_20nan` (9), MCAR 20 and 40nan (96); medusa1's CPU.
 - **Measures and decision rule:** macro-F1, PR-AUC and ARI, B2 against each method, medians and Nadeau–Bengio tallies; no call.
+- **Results:** 117 of 117 units, none stopped at the gate. Against TabPFN v2: MAR 0 better on every reader and measure, 1 to 3 worse of 4 (logistic F1 −0.017, forest F1 −0.018); MIMIC 1 / 2 / 0 throughout; 20nan 0 better, 1 to 4 worse of 16; 40nan 1 to 3 better, 0 to 3 worse. Against HGB and missForest B2 is worse on at most 1 variant per cell at any group. Against the complete rows (truth), logistic F1 loses 0.016 at 20nan, 0.039 at 40nan, 0.080 on MAR and 0.012 on MIMIC.
+- **Conclusion:** Descriptive, no call. TabPFN v2's fills serve the readers slightly better under MAR; elsewhere the two are nearly level.
 - **Sources:** ticket [126](tickets/imputation-protocol/126-downstream-mar-mimic-low-rates.md).
 
 ### E253 · B2 against GAIN on Blocks 1–3 (pre-registered 2026-12-23 GMT-3)

@@ -29,6 +29,13 @@ GAIN's grid, or earlier only on cores those leave free. The user's go: "EXTRAS N
 Its S0 comes first (package plugin, numerical tables only, stacked and transductive, four timings, `spambase_20nan` as sanity, mean/mode at 1e-6). If it is
 clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fit under 2 hours, its grid gets its own ticket before it runs. Otherwise it stops at the S0.
 
+## Amendment 2026-12-23 03:03 GMT-3, before E259's read (agent's choices)
+
+- **S34:** no run recorded a loss or a score on the validation mask, and the report says so. In its place it reads `impute/masked/impute_score`, in all 144 runs: observed cells of
+  the test rows hidden on purpose, whose truth a user would hold. "Above 1.0" is the variant's mean over 15 folds; the measure is the AUC over the 48 variants.
+- **S32:** rows and columns split at the median of the 12 tables (1,970.5 rows, 22 columns). **B-17** adds a 95% interval against 1, the class fill's own score.
+- **Disclosure:** the agent that wrote the reader printed five per-fold `impute_score` values of B2 on `cmc_20nan`, seed 7001, by accident. E237 had already read that run.
+
 ## Outcome
 
 (open)

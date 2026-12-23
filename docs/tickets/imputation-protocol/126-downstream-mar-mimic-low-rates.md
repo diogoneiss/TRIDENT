@@ -27,4 +27,9 @@ Written and committed before any unit ran. It extends E238's Front 2 ([120](120-
 
 ## Outcome
 
-(open)
+Read once, 2026-12-23 03:02 GMT-3, at `e76d6b8`: [report](../../reports/e252-downstream.md). 117 of 117 units, 0 failed, none stopped at the gate. Descriptive, no call.
+
+- **Against TabPFN v2:** behind on MAR (0 better, 1 to 3 worse of 4 on every reader and measure; logistic F1 −0.017); level on MIMIC (1 / 2 / 0 throughout);
+  0 better and 1 to 4 worse of 16 at 20nan; 1 to 3 better and 0 to 3 worse of 16 at 40nan.
+- **Against HGB and missForest:** worse on at most 1 variant in any cell, better on 0 to 7.
+- **Against the complete rows:** logistic F1 loses 0.016 (20nan), 0.039 (40nan), 0.080 (MAR) and 0.012 (MIMIC).
