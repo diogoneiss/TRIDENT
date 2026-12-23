@@ -1,0 +1,107 @@
+complete rows 5000 features ['date', 'day', 'period', 'nswprice', 'nswdemand', 'vicprice', 'vicdemand', 'transfer'] class counts {'DOWN': 2812, 'UP': 2188}
+elec5kp_nsc2p0_s21_60nan seed 21 slope 2.0 observed cells equal complete: True | miss rate: {'date': 0.6, 'day': 0.6, 'period': 0.6, 'nswprice': 0.6, 'nswdemand': 0.6, 'vicprice': 0.6, 'vicdemand': 0.6, 'transfer': 0.6}
+elec5kp_nsc2p0_s22_60nan seed 22 slope 2.0 observed cells equal complete: True | miss rate: {'date': 0.6, 'day': 0.6, 'period': 0.6, 'nswprice': 0.6, 'nswdemand': 0.6, 'vicprice': 0.6, 'vicdemand': 0.6, 'transfer': 0.6}
+elec5kp_nsc0p0_s21_60nan seed 21 slope 0.0 observed cells equal complete: True | miss rate: {'date': 0.6, 'day': 0.6, 'period': 0.6, 'nswprice': 0.6, 'nswdemand': 0.6, 'vicprice': 0.6, 'vicdemand': 0.6, 'transfer': 0.6}
+elec5kp_nsc0p0_s22_60nan seed 22 slope 0.0 observed cells equal complete: True | miss rate: {'date': 0.6, 'day': 0.6, 'period': 0.6, 'nswprice': 0.6, 'nswdemand': 0.6, 'vicprice': 0.6, 'vicdemand': 0.6, 'transfer': 0.6}
+pairs identical across the four sidecars: {'date': 'transfer', 'nswprice': 'vicprice', 'nswdemand': 'vicdemand', 'vicprice': 'nswprice', 'vicdemand': 'nswdemand', 'transfer': 'date'}
+slope 2p0: masks of draw 21 and 22 agree on 0.672 of cells (independent 60% would be 0.52)
+  slope 2p0 draw 21: mean driver z (gap rows minus seen rows) per column: {'date': 1.18, 'nswprice': 0.54, 'nswdemand': 1.17, 'vicprice': 0.72, 'vicdemand': 1.4, 'transfer': 1.47}
+  slope 2p0 draw 22: mean driver z (gap rows minus seen rows) per column: {'date': 1.17, 'nswprice': 0.55, 'nswdemand': 1.16, 'vicprice': 0.72, 'vicdemand': 1.41, 'transfer': 1.47}
+slope 0p0: masks of draw 21 and 22 agree on 0.520 of cells (independent 60% would be 0.52)
+  slope 0p0 draw 21: mean driver z (gap rows minus seen rows) per column: {'date': 0.02, 'nswprice': -0.01, 'nswdemand': -0.0, 'vicprice': 0.02, 'vicdemand': 0.02, 'transfer': 0.01}
+  slope 0p0 draw 22: mean driver z (gap rows minus seen rows) per column: {'date': -0.01, 'nswprice': -0.01, 'nswdemand': -0.03, 'vicprice': 0.0, 'vicdemand': -0.03, 'transfer': -0.03}
+seed 21 fold sizes (train, val, test): [(3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000)]
+seed 22 fold sizes (train, val, test): [(3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000), (3500, 500, 1000)]
+test-fold overlap seed 21 vs 22 (Jaccard, fold k vs k): [0.119, 0.122, 0.103, 0.108, 0.117]
+
+all ledgers: 5 folds per run, identical cells and truths across the 4 arms, truths = complete table at rebuilt test rows, unit = 3,500-row scale, every test-row gap scored: OK
+cells per (slope, draw): {('0p0', 21): 18000, ('0p0', 22): 18000, ('2p0', 21): 18000, ('2p0', 22): 18000} | partner-missing share: {'0p0': 0.6, '2p0': 0.698}
+
+================ reproduction of the reported numbers ================
+
+--- chain5 vs null
+  all: mech -7.2% [-10.1%, -4.2%] | twin -3.2% [-7.2%, +1.0%] | net -4.1% [-10.0%, +2.2%]
+  pm : mech -7.2% [-10.3%, -4.0%] | twin +1.0% [-3.2%, +5.2%] | net -8.1% [-13.7%, -2.1%]
+  ps : mech -7.3% [-10.9%, -3.6%] | twin -10.5% [-15.1%, -5.7%] | net +3.6% [-3.0%, +10.5%]
+  without vicprice/nswprice: mech -10.7% [-13.1%, -8.1%] | twin -3.5% [-5.3%, -1.7%] | net -7.4% [-10.3%, -4.5%]
+  without heavy, partner missing: mech -12.6% [-15.0%, -10.1%] | twin -1.3% [-3.4%, +0.8%] | net -11.4% [-14.4%, -8.3%]
+
+--- null vs b2
+  all: mech -4.8% [-7.6%, -1.9%] | twin +2.6% [+0.7%, +4.5%] | net -7.2% [-10.2%, -4.2%]
+  pm : mech -5.7% [-8.8%, -2.5%] | twin +1.4% [-0.5%, +3.3%] | net -7.0% [-10.2%, -3.7%]
+  ps : mech +1.4% [-2.0%, +4.9%] | twin +4.7% [+1.6%, +7.8%] | net -3.1% [-7.5%, +1.4%]
+  without vicprice/nswprice: mech -8.5% [-11.3%, -5.6%] | twin +2.4% [+0.2%, +4.6%] | net -10.6% [-13.4%, -7.8%]
+  without heavy, partner missing: mech -11.0% [-13.8%, -8.0%] | twin +1.7% [+0.1%, +3.2%] | net -12.4% [-14.9%, -9.9%]
+
+--- chain5 vs b2
+  all: mech -11.7% [-16.4%, -6.6%] | twin -0.7% [-4.4%, +3.2%] | net -11.0% [-18.2%, -3.2%]
+  pm : mech -12.5% [-17.8%, -7.0%] | twin +2.4% [-2.2%, +7.1%] | net -14.5% [-21.8%, -6.6%]
+  ps : mech -6.0% [-10.8%, -1.0%] | twin -6.3% [-11.6%, -0.7%] | net +0.3% [-8.7%, +10.2%]
+  without vicprice/nswprice: mech -18.2% [-21.9%, -14.4%] | twin -1.2% [-2.9%, +0.5%] | net -17.2% [-20.8%, -13.5%]
+  without heavy, partner missing: mech -22.2% [-25.7%, -18.5%] | twin +0.3% [-1.0%, +1.7%] | net -22.4% [-25.8%, -18.9%]
+
+--- chain5 vs b0t
+  all: mech -5.7% [-8.0%, -3.2%] | twin -3.5% [-5.2%, -1.7%] | net -2.3% [-5.5%, +1.1%]
+  pm : mech -6.0% [-8.6%, -3.3%] | twin -1.4% [-4.1%, +1.3%] | net -4.6% [-8.8%, -0.3%]
+  ps : mech -3.7% [-6.9%, -0.5%] | twin -7.7% [-12.6%, -2.6%] | net +4.3% [-2.6%, +11.8%]
+  without vicprice/nswprice: mech -6.1% [-7.5%, -4.7%] | twin -3.0% [-4.9%, -1.1%] | net -3.2% [-5.9%, -0.4%]
+  without heavy, partner missing: mech -8.1% [-9.8%, -6.5%] | twin -2.1% [-4.6%, +0.4%] | net -6.1% [-9.1%, -3.0%]
+
+--- b0t vs null
+  all: mech -1.6% [-3.8%, +0.6%] | twin +0.3% [-4.5%, +5.3%] | net -1.9% [-7.3%, +3.8%]
+  pm : mech -1.3% [-3.5%, +1.0%] | twin +2.4% [-0.7%, +5.6%] | net -3.6% [-7.7%, +0.7%]
+  ps : mech -3.7% [-6.8%, -0.5%] | twin -3.0% [-9.9%, +4.4%] | net -0.7% [-7.9%, +7.0%]
+  without vicprice/nswprice: mech -4.9% [-8.5%, -1.2%] | twin -0.5% [-3.1%, +2.2%] | net -4.4% [-8.2%, -0.4%]
+  without heavy, partner missing: mech -4.9% [-8.9%, -0.7%] | twin +0.8% [-2.3%, +4.0%] | net -5.6% [-10.4%, -0.6%]
+
+================ the deciding contrast, taken apart ================
+per-fold exp(log ratio)-1, mechanism variant: {(21, 1): '-5.6%', (21, 2): '-8.7%', (21, 3): '-10.5%', (21, 4): '-6.5%', (21, 5): '-8.7%', (22, 1): '-4.5%', (22, 2): '-10.0%', (22, 3): '-5.7%', (22, 4): '-6.8%', (22, 5): '-4.5%'}
+per-fold, twin: {(21, 1): '-6.6%', (21, 2): '-1.2%', (21, 3): '-2.0%', (21, 4): '-2.4%', (21, 5): '-5.1%', (22, 1): '-2.0%', (22, 2): '+1.3%', (22, 3): '-9.0%', (22, 4): '-0.6%', (22, 5): '-3.9%'}
+folds in favour of the ruler: 10 of 10 | twin: 9
+draw 21 alone (5 pairs): mech -8.0% [-11.6%, -4.3%] | twin -3.5% [-7.6%, +0.8%] | net -4.7% [-11.5%, +2.6%]
+draw 22 alone (5 pairs): mech -6.3% [-10.5%, -1.9%] | twin -2.9% [-10.0%, +4.8%] | net -3.5% [-13.5%, +7.6%]
+10 pairs, test/train ratio 1000/3500: -7.2% [-10.2%, -4.0%] | 1000/4000 (reader): -7.2% [-10.1%, -4.2%] | naive t, no correction: -7.2% [-8.7%, -5.6%]
+variance factor if the two draws are treated as separate 5-fold CVs averaged (per-draw NB var / 2):
+   df=8: -7.2% [-9.5%, -4.8%]
+   df=4: -7.2% [-9.9%, -4.3%]
+pooled-over-all-cells RMSE ratio (not per fold): -6.5% | mean RMSE arm/ref: 1.2469 1.3379
+
+per column, mechanism variant, chain5 vs null (10 pairs each) and its twin:
+  date       mech -2.9% [-6.5%, +0.9%] | twin -0.3% [-3.0%, +2.5%] | net -2.6% [-8.2%, +3.3%] | share of null's squared error 4%
+  nswprice   mech -4.6% [-9.9%, +0.9%] | twin +1.2% [-12.2%, +16.7%] | net -5.8% [-21.3%, +12.8%] | share of null's squared error 16%
+  nswdemand  mech -8.4% [-13.7%, -2.8%] | twin -3.7% [-6.5%, -0.9%] | net -4.8% [-11.5%, +2.3%] | share of null's squared error 6%
+  vicprice   mech -6.0% [-10.5%, -1.3%] | twin -1.1% [-15.0%, +15.1%] | net -5.0% [-19.0%, +11.5%] | share of null's squared error 52%
+  vicdemand  mech -11.4% [-18.2%, -4.1%] | twin -5.1% [-8.9%, -1.1%] | net -6.7% [-14.6%, +1.9%] | share of null's squared error 7%
+  transfer   mech -12.9% [-15.7%, -10.0%] | twin -4.8% [-6.7%, -2.9%] | net -8.5% [-11.3%, -5.6%] | share of null's squared error 16%
+
+MAE on the deciding contrast (not the rule's metric):
+  slope 2p0 -8.8% [-10.9%, -6.7%]
+  slope 0p0 -4.8% [-8.8%, -0.7%]
+
+================ step C bar arithmetic ================
+gap (mean log ratio) -0.0746 = -7.19%; half on the log scale = -3.66%; arithmetic half of -7.2% = -3.59%
+half of the interval's ends: [-5.17%, -2.12%]
+  null   pooled MSE all 1.9029 | pm 2.3327 (share of cells 70%, share of squared error 86%) | ps 0.9071
+  chain5 pooled MSE all 1.6652 | pm 2.0432 (share of cells 70%, share of squared error 86%) | ps 0.7893
+  b2     pooled MSE all 2.0607 | pm 2.5690 (share of cells 70%, share of squared error 87%) | ps 0.8830
+  b0t    pooled MSE all 1.8453 | pm 2.2771 (share of cells 70%, share of squared error 86%) | ps 0.8450
+with partner-seen cells held at the null arm's error, closing half the all-cell gap needs RMSE on partner-missing cells of -4.30% vs null (per-fold range -4.56%..-4.02%)
+the ruler's own gain on those cells is -7.21%: the requirement is 59% of it
+a hybrid 'ruler on partner-missing cells, null arm on partner-seen cells' would score -6.1% [-8.6%, -3.5%] vs null on all cells = 84% of the gap
+relative to B2: null vs b2 -4.8% [-7.6%, -1.9%] | target for the candidate vs b2: -8.29%
+
+alternative (post hoc) bars:
+  net of twin, all cells: -4.1% [-10.0%, +2.2%] half = -2.08%
+  partner missing: -7.2% [-10.3%, -4.0%] half = -3.67% | net of twin: -8.1% [-13.7%, -2.1%] half = -4.13%
+  partner seen: -7.3% [-10.9%, -3.6%] | twin -10.5% [-15.1%, -5.7%] | net: +3.6% [-3.0%, +10.5%]
+  null vs b2 partner seen, twin: +4.7% [+1.6%, +7.8%] | mech: +1.4% [-2.0%, +4.9%]
+  chain5 vs b2 partner seen, twin: -6.3% [-11.6%, -0.7%] | mech: -6.0% [-10.8%, -1.0%]
+
+================ twin tax ================
+null vs b2 on the twin: +2.6% [+0.7%, +4.5%] per fold: {(21, 1): '+2.7%', (21, 2): '+2.9%', (21, 3): '+1.5%', (21, 4): '+0.7%', (21, 5): '+5.6%', (22, 1): '+2.9%', (22, 2): '+2.9%', (22, 3): '+3.6%', (22, 4): '+0.7%', (22, 5): '+2.5%'}
+  draw 21 alone: +2.7% [-0.7%, +6.2%]
+  draw 22 alone: +2.5% [+0.5%, +4.6%]
+  NB standard error on the log scale 0.0083; half-width 0.0188; one-sided p that the true tax is <= 1%: 0.047
+  with a true tax of 0, chance that the point estimate lands above +1%: 0.13
+  chain5 vs b2 on the twin: -0.7% [-4.4%, +3.2%] | b0t vs b2 on the twin: +2.9% [-2.0%, +8.0%]
+  b2 vs b2 noise floor: not available here (one B2 run per table)

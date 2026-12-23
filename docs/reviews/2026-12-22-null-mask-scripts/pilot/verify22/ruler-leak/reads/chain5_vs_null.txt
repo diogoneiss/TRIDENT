@@ -1,0 +1,26 @@
+# pilot-chain5 (headline) against pilot-null (column_wise)
+
+## Absolute: the arm against the reference, columns inside the mechanism
+
+| variants | fold pairs | RMSE arm | RMSE ref | Δ RMSE, NB 95% | Δ MAE, NB 95% | Δ W1, NB 95% | bias arm | bias ref | abs bias arm | abs bias ref | median Δ RMSE per column | gain of 2%, zero excluded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| elec5kp_nsc0p0_60nan | 10 | 0.7794 | 0.8074 | -3.2% [-7.2%, +1.0%] | -4.8% [-8.8%, -0.7%] | +4.6% [-6.0%, +16.4%] | +0.017 | -0.012 | 0.041 | 0.064 | -2.4% | no |
+| elec5kp_nsc2p0_60nan | 10 | 1.2469 | 1.3379 | -7.2% [-10.1%, -4.2%] | -8.8% [-10.9%, -6.7%] | -20.8% [-30.8%, -9.3%] | -0.193 | -0.324 | 0.196 | 0.324 | -7.2% | yes |
+
+## By the partner's state
+
+| variants | cells | share | fold pairs | Δ RMSE, NB 95% | Δ MAE | Δ W1 | bias arm | bias ref | abs bias arm | abs bias ref |
+|---|---|---|---|---|---|---|---|---|---|---|
+| elec5kp_nsc0p0_60nan | partner missing | 60% | 10 | +1.0% [-3.2%, +5.2%] | +0.3% | +7.6% | +0.038 | -0.002 | 0.063 | 0.070 |
+| elec5kp_nsc0p0_60nan | partner seen | 40% | 10 | -10.5% [-15.1%, -5.7%] | -14.2% | -10.8% | -0.015 | -0.025 | 0.044 | 0.088 |
+| elec5kp_nsc2p0_60nan | partner missing | 70% | 10 | -7.2% [-10.3%, -4.0%] | -9.0% | -18.4% | -0.267 | -0.428 | 0.269 | 0.429 |
+| elec5kp_nsc2p0_60nan | partner seen | 30% | 10 | -7.3% [-10.9%, -3.6%] | -8.1% | -12.0% | -0.022 | -0.082 | 0.109 | 0.123 |
+
+## Net of the twin (the primary contrast)
+
+| variants | twin | fold pairs | Δ RMSE | Δ RMSE on the twin | net of the twin, NB 95% | zero excluded, in favour | a gain of 2% excluded |
+|---|---|---|---|---|---|---|---|
+| elec5kp_nsc2p0_60nan | elec5kp_nsc0p0_60nan | 10 | -7.2% [-10.1%, -4.2%] | -3.2% [-7.2%, +1.0%] | -4.1% [-10.0%, +2.2%] | no | no |
+
+- elec5k_nsc0p0_s21_60nan seed 21: in one experiment only
+- elec5k_nsc2p0_s21_60nan seed 21: in one experiment only

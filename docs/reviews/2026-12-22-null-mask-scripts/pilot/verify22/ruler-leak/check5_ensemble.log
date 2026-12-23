@@ -1,0 +1,57 @@
+folds recomputed: 20 of 20
+
+### sanity: my mean of 5 vs null(cw) must equal the stored chain5 read
+my mean5 vs null(cw) | all | n=10 mech -7.2% [-10.1%, -4.2%] | twin -3.2% [-7.2%, +1.0%] | net -4.1% [-10.0%, +2.2%]
+my mean5 vs null(cw) | partner_missing | n=10 mech -7.2% [-10.3%, -4.0%] | twin +1.0% [-3.2%, +5.2%] | net -8.1% [-13.7%, -2.1%]
+my mean5 vs null(cw) | partner_seen | n=10 mech -7.3% [-10.9%, -3.6%] | twin -10.5% [-15.1%, -5.7%] | net +3.6% [-3.0%, +10.5%]
+my mean5 vs stored chain5 | all | n=10 mech +0.0% [+0.0%, +0.0%] | twin +0.0% [-0.0%, +0.0%] | net -0.0% [-0.0%, +0.0%]
+my b0t vs stored b0t | all | n=10 mech +0.0% [+0.0%, +0.0%] | twin +0.0% [+0.0%, +0.0%] | net +0.0% [+0.0%, +0.0%]
+
+### each single stream (what a one-realisation ruler would have read) vs null(cw)
+stream 0 vs null(cw) | all | n=10 mech -3.9% [-6.0%, -1.8%] | twin +2.5% [-3.9%, +9.3%] | net -6.3% [-12.2%, +0.1%]
+stream 0 vs null(cw) | partner_missing | n=10 mech -3.5% [-5.9%, -1.1%] | twin +8.7% [+1.1%, +17.0%] | net -11.3% [-17.7%, -4.3%]
+stream 1 vs null(cw) | all | n=10 mech -3.6% [-6.0%, -1.2%] | twin +1.4% [-3.6%, +6.6%] | net -4.9% [-10.1%, +0.5%]
+stream 1 vs null(cw) | partner_missing | n=10 mech -3.4% [-6.4%, -0.3%] | twin +6.8% [+1.1%, +12.8%] | net -9.5% [-15.0%, -3.7%]
+stream 2 vs null(cw) | all | n=10 mech -5.1% [-8.2%, -1.9%] | twin +3.0% [-2.6%, +8.9%] | net -7.8% [-14.3%, -0.8%]
+stream 2 vs null(cw) | partner_missing | n=10 mech -4.9% [-8.4%, -1.3%] | twin +9.2% [+3.2%, +15.6%] | net -12.9% [-19.7%, -5.6%]
+stream 3 vs null(cw) | all | n=10 mech -4.5% [-6.2%, -2.9%] | twin +1.4% [-4.9%, +8.1%] | net -5.9% [-12.4%, +1.2%]
+stream 3 vs null(cw) | partner_missing | n=10 mech -4.3% [-6.3%, -2.2%] | twin +6.9% [+0.1%, +14.1%] | net -10.4% [-17.2%, -3.1%]
+stream 4 vs null(cw) | all | n=10 mech -4.7% [-7.2%, -2.2%] | twin +1.6% [-3.6%, +7.2%] | net -6.2% [-12.1%, +0.0%]
+stream 4 vs null(cw) | partner_missing | n=10 mech -4.6% [-7.4%, -1.8%] | twin +7.0% [+1.8%, +12.5%] | net -10.9% [-16.4%, -5.1%]
+
+### mean of 5 against a single stream, same fits otherwise (log-ratio averaged over the 5 streams per fold)
+mean5 vs mean of 1 | all | n=10 mech -2.9% [-5.0%, -0.9%] | twin -5.1% [-6.7%, -3.4%] | net +2.2% [+0.1%, +4.4%]
+mean5 vs mean of 1 | partner_missing | n=10 mech -3.2% [-5.5%, -0.8%] | twin -6.3% [-8.1%, -4.5%] | net +3.3% [+0.6%, +6.1%]
+mean5 vs mean of 1 | partner_seen | n=10 mech -1.5% [-2.2%, -0.7%] | twin -2.3% [-3.4%, -1.3%] | net +0.9% [+0.0%, +1.7%]
+mean5 vs mean of 2 | all | n=10 mech -1.1% [-2.0%, -0.3%] | twin -2.0% [-2.7%, -1.3%] | net +0.9% [+0.1%, +1.7%]
+mean5 vs mean of 3 | all | n=10 mech -0.5% [-0.9%, -0.1%] | twin -0.9% [-1.2%, -0.6%] | net +0.4% [+0.0%, +0.8%]
+mean5 vs mean of 4 | all | n=10 mech -0.2% [-0.3%, -0.1%] | twin -0.3% [-0.5%, -0.2%] | net +0.1% [+0.0%, +0.3%]
+
+### single stream vs single-pass trees (b0t): chain effect without the 5-stream mean
+stream 0 vs b0t | all | n=10 mech -2.3% [-3.5%, -1.1%] | twin +2.2% [-1.0%, +5.5%] | net -4.5% [-7.5%, -1.3%]
+stream 1 vs b0t | all | n=10 mech -2.1% [-4.4%, +0.4%] | twin +1.1% [-2.2%, +4.4%] | net -3.1% [-6.7%, +0.7%]
+stream 2 vs b0t | all | n=10 mech -3.5% [-5.8%, -1.1%] | twin +2.7% [-0.3%, +5.7%] | net -6.0% [-10.3%, -1.5%]
+stream 3 vs b0t | all | n=10 mech -3.0% [-4.6%, -1.3%] | twin +1.1% [-1.3%, +3.6%] | net -4.1% [-6.6%, -1.4%]
+stream 4 vs b0t | all | n=10 mech -3.1% [-5.8%, -0.4%] | twin +1.3% [-1.1%, +3.9%] | net -4.4% [-8.8%, +0.2%]
+
+### spread of the single-stream fold RMSE around the 5-mean
+elec5kp_nsc2p0_s21_60nan f1: mean5 1.9603 | singles min 1.9636 max 2.0210 mean 1.9771 | range/mean 2.9% | mean5 vs mean single -0.8%
+elec5kp_nsc2p0_s21_60nan f2: mean5 0.8501 | singles min 0.8757 max 0.9116 mean 0.8960 | range/mean 4.0% | mean5 vs mean single -5.1%
+elec5kp_nsc2p0_s21_60nan f3: mean5 0.9442 | singles min 0.9694 max 1.0086 mean 0.9913 | range/mean 4.0% | mean5 vs mean single -4.7%
+elec5kp_nsc2p0_s21_60nan f4: mean5 1.2097 | singles min 1.2074 max 1.2555 mean 1.2389 | range/mean 3.9% | mean5 vs mean single -2.4%
+elec5kp_nsc2p0_s21_60nan f5: mean5 1.0188 | singles min 1.0499 max 1.1051 mean 1.0701 | range/mean 5.2% | mean5 vs mean single -4.8%
+elec5kp_nsc2p0_s22_60nan f1: mean5 1.3991 | singles min 1.3998 max 1.4405 mean 1.4248 | range/mean 2.9% | mean5 vs mean single -1.8%
+elec5kp_nsc2p0_s22_60nan f2: mean5 0.9557 | singles min 0.9702 max 1.0014 mean 0.9867 | range/mean 3.2% | mean5 vs mean single -3.1%
+elec5kp_nsc2p0_s22_60nan f3: mean5 1.6873 | singles min 1.6986 max 1.7366 mean 1.7182 | range/mean 2.2% | mean5 vs mean single -1.8%
+elec5kp_nsc2p0_s22_60nan f4: mean5 1.1442 | singles min 1.1469 max 1.2081 mean 1.1830 | range/mean 5.2% | mean5 vs mean single -3.3%
+elec5kp_nsc2p0_s22_60nan f5: mean5 1.2993 | singles min 1.3020 max 1.3387 mean 1.3186 | range/mean 2.8% | mean5 vs mean single -1.5%
+elec5kp_nsc0p0_s21_60nan f1: mean5 1.1704 | singles min 1.1754 max 1.2144 mean 1.1937 | range/mean 3.3% | mean5 vs mean single -2.0%
+elec5kp_nsc0p0_s21_60nan f2: mean5 0.7040 | singles min 0.7234 max 0.7670 mean 0.7495 | range/mean 5.8% | mean5 vs mean single -6.1%
+elec5kp_nsc0p0_s21_60nan f3: mean5 0.7639 | singles min 0.8009 max 0.8159 mean 0.8060 | range/mean 1.9% | mean5 vs mean single -5.2%
+elec5kp_nsc0p0_s21_60nan f4: mean5 0.7404 | singles min 0.7645 max 0.7961 mean 0.7838 | range/mean 4.0% | mean5 vs mean single -5.5%
+elec5kp_nsc0p0_s21_60nan f5: mean5 0.7212 | singles min 0.7519 max 0.7699 mean 0.7592 | range/mean 2.4% | mean5 vs mean single -5.0%
+elec5kp_nsc0p0_s22_60nan f1: mean5 0.6990 | singles min 0.7395 max 0.7478 mean 0.7443 | range/mean 1.1% | mean5 vs mean single -6.1%
+elec5kp_nsc0p0_s22_60nan f2: mean5 0.7055 | singles min 0.7204 max 0.7728 mean 0.7499 | range/mean 7.0% | mean5 vs mean single -5.9%
+elec5kp_nsc0p0_s22_60nan f3: mean5 0.7736 | singles min 0.8003 max 0.8155 mean 0.8090 | range/mean 1.9% | mean5 vs mean single -4.4%
+elec5kp_nsc0p0_s22_60nan f4: mean5 0.7664 | singles min 0.7927 max 0.8208 mean 0.8050 | range/mean 3.5% | mean5 vs mean single -4.8%
+elec5kp_nsc0p0_s22_60nan f5: mean5 0.7496 | singles min 0.7781 max 0.8181 mean 0.7950 | range/mean 5.0% | mean5 vs mean single -5.7%

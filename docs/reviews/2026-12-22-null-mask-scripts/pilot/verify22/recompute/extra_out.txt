@@ -1,0 +1,12 @@
+ruler vs null MAE: mechanism -8.8% [-10.9%, -6.7%] | twin -4.8% [-8.8%, -0.7%] | net -4.2% [-8.9%, +0.8%]
+null vs b2 MAE: mechanism -7.7% [-10.5%, -4.7%] | twin +3.7% [-0.2%, +7.7%] | net -10.9% [-14.9%, -6.7%]
+ruler vs b2 MAE: mechanism -15.8% [-18.7%, -12.7%] | twin -1.3% [-4.5%, +2.0%] | net -14.6% [-18.4%, -10.7%]
+ruler vs b0t MAE: mechanism -4.5% [-6.2%, -2.8%] | twin -3.3% [-4.9%, -1.6%] | net -1.3% [-3.9%, +1.4%]
+ruler vs null RMSE, mechanism, dropping cells with |truth| above its 99.9% quantile (10.40 sd): -10.0% [-11.4%, -8.6%]
+ruler vs null RMSE, mechanism, dropping cells with |truth| above its 99.0% quantile (4.40 sd): -9.9% [-11.7%, -8.0%]
+share of the null arm's squared error in its 1% largest cells: 60.0%; in 0.1%: 48.2%
+kurtosis of scored truths per column (standardised units): {'date': -1.1, 'nswdemand': 0.2, 'nswprice': 261.3, 'transfer': -0.7, 'vicdemand': 1.0, 'vicprice': 258.4}
+mechanism: scored (table row, column) cells in both draws 13861 of 18000 (77.0%)
+twin: scored (table row, column) cells in both draws 10803 of 18000 (60.0%)
+row-cluster bootstrap (models fixed, 2000 reps), ruler vs null: mechanism -7.2% [-9.0%, -6.5%]; twin -3.2% [-4.5%, -1.8%]
+   net of twin -4.1% [-7.0%, -2.4%]; share of bootstrap nets below zero 1.000

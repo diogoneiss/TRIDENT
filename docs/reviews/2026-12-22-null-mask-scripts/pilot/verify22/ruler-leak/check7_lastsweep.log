@@ -1,0 +1,11 @@
+### single sweep (1 fit per column) of stream 0
+last sweep vs null(cw) | all | n=10 mech +2.1% [-2.1%, +6.4%] | twin +19.2% [+6.3%, +33.8%] | net -14.4% [-21.7%, -6.4%]
+last sweep vs null(cw) | partner_missing | n=10 mech +2.4% [-2.6%, +7.5%] | twin +28.1% [+13.4%, +44.7%] | net -20.1% [-28.2%, -11.1%]
+last sweep vs null(cw) | partner_seen | n=10 mech +1.0% [-4.0%, +6.2%] | twin +2.8% [-5.9%, +12.3%] | net -1.7% [-10.4%, +7.8%]
+last sweep vs b0t | all | n=10 mech +3.8% [-1.0%, +8.8%] | twin +18.9% [+9.1%, +29.6%] | net -12.7% [-19.4%, -5.4%]
+stream0 (10 sweeps) vs last sweep | all | n=10 mech -5.9% [-10.0%, -1.6%] | twin -14.0% [-19.6%, -8.1%] | net +9.5% [+1.4%, +18.1%]
+stream0 (10 sweeps) vs last sweep | partner_missing | n=10 mech -5.8% [-10.4%, -0.9%] | twin -15.1% [-21.4%, -8.4%] | net +11.1% [+1.1%, +22.0%]
+stream0 (10 sweeps) vs last sweep | partner_seen | n=10 mech -7.4% [-12.2%, -2.2%] | twin -11.4% [-16.4%, -6.2%] | net +4.6% [-1.7%, +11.3%]
+mean5 (50 fits) vs last sweep (1 fit) | all | n=10 mech -9.1% [-14.8%, -3.0%] | twin -18.8% [-25.7%, -11.3%] | net +12.0% [+2.1%, +22.8%]
+mean5 (50 fits) vs last sweep (1 fit) | partner_missing | n=10 mech -9.4% [-15.8%, -2.4%] | twin -21.2% [-28.6%, -13.0%] | net +15.1% [+2.4%, +29.2%]
+mean5 (50 fits) vs last sweep (1 fit) | partner_seen | n=10 mech -8.2% [-13.6%, -2.5%] | twin -12.9% [-18.6%, -6.9%] | net +5.4% [-2.8%, +14.3%]

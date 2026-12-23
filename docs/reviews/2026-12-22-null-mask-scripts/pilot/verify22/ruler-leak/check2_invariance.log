@@ -1,0 +1,10 @@
+baseline done 211s
+gaps->NaN in complete table: chain max|diff| on ALL gap cells = 0.0 | any NaN: False | b0t max|diff| = 0.0 | identical arrays: True True
+gaps->garbage: identical arrays chain/b0t: True True
+validation rows (500) and 531 test rows scrambled everywhere:
+   untouched test rows, gap cells: chain identical: True | b0t identical: True
+   train rows, gap cells: chain identical: True
+   scrambled test rows, gap cells: chain identical (expected False, their inputs changed): False
+positive control (50 train rows altered): chain identical on test gaps: False | max|diff|: 2.514650249459591
+total 797s
+INV_DONE

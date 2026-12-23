@@ -33,6 +33,11 @@ Arms:
            this arm used w2 * q, which is exact only if the partner is hidden in every instance and over-tilts.
   A+head   A, plus a second small HGB on A's cross-fitted residuals that sees only the gap indicators.
   A+head w the same head trained with the ``est`` weights: the whole correction as a head on an unchanged model.
+  chain 1, chain 2   the same chain stopped after one or two sweeps (its last prediction).
+  chain pt the thirteen sweeps with point fills, no residual draws.
+  2S draw, 2S mean   two stages and nothing in between: stage 1 predicts every gap once from the real pattern (NaN
+           plus flags) and fills it, with a residual draw or with the prediction itself; stage 2 refits every
+           column once on that filled table plus the flags. The candidate "fill, then train" of section 5.8.
   C        single token trained with NO extra hidden cells: NaN is a real gap in training as in the read.
   B0       two tokens trained with no extra hidden cells. C and B0 separate what the chain owes to training at
            the pattern it is read on from what it owes to conditioning on the filled partner.
@@ -62,7 +67,8 @@ from xcol_analogue import drivers, make_mask  # noqa: E402
 
 # early_stopping off everywhere: the default turns it on above 10,000 samples, which would change arms with table size.
 KW = dict(max_iter=150, learning_rate=0.1, random_state=0, early_stopping=False)
-ARMS = ("A", "B", "B+real", "B+oracle", "B+est", "B+plug", "B+learn", "B+w2", "A+D", "A+head", "A+head w", "chain", "C", "B0")
+ARMS = ("A", "B", "B+real", "B+oracle", "B+est", "B+plug", "B+learn", "B+w2", "A+D", "A+head", "A+head w", "chain", "C", "B0",
+        "chain 1", "chain 2", "chain pt", "2S draw", "2S mean")
 CLIP = 0.02  # propensities are kept inside [CLIP, 1 - CLIP]; --clip changes it
 
 
@@ -96,7 +102,9 @@ def unit_mean(w: np.ndarray) -> np.ndarray:
     return w / w.mean() if len(w) and w.mean() > 0 else w
 
 
-def chain(Z: np.ndarray, M: np.ndarray, train: np.ndarray, stream: np.random.Generator, sweeps: int = 13, keep: int = 10) -> dict[int, np.ndarray]:
+def chain(
+    Z: np.ndarray, M: np.ndarray, train: np.ndarray, stream: np.random.Generator, sweeps: int = 13, keep: int = 10, draw: bool = True
+) -> dict[int, np.ndarray]:
     """Chained equations with the other columns' gap flags as predictors: each column's model is fitted on training
     rows where it is observed, on the table as currently filled; every gap (training and held-out rows) is refilled
     with the prediction plus a held-out residual. Returns, per column, the mean prediction of the last sweeps."""
@@ -116,9 +124,37 @@ def chain(Z: np.ndarray, M: np.ndarray, train: np.ndarray, stream: np.random.Gen
             residual = Z[rows[held], j] - model.predict(x[rows[held]])
             gaps = np.where(M[:, j])[0]
             prediction = model.predict(x[gaps])
-            filled[gaps, j] = prediction + stream.choice(residual, size=len(gaps))
+            filled[gaps, j] = prediction + (stream.choice(residual, size=len(gaps)) if draw else 0.0)
             if sweep >= sweeps - keep:
                 total[j][gaps] += prediction / keep
+    return total
+
+
+def two_stage(Z: np.ndarray, M: np.ndarray, train: np.ndarray, stream: np.random.Generator, draw: bool) -> dict[int, np.ndarray]:
+    """Fill once, then train once. Stage 1 predicts each column's gaps from the table as it is (NaN at gaps plus
+    the gap flags) and fills them, with a held-out residual when ``draw``. Stage 2 refits each column on the filled
+    table plus the flags, on training rows where it is observed, and its predictions are the answer. No fill is
+    updated in between, unlike the chain."""
+    n, d = Z.shape
+    gapped = np.where(M, np.nan, Z)
+    flags = M.astype(float)
+    filled = Z.copy()
+    for j in range(d):
+        others = [c for c in range(d) if c != j]
+        x = np.hstack([gapped[:, others], flags[:, others]])
+        rows = np.where(train & ~M[:, j])[0]
+        held = stream.random(len(rows)) < 0.2
+        model = HistGradientBoostingRegressor(**KW).fit(x[rows[~held]], Z[rows[~held], j])
+        residual = Z[rows[held], j] - model.predict(x[rows[held]])
+        gaps = np.where(M[:, j])[0]
+        filled[gaps, j] = model.predict(x[gaps]) + (stream.choice(residual, size=len(gaps)) if draw else 0.0)
+    total = {j: np.zeros(n) for j in range(d)}
+    for j in range(d):
+        others = [c for c in range(d) if c != j]
+        x = np.hstack([filled[:, others], flags[:, others]])
+        rows = np.where(train & ~M[:, j])[0]
+        gaps = np.where(M[:, j])[0]
+        total[j][gaps] = HistGradientBoostingRegressor(**KW).fit(x[rows], Z[rows, j]).predict(x[gaps])
     return total
 
 
@@ -167,6 +203,13 @@ def run(Z: np.ndarray, M: np.ndarray, split_seed: int, reps: int, draws: int) ->
         residuals[k] = np.concatenate(pool)
 
     chained = chain(Z, M, train, np.random.default_rng([split_seed, 5]))
+    extra = {
+        "chain 1": chain(Z, M, train, np.random.default_rng([split_seed, 6]), sweeps=1, keep=1),
+        "chain 2": chain(Z, M, train, np.random.default_rng([split_seed, 7]), sweeps=2, keep=1),
+        "chain pt": chain(Z, M, train, np.random.default_rng([split_seed, 8]), sweeps=13, keep=1, draw=False),
+        "2S draw": two_stage(Z, M, train, np.random.default_rng([split_seed, 9]), draw=True),
+        "2S mean": two_stage(Z, M, train, np.random.default_rng([split_seed, 10]), draw=False),
+    }
 
     out: dict = {arm: {} for arm in ARMS}
     out["cells"], out["ess"] = {}, {}
@@ -256,6 +299,8 @@ def run(Z: np.ndarray, M: np.ndarray, split_seed: int, reps: int, draws: int) ->
         out["ess"].setdefault("A+D", {})[j] = float(np.mean(sizes))
         preds["A+D"] = HistGradientBoostingRegressor(**KW).fit(np.vstack(xd), np.tile(Z[tr, j], reps), sample_weight=np.concatenate(wd)).predict(ta)
         preds["chain"] = chained[j][te]
+        for name, fills in extra.items():
+            preds[name] = fills[j][te]
 
         # The head: arm A's cross-fitted residuals on real-pattern inputs, regressed on the gap flags alone.
         half = stream.random(len(tr)) < 0.5

@@ -1,0 +1,21 @@
+elec5kp_nsc2p0_s21_60nan fold 1: 3572 cells (expected 3572), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.685
+elec5kp_nsc2p0_s21_60nan fold 2: 3609 cells (expected 3609), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.700
+elec5kp_nsc2p0_s21_60nan fold 3: 3651 cells (expected 3651), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.695
+elec5kp_nsc2p0_s21_60nan fold 4: 3589 cells (expected 3589), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.707
+elec5kp_nsc2p0_s21_60nan fold 5: 3579 cells (expected 3579), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.700
+elec5kp_nsc2p0_s22_60nan fold 1: 3638 cells (expected 3638), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.704
+elec5kp_nsc2p0_s22_60nan fold 2: 3615 cells (expected 3615), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.704
+elec5kp_nsc2p0_s22_60nan fold 3: 3601 cells (expected 3601), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.704
+elec5kp_nsc2p0_s22_60nan fold 4: 3563 cells (expected 3563), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.687
+elec5kp_nsc2p0_s22_60nan fold 5: 3583 cells (expected 3583), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.699
+elec5kp_nsc0p0_s21_60nan fold 1: 3607 cells (expected 3607), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.602
+elec5kp_nsc0p0_s21_60nan fold 2: 3639 cells (expected 3639), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.602
+elec5kp_nsc0p0_s21_60nan fold 3: 3594 cells (expected 3594), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.594
+elec5kp_nsc0p0_s21_60nan fold 4: 3616 cells (expected 3616), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.593
+elec5kp_nsc0p0_s21_60nan fold 5: 3544 cells (expected 3544), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.590
+elec5kp_nsc0p0_s22_60nan fold 1: 3574 cells (expected 3574), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.597
+elec5kp_nsc0p0_s22_60nan fold 2: 3609 cells (expected 3609), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.612
+elec5kp_nsc0p0_s22_60nan fold 3: 3626 cells (expected 3626), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.611
+elec5kp_nsc0p0_s22_60nan fold 4: 3581 cells (expected 3581), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.599
+elec5kp_nsc0p0_s22_60nan fold 5: 3610 cells (expected 3610), truths ok True, all gaps True, partner_missing matches table True, share partner missing 0.596
+72000 cells written

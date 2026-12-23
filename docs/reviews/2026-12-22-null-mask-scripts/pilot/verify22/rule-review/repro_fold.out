@@ -1,0 +1,15 @@
+training rows 3500 test rows 1000
+stream 0 done
+stream 1 done
+stream 2 done
+stream 3 done
+stream 4 done
+stream 5 done
+stream 6 done
+stream 7 done
+stream 8 done
+stream 9 done
+max |my streams 0-4 mean - chain5 ledger| over all numerical cells: 2.6645352591003757e-15 | allclose 1e-6: True
+null arm RMSE (mechanism columns) 1.4645; chain5 ledger 1.3991 -> -4.47%
+single streams vs null: ['-1.64%', '-2.65%', '-2.87%', '-4.42%', '-1.97%', '-2.56%', '-3.35%', '-3.28%', '-1.90%', '-1.59%']
+streams 0-4 mean: -4.47% | streams 5-9 mean: -4.12% | all 10: -4.49%

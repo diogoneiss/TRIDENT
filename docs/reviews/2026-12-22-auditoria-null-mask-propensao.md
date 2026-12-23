@@ -502,6 +502,160 @@ O que qualquer um deles pede no código de treino (lido no `explore/nsc-mnar`, n
 - **5.6:** a frase "correção por razão de chances com leitura em poucos passes" sai como estava. O que a evidência local sustenta é: dois tokens leem o padrão; onde o par é dependente sobra viés; três candidatos o atacam, e o mais forte no análogo é o encadeado.
 - **Análogo na tabela inteira:** os scripts agora desligam o `early_stopping` do HGB, que liga sozinho acima de 10.000 amostras e mudaria os braços com o tamanho da tabela.
 
+### 5.9 Quick check do estimador: plano e desfechos, escritos antes de rodar (2026-12-22)
+
+**O que este teste decide:** se vale escrever código de treino para um estimador além dos dois tokens, e qual dos três candidatos do 5.8. Não decide o portão do 5.5 (a leitura por dois tokens), que é da Etapa 1 no servidor. Tudo aqui é piloto: tabela `electricity` subamostrada, local, fora do portão.
+
+**Leitura grátis que já existe** (`per_column_imputation.csv` dos quatro pilotos; colunas do mecanismo; mediana por coluna do RMSE relativo ao B2):
+
+| Método | `nsc`, pares por posição | gêmeo | `nsc`, pares dependentes | gêmeo |
+|---|---|---|---|---|
+| Braço `null` coluna a coluna | −6,7% | +2,4% | −5,6% | +2,4% |
+| HGB do painel (NaN nas lacunas, sem indicador) | −2,3% | +2,4% | −4,9% | +1,9% |
+| LightGBM do painel | −2,5% | +2,8% | −5,4% | +1,8% |
+| ICE do painel (encadeado, sem indicador) | +35,7% | +11,2% | +23,5% | +15,1% |
+| missForest do painel | +27,0% | +10,6% | +8,8% | +10,0% |
+
+Nas variantes `nsc` as árvores do painel ganham do B2, e com pares dependentes empatam com o braço `null`. Os encadeados do painel (sem indicadores) ficam muito atrás. A régua publicada, encadeado **com** indicadores, não está no painel.
+
+**Etapa A, a régua nas células do piloto (CPU, sem código de modelo).** HGB encadeado com indicadores, ajustado por dobra nas quatro tabelas dos pilotos e pontuado exatamente nas células `induced` do ledger: colunas do mecanismo, mesma separação por parceiro, mesma unidade (o `actual` do ledger está na escala da dobra). A pertença às dobras é recuperada casando `actual_original_units` com a tabela completa, com conferência; não é rederivada.
+
+Decide a variante de **pares dependentes** (é onde o 5.8 diz que um estimador teria o que mostrar); a de pares por posição é reportada ao lado. Contraste: RMSE da régua contra o braço `null` coluna a coluna, colunas do mecanismo, pelo `nsc_read.py` (escrito antes de a régua terminar de rodar).
+
+- Régua não melhor que o braço `null` (intervalo pareado por dobra inclui zero ou é contra): **nenhum estimador novo é necessário**; a técnica é a leitura por dois tokens e o quick check termina aqui.
+- Régua à frente com intervalo que exclui zero: essa diferença é o alvo e a barra de qualquer alegação de novidade. Segue.
+
+**Etapa B, confirmar qual braço ganhou (análogo, minutos).** O encadeado que ganhou no 5.8 rodou 13 varreduras com sorteios e promediou 10. O candidato "dois estágios" preenche uma vez. Braços a acrescentar: 1 e 2 varreduras, e preenchimento pela média contra sorteio.
+
+Braço que decide: "preenche uma vez, treina uma vez" com preenchimento pela previsão (`2S mean`), contra o encadeado de 13 varreduras, em RMSE relativo aos dois tokens nas células de parceiro ausente, nas duas tabelas (`electricity` com pares dependentes e a sintética).
+
+- Uma varredura mantém pelo menos metade do ganho das 13 nas células de parceiro ausente: o candidato de dois estágios fica como descrito.
+- Não mantém: o custo dele está errado (precisa de muitos passes) e o peso no token único sobe para primeiro candidato.
+
+**Etapa C, o sobrevivente atrás de uma flag (código de treino; pede autorização).** Mesmas células do sorteio 21 mais um sorteio novo, 22, fixado agora, para 10 pares de dobra (com 5 a meia-largura foi de cerca de 5 pontos, o tamanho do efeito esperado). Braços nas mesmas células, variante e gêmeo: B2, `null` coluna a coluna, o candidato, a régua. Pares dependentes, com a lista fixada na tabela completa antes de gerar.
+
+- **Go**, as três: fecha pelo menos metade da diferença entre a régua e o braço `null` nas colunas do mecanismo; no gêmeo fica dentro de 1% do B2; as células de parceiro observado não mudam (intervalo inclui zero).
+- **No-Go:** o intervalo do candidato contra o braço `null` exclui qualquer ganho, ou o gêmeo fica mais de 1% pior que o B2 com intervalo que exclui zero.
+- **Inconclusivo:** o resto. Sem sorteios a mais.
+
+Um Go aqui compra a implementação cuidada e a ida ao servidor. Nenhum desfecho substitui a Etapa 1.
+
+#### Resultado das etapas A e B (2026-12-22, noite)
+
+Scripts: `pilot/ruler_on_pilot_cells.py` (etapa A) e os braços `chain 1`, `chain 2`, `chain pt`, `2S mean`, `2S draw` de `nsc_odds_analogue.py` (etapa B). Três verificadores independentes refizeram as dobras pelo divisor do treino, procuraram vazamento e recalcularam os contrastes sem o `nsc_read.py`: os números batem, não há vazamento, e o mapeamento de linhas é exato na variante que decide.
+
+**Etapa A.** B2 real contra a régua nas mesmas células, pares dependentes, colunas do mecanismo, 5 pares de dobra:
+
+| Contraste | Δ RMSE, NB 95% |
+|---|---|
+| Régua contra o braço `null` coluna a coluna (o que decide) | −5,3% [−9,7%, −0,7%] |
+| O mesmo com outro fluxo de sorteios da régua | −3,5% [−8,8%, +2,0%] |
+| O mesmo com a régua ajustada nas 3.500 linhas de treino do modelo real | −4,3% [−7,3%, −1,1%] |
+| Líquido do gêmeo MCAR | −7,1% [−16,8%, +3,8%] |
+| Só células de parceiro ausente | −4,8% [−10,2%, +0,8%]; líquido do gêmeo −10,7% [−20,7%, +0,4%] |
+| Só células de parceiro observado | −8,0% [−13,3%, −2,4%]; no gêmeo −7,2% [−13,0%, −1,1%] |
+| Sem `vicprice` e `nswprice` (as duas colunas de cauda pesada) | −9,4% [−13,6%, −5,0%]; líquido −10,8% [−14,8%, −6,7%] |
+| Régua contra o HGB de um passe com indicadores | −2,8% [−6,3%, +0,8%] |
+| Régua contra o B2 | −10,4% [−17,3%, −2,9%] |
+| Pares por posição: régua contra o braço `null` | +0,8% [−5,4%, +7,5%] |
+
+- **Pela letra da regra, a régua está à frente** (intervalo exclui zero). **O resultado não é robusto:** um segundo fluxo de sorteios da própria régua já inclui zero, e líquido do gêmeo também. A regra não previa a régua ser estocástica; devia ter pedido a média de vários fluxos.
+- **Metade da vantagem não é do mecanismo.** O ganho nas células de parceiro observado é igual no gêmeo: é árvore contra Transformer numa tabela de 5.000 linhas, existe sem padrão nenhum para ler. Onde um estimador teria de mostrar serviço (parceiro ausente) o intervalo inclui zero.
+- **Nas quatro colunas sem cauda pesada a régua ganha com folga** (−9,4%, −10,8% líquidos). `vicprice` e `nswprice` (curtose acima de 200 nas células pontuadas) carregam metade do erro quadrático e quase só ruído no contraste. O contraste também depende de `transfer`, uma das colunas com massa num valor.
+- **Leitura:** existe uma diferença plausível a fechar entre o braço `null` e a rota publicada, de uns 3% a 5% no conjunto e talvez 10% nas células de parceiro ausente das colunas bem comportadas, mas 5 pares de dobra e uma realização da régua não a estabelecem. A etapa A fica **não resolvida**, não "Go".
+
+**Etapa B.** Análogo, células de parceiro ausente, RMSE contra os dois tokens:
+
+| Braço | `electricity`, pares dependentes | Sintética |
+|---|---|---|
+| Encadeado, 13 varreduras com sorteios, média de 10 | −7,1% | −12,1% |
+| Encadeado, 13 varreduras, preenchimento pontual | +8,6% | +7,0% |
+| Encadeado, 2 varreduras, uma leitura | −0,3% | −4,9% |
+| Preenche uma vez com a previsão, treina uma vez (o braço que decide) | −0,1% | +7,6% |
+| Preenche uma vez com um sorteio, treina uma vez | +2,1% | −4,6% |
+
+- **Pela regra, o candidato "preenche uma vez, treina uma vez" não passa:** mantém zero do ganho numa tabela e piora na outra.
+- **A inferência que eu ia tirar ("precisa de muitos passes") não se sustenta.** O braço falha porque preenche com a **previsão**, não porque preenche uma vez: treze varreduras com preenchimento pontual falham igual. Nas linhas de treino o valor previsto do parceiro foi feito com o alvo à vista e correlaciona 0,5 a 0,8 com ele; nas linhas lidas foi feito sem o alvo e correlaciona zero. O segundo estágio aprende uma inclinação inflada e erra o sinal.
+- **Varreduras e média estavam confundidas:** só o encadeado de 13 promediava dez leituras. Um verificador rodou "preenche uma vez com 10 sorteios, treina uma vez na pilha, lê a média": na sintética (3.000 linhas) mantém cerca de 80% do ganho do encadeado (−9,1% contra −11,0%); na `electricity` a 3.000 linhas não decide.
+- **O que fica:** o candidato de dois estágios só é viável com **sorteios**, vários, e leitura promediada. Num Transformer isso é sortear de novo o preenchimento a cada época (sem custo de treino) e ler em alguns passes. A versão com preenchimento pela previsão está descartada.
+
+**Consequência para a etapa C.** Nenhum dos dois candidatos (peso na loss; dois estágios com sorteios) foi eliminado, e a barra a bater não ficou estabelecida. Antes de escrever código de treino falta tornar a etapa A decisiva, sem código de modelo: um segundo sorteio das tabelas (22) com os dois braços reais, para 10 pares de dobra; e a régua como média de vários fluxos, ajustada nas mesmas 3.500 linhas do modelo real.
+
+#### Etapa A com 10 pares: regra, escrita antes de rodar o sorteio 22 (2026-12-23)
+
+- **O que roda:** as tabelas `elec5kp_nsc2p0_s22_60nan` e `elec5kp_nsc0p0_s22_60nan` (mesmas 5.000 linhas, mesmos pares dependentes, máscara do sorteio 22), com B2 e com o braço `null` coluna a coluna, seed de treino 22 (dobras novas). Os pares por posição não ganham segundo sorteio: não são a variante que decide.
+- **Régua refeita nos dois sorteios:** o encadeado com indicadores como **média de 5 fluxos** de sorteios, ajustado nas **3.500 linhas de treino do modelo real** de cada dobra (as dobras e a validação saem do divisor do treino e são conferidas contra as verdades do ledger e contra a escala da dobra).
+- **Contraste que decide:** régua contra o braço `null` coluna a coluna, colunas do mecanismo, variante com mecanismo, **10 pares** (2 sorteios × 5 dobras), intervalo de Nadeau–Bengio do `nsc_read.py`.
+  - Intervalo exclui zero a favor da régua: a diferença está estabelecida nesta escala e vira a barra da etapa C.
+  - Intervalo inclui zero, ou é contra: nesta escala a rota publicada não ganha dos dois tokens; **nenhum estimador novo se justifica por este teste** e o quick check termina.
+- **Reportados ao lado, sem decidir:** o mesmo líquido do gêmeo, só nas células de parceiro ausente, e sem as duas colunas de cauda pesada; e a leitura dos dois tokens contra o B2 com 10 pares.
+- **Sem terceiro sorteio**, qualquer que seja o desfecho. Continua sendo piloto local: não entra no portão do 5.5.
+
+#### Resultado com 10 pares (2026-12-23, madrugada)
+
+Rodaram as quatro células do sorteio 22 (B2 e braço `null`, mecanismo e gêmeo, cerca de 25 minutos cada na GPU local, MLflow desligado) e a régua de 5 fluxos nas 3.500 linhas de treino, nos dois sorteios. Leituras em `pilot/nsc_read_10pairs_*.txt`. Colunas do mecanismo, RMSE, intervalo de Nadeau–Bengio, 10 pares:
+
+| Contraste | Com mecanismo | Gêmeo MCAR | Líquido do gêmeo |
+|---|---|---|---|
+| **Régua contra braço `null` (o que decide)** | **−7,2% [−10,1%, −4,2%]**, 10/10 dobras | −3,2% [−7,2%, +1,0%] | −4,1% [−10,0%, +2,2%] |
+| Braço `null` contra B2 | −4,8% [−7,6%, −1,9%] | +2,6% [+0,7%, +4,5%] | −7,2% [−10,2%, −4,2%] |
+| Régua contra B2 | −11,7% [−16,4%, −6,6%] | −0,7% [−4,4%, +3,2%] | −11,0% [−18,2%, −3,2%] |
+| Régua contra árvores de um passe com indicadores (`pilot-b0t`) | −5,7% [−8,0%, −3,2%] | −3,5% [−5,2%, −1,7%] | −2,3% [−5,5%, +1,1%] |
+| Árvores de um passe contra braço `null` | −1,6% [−3,8%, +0,6%] | +0,3% [−4,5%, +5,3%] | −1,9% [−7,3%, +3,8%] |
+
+**Desfecho pela regra: o intervalo exclui zero a favor da régua; a diferença está estabelecida nesta escala.** Vale em cada sorteio sozinho (21: −8,0% [−11,6%, −4,3%]; 22, o único não visto quando a regra foi escrita: −6,3% [−10,5%, −1,9%]) e sem dar crédito à segunda repetição (fator 1/5 + 2/7, 4 gl: [−11,3%, −2,8%]). Só um intervalo t sobre as duas médias de sorteio (1 gl) inclui zero.
+
+Reportados ao lado, como a regra pedia (calculados pelos verificadores; o `nsc_read.py` não tem essas duas leituras):
+- **Líquido do gêmeo só nas células de parceiro ausente:** régua contra `null` −8,1% [−13,7%, −2,1%]; `null` contra B2 −7,0% [−10,2%, −3,7%]. Nas de parceiro observado: +3,6% [−3,0%, +10,5%] e −3,1% [−7,5%, +1,4%].
+- **Sem `vicprice` e `nswprice`:** régua contra `null` −10,7% [−13,1%, −8,1%], líquido −7,4% [−10,3%, −4,5%].
+- **Dois tokens contra o B2, 10 pares:** replicou no segundo sorteio (líquido −6,6% [−9,1%, −4,1%] no 22 sozinho). O custo sob MCAR agora exclui zero: **+2,6% [+0,7%, +4,5%]**, pior em 10/10 dobras, concentrado nas células de parceiro observado (+4,7% [+1,6%, +7,8%]).
+- **Viés absoluto nas células de parceiro ausente** (unidade do ledger): B2 0,611; `null` 0,429; árvores de um passe 0,396; régua 0,269. No gêmeo todos ficam entre 0,05 e 0,07.
+
+**Conferência independente** (quatro verificadores; scripts e saídas em `pilot/verify22/`):
+- Todos os números acima saem dos ledgers sem o `nsc_read.py`. As 72.000 células pontuadas e suas verdades coincidem entre os braços e com a tabela completa.
+- A régua foi recomputada nas 20 dobras e bate com o ledger a 3e-15. Teste de vazamento por intervenção, numa dobra e num fluxo (sorteio 22, dobra 3): trocar as verdades das lacunas por lixo, ou embaralhar as linhas de validação e de teste, não muda nenhuma previsão; alterar 50 linhas de treino muda. Nas outras dobras a ausência de vazamento se apoia na leitura do código e na recomputação exata.
+- O fator de Nadeau–Bengio do `report.py` usa teste/treino 0,25; o treino real tem 3.500 linhas (500 vão para validação), e um verificador argumenta que o fator deveria ser 2/7. Move os limites em no máximo 0,4 ponto e não inverte nada aqui ([−10,2%, −4,0%] no contraste que decide). O valor é fixo no `report.py` do `origin` e vale para toda leitura de exploração; fica como achado à parte para decisão, não mexi no leitor.
+
+**O que os −7,2% contêm.** A regra decide num contraste que mistura quatro coisas, e só uma delas é o que um estimador novo no Transformer poderia fechar:
+
+| Parcela | Com mecanismo | Também aparece no gêmeo? |
+|---|---|---|
+| Árvores contra Transformer, mesma informação (um passe contra `null`) | −1,6% [−3,8%, +0,6%] | não se separa de zero em nenhum dos dois |
+| Média de modelos (bagging das árvores de um passe, 12 ajustes) | −0,6% | sim, −1,4% |
+| Encadear (régua contra o bagging) | −5,1% [−6,9%, −3,3%] | sim, −2,1% [−3,6%, −0,6%] |
+| Média de 5 fluxos contra 1 fluxo (dentro do encadeado) | −2,9% [−5,0%, −0,9%] | sim, e mais: −5,1% [−6,7%, −3,4%] |
+
+- **A evidência firme da parcela que só existe com o mecanismo é o viés:** régua menos árvores de um passe, células de parceiro ausente, −0,127 [−0,154, −0,101]. Um fluxo só tem o mesmo viés (0,276), então não é efeito de média.
+- **Em RMSE a mesma parcela é marginal** (régua contra árvores de um passe, líquido do gêmeo): todas as células −2,3% [−5,5%, +1,1%]; parceiro ausente −4,6% [−8,8%, −0,3%], 10/10 dobras, mas o limite superior vai a −0,1% com o fator 2/7, os dois sorteios sozinhos incluem zero, e é uma entre dezenas de leituras laterais (−6,1% [−9,1%, −3,0%] sem as colunas de preço; MAE −5,0% [−8,4%, −1,4%]). Parceiro observado **+4,3% [−2,6%, +11,8%]** (MAE +6,9% [+1,2%, +12,9%]): o encadeado devolve ali o que ganha sob MCAR.
+- **O RMSE agregado é frágil à agregação:** 36 das 36.000 células carregam 48% do erro quadrático do braço `null`, e `vicprice` sozinha 52%. A direção é robusta (aparar caudas leva o contraste a cerca de −10%); o tamanho não.
+- **As células de parceiro ausente e de parceiro observado são dois efeitos diferentes** que por acaso dão o mesmo número (−7,2% e −7,3%): o primeiro é todo líquido do gêmeo, o segundo é todo genérico.
+
+**O que o desfecho autoriza e o que não autoriza.**
+- Autoriza: nesta subamostra de 5.000 linhas, com pares dependentes, 60% e slope 2,0, existe uma diferença entre a rota publicada e os dois tokens, e ela é a barra da etapa C.
+- Não autoriza: (a) "a diferença é o mecanismo" (o líquido de todas as células inclui zero); (b) "encadear é o que ganha" (parte é média de 50 ajustes por coluna, que o modelo real não tem); (c) qualquer coisa sobre a tabela inteira, pares por posição, outras taxas ou slopes; (d) qualquer coisa sobre o portão do 5.5; (e) a régua como teto: ela ainda deixa 0,27 de viés.
+- Não é um teste limpo de uma vez só: é o segundo olhar da etapa A (o sorteio 21 já tinha sido lido com a régua de um fluxo: −5,3%, −3,5%, −4,3%), a régua foi redefinida antes de rodar o 22, e a anterioridade da regra só se apoia nos horários dos arquivos, porque o relatório estava fora do git. Os dois sorteios também não são réplicas independentes da máscara: 77% das células pontuadas no 21 voltam a ser pontuadas no 22, contra 60% por acaso (o gêmeo).
+
+**Os critérios da etapa C, como escritos, têm dois problemas** (vistos agora, antes de qualquer código):
+1. **"No gêmeo, dentro de 1% do B2" já é violado pelo próprio braço `null`** (+2,6%, intervalo excluindo zero). Um candidato de dois tokens que seja inerte sob MCAR sai No-Go pela letra mesmo fechando a diferença inteira. Mantido como escrito, o critério só pode ser cumprido por um candidato de **token único** (peso D) ou por um de dois tokens que também elimine o custo. Isso coincide com o objetivo declarado (igual ou melhor que o B2), então **não afrouxo**; registro a consequência.
+2. **"Fecha metade da diferença" interage com "não mexe nas células de parceiro observado".** A barra literal é o candidato contra o braço `null`, todas as células das colunas do mecanismo, variante com mecanismo, os mesmos 10 pares, ledger `pilot-chain5` congelado: razão logarítmica média ≤ −0,0373 (**−3,66%**), ou cerca de **−8,3% contra o B2**. Mas a régua ganha −7,3% nas células de parceiro observado, que o candidato não pode mexer: só 84% da diferença é alcançável, o que equivale a exigir −4,3% nas de parceiro ausente (59% do que a régua faz ali). A própria régua falharia no terceiro critério.
+
+Esclarecimentos que proponho para a etapa C, **escritos depois de ver a etapa A e marcados como tal** (não mudam a barra nem as tolerâncias; só dizem contra o quê cada critério é medido):
+- Barra: como acima, −3,66% contra o braço `null` (equivalente contra o B2 para um candidato de token único), sem exigência de intervalo, como escrito.
+- Gêmeo: contra o B2, como escrito.
+- Parceiro observado: medido contra o braço de base do candidato (B2 para token único, `null` para dois tokens), na variante com mecanismo; falha só se piorar com intervalo excluindo zero.
+- Ao lado, sem decidir: líquido do gêmeo nas células de parceiro ausente e o viés absoluto ali (alvo de referência: 0,27 da régua, contra 0,43 do `null` e 0,61 do B2).
+- Qualquer outra barra (líquida do gêmeo, só parceiro ausente, sem as colunas de preço, régua de um fluxo) seria escolhida depois de ver os números e fica de fora.
+
+**Posição.**
+- A etapa A deixou de ser "não resolvida": há espaço acima dos dois tokens, e ele é mais nítido no viés das células de parceiro ausente do que no RMSE agregado.
+- O prêmio é menor do que −7,2% sugere. O que um estimador no Transformer pode fechar é da ordem de 2–3% de RMSE nas colunas do mecanismo (intervalo tocando zero), cerca de 5% nas células de parceiro ausente e 0,13 de viés. Toda a evidência de mesma classe vem de árvores; nada foi tentado no Transformer.
+- O candidato coerente com os critérios é o **peso D em token único**, com três ressalvas:
+  - **Inerte sob MCAR só na população.** Com propensões estimadas o peso é uma função ruidosa do próprio valor do alvo, e não uma constante: é o modo de falha do E65 (0/7/5 sob MCAR). No análogo ficou inerte nos gêmeos com o classificador regularizado e aparado; no Transformer não foi testado.
+  - **A única evidência o põe na barra ou abaixo dela.** No análogo, nas células de parceiro ausente, o peso D fez −4,1% na `electricity` (58% do encadeado) e −3,4% na sintética (28%). A barra implica −4,3% ali.
+  - Não é exato com mais de um par (5.8).
+- **A ameaça ao artigo mudou de lugar:** neste mecanismo, a rota publicada com árvores fica 11,7% à frente do B2 e empata sob MCAR. Qualquer afirmação sobre MNAR sem autocensura precisa desse baseline no painel, e o que um estimador novo compraria é encostar nele, não passá-lo.
+- A escala continua sendo a maior incerteza: 3.500 linhas de treino favorecem árvores; na tabela inteira (45 mil linhas) a parcela "árvores contra Transformer" pode mudar de sinal. Isso só se vê no servidor.
+
 ---
 
 ## 6. Onde investir, se esta linha fechar
@@ -543,6 +697,8 @@ Sobre o portão proposto:
 ## 7. Não verificado
 
 - O controle `nsc` no B2 em escala: os números das seções 5.2 e 5.8 são de um análogo com HGB numa amostra de 15.000 linhas de `electricity` (uma ou duas máscaras, duas partições), e de dois pilotos locais do B2 real numa subamostra de 5.000 linhas, um sorteio cada, 5 pares de dobra. Nada rodou na tabela inteira, nas seeds 11 e 12, nem no servidor.
+- O resultado com 10 pares do 5.9 vale para uma subamostra de 5.000 linhas, pares escolhidos depois de ver os pares por posição, um treino por braço e por sorteio (sem piso B2 contra B2), e dois sorteios cujas células pontuadas coincidem em 77%. A receita do encadeado (13 varreduras, 10 mantidas, 150 iterações) foi escolhida no análogo sobre a mesma tabela-base.
+- A decomposição dos −7,2% (árvores, bagging, encadeamento, fluxos) é dos verificadores, com um controle de bagging de 12 ajustes; não foi refeita por mim.
 - Os três candidatos do 5.8 (peso A, peso D, encadeado em dois estágios) no Transformer: nenhum foi implementado. O peso D e o peso A só rodaram no análogo com os pares dados; o encadeado só como HGB.
 - Os pares dependentes da `electricity` foram escolhidos depois de ver o resultado dos pares por posição; `transfer`, `vicprice` e `vicdemand` têm 38,5% das linhas num valor só, o que pode inflar o efeito ali.
 - A busca de trabalhos anteriores do 5.8: vários artigos lidos por resumo ou trecho; as citações de 2025 e 2026 (Phung, Xie, Yang, Shannon) não foram conferidas no original.

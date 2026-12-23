@@ -1,0 +1,167 @@
+mechanism columns: ['date', 'nswprice', 'nswdemand', 'vicprice', 'vicdemand', 'transfer']
+
+pilot-null fold 1 populations x kind:
+ population           kind       
+induced              categorical     588
+                     numerical      4167
+induced_column_wise  categorical     588
+                     numerical      4167
+masked               categorical     115
+                     numerical       908
+dtype: int64
+
+== cell sets and truths (mechanism columns, numerical)
+slope 2p0 b2(induced) vs pilot-null(induced_column_wise): b2 36000 cells, pilot-null 36000, in both 36000, only one side 0, max|d actual| 0, max|d original units| 0
+slope 2p0 b2(induced) vs pilot-chain5(induced): b2 36000 cells, pilot-chain5 36000, in both 36000, only one side 0, max|d actual| 0
+slope 2p0 b2(induced) vs pilot-b0t(induced): b2 36000 cells, pilot-b0t 36000, in both 36000, only one side 0, max|d actual| 0
+slope 2p0 null induced vs null induced_column_wise: only one side 0, max|d actual| 0
+slope 0p0 b2(induced) vs pilot-null(induced_column_wise): b2 36000 cells, pilot-null 36000, in both 36000, only one side 0, max|d actual| 0, max|d original units| 0
+slope 0p0 b2(induced) vs pilot-chain5(induced): b2 36000 cells, pilot-chain5 36000, in both 36000, only one side 0, max|d actual| 0
+slope 0p0 b2(induced) vs pilot-b0t(induced): b2 36000 cells, pilot-b0t 36000, in both 36000, only one side 0, max|d actual| 0
+slope 0p0 null induced vs null induced_column_wise: only one side 0, max|d actual| 0
+
+== scored cells against the variant tables' gaps (sum over 5 folds must equal the NaN count per column)
+slope 2p0 draw 21: NaN per column [3000, 3000, 3000, 3000, 3000, 3000] scored [3000, 3000, 3000, 3000, 3000, 3000] equal=True; gap share 0.600; cells per fold [3572, 3609, 3651, 3589, 3579]
+slope 2p0 draw 22: NaN per column [3000, 3000, 3000, 3000, 3000, 3000] scored [3000, 3000, 3000, 3000, 3000, 3000] equal=True; gap share 0.600; cells per fold [3638, 3615, 3601, 3563, 3583]
+slope 0p0 draw 21: NaN per column [3000, 3000, 3000, 3000, 3000, 3000] scored [3000, 3000, 3000, 3000, 3000, 3000] equal=True; gap share 0.600; cells per fold [3607, 3639, 3594, 3616, 3544]
+slope 0p0 draw 22: NaN per column [3000, 3000, 3000, 3000, 3000, 3000] scored [3000, 3000, 3000, 3000, 3000, 3000] equal=True; gap share 0.600; cells per fold [3574, 3609, 3626, 3581, 3610]
+
+== truths against the complete table through an sklearn-derived fold split
+slope 2p0 draw 21: 18000 cells, truth equals complete table at derived row 18000, cell is a gap in the variant 18000; (train, val, test) sizes [(3500, 500, 1000)]
+slope 2p0 draw 22: 18000 cells, truth equals complete table at derived row 18000, cell is a gap in the variant 18000; (train, val, test) sizes [(3500, 500, 1000)]
+slope 0p0 draw 21: 18000 cells, truth equals complete table at derived row 18000, cell is a gap in the variant 18000; (train, val, test) sizes [(3500, 500, 1000)]
+slope 0p0 draw 22: 18000 cells, truth equals complete table at derived row 18000, cell is a gap in the variant 18000; (train, val, test) sizes [(3500, 500, 1000)]
+slope 2p0: scored (table row, column) cells draw 21 18000, draw 22 18000, in both 13861 (77.0% of draw 21)
+
+== contrasts, 10 pairs, factor 1/10 + 0.25, df 9 (as the reader)
+
+-- ruler(chain5) vs null(column_wise)
+   mean fold RMSE arm 1.2469, ref 1.3379
+   mechanism  -7.2% [-10.1%, -4.2%]    (-7.19% [-10.08%, -4.20%])
+   twin       -3.2% [-7.2%, +1.0%]    (-3.19% [-7.22%, +1.00%])
+   net        -4.1% [-10.0%, +2.2%]    (-4.12% [-10.02%, +2.16%])
+   mechanism partner missing share 70%  -7.2% [-10.3%, -4.0%]
+   mechanism partner seen    share 30%  -7.3% [-10.9%, -3.6%]
+   twin      partner missing share 60%  +1.0% [-3.2%, +5.2%]
+   twin      partner seen    share 40%  -10.5% [-15.1%, -5.7%]
+   net, partner missing only  -8.1% [-13.7%, -2.1%]
+   without vicprice/nswprice: mechanism -10.7% [-13.1%, -8.1%], twin -3.5% [-5.3%, -1.7%], net -7.4% [-10.3%, -4.5%]
+
+-- null(column_wise) vs b2
+   mean fold RMSE arm 1.3379, ref 1.3992
+   mechanism  -4.8% [-7.6%, -1.9%]    (-4.81% [-7.59%, -1.95%])
+   twin       +2.6% [+0.7%, +4.5%]    (+2.58% [+0.67%, +4.53%])
+   net        -7.2% [-10.2%, -4.2%]    (-7.20% [-10.15%, -4.16%])
+   mechanism partner missing share 70%  -5.7% [-8.8%, -2.5%]
+   mechanism partner seen    share 30%  +1.4% [-2.0%, +4.9%]
+   twin      partner missing share 60%  +1.4% [-0.5%, +3.3%]
+   twin      partner seen    share 40%  +4.7% [+1.6%, +7.8%]
+   net, partner missing only  -7.0% [-10.2%, -3.7%]
+   without vicprice/nswprice: mechanism -8.5% [-11.3%, -5.6%], twin +2.4% [+0.2%, +4.6%], net -10.6% [-13.4%, -7.8%]
+
+-- ruler(chain5) vs b2
+   mean fold RMSE arm 1.2469, ref 1.3992
+   mechanism  -11.7% [-16.4%, -6.6%]    (-11.65% [-16.44%, -6.59%])
+   twin       -0.7% [-4.4%, +3.2%]    (-0.70% [-4.42%, +3.17%])
+   net        -11.0% [-18.2%, -3.2%]    (-11.03% [-18.24%, -3.19%])
+   mechanism partner missing share 70%  -12.5% [-17.8%, -7.0%]
+   mechanism partner seen    share 30%  -6.0% [-10.8%, -1.0%]
+   twin      partner missing share 60%  +2.4% [-2.2%, +7.1%]
+   twin      partner seen    share 40%  -6.3% [-11.6%, -0.7%]
+   net, partner missing only  -14.5% [-21.8%, -6.6%]
+   without vicprice/nswprice: mechanism -18.2% [-21.9%, -14.4%], twin -1.2% [-2.9%, +0.5%], net -17.2% [-20.8%, -13.5%]
+
+-- ruler(chain5) vs b0t
+   mean fold RMSE arm 1.2469, ref 1.3169
+   mechanism  -5.7% [-8.0%, -3.2%]    (-5.65% [-8.04%, -3.20%])
+   twin       -3.5% [-5.2%, -1.7%]    (-3.47% [-5.23%, -1.67%])
+   net        -2.3% [-5.5%, +1.1%]    (-2.26% [-5.51%, +1.09%])
+   mechanism partner missing share 70%  -6.0% [-8.6%, -3.3%]
+   mechanism partner seen    share 30%  -3.7% [-6.9%, -0.5%]
+   twin      partner missing share 60%  -1.4% [-4.1%, +1.3%]
+   twin      partner seen    share 40%  -7.7% [-12.6%, -2.6%]
+   net, partner missing only  -4.6% [-8.8%, -0.3%]
+   without vicprice/nswprice: mechanism -6.1% [-7.5%, -4.7%], twin -3.0% [-4.9%, -1.1%], net -3.2% [-5.9%, -0.4%]
+
+-- b0t vs null(column_wise)
+   mean fold RMSE arm 1.3169, ref 1.3379
+   mechanism  -1.6% [-3.8%, +0.6%]    (-1.63% [-3.79%, +0.59%])
+   twin       +0.3% [-4.5%, +5.3%]    (+0.28% [-4.51%, +5.31%])
+   net        -1.9% [-7.3%, +3.8%]    (-1.90% [-7.26%, +3.77%])
+   mechanism partner missing share 70%  -1.3% [-3.5%, +1.0%]
+   mechanism partner seen    share 30%  -3.7% [-6.8%, -0.5%]
+   twin      partner missing share 60%  +2.4% [-0.7%, +5.6%]
+   twin      partner seen    share 40%  -3.0% [-9.9%, +4.4%]
+   net, partner missing only  -3.6% [-7.7%, +0.7%]
+   without vicprice/nswprice: mechanism -4.9% [-8.5%, -1.2%], twin -0.5% [-3.1%, +2.2%], net -4.4% [-8.2%, -0.4%]
+
+== deciding contrast in detail: ruler(chain5) vs null(column_wise)
+
+-- mech: per-fold log-ratios
+   d21f1:-0.0581  d21f2:-0.0910  d21f3:-0.1112  d21f4:-0.0675  d21f5:-0.0909  d22f1:-0.0457  d22f2:-0.1052  d22f3:-0.0591  d22f4:-0.0707  d22f5:-0.0461
+   draw 21 alone, n=5, 1/5+0.25, df 4: -8.0% [-11.6%, -4.3%];   with 2/7: -8.0% [-11.7%, -4.2%];  mean log -0.0838 sd 0.0211
+   draw 22 alone, n=5, 1/5+0.25, df 4: -6.3% [-10.5%, -1.9%];   with 2/7: -6.3% [-10.7%, -1.8%];  mean log -0.0654 sd 0.0245
+   draw means [-0.0838, -0.0654]; sd of the 2 draw means 0.0130; pooled within-draw sd of folds 0.0229; sd over all 10 0.0237
+   (a) as reported, 1/10+0.25, df 9:          -7.2% [-10.1%, -4.2%]
+   (b) 1/10 + 1000/3500, df 9:                -7.2% [-10.2%, -4.0%]
+   (b') pooled within-draw variance, 1/10+0.25, df 8: -7.2% [-10.0%, -4.2%]
+   (b') pooled within-draw variance, 1/10+2/7, df 8: -7.2% [-10.2%, -4.1%]
+   (c) no credit for the 2nd repetition: 1/5+0.25, df 4, var over 10: -7.2% [-11.2%, -3.0%]
+   (c) no credit for the 2nd repetition: 1/5+2/7, df 4, var over 10: -7.2% [-11.3%, -2.8%]
+   (d) t on the 2 draw means, df 1:           -7.2% [-17.4%, +4.3%]
+   (e) naive paired t, 1/10, df 9:            -7.2% [-8.7%, -5.6%]
+   sign: 10 of 10 folds negative
+
+-- twin: per-fold log-ratios
+   d21f1:-0.0679  d21f2:-0.0123  d21f3:-0.0203  d21f4:-0.0246  d21f5:-0.0524  d22f1:-0.0203  d22f2:+0.0134  d22f3:-0.0941  d22f4:-0.0064  d22f5:-0.0396
+   draw 21 alone, n=5, 1/5+0.25, df 4: -3.5% [-7.6%, +0.8%];   with 2/7: -3.5% [-7.8%, +1.0%];  mean log -0.0355 sd 0.0236
+   draw 22 alone, n=5, 1/5+0.25, df 4: -2.9% [-10.0%, +4.8%];   with 2/7: -2.9% [-10.3%, +5.1%];  mean log -0.0294 sd 0.0410
+   draw means [-0.0355, -0.0294]; sd of the 2 draw means 0.0043; pooled within-draw sd of folds 0.0335; sd over all 10 0.0317
+   (a) as reported, 1/10+0.25, df 9:          -3.2% [-7.2%, +1.0%]
+   (b) 1/10 + 1000/3500, df 9:                -3.2% [-7.4%, +1.2%]
+   (b') pooled within-draw variance, 1/10+0.25, df 8: -3.2% [-7.5%, +1.3%]
+   (b') pooled within-draw variance, 1/10+2/7, df 8: -3.2% [-7.7%, +1.6%]
+   (c) no credit for the 2nd repetition: 1/5+0.25, df 4, var over 10: -3.2% [-8.7%, +2.7%]
+   (c) no credit for the 2nd repetition: 1/5+2/7, df 4, var over 10: -3.2% [-9.0%, +2.9%]
+   (d) t on the 2 draw means, df 1:           -3.2% [-6.9%, +0.6%]
+   (e) naive paired t, 1/10, df 9:            -3.2% [-5.4%, -1.0%]
+   sign: 9 of 10 folds negative
+
+-- net: per-fold log-ratios
+   d21f1:+0.0098  d21f2:-0.0787  d21f3:-0.0910  d21f4:-0.0430  d21f5:-0.0385  d22f1:-0.0254  d22f2:-0.1185  d22f3:+0.0350  d22f4:-0.0643  d22f5:-0.0065
+   draw 21 alone, n=5, 1/5+0.25, df 4: -4.7% [-11.5%, +2.6%];   with 2/7: -4.7% [-11.7%, +2.9%];  mean log -0.0483 sd 0.0395
+   draw 22 alone, n=5, 1/5+0.25, df 4: -3.5% [-13.5%, +7.6%];   with 2/7: -3.5% [-13.8%, +8.0%];  mean log -0.0359 sd 0.0584
+   draw means [-0.0483, -0.0359]; sd of the 2 draw means 0.0087; pooled within-draw sd of folds 0.0499; sd over all 10 0.0475
+   (a) as reported, 1/10+0.25, df 9:          -4.1% [-10.0%, +2.2%]
+   (b) 1/10 + 1000/3500, df 9:                -4.1% [-10.3%, +2.5%]
+   (b') pooled within-draw variance, 1/10+0.25, df 8: -4.1% [-10.4%, +2.6%]
+   (b') pooled within-draw variance, 1/10+2/7, df 8: -4.1% [-10.7%, +3.0%]
+   (c) no credit for the 2nd repetition: 1/5+0.25, df 4, var over 10: -4.1% [-12.2%, +4.7%]
+   (c) no credit for the 2nd repetition: 1/5+2/7, df 4, var over 10: -4.1% [-12.5%, +5.1%]
+   (d) t on the 2 draw means, df 1:           -4.1% [-11.4%, +3.7%]
+   (e) naive paired t, 1/10, df 9:            -4.1% [-7.3%, -0.8%]
+   sign: 8 of 10 folds negative
+
+== every contrast with the ratio 1000/3500 instead of 0.25 (df 9)
+   ruler(chain5) vs null(column_wise): mechanism -7.2% [-10.2%, -4.0%]; twin -3.2% [-7.4%, +1.2%]; net -4.1% [-10.3%, +2.5%]
+   null(column_wise) vs b2: mechanism -4.8% [-7.7%, -1.8%]; twin +2.6% [+0.6%, +4.6%]; net -7.2% [-10.3%, -4.0%]
+   ruler(chain5) vs b2: mechanism -11.7% [-16.7%, -6.3%]; twin -0.7% [-4.6%, +3.4%]; net -11.0% [-18.6%, -2.8%]
+   ruler(chain5) vs b0t: mechanism -5.7% [-8.2%, -3.1%]; twin -3.5% [-5.3%, -1.6%]; net -2.3% [-5.7%, +1.3%]
+   b0t vs null(column_wise): mechanism -1.6% [-3.9%, +0.7%]; twin +0.3% [-4.7%, +5.6%]; net -1.9% [-7.5%, +4.1%]
+
+== every contrast per draw (n=5, 1/5+0.25, df 4): mechanism | net
+   ruler(chain5) vs null(column_wise): draw 21: -8.0% [-11.6%, -4.3%] | -4.7% [-11.5%, +2.6%] ;  draw 22: -6.3% [-10.5%, -1.9%] | -3.5% [-13.5%, +7.6%]
+   null(column_wise) vs b2: draw 21: -5.3% [-10.2%, -0.2%] | -7.8% [-13.1%, -2.2%] ;  draw 22: -4.3% [-7.0%, -1.5%] | -6.6% [-9.1%, -4.1%]
+   ruler(chain5) vs b2: draw 21: -12.9% [-20.4%, -4.8%] | -12.1% [-22.3%, -0.6%] ;  draw 22: -10.3% [-15.6%, -4.7%] | -9.9% [-20.1%, +1.6%]
+   ruler(chain5) vs b0t: draw 21: -6.2% [-10.1%, -2.2%] | -3.1% [-7.6%, +1.6%] ;  draw 22: -5.1% [-7.6%, -2.4%] | -1.4% [-5.8%, +3.2%]
+   b0t vs null(column_wise): draw 21: -1.9% [-5.8%, +2.2%] | -1.7% [-7.6%, +4.7%] ;  draw 22: -1.3% [-3.3%, +0.7%] | -2.2% [-11.4%, +8.0%]
+
+== ruler vs null read on its headline (induced) instead of column-wise: mechanism -29.1% [-38.9%, -17.8%], twin -3.4% [-7.3%, +0.7%], net -26.6% [-38.3%, -12.8%]
+
+== deciding contrast per column (mechanism variant): share of squared error (ref arm), pooled-over-10 mean log-ratio per column
+   date       cells   6000 share of ref SSE 3.6%  -2.9% [-6.5%, +0.9%]  negative folds 9/10
+   nswdemand  cells   6000 share of ref SSE 5.9%  -8.4% [-13.7%, -2.8%]  negative folds 10/10
+   nswprice   cells   6000 share of ref SSE 15.8%  -4.6% [-9.9%, +0.9%]  negative folds 9/10
+   transfer   cells   6000 share of ref SSE 15.8%  -12.9% [-15.7%, -10.0%]  negative folds 10/10
+   vicdemand  cells   6000 share of ref SSE 6.6%  -11.4% [-18.2%, -4.1%]  negative folds 10/10
+   vicprice   cells   6000 share of ref SSE 52.4%  -6.0% [-10.5%, -1.3%]  negative folds 10/10
