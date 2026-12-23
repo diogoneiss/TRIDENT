@@ -283,7 +283,7 @@ fails when an entry has no row or a row no entry.
 | E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | supported | B2's bias moves least on 4 of 4 tables, separated on 2 (pendigits, letter) |
 | E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | supported | B2's fills are less shrunk than TabPFN v2's (Block 1 p 0.0039; Blocks 2 and 3 supported); the mixture gets no call (9 of 40) |
 | E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | done | At 2/7, 93 of 8,096 distinct verdicts and 2 of 35 block calls change (both E237 Block 3, mixed to supported); MNAR's relative cost for B2 is −8.3 to +16.6% |
-| E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | in progress | |
+| E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | done | Descriptive: on mimic-cardio and mimic-wide, gaps in blocks cost TabPFN v2 more than B2 (+0.129 and +0.244 against +0.053 and +0.193); the row dependence costs B2 nothing measurable |
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | in progress | |
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
@@ -7633,10 +7633,12 @@ fails when an entry has no row or a row no entry.
 
 ### E247 · MIMIC transplants for B2 and TabPFN v2 (S11, B-15) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** B2 and TabPFN v2 on `mimic-{sofa,cardio,wide}-donor_{trand,mcar}_20nan` (18 + 18) and TabPFN v2 PM on `tmatch_20nan` (9), seeds 7001–7003, SLURM.
 - **Measures and decision rule:** fold-paired `tmatch − trand` and `trand − mcar` for each method and for B2's gaps; no call.
+- **Results:** 63 runs, 0 failed; read complete. `trand − mcar` (the blocks): B2 +0.053 on `mimic-cardio` and +0.193 on `mimic-wide`, TabPFN v2 +0.129 and +0.244; nothing on `mimic-sofa`. B2 − TabPFN v2 goes from +0.048 (mcar) to −0.029 (trand) on `mimic-cardio` and from −0.001 to −0.053 on `mimic-wide`. `tmatch − trand` (dependence on the row): no difference for B2 on the three; TabPFN v2 +0.025 on `mimic-cardio` only. TabPFN v2 PM (20% extra gaps in its context) recovers all of its deficit to B2 on `mimic-cardio` (+0.003, none) and half on `mimic-wide` (B2 ahead by 0.026); on `mimic-sofa` it is worse than plain TabPFN v2 by 0.011.
+- **Conclusion:** Descriptive, no call; three transplants of one source. B2's lead over TabPFN v2 on MIMIC appears with the block structure, not under MCAR.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E248 · B2 with the epoch kept by `sw_score` (X35) (pre-registered 2026-12-23 GMT-3)

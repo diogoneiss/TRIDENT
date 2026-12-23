@@ -120,4 +120,15 @@ The other OpenML files the lots read (62 in all) are in `/scratch/diogoneiss/exp
 
 ## Outcome
 
-(open)
+**E247, read once 2026-12-23 06:38 GMT-3 at `9864f25`** ([report](../../reports/e247-mimic-transplants.md)), descriptive. `impute_score`, mean fold difference:
+
+| table | blocks (`trand − mcar`): B2 | blocks: TabPFN v2 | B2 − TabPFN v2: mcar, trand, tmatch |
+|---|---|---|---|
+| `mimic-sofa` | −0.002, none | +0.004, none | +0.029, +0.024, +0.032 |
+| `mimic-cardio` | +0.053 | +0.129 | +0.048, −0.029, −0.053 |
+| `mimic-wide` | +0.193 | +0.244 | −0.001, −0.053, −0.054 |
+
+- **Dependence on the row (`tmatch − trand`):** nothing for B2 on the three tables; +0.025 for TabPFN v2 on `mimic-cardio` only.
+- **TabPFN v2 PM on `tmatch`:** level with B2 on `mimic-cardio` (+0.003), behind on `mimic-wide` (+0.026), none on `mimic-sofa` (−0.021).
+
+E248 to E251: open.
