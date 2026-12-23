@@ -7797,7 +7797,7 @@ fails when an entry has no row or a row no entry.
   `sw_score` 0/3/5 and 2/1/5, `dist_score` 0/2/6 and 1/2/5. Outside the call, MIMIC and q = 0.25: 1/0/5 and 1/1/4. Censor minus MCAR, B2 loses ground on 8 of 8
   against `bar` and 6 of 8 against TabPFN v2. P3 supported: not-MIWAE adds less bias than MIWAE on 6 of 6. Mean rank of the shift: not-MIWAE 1.0, HGB 4.4,
   TabPFN v2 4.9, LightGBM 5.2, B2 5.6.
-- **Conclusion:** B2's advantage does not extend to deterministic censoring: on the primary variants its lead over `bar` under MCAR turns into a loss, and it leans to the observed
-  side slightly more than gradient boosting and TabPFN v2 by mean rank. H1d holds for `probit` (E244, E251 mixed) and not for this family. Modelling the mechanism helps here: not-MIWAE
-  moves least everywhere among the primary pairs. Five tables, seeds read before.
+- **Conclusion:** B2's advantage does not extend to deterministic censoring: its mean is ahead of `bar`'s on the eight MCAR partners and behind it on the eight primary
+  variants, separated on six. Descriptively, it does not lean less than gradient boosting or TabPFN v2 here, unlike under `probit` (E244 supported, E251 mixed). Modelling the
+  mechanism helps: not-MIWAE moves least on all eight primary pairs. Five tables, seeds read before; 4 cells outside the primary variants came from medusa1 (note in the ticket).
 - **Sources:** ticket [130](tickets/imputation-protocol/130-censor-mnar.md); `datasets/generate_censor.py`, `datasets/censor_manifest.json`.

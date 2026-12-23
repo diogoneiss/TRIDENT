@@ -147,3 +147,8 @@ B2's gap on `impute_score`, positive when B2 is behind:
 `wall-robot-navigation`. A likely reason, not tested: censoring shrinks the observed spread that the fold's scaler divides by (B2's bias on
 `pendigits` at 60nan is 1.3 in the complete table's units and 40 in the scaler's), so few columns may carry the score there. not-MIWAE's
 missingness model has the form of self-censoring, which favours it here; under `probit` B2 was ahead of it (E256).
+
+**Note after the read, 2026-12-23 19:26 GMT-3.** The 4 cells taken from medusa1 are `wall-robot-navigation_censorq25_25nan` seed 7003 and `_censorq25ctl_25nan` seeds 7001 to 7003.
+The rule asked for cells not started on the cluster, or started and cancelled; these had started there between 19:05 and 19:07 (job 103362) and were still running, so
+using them is a deviation, made by the reader without looking at a score. None is in the 8 primary variants, so P2 and P3 do not depend on them; P1's variant for
+seed 7003 does, with an interval far from 0. The read is frozen at 19:19: copies that finish later on the cluster are not used, and a rerun of the reader may pick them.
