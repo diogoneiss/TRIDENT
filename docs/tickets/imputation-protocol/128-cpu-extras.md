@@ -72,6 +72,8 @@ byte-identical fills in 245 to 270 s, which would project to 1.5 to 1.9 h, not m
 An independent review confirmed the stop: the worker's fills were rebuilt from geomloss on synthetic data, and two folds run again gave byte-identical fills. The fills are sensitive to
 rounding: the same synthetic data in another memory layout moved them by up to 0.18 (median 0.0014), so another CPU or library version may not reproduce them.
 
+**Decision of the user, 2026-12-23 08:30 GMT-3:** Sinkhorn is closed at its S0; the grid is not run, with or without the allocator variables.
+
 **E258, read once 2026-12-23 03:44 GMT-3 at `a295522`** ([report](../../reports/e258-downstream-external.md)), descriptive, 225 of 225 units, none stopped:
 
 - **GAIN:** B2's median is better in every group and reading, and B2 is worse on at most 1 variant of a group.

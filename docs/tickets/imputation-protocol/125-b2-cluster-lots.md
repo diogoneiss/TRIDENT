@@ -142,6 +142,21 @@ The other OpenML files the lots read (62 in all) are in `/scratch/diogoneiss/exp
 - `impute_score` is worse on `climate-model-simulation-crashes_80nan` (+15.4%), `churn_60nan` (+6.7%) and `churn_80nan` (+8.9%).
 - The kept epoch is later: median 361 against 134 for the lowest validation loss. No default changes.
 
+**E248, addendum of 2026-12-23 08:33 GMT-3 at `43f8fbb`** (the user's request, after E242, E243 and E248 had been read; post hoc, descriptive, no call; [end of the report](../../reports/e248-epoch-by-sw-score.md)).
+Does the epoch by `sw_score` close B2's gap on distribution? Both epochs against the same fills on E248's 24 variants; median gap (negative, B2 ahead) and better / none / worse at NB 1/4:
+
+| B2 against | `sw_score`: H | by `sw_score` | `dist_score`: H | by `sw_score` | `impute_score`: H | by `sw_score` |
+|---|---|---|---|---|---|---|
+| best strong classic, picked on the score read | +15.6%, 7/7/10 | −9.7%, 11/7/6 | +17.8%, 7/7/10 | −9.9%, 11/8/5 | −0.9%, 7/9/8 | +1.2%, 6/7/11 |
+| HyperImpute (transductive) | +10.4%, 5/9/10 | −8.4%, 9/14/1 | +22.1%, 5/9/10 | −12.6%, 10/12/2 | −4.7%, 14/8/2 | −2.2%, 9/12/3 |
+| TabPFN v2 | −13.9%, 11/12/1 | −28.0%, 21/2/1 | −13.4%, 10/14/0 | −34.6%, 22/2/0 | +3.3%, 2/6/16 | +5.8%, 3/3/18 |
+| MaCoDE | +7.7%, 10/2/12 | −11.7%, 12/8/4 | +13.2%, 8/4/12 | −12.4%, 12/8/4 | −11.1%, 20/4/0 | −9.1%, 18/6/0 |
+
+- The sign of the median turns on both distribution scores against the three rivals B2 trailed. Wilcoxon over the 12 tables with the epoch by `sw_score`, p not adjusted: best classic 0.30 (`sw_score`)
+  and 0.47 (`dist_score`); HyperImpute 0.034 and 0.077; MaCoDE 0.15 and 0.20; TabPFN v2 0.0005 on both. So the deficit closes; a lead is not shown, except over TabPFN v2.
+- NB 2/7 moves none of the counts with the epoch by `sw_score` by more than one variant.
+- The means repeat E242's, E243's and E248's reports on these variants. `impute_score` pays: the margin over HyperImpute halves and the one behind TabPFN v2 grows.
+
 **E249, read once 2026-12-23 08:06 GMT-3 at `64bf246`** ([report](../../reports/e249-mar-against-its-control.md)): **no cost detected (low power)** against `strong`; `bar` beside it: **mixed**. Quantity: B2 − opponent on `marf_60nan` minus the same on `marfctl_60nan`; above 0, MAR costs B2 ground.
 
 | opponent | pendigits | letter | vehicle | biodeg | tables worse / none / better |
