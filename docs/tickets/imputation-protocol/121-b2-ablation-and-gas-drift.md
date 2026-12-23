@@ -125,3 +125,21 @@ passed. Full tables: [`docs/reports/e240-gas-drift-tabpfn-classics.md`](../../re
 - Against missForest B2 is level at 20 and 40nan and ahead at 60 and 80nan (−14.1%, −39.6%).
 
 (E239: pending)
+
+**E239, the registered read (2026-12-22 21:07 GMT-3), after all 192 cells were in with no FAILED cell in the arms read.** Reader as
+committed; full tables: [`docs/reports/e239-ablation.md`](../../reports/e239-ablation.md). A = B2, better / none / worse of 16 variants:
+
+| B2 against | component | call | tally | median `impute_score` gap |
+|---|---|---|---|---|
+| `e239-norow` | per-row mask rates | mixed | 5 / 7 / 4 | −1.2% |
+| `e239-nople` | piecewise-linear embedding | mixed | 4 / 12 / 0 | −0.0% |
+| `e239-nogelu` | GELU | mixed | 0 / 16 / 0 | −0.0% |
+| `e239-pre` | no pre-training | mixed | 1 / 15 / 0 | −0.0% |
+
+- **By the rule, no component earns a call on its own.** The row mask is a trade, not a null: worse on 4 of the 8 variants at 20 and
+  40nan (`pendigits`, `letter`), better on all 4 at 80nan. PLE is better on `pendigits` and `letter` at 20 and 40nan and never worse. GELU
+  shows no detectable effect on any variant. Leaving pre-training out costs nothing detectable (1 / 15 / 0) at −41.4% training
+  seconds (indicative, shared cards).
+- **Decode length, no call:** `e239-pre` against v2 (750 against 450 epochs, both pre-trained) 4 / 12 / 0, median −0.4%.
+- **The split arm's reference:** `e239-ref-pre` (`vehicle_20nan` 7001, cluster) equals `e239-pre-medusa1`'s in every column but seconds.
+- Nothing is chosen from this (ticket); a mixed call is no evidence that a component does nothing.

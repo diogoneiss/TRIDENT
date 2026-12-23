@@ -1,0 +1,69 @@
+# B2 against the simple baselines tuned on validation, Blocks 1 and 3 (E241; S3 / X29; pre-registered 2026-12-22 GMT-3)
+
+Written and committed before any item of the study ran. It trains nothing: the runs are E237's
+([119](119-b2-follow-up.md)); the only new computation is the tuned simple baselines on their folds, on the CPU.
+
+- **The user's go (2026-12-22), verbatim excerpt:** "Quero rodar o X29 / S3 (referência simples ajustada:
+  `scripts/experiments/baseline_budget_run.py` nas dobras do B2, Blocos 1 e 3 = 56 variantes × 3 seeds 7001–7003 = 168 itens, sem
+  Bloco 2) separado e primeiro".
+- **Source of the rules:** the user's message, which cites `projects/trident/protocol-b2-reads.md`, section S3. That file is not on
+  medusa1 and was not consulted. What the message does not fix is marked "agent's choice" below; the user can amend it before the read.
+
+## Items
+
+- **Runner:** `baseline_budget_run.py`, default families (kNN 4 settings, HGB 12, LightGBM 12; ADR 0022), shrinkage at 60% and above as
+  in E42. New option `BUDGET_FOLD_PREPROCESSING=fold`: each fold's numbers are scaled on its training rows, as B2's runs were
+  (`FOLD_PREPROCESSING fold`). Default `table`, unchanged; any other value stops the runner. Each file records the flag.
+- **Grid:** Block 1, the 12 tables of E236 × MCAR 20/40/60/80nan (runs `e237-b1-b2`); Block 3, `pendigits`, `letter`, `vehicle`, `biodeg` ×
+  `marf_60nan`, `probit_60nan` (runs `e237-b3-b2`); seeds 7001–7003. 144 + 24 = 168 files, in `/scratch/diogoneiss/explore/e241-tuned/csv`.
+- **Where:** medusa1, CPU only, one item per process, `OMP_WAIT_POLICY=PASSIVE`, one thread per process (`BUDGET_THREADS` and
+  `OMP_NUM_THREADS` 1).
+
+## Two tuned bars
+
+| name | each family's setting is chosen on | role |
+|---|---|---|
+| **`tuned bar (masked)`**, from `<family>_tuned_masked` | the validation rows' observed cells, hidden by the fixed validation mask | **the fair comparison with B2 (H):** a deployed model could tune this way, as H uses no hidden truth |
+| `tuned bar (oracle)`, from `<family>_tuned` | the validation rows' own gaps, against the complete table | the harder opponent, on the signal of the thesis's oracle K; beside |
+
+- Each bar is the best of mean/mode and its three tuned families on the run's CV mean of induced `impute_score`, as ADR 0007 decision 8
+  and ADR 0022 decision 3 choose it. That last pick uses the test folds, for both bars and for the untuned bar, and favours the bars. The
+  oracle bar is the runner's `tuned_bar`; the masked one is computed by the reader from the same files.
+
+## Measures and rules (fixed before the read)
+
+- **Readout:** induced cells, `impute_score`, B2's headline, which is H. Lower is better. 15 fold pairs per variant.
+- **Per variant and tuned bar, three intervals on B2 minus the opponent:** Nadeau–Bengio at test/train **1/4** (primary, the ratio of every
+  E236–E240 read), Nadeau–Bengio at **2/7** (sensitivity D17: the folds train on 70% and test on 20%), and the older t rule beside
+  (`report_common.verdict`: plain t interval and every seed agreeing).
+- **Double requirement:** a **win** is better than both the untuned bar and the tuned bar; a **loss** is worse than either; otherwise
+  **neither** (E44's rule, `new_tables_report.outcome`). Printed for Block 1 (48 variants) and Block 3 (8), for each tuned bar and interval.
+- **Block calls on wins and losses (agent's choice, E237's thresholds):** supported if wins ≥ half the variants and losses ≤ 3 of 48
+  (Block 1) or ≤ 1 of 8 (Block 3); refuted if losses > 12 of 48 or losses > wins (Block 1), losses > wins (Block 3); mixed otherwise. The
+  call is the masked bar's at 1/4; every other combination is printed beside, with no call.
+- **Wilcoxon, Block 1, the tuned bar alone:** two-sided signed-rank over the 12 tables, each table the mean over its 4 variants of
+  B2's relative gap, as E236 does. The masked bar's p is the primary one; the oracle bar's is beside. Significant at p < 0.05.
+- **Beside, no call:** the same tallies by rate, by table and by family of missingness (MAR, MNAR); which family wins each bar.
+
+## Checks before the read (no score printed)
+
+- 168 of 168 files, no FAILED item, every file with 5 folds, finite scores and the fold-preprocessing flag at 1; the reader refuses a
+  file without it.
+- `scripts/explore/offline_mean_mode_check.py /scratch/diogoneiss/explore/e241-tuned/csv <e237-b1-b2> <e237-b3-b2>` exits 0: mean/mode equal to
+  B2's runs on every fold, rtol 1e-6.
+- The reader is committed with its selftest before the read. Read once. A FAILED item is reported and not rerun without the user's go.
+
+## Disclosures
+
+- **Half of the double requirement is already known.** E237 read B2 against the untuned bar on these cells: better / none / worse
+  29 / 13 / 6 on Block 1 and 6 / 2 / 0 on Block 3. So at 1/4 there are at most 29 and 6 wins and at least 6 losses on Block 1 before any item
+  runs: **Block 1 cannot be "supported" under the thresholds above** (losses ≤ 3); it can only be mixed or refuted. Block 3 is open, and so is
+  the Wilcoxon against the tuned bar.
+- **Not held out for B2:** it was chosen after Block 2's ablation, with E236's Blocks 1 and 3 already read ([119](119-b2-follow-up.md)).
+- **Seen while preparing:** items of `diabetes`, `cmc` and `vehicle` (seed 7001) and single folds on seed 11 were run to a scratch directory for
+  the mean/mode check and for timing; only seconds, file equality and the checker's output were looked at, no score. They are not used.
+- Simple baselines only: missForest's tuning grid is not run, and nothing here speaks for it.
+
+## Outcome
+
+Pending.

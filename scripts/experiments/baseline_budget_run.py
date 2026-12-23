@@ -25,12 +25,18 @@ One CSV per (variant, seed), ``<out_dir>/csv/<variant>_s<seed>.csv``, one row pe
 a run's ``raw_fold_metrics.csv``; ``impute/<population>/baseline/tuned_bar/impute_score`` is the
 tuned weak tier's best (mean_mode, knn, hgb, lgbm) chosen on the run's CV mean, as ADR 0007
 decision 8 chooses the bar. The choices go to ``<out_dir>/choices/<variant>_s<seed>.csv``. A
-finished file is skipped. Nothing is written to the store. Threads are capped at 4.
+finished file is skipped. Nothing is written to the store. Threads are capped at ``BUDGET_THREADS`` (4 by default).
+
+``BUDGET_FOLD_PREPROCESSING=fold`` scales each fold's numbers on its training rows, as a run under ``FOLD_PREPROCESSING
+fold`` did, and records it as ``impute/masked/baseline/tuned_bar/fold_preprocessing_fold``; ``table``, the default, is
+E42's, its files unchanged. Any other value stops the runner. The mean/mode baseline is in every file, so
+``scripts/explore/offline_mean_mode_check.py`` can hold it against the runs.
 """
 
 from __future__ import annotations
 
 import csv
+import os
 import re
 import sys
 import time
@@ -47,14 +53,16 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import _cells, _frame_values  # noqa: E402
+from scripts.experiments.fold_fills_export import fold_preprocessing  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
-from src.training.data import build_folds, evaluation_mask, in_variant_dtypes, load_complete_sibling, prepare_dataset  # noqa: E402
+from src.training.data import build_folds, evaluation_mask, fold_scaled, in_variant_dtypes, load_complete_sibling, prepare_dataset  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.imputation_metrics import NUMERICAL, mean_mode_baselines, score_cells  # noqa: E402
 from src.training.tuned_baselines import SHRINKAGE, build, grid, shrink  # noqa: E402
 from src.training.types import DatasetSpec, FoldSplit, PreparedDataset  # noqa: E402
 
-THREADS = 4
+THREADS = int(os.environ.get("BUDGET_THREADS", "4"))
+FOLD_PREPROCESSING = fold_preprocessing("BUDGET_FOLD_PREPROCESSING")
 FOLDS = 5
 RATE = 0.2
 FAMILIES = ("knn", "hgb", "lgbm")
@@ -177,7 +185,8 @@ def main(argv: list[str]) -> int:
         folds: dict[int, dict[str, float]] = {}
         chosen: dict[int, dict[str, str]] = {}
         for ordinal, fold in enumerate(build_folds(dataset.frame, dataset.label_column, FOLDS, seed), start=1):
-            folds[ordinal], chosen[ordinal] = _fold(dataset, sibling, seed, ordinal, fold, level, families)
+            prepared = fold_scaled(dataset, fold) if FOLD_PREPROCESSING == "fold" else dataset
+            folds[ordinal], chosen[ordinal] = _fold(prepared, sibling, seed, ordinal, fold, level, families)
         for population in ("masked", "induced"):
             means = {
                 name: float(np.mean([folds[o][f"impute/{population}/baseline/{name}/impute_score"] for o in folds]))
@@ -190,6 +199,9 @@ def main(argv: list[str]) -> int:
             for ordinal in folds:
                 folds[ordinal][f"impute/{population}/baseline/tuned_bar/impute_score"] = folds[ordinal][f"impute/{population}/baseline/{winner}/impute_score"]
                 chosen[ordinal][f"tuned_bar/{population}"] = winner
+        if FOLD_PREPROCESSING == "fold":
+            for metrics in folds.values():
+                metrics["impute/masked/baseline/tuned_bar/fold_preprocessing_fold"] = 1.0
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:

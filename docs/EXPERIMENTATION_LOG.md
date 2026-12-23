@@ -275,8 +275,9 @@ fails when an entry has no row or a row no entry.
 | E236 | Does TRIDENT v2 beat v1, the baselines and TabPFN v2 on held-out tables and seeds? | 2026-12-17 – 2026-12-19 | mixed | v2 vs v1 mixed on Block 1 (p 0.569, 9/34/5), Block 2 mixed, Block 3 refuted, MIMIC-IV tie; ahead of bar, missForest, ReMasker; TabPFN v2 no call; same training cost; led to ADR 0039 (B2 reference) |
 | E237 | Does B2 (v2 without pre-training, 750 decode epochs) beat v1 and v2 on E236's Blocks 1 and 3? Follow-up of E236's Block 2 ablation | 2026-12-18 – 2026-12-19 | mixed | B2 ties v1 and v2 (Block 1 Holm p 0.939 each, Block 3 1/7/0 and 3/5/0) at the lowest cost and best dist_score; ahead of bar, missForest, ReMasker; TabPFN v2 no call (+2.5%, 3/20/25) |
 | E238 | Do MaCoDE, ReMasker and not-MIWAE, refit on E236's folds, change where B2 stands, and how do the fills read downstream (classification and clustering)? | 2026-12-19 – 2026-12-20 | done (B2 ahead of MaCoDE, ReMasker, not-MIWAE) | B2 ahead of MaCoDE (Block 1 p 0.000977, 39/9/0; Blocks 2–3 15/0/1, 8/0/0), ReMasker (16/0/0, 8/0/0) and not-MIWAE (2/1/1, worse on vehicle); MaCoDE's dist_score better on 21/48 Block 1 variants (+8.9%) and 5/16 in Block 2 (3/8/5), ReMasker's at Block 2 80nan (+25.1%); downstream (descriptive) B2's fill reads better than the classics (one missForest median −0.0029), MaCoDE and ReMasker but not TabPFN v2 (ahead on PR-AUC in Block 1 and Block 2 80nan), far from truth; descriptive; ADR 0039 stands |
-| E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | in progress | |
+| E239 | Which of B2's components earns its place on Block 2, one changed at a time (row mask, PLE, GELU, no pre-training)? | 2026-12-22 | done | None on its own: four mixed calls (row mask 5/7/4, better at 80nan and worse at 20–40nan; PLE 4/12/0; GELU 0/16/0; no pre-training 1/15/0 at 41% less training time) |
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
+| E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | in progress | |
 
 ## Entries
 
@@ -7493,7 +7494,7 @@ fails when an entry has no row or a row no entry.
 
 ### E239 · B2 one component at a time on Block 2 (pre-registered 2026-12-22 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** each of B2's choices (row mask, PLE, GELU, no pre-training) helps on its own; E236's Block 2 ablation
   moved PLE, GELU, pre-training and decode length together, so it cannot say.
 - **Scenarios:** four arms, each `configs/b2.json` with one key changed (`MASK_RULE=dynamic`,
@@ -7503,6 +7504,11 @@ fails when an entry has no row or a row no entry.
   `dist_score` and training time beside, no call. Not held out; nothing is chosen from it.
 - **Amendment 2026-12-22 16:44 GMT-3, before any read:** the GELU and pre-training arms moved from the cluster to medusa1
   (`e239-nogelu-medusa1`, `e239-pre-medusa1`), same commit, grid and seeds; the other two stay on the cluster.
+- **Results (read once 2026-12-22 21:07 GMT-3):** four mixed calls, B2 better / none / worse of 16: without the row mask 5 / 7 / 4 (worse on 4 of
+  8 at 20–40nan, better on 4 of 4 at 80nan), linear embedding 4 / 12 / 0, ReLU 0 / 16 / 0, with pre-training 1 / 15 / 0 (B2 41.4%
+  fewer training seconds, indicative). Tables in `docs/reports/e239-ablation.md`.
+- **Conclusion:** no single component earns a call. The row mask trades low rates for high ones; PLE helps on some variants and never
+  hurts; GELU and leaving pre-training out make no detectable difference, the latter saving the stage's time.
 - **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.
 
 ### E240 · B2 on gas-drift (pre-registered 2026-12-22 GMT-3)
@@ -7523,3 +7529,16 @@ fails when an entry has no row or a row no entry.
 - **Conclusion:** on this table B2 leads every opponent on `impute_score`, by fewer large errors; the typical error of TabPFN v2 and,
   at low rates, missForest is smaller. One table, not fresh.
 - **Sources:** ticket [121](tickets/imputation-protocol/121-b2-ablation-and-gas-drift.md); `configs/b2.json`.
+
+### E241 · Tuned simple baselines on B2's folds (S3 / X29, pre-registered 2026-12-22 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 (H) stays ahead of the simple baselines when each has a validation tuning budget, on Blocks 1 and 3.
+- **Scenarios:** `baseline_budget_run.py` (kNN, HGB, LightGBM grids of ADR 0022) under `BUDGET_FOLD_PREPROCESSING=fold`, on the folds of
+  `e237-b1-b2` (12 tables × MCAR 20/40/60/80nan) and `e237-b3-b2` (4 tables × `marf_60nan`, `probit_60nan`), seeds 7001–7003:
+  168 items, CPU only, on medusa1. No training, nothing written to the store.
+- **Measures and decision rule:** induced `impute_score`. Two tuned bars: `_tuned_masked` (chosen on masked observed cells, deployable:
+  the fair comparison with H) and `_tuned` (chosen on the gaps' truth, an oracle). Per variant, a win is better than both the bar and
+  the tuned bar, a loss worse than either; tallied per block; Wilcoxon over Block 1's 12 tables against the tuned bar alone;
+  Nadeau–Bengio at 1/4 (primary) and 2/7, the old t rule beside. The untuned bar's half was already read in E237.
+- **Sources:** ticket [122](tickets/imputation-protocol/122-tuned-bar-on-b2-folds.md); ADR 0022.
