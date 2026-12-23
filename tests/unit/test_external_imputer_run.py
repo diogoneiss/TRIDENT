@@ -191,6 +191,39 @@ def test_a_result_of_another_contract_is_not_scored(mean_mode: Path, tmp_path: P
 
 
 @needs_table
+def test_partial_scores_the_ok_folds_only(draws: Path, tmp_path: Path) -> None:
+    work, out = tmp_path / "work", tmp_path / "out"
+    shutil.copytree(draws / "work", work)
+    command = ["score", str(work), str(out), "fake", VARIANT, str(SEED)]
+    second, fourth = (fold_directory(work, VARIANT, SEED, k) for k in (2, 4))
+    (second / "result.json").write_text(json.dumps({"status": "failed", "error": "over 3600 s"}) + "\n")  # as run writes it
+    (fourth / "result.json").unlink()  # a killed worker leaves its log alone
+    with pytest.raises(SystemExit, match=r"folds \[2, 4\] have no ok result"):
+        main(command)
+    ok = (fourth / "worker.log").read_bytes()
+    (fourth / "worker.log").unlink()
+    with pytest.raises(SystemExit, match=r"folds \[4\] have no ok result"):  # never run is not failed
+        main([*command, "--partial"])
+    (fourth / "worker.log").write_bytes(ok)
+    third = fold_directory(work, VARIANT, SEED, 3) / "result.json"
+    kept = third.read_text()
+    third.write_text(json.dumps({**json.loads(kept), "contract": 2}))
+    with pytest.raises(SystemExit, match=r"folds \[3\] have no ok result"):
+        main([*command, "--partial"])
+    third.write_text(kept)
+    assert not out.exists()
+    assert main([*command, "--partial"]) == 0
+    whole = pd.read_csv(draws / "out" / f"{ITEM}.csv")
+    pd.testing.assert_frame_equal(pd.read_csv(out / f"{ITEM}.csv"), whole[whole["fold"].isin([1, 3, 5])].reset_index(drop=True))
+    assert sorted(p.name for p in (out / "fills").iterdir()) == [f"{ITEM}_fold{k}.csv" for k in (1, 3, 5)]
+    for k in (1, 3, 5):
+        (fold_directory(work, VARIANT, SEED, k) / "result.json").unlink()
+    with pytest.raises(SystemExit, match="no ok fold"):
+        main([*command[:2], str(tmp_path / "none"), *command[3:], "--partial"])
+    assert not (tmp_path / "none").exists()
+
+
+@needs_table
 def test_a_failed_fold_is_reported_and_only_it_is_run_again(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     work, run = tmp_path / "work", ["run", str(tmp_path / "work"), str(tmp_path / "project"), VARIANT, str(SEED), "--folds", "1,2"]
     good = WORKER.replace("CHOOSE", "pass")

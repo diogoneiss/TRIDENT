@@ -4,7 +4,7 @@
     uv run --no-sync --python 3.11 python -B scripts/experiments/external_imputer_run.py export <work> <variant> <seed> [--folds 1,2]
     ... naive  <work | none> <out> <variant> <seed>
     ... run    <work> <project> <variant> <seed> [--folds 1,2] [--threads 1]
-    ... score  <work> <out> <imputer> <variant> <seed>
+    ... score  <work> <out> <imputer> <variant> <seed> [--partial]
 
 The five folds are ``recompute_folds``'s own, always under fold preprocessing ``fold``. ``export`` writes each fold's
 training and test rows to ``<work>/<variant>_s<seed>_fold<k>/`` (no label, no validation rows, no truth, no list of
@@ -16,8 +16,10 @@ exit 1. Neither computes a score.
 ``scripts/explore/offline_mean_mode_check.py`` to hold against the runs before any score is taken, and refuses a work
 directory whose exported inputs are not, byte for byte, these folds. Give it an ``<out>`` of its own.
 
-``score`` needs all five folds ok, and checks the inputs again. It writes the E238 layout, ``<out>/<variant>_s<seed>.csv``
-(one row per fold, ``impute/<population>/baseline/<imputer | mean_mode>/<metric>``), and the per-cell fills to
+``score`` needs all five folds ok, and checks the inputs again; with ``--partial`` it drops the folds whose worker ran and
+failed, and writes the ok folds' rows and fills only (nothing, exit 1, when none is ok). Use it once the item's run has
+ended (a fold still running looks failed), and delete the item's CSV and fills to score again after a rerun. It writes
+the E238 layout, ``<out>/<variant>_s<seed>.csv`` (one row per fold, ``impute/<population>/baseline/<imputer | mean_mode>/<metric>``), and the per-cell fills to
 ``<out>/fills/`` (``fold_fills_export.export_fills``). The imputer is scored on ``induced`` only: it saw the ``masked``
 cells' values, so there the mean/mode stands alone. ``dist_score`` and ``sw_score`` are the E238 panel's functions; the
 per-column mean/mode distances ``dist_score`` divides by come from ``score_baselines`` on the same cells, the rows a
@@ -283,7 +285,7 @@ def naive_csv(work: Path | None, out: Path, variant: str, seed: int) -> None:
     write_csv(path, variant, seed, folds)
 
 
-def score(work: Path, out: Path, name: str, variant: str, seed: int) -> None:
+def score(work: Path, out: Path, name: str, variant: str, seed: int, partial: bool = False) -> None:
     path = out / f"{variant}_s{seed}.csv"
     if path.exists():
         if f"impute/induced/baseline/{name}/impute_score" not in pd.read_csv(path, nrows=0).columns:
@@ -293,6 +295,13 @@ def score(work: Path, out: Path, name: str, variant: str, seed: int) -> None:
     if name == NAIVE or read_population(variant) != "induced":
         sys.exit(f"cannot score {name} on {variant}: the name is taken or the variant has no complete sibling")
     results = {k: read_result(fold_directory(work, variant, seed, k)) for k in FOLDS}
+    if partial:  # a fold with no worker.log never ran: it is missing, not failed, and is refused below
+        failed = [k for k, result in results.items()
+                  if result["status"] != "ok" and (fold_directory(work, variant, seed, k) / "worker.log").exists()]
+        results = {k: result for k, result in results.items() if k not in failed}
+        if not results:
+            sys.exit(f"{variant} s{seed}: no ok fold to score")
+        print(f"{variant} s{seed}: failed folds {failed} left out", flush=True)
     if bad := [k for k, result in results.items()
                if result["status"] != "ok" or result["imputer"] != name or result.get("contract") != CONTRACT]:
         sys.exit(f"{variant} s{seed}: folds {bad} have no ok result of {name} under contract {CONTRACT}")
@@ -314,7 +323,7 @@ def score(work: Path, out: Path, name: str, variant: str, seed: int) -> None:
                   "peak_rss_mb": float(result["peak_rss_mb"])}
         return {**scored.metrics, **{f"baseline/{name}/{key}": value for key, value in extras.items()}}
 
-    folds = visit(variant, seed, FOLDS, score_fold)
+    folds = {k: metrics for k, metrics in visit(variant, seed, list(results), score_fold).items() if k in results}
     if bad := [k for k, metrics in folds.items() if f"impute/induced/baseline/{name}/impute_score" not in metrics]:
         sys.exit(f"{variant} s{seed}: folds {bad} have no induced cell to score")
     write_csv(path, variant, seed, folds)
@@ -339,6 +348,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         sub.add_argument("seed", type=int)
         if command in ("export", "run"):
             sub.add_argument("--folds", type=_folds, default=list(FOLDS))
+        if command == "score":
+            sub.add_argument("--partial", action="store_true", help="leave failed folds out instead of refusing the item")
         if command == "run":
             sub.add_argument("--threads", type=int, default=1)
             sub.add_argument("--limit", type=float, default=3600)
@@ -348,7 +359,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "run":
         return run(args.work, args.project, args.variant, args.seed, args.folds, args.threads, args.limit)
     elif args.command == "score":
-        score(args.work, args.out, args.imputer, args.variant, args.seed)
+        score(args.work, args.out, args.imputer, args.variant, args.seed, args.partial)
     else:
         naive_csv(None if str(args.work) == "none" else args.work, args.out, args.variant, args.seed)
     return 0
