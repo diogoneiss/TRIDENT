@@ -7720,6 +7720,7 @@ fails when an entry has no row or a row no entry.
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** `TRAIN_ROWS=10000` on `natural` and `tmatch_20nan`, 6 runs, cluster.
 - **Measures and decision rule:** paired against B2 without the cap and TabPFN v2 plain and PM; rows and steps change together; no call.
+- **Amendment 2026-12-23 15:23 GMT-3, before the read:** `mimic-wide_natural` seed 7001 counts although marked FAILED: its scores were complete on disk and only the MLflow logging after them failed (ticket 127).
 - **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
 
 ### E256 · not-MIWAE on more MNAR (pre-registered 2026-12-23 GMT-3)

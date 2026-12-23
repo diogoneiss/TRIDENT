@@ -174,9 +174,15 @@ def rival_files(method: str, item: Item, root: Path) -> tuple[Path, Path]:
     return new / f"{panel.stem(method, item)}.csv", new / "fills"
 
 
+# Trained and wrote every score, then lost the MLflow server while logging its child runs (ticket 127, amendment of 2026-12-23 15:23 GMT-3).
+ACCEPTED_FAILED = {("e255-b2-10k", "mimic-wide_natural_s7001")}
+
+
 def _run_fault(run: Path | None, item: Item, status: str | None, source: Source, root: Path) -> str | None:
     if run is None or not panel.b2_complete(run, item):
         return "FAILED" if status == "FAILED" else "missing"
+    if status == "FAILED" and (source.runs[item.variant], item.name) in ACCEPTED_FAILED:
+        status = "done"
     if status not in (None, "done"):  # a rerun in progress or FAILED beside a complete run
         return f"a complete run, but last status {status}"
     if fault := configuration_fault(run, source.changes):
@@ -713,6 +719,13 @@ def _selftest_refusals(root: Path, tables: Tables, processes: int) -> None:
             refused(name, 3, f"last status {last})")
         (root / experiment / "progress.log").write_text(f"2026-12-23 03:00:00 -0300 FAILED {item}\n2026-12-23 04:00:00 -0300 done {item}\n")
         assert coverage(STUDIES[name], root)[1]
+    capped_log = root / "e255-b2-10k" / "progress.log"
+    capped_log.write_text("2026-12-23 14:39:13 -0300 FAILED mimic-wide_natural_s7001\n")
+    assert coverage(STUDIES["e255"], root)[1]  # the one accepted cell
+    broken(run_of("e255-b2-10k", "mimic-wide_natural") / raw, Path.unlink, "e255", 3, "mimic-wide_natural_s7001 (FAILED)")  # only with its scores on disk
+    capped_log.write_text("2026-12-23 14:39:13 -0300 FAILED mimic-wide_natural_s7002\n")
+    refused("e255", 3, "mimic-wide_natural_s7002 (a complete run, but last status FAILED)")
+    capped_log.unlink()
     slurm = root / "e247-tabpfn" / "progress.log"
     slurm.write_text(f"2026-12-23 03:00:00 -0300 FAILED tabpfn_cell:{WIDE[1]}_s7002 (slurm 1 medusa6)\n")
     refused("e255", 3, f"{WIDE[1]}_s7002 (last status FAILED)")

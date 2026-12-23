@@ -40,6 +40,14 @@ B2's configuration does not change on them.** The user's go of 2026-12-23: "adic
 
 Each is read once, when all its runs have ended, by a reader committed with its selftest before. Lists and SHA-256 manifests: `/scratch/diogoneiss/explore/e254-lists/`.
 
+## Amendment 2026-12-23 15:23 GMT-3 (before any score of E254, E255 or E257 was opened)
+
+- **`e255-b2-10k` `mimic-wide_natural` seed 7001 counts although its last status is FAILED** (the user's go, "pode fazer isso"). All five folds, their ledgers and the
+  run's metrics were on disk at 14:38; at 14:39 the cell failed creating a diagnostic child run in MLflow, after the scores were written. Any other FAILED cell still keeps
+  its study unread.
+- **Cause:** every finished run scans the whole mirror experiment (21,564 runs), which kept a worker of medusa1's MLflow server silent for longer than uvicorn's 5 s health
+  check, so it was killed together with the other trainings' requests. The server was restarted at 15:21 with 120 s (`start_mlflow.sh`).
+
 ## Choices of the committed reader (agent's, written 2026-12-23 03:03 GMT-3, before any read)
 
 - A run counts only if its recorded configuration is B2's plus exactly its arm's change. A failed check or a missing or FAILED run keeps that study unread.
