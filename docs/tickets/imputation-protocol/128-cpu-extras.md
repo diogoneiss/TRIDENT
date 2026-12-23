@@ -1,0 +1,34 @@
+# CPU extras: downstream of HyperImpute and GAIN, diagnostics, HyperImpute on MIMIC (E258–E260; pre-registered 2026-12-23 GMT-3)
+
+Written and committed before any of it ran or was read. medusa1's CPU, no training of B2. **All descriptive, no call.** They start after E252 and
+GAIN's grid, or earlier only on cores those leave free. The user's go: "EXTRAS NA FILA DE CPU DA MEDUSA1 (após X36 e GAIN)".
+
+## E258 · Downstream of HyperImpute's fills (and GAIN's, if its grid runs)
+
+- **Units:** E238's 108 and E252's 117, the same readers, KMeans, folds and gate ([126](126-downstream-mar-mimic-low-rates.md)). HyperImpute is labelled transductive.
+- The nine MIMIC `tmatch` units need E260's fills, so E260 runs first. GAIN has no MIMIC fills and is absent there.
+- **Read:** B2 against each, per reader and measure, by group; joined to E238's and E252's table.
+
+## E259 · Three diagnostics on what is already saved
+
+- **S32:** the Block 1 variants where B2 is better than TabPFN v2 in `impute_score` (Nadeau–Bengio 1/4), by name, and the gap broken down by rows, columns, type
+  (numerical, or mixed and categorical) and rate.
+- **S34:** in `e237-b1-b2`'s `raw_fold_metrics.csv`, whether the loss or the score on the validation mask (`masked`) tells the variants where B2's test
+  `impute_score` is above 1.0 from the rest. If the field was not recorded, the report only says so.
+- **B-17:** `impute_score_classcond` of B2 on Block 1's four tables with categorical columns, from the saved ledgers.
+- **Disclosure:** the scores behind all three were read in E236–E238; they explain, they do not confirm.
+
+## E260 · HyperImpute on Block 4's transplants
+
+- **Items (9):** `mimic-{sofa,cardio,wide}-donor_tmatch_20nan` × 3 seeds, E242's worker unchanged (package defaults, stacked, transductive, 60 minutes per fold),
+  fills exported, mean/mode equal to `e236-b4-b2` at 1e-6 before the read.
+- **Read:** as Block 4 in E236, B2 against it in `impute_score`, MAE, `dist_score`, `sw_score`.
+
+## Sinkhorn, not registered yet
+
+Its S0 comes first (package plugin, numerical tables only, stacked and transductive, four timings, `spambase_20nan` as sanity, mean/mode at 1e-6). If it is
+clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fit under 2 hours, its grid gets its own ticket before it runs. Otherwise it stops at the S0.
+
+## Outcome
+
+(open)

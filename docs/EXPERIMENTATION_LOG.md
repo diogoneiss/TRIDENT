@@ -289,6 +289,13 @@ fails when an entry has no row or a row no entry.
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | in progress | |
+| E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
+| E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
+| E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | in progress | |
+| E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
+| E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | in progress | |
+| E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | in progress | |
+| E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | in progress | |
 
 ## Entries
 
@@ -7663,3 +7670,59 @@ fails when an entry has no row or a row no entry.
 - **Scenarios:** E238's readers and KMeans on 117 more units: `marf_60nan` (12), MIMIC `tmatch_20nan` (9), MCAR 20 and 40nan (96); medusa1's CPU.
 - **Measures and decision rule:** macro-F1, PR-AUC and ARI, B2 against each method, medians and Nadeau–Bengio tallies; no call.
 - **Sources:** ticket [126](tickets/imputation-protocol/126-downstream-mar-mimic-low-rates.md).
+
+### E254 · Sensitivity of B2 to its hyperparameters (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** 8 one-change arms on Block 2 tables at 60nan, 96 runs plus 4 time references, cluster.
+- **Measures and decision rule:** each arm against `e236-b2-b2` in `impute_score`, `dist_score`, `sw_score`, time; no call.
+- **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
+
+### E255 · B2 on 10,000 training rows of mimic-wide (B-22) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** `TRAIN_ROWS=10000` on `natural` and `tmatch_20nan`, 6 runs, cluster.
+- **Measures and decision rule:** paired against B2 without the cap and TabPFN v2 plain and PM; rows and steps change together; no call.
+- **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
+
+### E256 · not-MIWAE on more MNAR (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** `probit_80nan` on 4 tables and 3 slopes on `biodeg_60nan`, 21 items, medusa1 CPU.
+- **Measures and decision rule:** B2 against `notmiwae_mean` in `impute_score`, MAE, `dist_score`; no call.
+- **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
+
+### E257 · X35's selector on Block 3 (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** `DECODE_CHECKPOINT=masked DECODE_METRIC=sw_score` on Block 3, 24 runs, cluster.
+- **Measures and decision rule:** against `e237-b3-b2` in `sw_score`, `dist_score`, `impute_score`, MAR and MNAR apart; no call.
+- **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
+
+### E258 · Downstream of HyperImpute's and GAIN's fills (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** E238's 108 units and E252's 117, medusa1 CPU.
+- **Measures and decision rule:** macro-F1, PR-AUC, ARI against B2, medians and tallies; no call.
+- **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
+
+### E259 · Three diagnostics on saved results (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** offline, no training.
+- **Measures and decision rule:** breakdowns; no call.
+- **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
+
+### E260 · HyperImpute on Block 4's transplants (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** `tmatch_20nan` on 3 donor tables, 9 items, medusa1 CPU, transductive.
+- **Measures and decision rule:** B2 against it in `impute_score`, MAE, `dist_score`, `sw_score`; no call.
+- **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
