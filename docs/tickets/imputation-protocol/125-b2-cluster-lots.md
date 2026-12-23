@@ -9,8 +9,8 @@ seeds 7001–7003, five folds, `fold_preprocessing=fold`, read at H. Every TabPF
   consulted. What the message leaves open is marked **(agent's choice)**; the user can amend it before the read.
 - **Intervals:** Nadeau–Bengio 95% over the 15 (seed, fold) pairs at 1/4 carries the calls; 2/7 and the older t rule beside, no call. **"Tally
   rule":** supported with better on at least half the variants and worse on at most 1; refuted with more worse than better; mixed otherwise.
-- **Opponents already in a B2 run:** `bar` (mean/mode, kNN-5, kNN-10, HGB, LightGBM) and `strong_live` (`bar`, missForest, condexp, SoftImpute, ICE), each the best per run
-  on its five-fold `impute_score`.
+- **Opponents, `report_common`'s names, each the best per run on its five-fold `impute_score`:** `bar` (mean/mode, kNN-5, kNN-10, HGB, LightGBM);
+  `strong_live` (missForest, condexp, SoftImpute, ICE); `strong` (`strong_live`'s members and TabPFN v2, ADR 0028).
 
 ## Gate, before any held lot is released (ADR 0035)
 
@@ -40,8 +40,8 @@ seeds 7001–7003, five folds, `fold_preprocessing=fold`, read at H. Every TabPF
 
 - **Runs:** B2 and TabPFN v2 on `{vehicle,biodeg,pendigits,letter}_marfctl_60nan` (12 + 12): the same columns lose the same number of cells as in `marf_60nan`,
   at uniform rows.
-- **Primary quantity:** (B2 − `strong_live`) on `marf_60nan` minus the same on `marfctl_60nan`, fold-paired, in `impute_score`; below 0, B2's standing is
-  better under MAR. Secondary: the same with `bar`. Beside: with TabPFN v2, and with the tuned bar (`baseline_budget_run.py` on the 12 controls,
+- **Primary quantity:** (B2 − `strong`) on `marf_60nan` minus the same on `marfctl_60nan`, fold-paired, in `impute_score`; below 0, B2's standing is
+  better under MAR. Secondary: the same with `bar`. Beside: with `strong_live`, with TabPFN v2, and with the tuned bar (`baseline_budget_run.py` on the 12 controls,
   medusa1's CPU; the `marf_60nan` side is E241's).
 - **Reading (agent's choice; the message gives no thresholds):** per table, below 0, above 0 or no difference by the interval; the four counts are
   reported with the tally rule's word.

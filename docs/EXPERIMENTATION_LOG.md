@@ -7630,7 +7630,7 @@ fails when an entry has no row or a row no entry.
 - **Status:** in progress
 - **Hypothesis:** B2's gap to the strong classics is the same under MAR as when the same columns lose cells uniformly.
 - **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `marfctl_60nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM; tuned baselines on the controls, medusa1's CPU.
-- **Measures and decision rule:** fold-paired (B2 − `strong_live`) under `marf_60nan` minus the same under `marfctl_60nan`, per table; `bar` secondary.
+- **Measures and decision rule:** fold-paired (B2 − `strong`, the best of the strong classics and TabPFN v2) under `marf_60nan` minus the same under `marfctl_60nan`, per table; `bar` secondary.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E250 · MNAR at 80nan (X32) (pre-registered 2026-12-23 GMT-3)
