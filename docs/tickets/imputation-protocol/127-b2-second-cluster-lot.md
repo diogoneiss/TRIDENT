@@ -96,4 +96,20 @@ Each is read once, when all its runs have ended, by a reader committed with its 
 
 - The one variant ahead is `letter_probit_60nan` (`sw_score` −4.5%, `dist_score` −3.6%); the one behind is `letter_marf_60nan` in `impute_score` (+2.0%).
 
-E255: open.
+**E255, read once 2026-12-23 17:50 GMT-3 at `8c9fa5c`** ([report](../../reports/e255-b2-10k-rows.md)), descriptive. B2 trained on 10,000 rows, gap per variant (NB 1/4; 2/7 gives the same readings); negative means the capped B2 is ahead:
+
+| against | measure | `mimic-wide_natural` | `mimic-wide-donor_tmatch_20nan` |
+|---|---|---|---|
+| B2 on all rows | `impute_score` | +3.9%, worse | +1.5%, worse |
+| | MAE (z) | +7.1%, worse | +2.0%, worse |
+| | `dist_score` | +10.0%, worse | +3.0%, worse |
+| TabPFN v2 | `impute_score` | −9.3%, better | −4.2%, better |
+| | MAE (z) | −8.0%, better | −2.5%, better |
+| | `dist_score` | −1.9%, none | −18.5%, better |
+| TabPFN v2 PM | `impute_score` | +0.5%, worse | −1.3%, better |
+| | MAE (z) | +5.0%, worse | +0.9%, worse |
+| | `dist_score` | −3.2%, none | −10.8%, better |
+
+- With TabPFN v2's row budget, B2 stays ahead of plain TabPFN v2 on `impute_score` and MAE on both variants. Against PM the lead on `impute_score` holds only on `tmatch`, and MAE goes to PM on both.
+- The cap costs B2 on every measure. Rows and optimiser steps change together, so the cost is not of rows alone.
+- `natural` seed 7001 is the cell accepted from disk by the amendment of 15:23.

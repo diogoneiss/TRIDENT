@@ -291,7 +291,7 @@ fails when an entry has no row or a row no entry.
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
 | E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | supported | B2 ahead of GAIN on Block 1 (Holm p 0.00098, 44/4/0) and supported on Blocks 2 (16/0/0) and 3 (8/0/0); HyperImpute's Block 1 stays without a call |
 | E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | done | B2's settings hold: of 32 comparisons on impute_score 1 favours a change, 7 go against; 4 layers lead on the distributional scores of the two large tables (descriptive) |
-| E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
+| E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | done | Descriptive: on 10,000 rows B2 loses 1.5–3.9% of impute_score and stays ahead of plain TabPFN v2 (−9.3%, −4.2%); against PM it splits (+0.5%, −1.3%) |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | done | Descriptive: B2 ahead of not-MIWAE in `impute_score` on all 7 MNAR variants (median −7.6%), 5/2/0 in MAE and 6/1/0 in `dist_score`; less biased at every slope on biodeg |
 | E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | done | Descriptive: keeping the epoch by sw_score barely moves B2 on Block 3 (sw_score −1.6%, 1/7/0; dist_score −2.3%, 1/7/0; impute_score +0.1%, 0/7/1) |
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | done | Descriptive: downstream, B2's fills read better than GAIN's in every group's median (worse on at most 1 variant); against HyperImpute mostly level, better on more variants than worse |
@@ -7718,11 +7718,13 @@ fails when an entry has no row or a row no entry.
 
 ### E255 · B2 on 10,000 training rows of mimic-wide (B-22) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** `TRAIN_ROWS=10000` on `natural` and `tmatch_20nan`, 6 runs, cluster.
 - **Measures and decision rule:** paired against B2 without the cap and TabPFN v2 plain and PM; rows and steps change together; no call.
 - **Amendment 2026-12-23 15:23 GMT-3, before the read:** `mimic-wide_natural` seed 7001 counts although marked FAILED: its scores were complete on disk and only the MLflow logging after them failed (ticket 127).
+- **Results:** Read once 2026-12-23 17:50 GMT-3 at `8c9fa5c` ([report](reports/e255-b2-10k-rows.md)). Gaps of the capped B2 on `natural` / `tmatch_20nan`, all separated unless noted. Against B2 on all rows: `impute_score` +3.9% / +1.5%, MAE +7.1% / +2.0%, `dist_score` +10.0% / +3.0%. Against TabPFN v2: −9.3% / −4.2%, −8.0% / −2.5%, −1.9% (none) / −18.5%. Against TabPFN v2 PM: +0.5% / −1.3%, +5.0% / +0.9%, −3.2% (none) / −10.8%.
+- **Conclusion:** Descriptive, no call. B2's lead over plain TabPFN v2 on this table does not come from seeing more rows. Its lead over PM on `impute_score` holds on `tmatch` only, and MAE goes to PM on both. The cap also cuts the optimiser steps to about a fifth, so the cost to B2 is not of rows alone; one table.
 - **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
 
 ### E256 · not-MIWAE on more MNAR (pre-registered 2026-12-23 GMT-3)
