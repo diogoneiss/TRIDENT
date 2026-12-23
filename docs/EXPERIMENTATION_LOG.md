@@ -7781,6 +7781,8 @@ fails when an entry has no row or a row no entry.
   `bar` and TabPFN v2, Holm over the two within a variant: supported if better on at least 5 and worse on at most 1, refuted if worse on more
   than better. P3, not-MIWAE − MIWAE on |bias|, Censor minus MCAR, where both score under 1.0. `sw_score` and `dist_score` co-primary, beside.
   P4 to P6 descriptive (ranking of shifts, against `probit_60nan`, against the LOD reference). Nadeau–Bengio at 1/4; 2/7 and t beside.
+- **Amendment 2026-12-23, before any cell ran:** `gas-drift` waits, by the user's word. Five tables: 19 new variants, 8 primary, 14 Censor.
+  P1 over 14; P2 supported if better on at least 4 of 8 and worse on at most 1. B2 and TabPFN v2 run on the cluster, the rest on medusa1's CPU.
 - **Results:** open.
 - **Conclusion:** open.
 - **Sources:** ticket [130](tickets/imputation-protocol/130-censor-mnar.md); `datasets/generate_censor.py`, `datasets/censor_manifest.json`.

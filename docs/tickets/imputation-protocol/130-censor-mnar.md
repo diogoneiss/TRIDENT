@@ -1,6 +1,6 @@
 # 130: Censor-MNAR on the large tables (E261, `t100`): a second self-censoring family for H1d
 
-- **Status:** pre-registered, not read. **Opened:** 2026-12-23. The design is the user's message of that morning; a line marked
+- **Status:** pre-registered, not read; amended before any cell ran (`gas-drift` left out, below). **Opened:** 2026-12-23. The design is the user's message of that morning; a line marked
   *pinned* fills something the message left open and was the agent's choice, made before any cell ran.
 - **Question:** when the lowest or highest values of a column go missing with certainty, does B2 still beat the classics and TabPFN v2,
   and does it pull its fills toward the observed side less than they do?
@@ -86,6 +86,19 @@
 - Mean/mode of every offline file equal to the B2 run's (rel 1e-6), and each exported fill rescoring to its record (E238's gate).
 - The two sides of a pair have the same training and test rows and the same divisor.
 - The reader is committed with its selftest, and is run once.
+
+## Amendment 2026-12-23, before any cell ran: `gas-drift` is left out, and the GPU runs go to the cluster
+
+- **`gas-drift` waits,** by the user's word ("ignore a gas drift por enquanto"). Its six variants stay generated and are not run. The
+  study reads five tables: 19 new variants, 14 of them Censor (8 primary, 1 MIMIC count-matched, 5 by the paper's rule) and 5
+  uniform controls, with 9 MCAR partners. If `gas-drift` runs later it is read apart and changes no call made here.
+- **Rules, same form over fewer variants:** P1 over 14 Censor variants, Bonferroni at 1 − 0.05/14. P2 over 8 primary variants:
+  supported if better on at least 4 and worse on at most 1; refuted if worse on more than it is better; mixed otherwise. P3's tally over
+  the primary variants that pass, none if fewer than 4 do.
+- **Items:** B2 57, TabPFN v2 57, classics 60 (the 19 new variants and `mimic-wide-donor_mcar_20nan`), MIWAE pair 84 (19 new and 9
+  partners).
+- **Where:** B2 and TabPFN v2 on the cluster (`e261-b2`, `e261-tabpfn`), at the commit it already holds (`8641f77`: the code these runs use is
+  unchanged since), because both cards of medusa1 are taken; its gate passed in E247. Classics and the MIWAE pair on medusa1's CPU.
 
 ## Outcome
 
