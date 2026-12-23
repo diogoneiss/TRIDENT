@@ -76,6 +76,11 @@ E252's 96 units at 20 and 40nan.
 - **Disclosure:** `kc2` and `spambase` are exploration tables ([README](../../exploration/README.md)): B2's parts were chosen on them, with `kc2_60nan`,
   `spambase_60nan` and both `probit_60nan` in that set at seed 11. Three of the five pairs are therefore not held out. The seeds are new to them.
 
+## Choices of the committed readers (agent's, written before any read)
+
+- A FAILED or missing cell keeps its study unread. E247's gap is B2 minus the opponent in score units; `bar` and `strong_live` are each run's best member and may
+  change between variants. E249's "no cost detected (low power)" holds whenever no table is worse, even if B2 is better on some.
+
 ## Data
 
 - All tables exist on medusa1. Today each `probit` and `marfctl` file above was found equal to what its generator writes; the MIMIC files equal

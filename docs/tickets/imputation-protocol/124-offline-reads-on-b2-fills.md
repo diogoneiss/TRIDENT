@@ -86,6 +86,9 @@ The ticket left these open; the readers of commit `8977b5b` fix them.
 - **E244 (and E251):** when the conditions of supported and refuted both hold, the call is refuted. A tie in |mean Δ| is not first. A classic whose fill fails the
   gate loses that seed only and is ranked on its remaining folds; if B2's own ledger fails, nothing is read.
 - **E245:** |r − 1| is taken per fold and paired by fold. Supported means B2 closer to 1 with p < 0.05, refuted TabPFN v2 closer with p < 0.05, mixed otherwise.
+- **E246 (added 02:49 GMT-3, before its read):** D17 recounts the fidelity verdicts of 17 published reports of E236–E238; the downstream verdicts (F1, PR-AUC, ARI) are
+  left out, and the old t rule is not repeated there. K covers Block 3's four tables; the other `marf` files belong to exploration tables. J is the mean of the 15
+  per-fold ratios. If one of the 17 reports is not reproduced at 1/4, nothing is printed.
 - **The reads run from a clean worktree at the commit,** because other files of the main checkout are being edited; every report names its commit.
 
 ## Outcome

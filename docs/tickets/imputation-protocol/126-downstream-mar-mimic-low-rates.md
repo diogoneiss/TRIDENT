@@ -18,6 +18,13 @@ Written and committed before any unit ran. It extends E238's Front 2 ([120](120-
   tally by Nadeau–Bengio at 1/4, 2/7 beside; by group (MAR, MIMIC, 20nan, 40nan).
 - **Disclosure:** the fidelity scores of every fill here have been read.
 
+## Amendment 2026-12-23 02:49 GMT-3, before any unit ran
+
+- **Rows:** "clean training rows" above means E238's: the readers and KMeans are fitted on every row outside the test fold, training and validation.
+- **Gate:** TabPFN v2, ReMasker and MaCoDE are checked against the CSV written with the same fills, as in E238; the classics against B2's run.
+- **If a unit stops at the gate (agent's choice):** it is named and left out, and the other units are read.
+- **Order:** within a group the dearest tables go first; the ticket's three groups keep their order.
+
 ## Outcome
 
 (open)
