@@ -284,7 +284,7 @@ fails when an entry has no row or a row no entry.
 | E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | supported | B2's fills are less shrunk than TabPFN v2's (Block 1 p 0.0039; Blocks 2 and 3 supported); the mixture gets no call (9 of 40) |
 | E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | done | At 2/7, 93 of 8,096 distinct verdicts and 2 of 35 block calls change (both E237 Block 3, mixed to supported); MNAR's relative cost for B2 is −8.3 to +16.6% |
 | E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | done | Descriptive: on mimic-cardio and mimic-wide, gaps in blocks cost TabPFN v2 more than B2 (+0.129 and +0.244 against +0.053 and +0.193); the row dependence costs B2 nothing measurable |
-| E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | in progress | |
+| E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | supported | Keeping B2's epoch by sw_score on masked observed cells is better in sw_score on 12 of 24 variants and worse on none (median −15.1%), at the threshold; impute_score +0.3%, 1/20/3 |
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
@@ -7643,10 +7643,12 @@ fails when an entry has no row or a row no entry.
 
 ### E248 · B2 with the epoch kept by `sw_score` (X35) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (supported)
 - **Hypothesis:** keeping the epoch by the masked cells' `sw_score` lowers the test `sw_score`.
 - **Scenarios:** 72 B2 runs with `DECODE_CHECKPOINT=masked DECODE_METRIC=sw_score` on Block 1 at 60 and 80nan, against `e237-b1-b2`, SLURM; one smoke cell first.
 - **Measures and decision rule:** `sw_score` over 24 variants: supported with at least 12 better and at most 2 worse, refuted with at most 4 better; `impute_score` and `dist_score` beside.
+- **Results:** 72 runs, 0 failed; read complete. `sw_score` at NB 1/4: 12 / 12 / 0 of 24, median −15.1% (60nan 4 / 8 / 0, 80nan 8 / 4 / 0); at NB 2/7, 10 / 14 / 0. Beside, no call: `dist_score` 12 / 12 / 0, median −19.3%; `impute_score` 1 / 20 / 3, median +0.3%, worse on `climate-model-simulation-crashes_80nan` (+15.4%), `churn_60nan` (+6.7%) and `churn_80nan` (+8.9%). The kept epoch is later: median 361 against 134 for the lowest validation loss.
+- **Conclusion:** **Supported, exactly at the threshold of 12**; at the 2/7 ratio the same rule would give mixed. A deployable choice that trades a little `impute_score` on some tables for a distribution closer to the truth's. Block 1 at 60 and 80nan only, on tables already read; no default changes.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E249 · MAR against its uniform control (X30 / S5) (pre-registered 2026-12-23 GMT-3)

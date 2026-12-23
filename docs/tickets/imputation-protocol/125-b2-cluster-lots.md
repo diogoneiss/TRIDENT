@@ -131,4 +131,15 @@ The other OpenML files the lots read (62 in all) are in `/scratch/diogoneiss/exp
 - **Dependence on the row (`tmatch − trand`):** nothing for B2 on the three tables; +0.025 for TabPFN v2 on `mimic-cardio` only.
 - **TabPFN v2 PM on `tmatch`:** level with B2 on `mimic-cardio` (+0.003), behind on `mimic-wide` (+0.026), none on `mimic-sofa` (−0.021).
 
-E248 to E251: open.
+**E248, read once 2026-12-23 06:41 GMT-3 at `7a13aa4`** ([report](../../reports/e248-epoch-by-sw-score.md)): **supported**, exactly at the threshold.
+
+| measure | better / none / worse, NB 1/4 | NB 2/7 | median gap |
+|---|---|---|---|
+| `sw_score` (the call) | 12 / 12 / 0 of 24 | 10 / 14 / 0 | −15.1% |
+| `dist_score` | 12 / 12 / 0 | 11 / 13 / 0 | −19.3% |
+| `impute_score` | 1 / 20 / 3 | 1 / 20 / 3 | +0.3% |
+
+- `impute_score` is worse on `climate-model-simulation-crashes_80nan` (+15.4%), `churn_60nan` (+6.7%) and `churn_80nan` (+8.9%).
+- The kept epoch is later: median 361 against 134 for the lowest validation loss. No default changes.
+
+E249 to E251: open.
