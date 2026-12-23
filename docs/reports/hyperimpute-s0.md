@@ -1,6 +1,6 @@
 # HyperImpute 0.1.17 as a black box: sanity check S0 (2026-12-23, 00:03–00:12 GMT-3)
 
-Asked for by the user on 2026-12-22, before any grid. **No HyperImpute score was computed on any table.** Defaults of the package, no tuning,
+Asked for by the user on 2026-12-22, before any grid. **No score of HyperImpute's fills was computed on any table.** The package's own search scores (R² or AUC on observed cells) were recorded in each `result.json`. Defaults of the package, no tuning,
 `[X_train; X_test]` stacked without the label (transductive), `CUDA_VISIBLE_DEVICES=""`, one thread per process, fold preprocessing `fold`.
 
 - **Project:** `/scratch/diogoneiss/trident-external-imputers/hyperimpute/` (own `.venv`; `worker.py` sha256 `aba11a1fcc510cce…`, `uv.lock` `686e2eb8f7c76d46…`;
@@ -24,11 +24,16 @@ Evaluations and times chosen, all folds: xgboost 1,000 / 489, linear or logistic
 
 1. **It crashes on tables that mix 2-class columns with columns of 3 or more.** It refits a copy of an xgboost classifier fitted on 3+ classes
    on a 2-class column and xgboost raises (`value 0 for Parameter num_class`). In Blocks 1–3 that exposes `cmc` and `churn`, 24 of the 216
-   items; it ended a `credit-g_20nan` fold too. The worker resets that classifier's objective to its default in this case only, which
-   equals fitting a new model, and counts it in `xgboost_objective_resets`. **This is a second departure from the package, besides the
-   declared types, and the user has not yet decided on it.**
-2. **The full pool does not always compete.** Columns with fewer than 500 observed rows get the forest and the linear model only: all of
-   `climate-model-simulation-crashes_20nan` and `wdbc_20nan`, and more at higher rates.
+   items; it ended a `credit-g_20nan` fold too.
+   - `churn` has a 3-class column, so the stock package is exposed there. On `cmc` (2 and 4 classes) the crash is reachable only through the
+     declared-types patch the user asked for: the stock rule regresses on 4-class columns.
+   - Unrepaired, one crashed fold leaves its whole item without a score.
+   - The worker resets that classifier's objective to its default in this case only, which equals fitting a new model, and counts it in
+     `xgboost_objective_resets`. **It is a second departure from the package, and the user has not yet decided on it.**
+2. **The full pool does not compete everywhere.** With fewer than 500 observed rows in a column, the package tries only the forest and the
+   linear model. By count of observed rows, that is every column in 17 of Block 1's 48 variants (`climate` and `wdbc` at all rates,
+   `diabetes` from 40nan, `tic-tac-toe` from 60nan, and `mfeat-zernike`, `segment`, `cmc`, `steel-plates-fault` at 80nan) and in 7 of the 24
+   of Blocks 2–3 (`vehicle` 40/60/80nan, `biodeg` 60/80nan, both at `probit_60nan`), and some columns in 2 more (`marf_60nan` of both).
 3. **CatBoost's defaults are 10 trees at learning rate 0.001.** Its regressor is almost the mean and was chosen 8 times in 735.
 4. **Most columns are never searched:** once two columns of a type choose the same learner in an iteration, the others reuse it.
 5. **The seed reaches the learners only.** On numeric tables the column order and row sampling are the same for every seed.
@@ -61,3 +66,6 @@ Every rate is charged its table's 20nan time (`letter` its 80nan time), 5 folds 
 
 One fold per table was timed, and the other rates were not, so a table can be off by a factor of 2. The wall times allow for 28 processes
 slowing each other, which was not measured. SLURM is not needed.
+
+Before a grid: a fresh work directory (`work/` and `work-20nan/` hold S0's folds, which `run` would skip as done), and, being confirmation
+work, its ticket, log row and committed reader.
