@@ -7541,4 +7541,7 @@ fails when an entry has no row or a row no entry.
   the fair comparison with H) and `_tuned` (chosen on the gaps' truth, an oracle). Per variant, a win is better than both the bar and
   the tuned bar, a loss worse than either; tallied per block; Wilcoxon over Block 1's 12 tables against the tuned bar alone;
   Nadeau–Bengio at 1/4 (primary) and 2/7, the old t rule beside. The untuned bar's half was already read in E237.
+- **Amendment 2026-12-22 21:55 GMT-3, before the read, no score seen:** the user gave section S3's thresholds. The call is against the oracle
+  tuned bar, the masked one beside. Block 1: supported with ≥ 26 wins and ≤ 6 losses of 48, refuted with ≥ 16 losses or ≤ 12 wins.
+  Block 3: supported with ≥ 4 wins and ≤ 1 loss of 8, refuted with more losses than wins. Block 1 needs at least 44 variants.
 - **Sources:** ticket [122](tickets/imputation-protocol/122-tuned-bar-on-b2-folds.md); ADR 0022.

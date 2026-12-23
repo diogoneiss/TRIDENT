@@ -3,11 +3,14 @@
     uv run --python 3.11 python -B scripts/explore/e241_read.py            # the registered read
     uv run --python 3.11 python -B scripts/explore/e241_read.py --selftest
 
-Prints Markdown. While any of the 168 files is missing, failed, incomplete, without the fold-preprocessing flag or off the
-runs' folds (mean/mode, rtol 1e-6), it prints the coverage only, no score, and exits 3.
+Prints Markdown. While an item is still waiting or running it prints the coverage only, no score, and exits 3. Once all have
+ended, a variant with a file missing, failed, incomplete, without the fold-preprocessing flag or off the runs' folds
+(mean/mode, rtol 1e-6) is absent: named, and neither a win nor a loss. Block 1 is read with at least 44 of its 48 variants,
+Block 3 with all 8.
 
-Two tuned bars, each the best on the run's CV mean of mean/mode and its three tuned families: ``masked`` (settings chosen on
-masked observed cells, deployable, the fair comparison with H) and ``oracle`` (settings chosen on the gaps' truth).
+Two tuned bars, each the best on the run's CV mean of mean/mode and its three tuned families: ``oracle`` (settings chosen on
+the gaps' truth), which carries the calls, and ``masked`` (settings chosen on masked observed cells, deployable, the fair
+comparison with H), read beside with the same thresholds. Rules: ticket 122, amended before the read.
 """
 
 from __future__ import annotations
@@ -26,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.experiments.new_tables_report import outcome  # noqa: E402
 from scripts.experiments.report_common import table_of, verdict  # noqa: E402
 from scripts.explore.e236_read import (  # noqa: E402
-    BLOCKS, SEEDS, Arm, Pair, _fake_run, across, grid, last_status, level_of, load_arm, read_offline, tabpfn_mismatches,
+    BLOCKS, SEEDS, Arm, Pair, _fake_run, across, grid, last_status, level_of, load_arm, read_offline, tabpfn_mismatches, tally_call,
 )
 from scripts.explore.report import DEFAULT_ROOT, nadeau_bengio_interval  # noqa: E402
 
@@ -35,8 +38,9 @@ OFFLINE = "e241-tuned"
 STEM = "impute/induced/baseline"
 FLAG = "impute/masked/baseline/tuned_bar/fold_preprocessing_fold"
 FAMILIES = ("knn", "hgb", "lgbm")
-TUNED = {"masked": ("mean_mode", *(f"{f}_tuned_masked" for f in FAMILIES)), "oracle": ("mean_mode", *(f"{f}_tuned" for f in FAMILIES))}
-TITLE = {"masked": "tuned bar (masked, the fair comparison with H)", "oracle": "tuned bar (oracle)"}
+TUNED = {"oracle": ("mean_mode", *(f"{f}_tuned" for f in FAMILIES)), "masked": ("mean_mode", *(f"{f}_tuned_masked" for f in FAMILIES))}
+TITLE = {"oracle": "tuned bar (oracle, carries the call)", "masked": "tuned bar (masked, the fair comparison with H)"}
+MINIMUM = {1: 44, 3: 8}  # variants a block needs to be read
 RULES: dict[str, Callable[[pd.DataFrame], str]] = {}
 Calls = dict[str, str]  # variant -> better / none / worse for B2
 
@@ -56,30 +60,32 @@ RULES.update({"NB 1/4": _nadeau_bengio(0.25), "NB 2/7": _nadeau_bengio(2 / 7), "
 PRIMARY_RULE = "NB 1/4"
 
 
-def problems(variants: list[str], b2: Arm, csvs: Mapping[str, pd.DataFrame], status: Mapping[str, str]) -> list[str]:
-    """Why the read cannot be taken; empty when every registered check passes. No score is in any message."""
-    found = []
+def problems(variants: list[str], b2: Arm, csvs: Mapping[str, pd.DataFrame], status: Mapping[str, str]) -> dict[str, str]:
+    """Variant -> why it cannot be read; empty when every registered check passes. No score is in any message."""
+    found: dict[str, list[str]] = {variant: [] for variant in variants}
     expected = [(seed, fold) for seed in SEEDS for fold in range(1, 6)]
     for variant in variants:
         run = b2.get(variant)
         if run is None or sorted(zip(run["seed"], run["fold"])) != expected or not np.isfinite(run["model/impute_score"]).all():
-            found.append(f"{variant}: B2's runs are not 3 seeds by 5 finite folds")
+            found[variant].append("B2's runs are not 3 seeds by 5 finite folds")
         elif (run["population"] != "induced").any():
-            found.append(f"{variant}: B2's runs have no induced cells")
+            found[variant].append("B2's runs have no induced cells")
+        found[variant] += [f"s{s} last status {status.get(f'{variant}_s{s}', 'none')}" for s in SEEDS if status.get(f"{variant}_s{s}") != "done"]
         frame = csvs.get(variant)
         if frame is None or sorted(zip(frame["seed"], frame["fold"])) != expected:
-            found.append(f"{variant}: tuned files are not 3 seeds by 5 folds")
+            found[variant].append("tuned files are not 3 seeds by 5 folds")
             continue
         columns = [f"{STEM}/{name}/impute_score" for name in sorted({*TUNED["masked"], *TUNED["oracle"], "tuned_bar"})]
         if any(c not in frame.columns for c in columns) or not np.isfinite(frame[columns].to_numpy(dtype=float)).all():
-            found.append(f"{variant}: a tuned score is missing or not finite")
+            found[variant].append("a tuned score is missing or not finite")
         elif not np.allclose(tuned_bar(frame, "oracle")["bar"], frame.sort_values(["seed", "fold"])[f"{STEM}/tuned_bar/impute_score"], rtol=1e-12):
-            found.append(f"{variant}: the runner's tuned_bar is not the best tuned member here")
+            found[variant].append("the runner's tuned_bar is not the best tuned member here")
         if FLAG not in frame.columns or (frame[FLAG] != 1).any():
-            found.append(f"{variant}: not fold_preprocessing_fold")
-        found += [f"{variant}_s{s}: last status {status.get(f'{variant}_s{s}', 'none')}" for s in SEEDS if status.get(f"{variant}_s{s}") != "done"]
+            found[variant].append("not fold_preprocessing_fold")
     mismatches = tabpfn_mismatches({"B2": {v: f for v, f in b2.items() if v in variants}}, {v: f for v, f in csvs.items() if v in variants})
-    return found + [f"{variant}: mean/mode, {why.replace('TabPFN CSV', 'tuned file')}" for variant, why in mismatches.items()]
+    for variant, why in mismatches.items():
+        found[variant].append(f"mean/mode, {why.replace('TabPFN CSV', 'tuned file')}")
+    return {variant: ", ".join(why) for variant, why in found.items() if why}
 
 
 def tuned_bar(frame: pd.DataFrame, mode: str) -> pd.DataFrame:
@@ -100,11 +106,13 @@ def folds_against(b2: pd.DataFrame, opponent: pd.DataFrame) -> pd.DataFrame:
     return paired.assign(diff=paired["b2"] - paired["bar"])
 
 
-def block_call(wins: int, losses: int, n: int) -> str:
-    """The ticket's thresholds: losses allowed 3 of 48 or 1 of 8; refuted on more losses than wins, or over 12 of 48."""
-    if losses > wins or (n == 48 and losses > 12):
+def block_call(block: int, wins: int, losses: int, n: int) -> str:
+    """Section S3's thresholds. Block 1, fixed counts out of 48 whatever the coverage: twice E200's. Block 3: the tally rule."""
+    if block == 3:
+        return tally_call(wins, losses, n)
+    if losses >= 16 or wins <= 12:
         return "refuted"
-    return "supported" if wins >= n / 2 and losses <= {48: 3, 8: 1}[n] else "mixed"
+    return "supported" if wins >= 26 and losses <= 6 else "mixed"
 
 
 def _tally(calls: Mapping[str, str], names: tuple[str, str, str], only: Collection[str] | None = None) -> str:
@@ -127,15 +135,26 @@ def render(block: int, variants: list[str], b2: Arm, csvs: Mapping[str, pd.DataF
            "Win: B2 better than the untuned bar and the tuned bar; loss: worse than either.", "",
            "| tuned bar | " + " | ".join(RULES) + " |", "|---|" + "---|" * len(RULES)]
     out += [f"| {TITLE[mode]} | " + " | ".join(_tally(double[mode, rule], wnl) for rule in RULES) + " |" for mode in TUNED]
-    primary = list(double["masked", PRIMARY_RULE].values())
-    out += ["", f"- **Block {block} call (masked bar, {PRIMARY_RULE}): {block_call(primary.count('win'), primary.count('loss'), n).upper()}**, "
-            f"win / neither / loss {_tally(double['masked', PRIMARY_RULE], wnl)} of {n}", "",
-            f"### {block}.2 Each bar alone: B2 better / none / worse", "",
+    said = {}
+    for mode in TUNED:
+        listed = list(double[mode, PRIMARY_RULE].values())
+        said[mode] = f"{block_call(block, listed.count('win'), listed.count('loss'), n).upper()}, win / neither / loss {_tally(double[mode, PRIMARY_RULE], wnl)} of {n}"
+    thresholds = ("supported: at least 26 wins and at most 6 losses; refuted: at least 16 losses or at most 12 wins; mixed otherwise" if block == 1
+                  else "supported: wins on at least half and at most 1 loss; refuted: more losses than wins; mixed otherwise")
+    out += ["", f"- **Block {block} call (oracle bar, {PRIMARY_RULE}): {said['oracle']}**",
+            f"- **Beside, the fair comparison with H (masked bar, {PRIMARY_RULE}), same thresholds, no call: {said['masked']}**",
+            f"- Rule: {thresholds}. The other intervals carry no call."]
+    if block == 3:
+        for family, label in (("marf_60nan", "MAR"), ("probit_60nan", "MNAR")):
+            members_of = {v for v in variants if level_of(v) == family}
+            out.append(f"- {label} alone, win / neither / loss: " + ", ".join(
+                f"{mode} bar {_tally(double[mode, PRIMARY_RULE], wnl, members_of)}" for mode in TUNED))
+    out += ["", f"### {block}.2 Each bar alone: B2 better / none / worse", "",
             "| B2 against | median gap | " + " | ".join(RULES) + " |", "|---|---|" + "---|" * len(RULES)]
     out += [f"| {'untuned bar (read in E237)' if name == 'bar' else TITLE[name]} | {np.median(list(gaps[name].values())):+.1%} | "
             + " | ".join(_tally(calls[name, rule], bnw) for rule in RULES) + " |" for name in folds]
     if block == 1:
-        out += ["", "### 1.3 Wilcoxon over the 12 tables, the tuned bar alone", "",
+        out += ["", "### 1.3 Wilcoxon over the tables, the tuned bar alone (secondary; two-sided, called at p < 0.05 on the oracle bar)", "",
                 "| B2 against | tables | median table gap | p | reading |", "|---|---|---|---|---|"]
         for mode in TUNED:
             result = across({v: Pair(0.0, 1.0, gap, "none", 15, SEEDS) for v, gap in gaps[mode].items()}, "impute_score")
@@ -144,18 +163,19 @@ def render(block: int, variants: list[str], b2: Arm, csvs: Mapping[str, pd.DataF
                        f"{side + ', significant' if result.p < 0.05 else 'no call at 0.05'} |")
     groups = [(label, {v for v in variants if key(v) == label}) for key in (level_of, table_of) for label in dict.fromkeys(map(key, variants))]
     out += ["", f"### {block}.4 By level and by table, descriptive ({PRIMARY_RULE})", "",
-            "| group | masked: gap · better / none / worse | masked: win / neither / loss | oracle: gap · better / none / worse | oracle: win / neither / loss |",
+            "| group | oracle: gap · better / none / worse | oracle: win / neither / loss | masked: gap · better / none / worse | masked: win / neither / loss |",
             "|---|---|---|---|---|"]
     for label, members_of in groups:
         cells = [f"{np.median([g for v, g in gaps[mode].items() if v in members_of]):+.1%} · {_tally(calls[mode, PRIMARY_RULE], bnw, members_of)} | "
                  f"{_tally(double[mode, PRIMARY_RULE], wnl, members_of)}" for mode in TUNED]
         out.append(f"| {label} | " + " | ".join(cells) + " |")
     out += ["", f"### {block}.5 Per variant: impute_score means ({PRIMARY_RULE} call on each)", "",
-            "| variant | B2 | untuned bar | tuned bar (masked) | tuned bar (oracle) | outcome, masked | masked bar's member per seed |", "|---|---|---|---|---|---|---|"]
+            "| variant | B2 | untuned bar | tuned bar (oracle) | tuned bar (masked) | outcome, oracle | outcome, masked | masked bar's member per seed |",
+            "|---|---|---|---|---|---|---|---|"]
     for v in variants:
         members = ", ".join(opponents["masked"][v].groupby("seed")["winner"].first())
         out.append(f"| {v} | {folds['bar'][v]['b2'].mean():.4f} | " + " | ".join(
-            f"{folds[name][v]['bar'].mean():.4f} ({calls[name, PRIMARY_RULE][v]})" for name in folds) + f" | {double['masked', PRIMARY_RULE][v]} | {members} |")
+            f"{folds[name][v]['bar'].mean():.4f} ({calls[name, PRIMARY_RULE][v]})" for name in folds) + f" | {double['oracle', PRIMARY_RULE][v]} | {double['masked', PRIMARY_RULE][v]} | {members} |")
     return [*out, ""]
 
 
@@ -164,24 +184,27 @@ def read(root: Path, blocks: Mapping[int, list[str]]) -> tuple[str, bool]:
     out = ["# E241 · B2 against the simple baselines tuned on validation (ticket 122)", "",
            "Induced `impute_score`, lower is better; gap = (B2 − opponent) / opponent, negative means B2 ahead. NB: Nadeau–Bengio 95% interval "
            "at that test/train ratio (1/4 primary, 2/7 the folds' real ratio); old t: plain t interval with every seed agreeing.", "",
-           "**The fair comparison with B2 (H) is the masked bar:** its settings are chosen on masked observed cells, as a deployed model "
-           "could. The oracle bar's are chosen on the gaps' truth, which H never uses. All three bars pick their best member on the test "
-           "folds' mean, which favours the bars.", "",
-           "E237 had already read B2 against the untuned bar on these cells (29 / 13 / 6 and 6 / 2 / 0), so Block 1 could not be called "
-           "supported; B2 was chosen with these blocks already read.", "", "## Coverage and checks", ""]
+           "**The calls are against the oracle bar**, whose settings are chosen on the gaps' truth, which H never uses. **The fair comparison "
+           "with B2 (H) is the masked bar**, whose settings are chosen on masked observed cells, as a deployed model could; it stands beside "
+           "each call. All three bars pick their best member on the test folds' mean, which favours the bars.", "",
+           "E237 had already read B2 against the untuned bar on these cells (29 / 13 / 6 and 6 / 2 / 0), so on Block 1 at most 29 wins and at "
+           "least 6 losses were known before any item ran; B2 was chosen with these blocks already read.", "", "## Coverage and checks", ""]
     for block, variants in blocks.items():
         b2 = load_arm(root, RUNS[block], variants)
         csvs = read_offline(root / OFFLINE / "csv", variants)
         failing = problems(variants, b2, csvs, status)
-        ready.append(not failing)
-        done = sum(status.get(f"{v}_s{s}") == "done" for v in variants for s in SEEDS)
-        out.append(f"- Block {block}: {done} / {len(variants) * len(SEEDS)} items done; " + (
-            "every check passes (folds, finite scores, fold-preprocessing flag, mean/mode equal to the runs' at rtol 1e-6)." if not failing
-            else f"{len(failing)} open: " + "; ".join(failing[:12]) + ("; ..." if len(failing) > 12 else "")))
-        if not failing:
-            lines += render(block, variants, b2, csvs)
+        state = [status.get(f"{v}_s{s}") for v in variants for s in SEEDS]
+        ended = all(one in ("done", "FAILED") for one in state)
+        kept = [v for v in variants if v not in failing]
+        ready.append(ended and len(kept) >= MINIMUM[block])
+        out.append(f"- Block {block}: {state.count('done')} / {len(state)} items done, {state.count('FAILED')} failed; {len(kept)} of {len(variants)} "
+                   f"variants pass every check (folds, finite scores, fold-preprocessing flag, mean/mode equal to the runs' at rtol 1e-6); "
+                   f"{MINIMUM[block]} needed." + (" Absent, neither a win nor a loss: " + "; ".join(f"{v} ({why})" for v, why in failing.items()) + "."
+                                                  if failing and ended else ""))
+        if ready[-1]:
+            lines += render(block, kept, b2, csvs)
     if not all(ready):
-        return "\n".join([*out, "", "**Not read:** no score is shown until every check passes."]), False
+        return "\n".join([*out, "", "**Not read:** no score is shown until every item has ended and both blocks have their variants."]), False
     return "\n".join([*out, "", *lines]), True
 
 
@@ -204,8 +227,10 @@ def _fake_tuned(root: Path, variant: str, seed: int, masked: float, oracle: floa
 
 
 def selftest() -> None:
-    assert [block_call(*c) for c in ((24, 3, 48), (24, 4, 48), (23, 0, 48), (20, 13, 48), (5, 6, 48), (4, 1, 8), (4, 2, 8), (3, 0, 8), (1, 2, 8))] == [
-        "supported", "mixed", "mixed", "refuted", "refuted", "supported", "mixed", "mixed", "refuted"]
+    cases = {(1, 26, 6, 48): "supported", (1, 26, 7, 48): "mixed", (1, 25, 6, 48): "mixed", (1, 13, 15, 48): "mixed", (1, 30, 16, 48): "refuted",
+             (1, 12, 0, 48): "refuted", (1, 26, 6, 44): "supported", (3, 4, 1, 8): "supported", (3, 4, 2, 8): "mixed", (3, 3, 0, 8): "mixed",
+             (3, 1, 2, 8): "refuted"}
+    assert {c: block_call(*c) for c in cases} == cases
     # 15 differences whose 1/4 interval excludes zero and whose 2/7 interval does not; the old t is narrower than both.
     noise = np.tile([-1.0, 1.0, -1.0, 1.0, 0.0], 3)
     unit = noise.std(ddof=1) * 2.1448
@@ -227,15 +252,30 @@ def selftest() -> None:
         progress.write_text("\n".join(log) + "\n")
         text, complete = read(root, blocks)
         assert complete, text
-        assert "Block 1 call (masked bar, NB 1/4): SUPPORTED**, win / neither / loss 48 / 0 / 0" in text, text
-        assert "Block 3 call (masked bar, NB 1/4): SUPPORTED**, win / neither / loss 8 / 0 / 0" in text, text
-        assert "| tuned bar (oracle) | 0 / 0 / 48 | 0 / 0 / 48 | 0 / 0 / 48 |" in text, text
+        assert "Block 1 call (oracle bar, NB 1/4): REFUTED, win / neither / loss 0 / 0 / 48 of 48**" in text, text
+        assert "(masked bar, NB 1/4), same thresholds, no call: SUPPORTED, win / neither / loss 48 / 0 / 0 of 48**" in text, text
+        assert "Block 3 call (oracle bar, NB 1/4): REFUTED, win / neither / loss 0 / 0 / 8 of 8**" in text, text
+        assert "MNAR alone, win / neither / loss: oracle bar 0 / 0 / 4, masked bar 4 / 0 / 0" in text, text
         assert "B2 ahead, significant" in text and "tuned bar ahead, significant" in text, text
         assert "knn_tuned_masked, knn_tuned_masked, knn_tuned_masked" in text, text
 
-        def refused(needle: str) -> None:
+        def refused(needle: str = "") -> None:
             shown, whole = read(root, blocks)
-            assert not whole and needle in shown and "call (masked" not in shown and "0.6" not in shown, shown
+            assert not whole and needle in shown and "call (oracle" not in shown and "0.6" not in shown, shown
+
+        # Block 1 with up to four variants absent is read on the rest; a fifth, or an item still open, stops the read.
+        failed = [f"2026-12-22 23:00:00 -0300 FAILED {variant}_s7001" for variant in blocks[1][:5]]
+        progress.write_text("\n".join(log + failed[:4]) + "\n")
+        text, complete = read(root, blocks)
+        assert complete and "44 of 48 variants pass" in text and "win / neither / loss 0 / 0 / 44 of 44" in text, text
+        assert f"{blocks[1][0]} (s7001 last status FAILED)" in text and f"| {blocks[1][0]} |" not in text, text
+        progress.write_text("\n".join(log + failed) + "\n")
+        refused("43 of 48 variants pass")
+        progress.write_text("\n".join(log) + f"\n2026-12-22 23:00:00 -0300 start {blocks[1][0]}_s7001\n")
+        refused("143 / 144 items done")
+        progress.write_text("\n".join(log[1:]) + "\n")
+        refused("143 / 144 items done")
+        progress.write_text("\n".join(log) + "\n")
 
         csv = root / OFFLINE / "csv" / "letter_marf_60nan_s7002.csv"
         good = pd.read_csv(csv)
@@ -249,9 +289,6 @@ def selftest() -> None:
         csv.unlink()
         refused("tuned files are not 3 seeds by 5 folds")
         good.to_csv(csv, index=False)
-        progress.write_text("\n".join(log) + "\n2026-12-22 23:00:00 -0300 FAILED splice_20nan_s7001\n")
-        refused("splice_20nan_s7001: last status FAILED")
-        progress.write_text("\n".join(log) + "\n")
         summary = next((root / RUNS[3] / "letter_marf_60nan_s7002").rglob("cv_summary.json"))
         summary.unlink()
         refused("B2's runs are not 3 seeds by 5 finite folds")

@@ -45,6 +45,26 @@ Written and committed before any item of the study ran. It trains nothing: the r
   B2's relative gap, as E236 does. The masked bar's p is the primary one; the oracle bar's is beside. Significant at p < 0.05.
 - **Beside, no call:** the same tallies by rate, by table and by family of missingness (MAR, MNAR); which family wins each bar.
 
+### Amendment 2026-12-22 21:55 GMT-3, before the read, no score of E241 seen (3 of 168 items done)
+
+The user gave section S3's own thresholds ("a seção S3 de `projects/trident/protocol-b2-reads.md` usa os limiares abaixo (não os 3 de derrota do
+E237)"). They **replace** the block calls marked "agent's choice", the masked bar as the bar of the call, and the 168-of-168 condition:
+
+- **Which bar carries the call:** the **oracle** tuned bar (`_tuned`), as in the thesis. The masked bar (`_tuned_masked`), the fair comparison
+  with H, is printed beside every call with the same thresholds and no call of its own.
+- **Primary, Block 1 (48 variants, double requirement, Nadeau–Bengio 1/4):** supported with ≥ 26 wins and ≤ 6 losses (twice E200's 13 and 3);
+  refuted with ≥ 16 losses or ≤ 12 wins; mixed otherwise.
+- **Secondary, Block 1:** two-sided Wilcoxon over the 12 tables against the oracle tuned bar alone, called at p < 0.05.
+- **Secondary, Block 3 (8 variants, double requirement):** the tally rule, supported with ≥ 4 wins and ≤ 1 loss, refuted with more losses than
+  wins, mixed otherwise; MAR and MNAR counts beside.
+- **No call:** Nadeau–Bengio at 2/7 (D17) and the older t rule, as before.
+- **Coverage:** Block 1 is read with at least 44 of its 48 variants; an absent variant is neither a win nor a loss, and the thresholds do not
+  scale. The reader reads only once every item has ended, and names each absent variant and why. For Block 3 the message gives no
+  minimum: all 8 are required (agent's choice).
+- **Disclosure:** the thresholds were given after this ticket had stated that Block 1 could not be "supported" under E237's, and with E237's
+  29 / 13 / 6 against the untuned bar known. With them it still can: at most 29 wins (≥ 26 needed) and at least 6 losses (≤ 6 allowed),
+  so only if tuning adds no loss and removes at most 3 wins. This supersedes the "cannot be supported" sentence below.
+
 ## Checks before the read (no score printed)
 
 - 168 of 168 files, no FAILED item, every file with 5 folds, finite scores and the fold-preprocessing flag at 1; the reader refuses a
