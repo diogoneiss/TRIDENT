@@ -290,7 +290,7 @@ fails when an entry has no row or a row no entry.
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | mixed | B2 shifts least on 4 of 5 new pairs but is separated on none; 2/3/0 against bar |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
 | E253 | Does B2 beat GAIN on Blocks 1–3 (S2 of the four-baseline protocol)? | 2026-12-23 | supported | B2 ahead of GAIN on Block 1 (Holm p 0.00098, 44/4/0) and supported on Blocks 2 (16/0/0) and 3 (8/0/0); HyperImpute's Block 1 stays without a call |
-| E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | in progress | |
+| E254 | How sensitive is B2 to depth, width, mask rate and epochs? | 2026-12-23 | done | B2's settings hold: of 32 comparisons on impute_score 1 favours a change, 7 go against; 4 layers lead on the distributional scores of the two large tables (descriptive) |
 | E255 | What does B2 lose when trained on 10,000 rows of mimic-wide, as TabPFN v2 is (B-22)? | 2026-12-23 | in progress | |
 | E256 | Where does not-MIWAE stand on seven more MNAR variants? | 2026-12-23 | done | Descriptive: B2 ahead of not-MIWAE in `impute_score` on all 7 MNAR variants (median −7.6%), 5/2/0 in MAE and 6/1/0 in `dist_score`; less biased at every slope on biodeg |
 | E257 | Does the sw_score selector move B2 on MAR and MNAR (X35, Block 3)? | 2026-12-23 | in progress | |
@@ -7708,10 +7708,12 @@ fails when an entry has no row or a row no entry.
 
 ### E254 · Sensitivity of B2 to its hyperparameters (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** 8 one-change arms on Block 2 tables at 60nan, 96 runs plus 4 time references, cluster.
 - **Measures and decision rule:** each arm against `e236-b2-b2` in `impute_score`, `dist_score`, `sw_score`, time; no call.
+- **Results:** Read once 2026-12-23 15:52 GMT-3 at `f3b4305` ([report](reports/e254-b2-hyperparameters.md)). Median gap to B2 in `impute_score` / `dist_score` / `sw_score` over 4 tables: 1 layer +0.9 / +12.1 / +15.0%; 4 layers −0.7 / −7.7 / −10.2%; width 64 +0.2 / +5.0 / +4.6%; width 256 +0.1 / −1.7 / −2.6%; low mask +0.8 / −2.2 / −2.0%; high mask −0.4 / +0.7 / +0.5%; 300 epochs +1.1 / +4.1 / +2.3%; 1200 epochs −0.6 / −1.0 / −0.6%. Every separation is on `pendigits` or `letter`.
+- **Conclusion:** Descriptive, no call. B2's `impute_score` barely moves with width 256, 1200 epochs or a higher mask rate; one layer, width 64 and 300 epochs cost on the two large tables. Four layers lead on `dist_score` and `sw_score` there (2/2/0 each) for about 1.24 times the training time: a lead picked on read data, needing its own confirmation. B2's configuration does not change.
 - **Sources:** ticket [127](tickets/imputation-protocol/127-b2-second-cluster-lot.md).
 
 ### E255 · B2 on 10,000 training rows of mimic-wide (B-22) (pre-registered 2026-12-23 GMT-3)

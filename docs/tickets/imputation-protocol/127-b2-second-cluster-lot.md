@@ -68,4 +68,22 @@ Each is read once, when all its runs have ended, by a reader committed with its 
 - not-MIWAE scores above the mean/mode fill (1.0) on `biodeg` at 80nan and at slopes 1 and 2.
 - Signed bias on `biodeg_60nan`, slopes 0.25, 0.5, 1, 2: B2 −0.18, −0.25, −0.37, −0.56; not-MIWAE −0.29, −0.37, −0.50, −0.66. Both read below the truth, more so as the slope grows.
 
-E254, E255 and E257: open.
+**E254, read once 2026-12-23 15:52 GMT-3 at `f3b4305`** ([report](../../reports/e254-b2-hyperparameters.md)), descriptive. Each arm against B2 on 4 tables at 60nan, median gap and better / none / worse (NB 1/4); lower is better:
+
+| arm (B2's value) | `impute_score` | `dist_score` | `sw_score` | training time |
+|---|---|---|---|---|
+| `LAYERS=1` (2) | +0.9%, 0/2/2 | +12.1%, 0/2/2 | +15.0%, 0/2/2 | ×0.87 |
+| `LAYERS=4` (2) | −0.7%, 1/3/0 | −7.7%, 2/2/0 | −10.2%, 2/2/0 | ×1.24 |
+| `DIM=64` (128) | +0.2%, 0/2/2 | +5.0%, 0/2/2 | +4.6%, 0/2/2 | ×1.02 |
+| `DIM=256` (128) | +0.1%, 0/4/0 | −1.7%, 0/4/0 | −2.6%, 1/3/0 | ×1.07 |
+| mask 0.10–0.50 (0.15–0.75) | +0.8%, 0/3/1 | −2.2%, 0/4/0 | −2.0%, 0/4/0 | ×0.82 |
+| mask 0.30–0.85 (0.15–0.75) | −0.4%, 0/4/0 | +0.7%, 0/4/0 | +0.5%, 0/4/0 | ×0.93 |
+| 300 epochs (750) | +1.1%, 0/2/2 | +4.1%, 0/3/1 | +2.3%, 0/3/1 | ×0.39 |
+| 1200 epochs (750) | −0.6%, 0/4/0 | −1.0%, 0/4/0 | −0.6%, 0/4/0 | ×1.44 |
+
+- On `impute_score`, 1 of the 32 comparisons favours a change (`LAYERS=4` on `pendigits`, −1.0%), 7 go against it and 24 show no difference.
+- Every separation sits on `pendigits` or `letter`; `vehicle` and `biodeg` separate nothing in any measure.
+- `LAYERS=4` is ahead on both distributional scores on `pendigits` and `letter`. It was picked on tables and seeds already read, so it is a lead, not a result.
+- Seconds are one seed on shared GPUs: indicative.
+
+E255 and E257: open.
