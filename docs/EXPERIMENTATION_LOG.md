@@ -279,7 +279,7 @@ fails when an entry has no row or a row no entry.
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
 | E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | done | Block 1 mixed (21/18/9 of 48 against the oracle tuned bar, 21/20/7 against the deployable one; Wilcoxon p 0.077 and 0.042); Block 3 supported (6/2/0) |
 | E242 | Where does B2 stand against HyperImpute (transductive, package defaults) on Blocks 1–3 (X34)? | 2026-12-23 | done | No call on Block 1 (p 0.052, 21/20/7); supported on Block 2 (8/8/0) and Block 3 (5/2/1); HyperImpute ahead on dist_score and sw_score by count |
-| E243 | Does B2 beat the best strong classic, chosen per run on the score read, on dist_score and sw_score (X28)? | 2026-12-23 | in progress | |
+| E243 | Does B2 beat the best strong classic, chosen per run on the score read, on dist_score and sw_score (X28)? | 2026-12-23 | done | No call on either score on Block 1 (dist_score +21.7%, Holm p 0.185; sw_score +10.3%, p 0.47); B2 is worse than the oracle-picked classic more often than better there |
 | E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | supported | B2's bias moves least on 4 of 4 tables, separated on 2 (pendigits, letter) |
 | E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | supported | B2's fills are less shrunk than TabPFN v2's (Block 1 p 0.0039; Blocks 2 and 3 supported); the mixture gets no call (9 of 40) |
 | E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | in progress | |
@@ -7591,10 +7591,12 @@ fails when an entry has no row or a row no entry.
 
 ### E243 · B2 against the best strong classic on distribution (X28) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** B2's fills are closer to the truth's distribution than those of the best strong classic.
 - **Scenarios:** no training; `missForest`, `condexp`, `SoftImpute`, `ICE` and B2 from E237's, E236's and E238's fills, Blocks 1–3, seeds 7001–7003; the opponent is picked per run on the score read.
 - **Measures and decision rule:** Block 1 Wilcoxon over 12 tables on `dist_score` and on `sw_score`, Holm over the two; tallies, Blocks 2 and 3 and the shuffled-truth control beside.
+- **Results:** Opponent picked per run on the score read. Block 1: `dist_score` median table gap +21.7%, Holm p 0.185, 12 / 13 / 23 of 48; `sw_score` +10.3%, p 0.47, 14 / 13 / 21. Block 2: 4 / 9 / 3 and 6 / 7 / 3 of 16; Block 3: 4 / 3 / 1 and 5 / 2 / 1 of 8. Beside, opponent picked on `impute_score`: Block 1 −13.2% (raw p 0.016) and −15.1% (raw p 0.012), 29 / 16 / 3 and 27 / 16 / 5. `impute_score` on Block 2: 14 / 2 / 0 against `bar`, 8 / 7 / 1 against `strong_live`.
+- **Conclusion:** **No call on either score.** The hypothesis is not supported: a classic picked with the test scores in hand is at least as close to the truth's distribution on Block 1. Against the classic one would pick on `impute_score`, B2 is closer, without a call.
 - **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
 
 ### E244 · Signed bias shift under MNAR (X26 / S1) (pre-registered 2026-12-23 GMT-3)

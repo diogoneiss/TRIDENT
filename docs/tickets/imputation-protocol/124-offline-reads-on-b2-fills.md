@@ -93,6 +93,10 @@ The ticket left these open; the readers of commit `8977b5b` fix them.
 
 ## Outcome
 
+**E243 (X28), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e243-distribution-vs-strong-classics.md)): **no call** on `dist_score` (median table gap
++21.7%, Holm p 0.185, 12 / 13 / 23) nor on `sw_score` (+10.3%, p 0.47, 14 / 13 / 21), the opponent being picked per run on the score read. Picked on `impute_score`, no call by
+design: −13.2% and −15.1%, 29 / 16 / 3 and 27 / 16 / 5. Block 2 `impute_score`: 14 / 2 / 0 against `bar`, 8 / 7 / 1 against `strong_live`.
+
 **E244 (S1), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e244-mnar-bias-shift.md)): **supported**. First on 4 of 4, separated on 2
 (`pendigits`, `letter`), behind on 0. Same counts in the older unit. With the three neural methods added: first on 3, separated on 2, behind on 0.
 
