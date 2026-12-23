@@ -1,0 +1,71 @@
+# Four offline reads on fills that already exist (E243–E246; X28, X26/S1, X27/S2, J, K, D17; pre-registered 2026-12-23 GMT-3)
+
+Written and committed before any of these reads. Nothing is trained: B2's fills are the ledgers of `e237-b1-b2` (Block 1), `e236-b2-b2` (Block 2) and
+`e237-b3-b2` (Block 3); the opponents' are E238's exported fills. Seeds 7001–7003, five folds, `fold_preprocessing=fold`, B2 at H.
+
+- **The user's go (2026-12-23), verbatim excerpt:** "Pré-registrar no git [...] TODAS as frentes abaixo antes de qualquer leitura ou disparo",
+  "Leituras offline sem treino (CPU na medusa1; leitor + selftest commitados antes da leitura)".
+- **Source of the rules:** that message, which cites `projects/trident/protocol-b2-reads.md` (S1, S2). The file is not on medusa1 and was not
+  consulted. What the message leaves open is marked **(agent's choice)**; the user can amend it before the read.
+- **Intervals, everywhere:** Nadeau–Bengio 95% over the 15 (seed, fold) pairs at test/train 1/4 carries the calls; 2/7 and the older t rule are
+  printed beside, without a call.
+- **Gate, everywhere:** each fill is matched cell by cell with B2's ledger and rescored against its frozen record, as E238's panel does.
+- Each reader is committed with its selftest before its read; each study is read once.
+
+## E243 · X28: B2 against the best strong classic, on distribution
+
+- **Question:** does B2 beat the best strong classic on `dist_score` and `sw_score`?
+- **Opponent, per run (variant, seed) and per score:** of `missForest`, `condexp`, `SoftImpute` and `ICE`, the one with the lowest five-fold mean **of
+  the score being read**. It is picked on the test folds, which favours the opponent. The one picked by `impute_score` is beside, no call.
+- **Call, Block 1:** two-sided Wilcoxon over the 12 tables (each table the mean over 4 rates of B2's relative gap), one test per score,
+  Holm over the two scores, p < 0.05. The better / none / worse tallies per variant are beside; Blocks 2 and 3 are tallied apart, no call.
+- **Beside:** the shuffled-truth control of E182/E238, on both scores; and B2's `impute_score` tallies on Block 2 against `bar` and
+  `strong_live`.
+- **Already seen:** E238's panel printed B2 against each of the four on both scores. Block 1 Wilcoxon, `dist_score` / `sw_score`: missForest
+  p 0.97 / 0.47, ICE 0.57 / 0.57, SoftImpute 0.20 / 0.09, condexp 0.005 / 0.003 (B2 ahead). The best of four per run cannot be easier than the
+  hardest of them, so "B2 ahead" is unlikely. E237 and E236 printed Block 2 against `bar` and `strong_live`.
+
+## E244 · X26 (S1): signed bias shift under MNAR
+
+- **Question:** how far do the fills fall below the truth when large values go missing, and does B2's fall least?
+- **Quantity:** per fold, the signed bias (fill minus truth, averaged within a column, then over the numerical columns) in `probit_60nan` minus the
+  same in `60nan`, on `biodeg`, `vehicle`, `pendigits`, `letter`.
+- **Unit, primary:** each column divided by the standard deviation of the complete `_00nan` table **over the fold's training rows only**, the same
+  in both variants. Beside: the older unit, each variant's own fold scaler (E45, E46).
+- **Primary ranking:** B2 and the nine classics (`mean_mode`, `knn5`, `knn10`, `hgb`, `lgbm`, `missforest`, `ice`, `softimpute`, `condexp`) by the absolute
+  value of the mean shift; first moves least.
+- **"Separated" and "behind" (agent's choice):** on the fold-paired difference of absolute shifts, B2 minus the best-ranked classic. Separated: the
+  interval lies below 0. Behind: it lies above 0.
+- **Call, 4 tables:** supported if B2 is first on at least 3 and separated on at least 2; refuted if behind on at least 2; mixed otherwise.
+- **Beside, no call:** a second ranking that adds TabPFN v2, ReMasker and MaCoDE; the share of columns filled below the truth.
+
+## E245 · X27 (S2): dispersion of the fills, and an equal-weight mixture, against TabPFN v2
+
+- **Quantity:** r, the spread of the fills over the spread of the truth: per numerical column the ratio of standard deviations over the scored cells,
+  averaged over columns (ADR 0025's dispersion). The measure is |r − 1|, B2 minus TabPFN v2; below 0, B2's spread is closer to the truth's.
+- **Primary, Block 1's 10 tables with numerical columns** (`tic-tac-toe` and `splice` have none): two-sided Wilcoxon over tables of the mean difference
+  over 4 rates, p < 0.05.
+- **Secondary, Blocks 2 and 3, each:** supported with better on at least half the variants and worse on at most 1; refuted with more worse than
+  better; mixed otherwise.
+- **Secondary, the mixture:** on the 40 Block 1 variants, the mean of the two fills on numerical cells and B2's category on categorical ones (E60's
+  blend). A variant counts when the mixture's `impute_score` is better than both. Complementary with 13 or more of 40; not complementary with
+  3 or fewer; in between, no call.
+- **Beside, no call:** the mean over columns of |r − 1|, and the per-column 1-Wasserstein distance.
+- **Already seen:** E238 gave TabPFN v2 the better `impute_score` (Block 1 3/20/25) and B2 the better `sw_score` (p 0.007).
+
+## E246 · Descriptives J, K and D17 (no call)
+
+- **J, the relative cost of MNAR:** (`probit_60nan` − `60nan`) / `60nan` in `impute_score`, per method and table, fold-paired.
+- **K, a check of the MAR files:** per column of each `*_marf_60nan`, the mean of the hidden values minus the mean of the observed ones, in the
+  complete table's standard deviations; the uniform control `*_marfctl_60nan` beside.
+- **D17, the interval's ratio:** every per-variant better / none / worse verdict of E236, E237 and E238 recounted at 2/7 beside 1/4: how many
+  change, which, and which block-level calls would change with them. The recorded outcomes are not rewritten.
+
+## Disclosures
+
+- No table or seed is fresh: B2 was chosen after E236's Block 2 ablation, and every score behind these fills has been read. The bias shift (E244) and
+  the dispersion ratio and mixture (E245) have not been computed for B2.
+
+## Outcome
+
+(open)

@@ -279,6 +279,16 @@ fails when an entry has no row or a row no entry.
 | E240 | Where does B2 stand on the wide table gas-drift against the live baselines, TabPFN v2, MaCoDE and ReMasker? | 2026-12-22 | done | B2 ahead of all on impute_score (TabPFN v2 4/0/0, −17.7%; MaCoDE 4/0/0; ReMasker 3/1/0; missForest 2/2/0); MAE worse than TabPFN v2 at 20–60nan |
 | E241 | Does B2 at H beat the simple baselines once they are tuned on validation, on Blocks 1 and 3 (S3 / X29)? | 2026-12-22 | done | Block 1 mixed (21/18/9 of 48 against the oracle tuned bar, 21/20/7 against the deployable one; Wilcoxon p 0.077 and 0.042); Block 3 supported (6/2/0) |
 | E242 | Where does B2 stand against HyperImpute (transductive, package defaults) on Blocks 1–3 (X34)? | 2026-12-23 | in progress | |
+| E243 | Does B2 beat the best strong classic, chosen per run on the score read, on dist_score and sw_score (X28)? | 2026-12-23 | in progress | |
+| E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | in progress | |
+| E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | in progress | |
+| E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | in progress | |
+| E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | in progress | |
+| E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | in progress | |
+| E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
+| E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
+| E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
+| E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | in progress | |
 
 ## Entries
 
@@ -7566,3 +7576,83 @@ fails when an entry has no row or a row no entry.
   its upper bound until all are read), the 48-variant tally beside; Blocks 2 and 3: at least half better and at most 1 worse;
   `dist_score`, `sw_score` and MAE beside; a second read with failed folds at 1.0 if any fold fails.
 - **Sources:** ticket [123](tickets/imputation-protocol/123-hyperimpute-on-b2-folds.md); `docs/reports/hyperimpute-s0.md`.
+
+### E243 · B2 against the best strong classic on distribution (X28) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2's fills are closer to the truth's distribution than those of the best strong classic.
+- **Scenarios:** no training; `missForest`, `condexp`, `SoftImpute`, `ICE` and B2 from E237's, E236's and E238's fills, Blocks 1–3, seeds 7001–7003; the opponent is picked per run on the score read.
+- **Measures and decision rule:** Block 1 Wilcoxon over 12 tables on `dist_score` and on `sw_score`, Holm over the two; tallies, Blocks 2 and 3 and the shuffled-truth control beside.
+- **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
+
+### E244 · Signed bias shift under MNAR (X26 / S1) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** under MNAR every imputer falls below the truth; B2 falls least.
+- **Scenarios:** no training; `probit_60nan` against `60nan` on `biodeg`, `vehicle`, `pendigits`, `letter`; B2 and the nine classics, in units of the complete table's training-row spread.
+- **Measures and decision rule:** supported if B2 ranks first on at least 3 of 4 tables and is separated on at least 2; refuted if behind on at least 2; a ranking with TabPFN v2, ReMasker and MaCoDE beside.
+- **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
+
+### E245 · Dispersion and an equal-weight mixture against TabPFN v2 (X27 / S2) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2's fills keep more of the truth's spread than TabPFN v2's, and their errors are complementary.
+- **Scenarios:** no training; fills of B2 and TabPFN v2 on Blocks 1–3, seeds 7001–7003.
+- **Measures and decision rule:** |r − 1|, Wilcoxon over Block 1's 10 tables with numerical columns; tallies on Blocks 2 and 3; the mixture better than both on at least 13 of 40 variants is complementary, at most 3 is not.
+- **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
+
+### E246 · Descriptives J, K and D17 (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** no training; J from Block 3 and Block 2 scores, K from the `marf` and `marfctl` files, D17 from every per-variant verdict of E236–E238.
+- **Measures and decision rule:** no call; D17 lists the verdicts and block calls that change at 2/7. Recorded outcomes are not rewritten.
+- **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
+
+### E247 · MIMIC transplants for B2 and TabPFN v2 (S11, B-15) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** B2 and TabPFN v2 on `mimic-{sofa,cardio,wide}-donor_{trand,mcar}_20nan` (18 + 18) and TabPFN v2 PM on `tmatch_20nan` (9), seeds 7001–7003, SLURM.
+- **Measures and decision rule:** fold-paired `tmatch − trand` and `trand − mcar` for each method and for B2's gaps; no call.
+- **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
+
+### E248 · B2 with the epoch kept by `sw_score` (X35) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** keeping the epoch by the masked cells' `sw_score` lowers the test `sw_score`.
+- **Scenarios:** 72 B2 runs with `DECODE_CHECKPOINT=masked DECODE_METRIC=sw_score` on Block 1 at 60 and 80nan, against `e237-b1-b2`, SLURM; one smoke cell first.
+- **Measures and decision rule:** `sw_score` over 24 variants: supported with at least 12 better and at most 2 worse, refuted with at most 4 better; `impute_score` and `dist_score` beside.
+- **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
+
+### E249 · MAR against its uniform control (X30 / S5) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2's gap to the strong classics is the same under MAR as when the same columns lose cells uniformly.
+- **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `marfctl_60nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM; tuned baselines on the controls, medusa1's CPU.
+- **Measures and decision rule:** fold-paired (B2 − `strong_live`) under `marf_60nan` minus the same under `marfctl_60nan`, per table; `bar` secondary.
+- **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
+
+### E250 · MNAR at 80nan (X32) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 stays level with or ahead of the live baselines and TabPFN v2 at 80nan under MNAR, as at 60nan.
+- **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `probit_80nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM.
+- **Measures and decision rule:** `impute_score`, E236's tally rule over the 4 tables, one call per opponent (`bar`, `strong_live`, TabPFN v2).
+- **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
+
+### E251 · The MNAR bias on five more pairs, and the slope (X31 / S4) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** E244's, on five new pairs.
+- **Scenarios:** 33 B2 runs and 33 TabPFN v2 fits on 11 variants of `biodeg`, `vehicle`, `kc2`, `spambase`, SLURM, whatever E244 says; the classics' fills on medusa1's CPU. `kc2` and `spambase` are exploration tables.
+- **Measures and decision rule:** supported if B2 ranks first on at least 4 of 5 pairs and is separated on at least 2; refuted if behind on at least 2; B2 against `bar` on the 5 `probit` variants, tally rule; the slope curve on `biodeg_60nan` beside.
+- **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
+
+### E252 · Downstream reading on MAR, MIMIC and low rates (X36) (pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none; descriptive.
+- **Scenarios:** E238's readers and KMeans on 117 more units: `marf_60nan` (12), MIMIC `tmatch_20nan` (9), MCAR 20 and 40nan (96); medusa1's CPU.
+- **Measures and decision rule:** macro-F1, PR-AUC and ARI, B2 against each method, medians and Nadeau–Bengio tallies; no call.
+- **Sources:** ticket [126](tickets/imputation-protocol/126-downstream-mar-mimic-low-rates.md).
