@@ -103,4 +103,11 @@ design: −13.2% and −15.1%, 29 / 16 / 3 and 27 / 16 / 5. Block 2 `impute_scor
 **E245 (S2), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e245-dispersion-and-mixture.md)): dispersion **supported** on Block 1 (p 0.00391, 21 / 18 / 1),
 Block 2 (16 / 0 / 0) and Block 3 (7 / 1 / 0). Mixture: **no call**, better than both on 9 of 40.
 
+**E246 (J, K, D17), read once 2026-12-23 02:51 GMT-3 at `e76d6b8`** ([report](../../reports/e246-descriptives-j-k-d17.md)), no call:
+
+- **D17:** the 17 reports came out line for line at 1/4. At 2/7, 93 of 8,096 distinct verdicts move to none (47 better, 46 worse) and 2 of 35 block calls change, both on E237's
+  Block 3: B2 against missForest and against `strong_live`, mixed (5 / 1 / 2) to supported (5 / 2 / 1). The recorded calls stay.
+- **J:** B2 −8.3% (`pendigits`), −2.5% (`letter`), −7.3% (`vehicle`), +16.6% (`biodeg`), relative to mean/mode's own loss.
+- **K:** the `marf` files shift the hidden values (median 0.12 to 0.35 standard deviations per table); the controls do not (0.01 to 0.05).
+
 A first attempt at 02:49 stopped before printing anything, because the clean worktree lacked the datasets; no score was seen.

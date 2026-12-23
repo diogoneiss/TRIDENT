@@ -282,7 +282,7 @@ fails when an entry has no row or a row no entry.
 | E243 | Does B2 beat the best strong classic, chosen per run on the score read, on dist_score and sw_score (X28)? | 2026-12-23 | done | No call on either score on Block 1 (dist_score +21.7%, Holm p 0.185; sw_score +10.3%, p 0.47); B2 is worse than the oracle-picked classic more often than better there |
 | E244 | Does B2's signed bias move least when large values go missing (X26 / S1)? | 2026-12-23 | supported | B2's bias moves least on 4 of 4 tables, separated on 2 (pendigits, letter) |
 | E245 | Are B2's fills less shrunk than TabPFN v2's, and does the mean of the two beat both (X27 / S2)? | 2026-12-23 | supported | B2's fills are less shrunk than TabPFN v2's (Block 1 p 0.0039; Blocks 2 and 3 supported); the mixture gets no call (9 of 40) |
-| E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | in progress | |
+| E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | done | At 2/7, 93 of 8,096 distinct verdicts and 2 of 35 block calls change (both E237 Block 3, mixed to supported); MNAR's relative cost for B2 is −8.3 to +16.6% |
 | E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | in progress | |
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | in progress | |
 | E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
@@ -7623,10 +7623,12 @@ fails when an entry has no row or a row no entry.
 
 ### E246 · Descriptives J, K and D17 (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (done)
 - **Hypothesis:** none; descriptive.
 - **Scenarios:** no training; J from Block 3 and Block 2 scores, K from the `marf` and `marfctl` files, D17 from every per-variant verdict of E236–E238.
 - **Measures and decision rule:** no call; D17 lists the verdicts and block calls that change at 2/7. Recorded outcomes are not rewritten.
+- **Results:** D17: the 17 reports were reproduced line for line at 1/4; at 2/7, 47 better and 46 worse verdicts become none, and B2 against missForest and against `strong_live` on E237's Block 3 go from mixed (5 / 1 / 2) to supported (5 / 2 / 1). J, B2: `pendigits` −8.3%, `letter` −2.5%, `vehicle` −7.3%, `biodeg` +16.6% (TabPFN v2 +17.0%, missForest +16.8% there). K: median absolute shift 0.12 to 0.35 standard deviations in the `marf` files against 0.01 to 0.05 in the controls.
+- **Conclusion:** Descriptive. The published calls do not depend on 1/4 against 2/7 except two, which 2/7 would favour; the recorded outcomes stay. `impute_score` is relative to mean/mode, so a negative J does not mean MNAR is easier. The MAR files do shift the hidden values and the controls do not.
 - **Sources:** ticket [124](tickets/imputation-protocol/124-offline-reads-on-b2-fills.md).
 
 ### E247 · MIMIC transplants for B2 and TabPFN v2 (S11, B-15) (pre-registered 2026-12-23 GMT-3)
