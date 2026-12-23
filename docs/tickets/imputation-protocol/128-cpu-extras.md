@@ -69,6 +69,9 @@ clean, no fold exceeds 60 minutes and the 168 numerical items of Blocks 1–3 fi
 About half of the time went to the system returning and asking again for memory. With two allocator variables set (`MALLOC_MMAP_THRESHOLD_`, `MALLOC_TRIM_THRESHOLD_`) three folds gave
 byte-identical fills in 245 to 270 s, which would project to 1.5 to 1.9 h, not measured under 28 workers.
 
+An independent review confirmed the stop: the worker's fills were rebuilt from geomloss on synthetic data, and two folds run again gave byte-identical fills. The fills are sensitive to
+rounding: the same synthetic data in another memory layout moved them by up to 0.18 (median 0.0014), so another CPU or library version may not reproduce them.
+
 **E258, read once 2026-12-23 03:44 GMT-3 at `a295522`** ([report](../../reports/e258-downstream-external.md)), descriptive, 225 of 225 units, none stopped:
 
 - **GAIN:** B2's median is better in every group and reading, and B2 is worse on at most 1 variant of a group.
