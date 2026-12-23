@@ -297,6 +297,7 @@ fails when an entry has no row or a row no entry.
 | E258 | What do classifiers and KMeans lose on HyperImpute's and GAIN's fills? | 2026-12-23 | done | Descriptive: downstream, B2's fills read better than GAIN's in every group's median (worse on at most 1 variant); against HyperImpute mostly level, better on more variants than worse |
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
+| E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | in progress | |
 
 ## Entries
 
@@ -7766,3 +7767,20 @@ fails when an entry has no row or a row no entry.
 - **Results:** 9 items, 45 folds, 0 failed. `impute_score`: `mimic-sofa` −23.8%, `mimic-cardio` −18.0%, `mimic-wide` −15.1%, all better; MAE the same way (−17 to −30%). `dist_score`: better on `mimic-wide`, none on the other two. `sw_score`: better on `mimic-cardio`, none on `mimic-sofa`, worse on `mimic-wide`.
 - **Conclusion:** Descriptive, no call. HyperImpute scores above 1.0, behind mean/mode, on all three.
 - **Sources:** ticket [128](tickets/imputation-protocol/128-cpu-extras.md).
+
+### E261 · Censor-MNAR on the large tables (`t100`, pre-registered 2026-12-23 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** H1d on a second self-censoring family: when a column's lowest or highest values go missing with certainty, every imputer
+  leans toward the observed side; the question is whether B2 still beats `bar` and TabPFN v2, and leans less.
+- **Scenarios:** B2 (`configs/b2.json`, readout H) and TabPFN v2 on 23 new variants of `letter`, `pendigits`, `gas-drift`, `texture`,
+  `wall-robot-navigation` and `mimic-wide-donor` (data seed 8060): 10 at the MCAR counts of 40 and 60nan, 1 at MIMIC's MCAR counts, 6 by the
+  MissBench paper's rule (q = 0.25) and their 6 uniform controls. The nine classics with fills; MIWAE and not-MIWAE on the CPU, also on
+  the 11 MCAR partners. Seeds 7001–7003, five folds, already used on these tables (deviation from ADR 0026, declared).
+- **Measures and decision rule:** P1, B2's aligned bias above 0 on all 17 Censor variants. P2, `impute_score` on the 10 primary variants against
+  `bar` and TabPFN v2, Holm over the two within a variant: supported if better on at least 5 and worse on at most 1, refuted if worse on more
+  than better. P3, not-MIWAE − MIWAE on |bias|, Censor minus MCAR, where both score under 1.0. `sw_score` and `dist_score` co-primary, beside.
+  P4 to P6 descriptive (ranking of shifts, against `probit_60nan`, against the LOD reference). Nadeau–Bengio at 1/4; 2/7 and t beside.
+- **Results:** open.
+- **Conclusion:** open.
+- **Sources:** ticket [130](tickets/imputation-protocol/130-censor-mnar.md); `datasets/generate_censor.py`, `datasets/censor_manifest.json`.

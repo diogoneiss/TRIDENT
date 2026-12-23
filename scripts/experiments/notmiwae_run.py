@@ -18,11 +18,14 @@ the store. Run from the checkout root.
 default; each row records it as ``baseline/notmiwae_mean/fold_preprocessing_fold`` (1 or 0). ``NOTMIWAE_FILLS=<dir>``
 also writes each fold's induced-cell fills, both of them, to ``<dir>/<variant>_s<seed>_fold<k>.csv``
 (``scripts/experiments/fold_fills_export.py``); a seed whose CSV is already done is skipped, fills included.
+``NOTMIWAE_MIWAE=1`` (E261) also fits MIWAE beside it (``miwae``, ``fit_vae_pair``) and records not-MIWAE's learnt sign
+parameter per column as ``baseline/notmiwae_mean/w/<column>``; the not-MIWAE fit and fills are the same either way.
 """
 
 from __future__ import annotations
 
 import csv
+import os
 import sys
 import time
 import warnings
@@ -38,21 +41,27 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
 from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, fold_preprocessing  # noqa: E402
-from scripts.experiments.not_miwae import fit_notmiwae_fills  # noqa: E402
+from scripts.experiments.not_miwae import fit_notmiwae_fills, fit_vae_pair  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 
 FOLDS = 5
 RATE = 0.2
 FOLD_PREPROCESSING = fold_preprocessing("NOTMIWAE_FOLD_PREPROCESSING")
 FILLS = fills_directory("NOTMIWAE_FILLS")
+WITH_MIWAE = os.environ.get("NOTMIWAE_MIWAE") == "1"
 
 
 def _fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
     naive = MeanModeImputer(numerical, categorical)
     naive.fit(train)
     started = time.time()
-    views = fit_notmiwae_fills(train, numerical, categorical)  # sets not_miwae.THREADS torch threads
-    return [naive, *views], {"baseline/notmiwae_mean/fit_seconds": time.time() - started,
+    learnt: dict[str, float] = {}
+    if WITH_MIWAE:
+        views, learnt = fit_vae_pair(train, numerical, categorical)
+    else:
+        views = fit_notmiwae_fills(train, numerical, categorical)  # sets not_miwae.THREADS torch threads
+    return [naive, *views], {**{f"baseline/notmiwae_mean/w/{column}": w for column, w in learnt.items()},
+                             "baseline/notmiwae_mean/fit_seconds": time.time() - started,
                              "baseline/notmiwae_mean/fold_preprocessing_fold": float(FOLD_PREPROCESSING == "fold")}
 
 

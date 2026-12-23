@@ -24,3 +24,6 @@ a8a719789535d2b2d2f2bb2caad0c1cdf37091097d0207ef342f354ea054d72b  ./mimic-wide-d
 f3975bd8a40e7907031184ad43e787945122c0b0681cea323f9cd10f24f7db66  ./mimic-wide/mimic-wide_index.csv
 d187deee9e8ce0af6e89fee8cf1c124eed74d243f04afbd395cc82ccc76f5fd1  ./mimic-wide/mimic-wide_natural.csv
 4c34f55828823727294c83d6968d8813e858da7b70d7823e080805aff3906eef  ./variants_report.txt
+24ae96eb6226973f928b5423f55e9e797592db396e71a65390f31652543b93d8  ./mimic-wide-donor/mimic-wide-donor_censor_20nan.csv
+d572a8bde09d023eb14dbb453e5366ea293ec7e52a17e2189282da9135eae907  ./mimic-wide-donor/mimic-wide-donor_censorq25_25nan.csv
+cf51b7d3424c5f226aeae2b95716574111243b2022a2ed62ffafbb7b03fa2421  ./mimic-wide-donor/mimic-wide-donor_censorq25ctl_25nan.csv

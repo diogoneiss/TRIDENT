@@ -184,3 +184,13 @@ def fit_notmiwae_fills(frame: pd.DataFrame, numerical: Sequence[str], categorica
     fitted.fit(frame)
     return [_FillView(fitted, "notmiwae_draws", "draws", E73_DRAWS), _FillView(fitted, "notmiwae_mean", "mean", E73_DRAWS)]
 
+
+def fit_vae_pair(frame: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
+    """E261: ``fit_notmiwae_fills`` and a MIWAE fit read as ``notmiwae_mean`` is (the decoder's means, 10,000 draws), and
+    not-MIWAE's learnt w per numerical column: positive says large values go missing (right-censoring)."""
+    views = fit_notmiwae_fills(frame, numerical, categorical)
+    plain = VaeImputer(numerical, categorical, mnar=False)
+    plain.fit(frame)
+    model = next(v.fitted for v in views if isinstance(v, _FillView)).model
+    assert model is not None
+    return [*views, _FillView(plain, "miwae", "mean", E73_DRAWS)], dict(zip(numerical, model.w.detach().tolist()))
