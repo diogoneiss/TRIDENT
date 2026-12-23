@@ -64,6 +64,15 @@ Written and committed before any item of the study ran. It trains nothing: the r
   the mean/mode check and for timing; only seconds, file equality and the checker's output were looked at, no score. They are not used.
 - Simple baselines only: missForest's tuning grid is not run, and nothing here speaks for it.
 
+## Notes
+
+- **2026-12-22 21:14 GMT-3, launched (no score read):** 28 workers of one thread each on medusa1's CPU, longest tables first, from the pinned
+  snapshot `/scratch/diogoneiss/e241-code` (commit `29bcd64`). One thread was the fastest per item of 1, 2 and 4 on `cmc`, `letter`,
+  `mfeat-zernike` and `splice`, and level on `texture`. The gate before the launch: `diabetes_20nan`, `diabetes_80nan` and
+  `vehicle_marf_60nan`, seed 7001, mean/mode equal to B2's runs; `diabetes_80nan` byte-identical at 2 and 4 threads.
+- **Reader, committed with its selftest before any file was finished:** `scripts/explore/e241_read.py`. Until every check above passes it
+  prints the coverage only. It also refuses a file whose own `tuned_bar` is not the best member the reader finds.
+
 ## Outcome
 
 Pending.
