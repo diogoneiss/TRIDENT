@@ -142,4 +142,14 @@ The other OpenML files the lots read (62 in all) are in `/scratch/diogoneiss/exp
 - `impute_score` is worse on `climate-model-simulation-crashes_80nan` (+15.4%), `churn_60nan` (+6.7%) and `churn_80nan` (+8.9%).
 - The kept epoch is later: median 361 against 134 for the lowest validation loss. No default changes.
 
-E249 to E251: open.
+**E249, read once 2026-12-23 08:06 GMT-3 at `64bf246`** ([report](../../reports/e249-mar-against-its-control.md)): **no cost detected (low power)** against `strong`; `bar` beside it: **mixed**. Quantity: B2 − opponent on `marf_60nan` minus the same on `marfctl_60nan`; above 0, MAR costs B2 ground.
+
+| opponent | pendigits | letter | vehicle | biodeg | tables worse / none / better |
+|---|---|---|---|---|---|
+| `strong` (TabPFN v2 on every seed) | −0.0093, better | +0.0033 | −0.0384 | +0.0047 | 0 / 3 / 1 |
+| `bar` | −0.0020 | +0.0082, worse | +0.0201 | +0.0105 | 1 / 3 / 0 |
+
+- The one cost is on `letter` against the boosted trees, small next to B2's lead there (0.516 against 0.539 under MAR); the tuned bars repeat it (+0.0078).
+- NB 2/7 gives the same counts. Four tables and wide intervals on `vehicle` and `biodeg`: this is an absence of evidence, not evidence of no cost.
+
+E250 and E251: open.

@@ -285,7 +285,7 @@ fails when an entry has no row or a row no entry.
 | E246 | What do the relative cost of MNAR (J), the MAR files' check (K) and the 2/7 interval (D17) show? | 2026-12-23 | done | At 2/7, 93 of 8,096 distinct verdicts and 2 of 35 block calls change (both E237 Block 3, mixed to supported); MNAR's relative cost for B2 is −8.3 to +16.6% |
 | E247 | How do B2 and TabPFN v2 fare on MIMIC gap patterns when they are permuted or scattered (S11, B-15)? | 2026-12-23 | done | Descriptive: on mimic-cardio and mimic-wide, gaps in blocks cost TabPFN v2 more than B2 (+0.129 and +0.244 against +0.053 and +0.193); the row dependence costs B2 nothing measurable |
 | E248 | What does keeping B2's epoch by sw_score on masked observed cells change (X35)? | 2026-12-23 | supported | Keeping B2's epoch by sw_score on masked observed cells is better in sw_score on 12 of 24 variants and worse on none (median −15.1%), at the threshold; impute_score +0.3%, 1/20/3 |
-| E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | in progress | |
+| E249 | Is B2's standing under MAR due to the mechanism or to which columns lose cells (X30 / S5)? | 2026-12-23 | no cost detected (low power) | MAR against its uniform control costs B2 no detected ground to the strongest opponent (worse / none / better 0 / 3 / 1 of 4 tables); against `bar` mixed (1 / 3 / 0, on `letter`) |
 | E250 | Where does B2 stand under MNAR at 80nan (X32)? | 2026-12-23 | in progress | |
 | E251 | Does B2's bias under MNAR move least on five more pairs, and how does it follow the slope (X31 / S4)? | 2026-12-23 | in progress | |
 | E252 | What do classifiers and KMeans lose on each method's fills under MAR, MIMIC patterns and MCAR 20/40nan (X36)? | 2026-12-23 | done | Descriptive: B2 is level with or ahead of the classics, ReMasker and MaCoDE on most variants; level with TabPFN v2 at 20/40nan and behind it on MAR |
@@ -7653,12 +7653,14 @@ fails when an entry has no row or a row no entry.
 
 ### E249 · MAR against its uniform control (X30 / S5) (pre-registered 2026-12-23 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (no cost detected (low power))
 - **Hypothesis:** B2's gap to the strong classics is the same under MAR as when the same columns lose cells uniformly.
 - **Scenarios:** 12 B2 runs and 12 TabPFN v2 fits on `marfctl_60nan` of `vehicle`, `biodeg`, `pendigits`, `letter`, SLURM; tuned baselines on the controls, medusa1's CPU.
 - **Measures and decision rule:** fold-paired (B2 − `strong`, the best of the strong classics and TabPFN v2) under `marf_60nan` minus the same under `marfctl_60nan`, per table; `bar` secondary.
 - **Amendment 2026-12-23 02:07 GMT-3, before the read:** the protocol's rule: supported (MAR costs B2 ground) if worse on at least 2 tables and better on none; no cost detected (low power) if
   worse on none; mixed otherwise; no refuted.
+- **Results:** Read once 2026-12-23 08:06 GMT-3 at `64bf246` ([report](reports/e249-mar-against-its-control.md)). Difference of differences in `impute_score` (above 0, MAR costs B2 ground): against `strong`, which is TabPFN v2 on every seed, pendigits −0.0093 (better), letter +0.0033, vehicle −0.0384, biodeg +0.0047, the last three with intervals over zero; against `bar`, letter +0.0082 (worse), the other three over zero. NB 2/7 gives the same counts.
+- **Conclusion:** No cost of the MAR mechanism detected against the strongest opponent, with four tables and low power; a small cost on `letter` against the boosted trees, where B2 stays ahead. This is absence of evidence, not evidence of no cost.
 - **Sources:** ticket [125](tickets/imputation-protocol/125-b2-cluster-lots.md).
 
 ### E250 · MNAR at 80nan (X32) (pre-registered 2026-12-23 GMT-3)
