@@ -49,4 +49,15 @@ Each is read once, when all its runs have ended, by a reader committed with its 
 
 ## Outcome
 
-(open)
+**E256, read once 2026-12-23 08:22 GMT-3 at `e5485ea`** ([report](../../reports/e256-not-miwae-mnar.md)), descriptive. B2 against not-MIWAE's mean fill, better / none / worse over the 7 variants (NB 1/4) and median gap:
+
+| measure | all 7 | 80nan (4) | `biodeg`'s slopes (3) | median gap |
+|---|---|---|---|---|
+| `impute_score` | 7 / 0 / 0 | 4 / 0 / 0 | 3 / 0 / 0 | −7.6% |
+| MAE (z) | 5 / 2 / 0 | 2 / 2 / 0 | 3 / 0 / 0 | −11.1% |
+| `dist_score` | 6 / 1 / 0 | 3 / 1 / 0 | 3 / 0 / 0 | −16.6% |
+
+- not-MIWAE scores above the mean/mode fill (1.0) on `biodeg` at 80nan and at slopes 1 and 2.
+- Signed bias on `biodeg_60nan`, slopes 0.25, 0.5, 1, 2: B2 −0.18, −0.25, −0.37, −0.56; not-MIWAE −0.29, −0.37, −0.50, −0.66. Both read below the truth, more so as the slope grows.
+
+E254, E255 and E257: open.
