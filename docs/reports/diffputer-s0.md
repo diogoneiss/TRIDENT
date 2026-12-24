@@ -183,5 +183,5 @@ Epochs (main.py prints none) by iteration
   to blame: the seeding, the batch order (one `torch.randperm` an epoch, where `main.py` seeds a new generator an epoch) and the random draws `main.py` spends on scores and on networks it
   initialises for every sample. Read line by line, none of them should change how often a spike happens.
 - **A bad iteration can feed the next one:** the completed training rows are the next iteration's data. Our seed 6 stayed above 0.9 from iteration 6 to the end; `main.py`'s test score always recovered in the next iteration.
-- **`main.py`'s own fills of the training rows spike too:** in-sample RMSE above 0.9 in 6 of its 60 iterations, up to 12.0 (seed 7, iteration 5). The instability is the method's; what is not explained is our higher frequency.
+- **`main.py`'s own fills of the training rows spike too:** in-sample RMSE above 0.9 in 7 of its 60 iterations, up to 12.0 (seed 7, iteration 5). The instability is the method's; what is not explained is our higher frequency.
 - **Chance is not excluded.** Six runs a side, and p = 0.012 is not overwhelming. The rule was fixed before the runs and stands.
