@@ -302,6 +302,7 @@ fails when an entry has no row or a row no entry.
 | E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | done | No MAR cost detected; ahead of MaCoDE, ReMasker and GAIN at both rates and of `bar` at 60nan (Holm p 0.0488); behind TabPFN v2 at 20nan (+3.3%) |
 | E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | done | Self-masking: ahead of `bar` (−5.9%, Holm p 0.0469), no call on TabPFN v2; censoring: no call on either, LOD (told the side) ahead on 7 of 8 tables |
 | E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | done | Descriptive: mostly level with TabPFN v2, HGB and HyperImpute under MAR and self-masking; under censoring B2 falls far from the truth (−0.52 macro-F1) and not-MIWAE's fills serve better |
+| E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | in progress | |
 
 ## Entries
 
@@ -7856,3 +7857,11 @@ fails when an entry has no row or a row no entry.
 - **Results:** 120 of 120 units, 0 failed. B2 minus method, median forest macro-F1 at MAR 20 / MAR 60 / self-masking / censoring: TabPFN v2 −0.004 / −0.006 / +0.001 / +0.002; HGB +0.000 / −0.001 / +0.030 / −0.007; HyperImpute −0.000 / +0.003 / +0.001 / −0.008; mean/mode +0.015 / +0.066 / +0.297 / +0.004; not-MIWAE +0.006 (self-masking) and −0.104 (censoring, 1/2/5); truth −0.019 / −0.068 / −0.182 / −0.523.
 - **Conclusion:** Descriptive, no call. B2's fills are mostly level downstream with the strongest methods under MAR and self-masking; under censoring they cost the forest 0.52 of macro-F1 against the truth, and not-MIWAE's fills are the more useful. Report: `docs/reports/e265-downstream-mechanisms.md`.
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
+
+### E266 · Four learned imputers on X37's eight tables (pre-registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** as on the earlier tables, B2 is ahead of MaCoDE, GAIN and ReMasker, with no call on HyperImpute.
+- **Scenarios:** E262's 44 variants, seeds 7001–7003 and folds. MaCoDE, HyperImpute (transductive) and GAIN on all; ReMasker on the four numerical tables (24 variants). B2's runs are E262's, read before this registration and not rerun.
+- **Measures and decision rule:** `impute_score`. MCAR: Wilcoxon over 8 tables, Holm over MaCoDE, HyperImpute and GAIN; ReMasker by the tally rule. MAR and `probit`: the tally rule per method. RMSE, MAE, macro-F1, `dist_score` and `sw_score` beside. Read once.
+- **Sources:** ticket [133](tickets/imputation-protocol/133-learned-imputers-on-new-tables.md); `scripts/explore/e266_read.py`.
