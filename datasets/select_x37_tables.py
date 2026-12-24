@@ -34,7 +34,8 @@ SIBLINGS = {"kc1": "NASA MDP, as kc2", "pc1": "NASA MDP, as kc2", "pc3": "NASA M
 CODED = {"heloc": "FICO's data dictionary codes missing as -7, -8 and -9"}
 HIDDEN = {"?", "unknown", "na", "n/a", "nan", "none", "missing", "null", ""}
 FAMILY = {"website_phishing": "PhishingWebsites"}
-WITHDRAWN = {"PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected"}
+WITHDRAWN = {"PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected",
+             "first-order-theorem-proving": "by the user on 2026-12-24, after it was built and before any registered run; 17.3% repeated rows"}
 ID = re.compile(r"(^|_)id$|(?<=[a-z])ID$")
 
 

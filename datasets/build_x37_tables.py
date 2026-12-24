@@ -23,7 +23,7 @@ import generate_splits as g
 from select_new_tables import API, _get
 
 HERE = Path(__file__).resolve().parent
-BASE = {"satimage": "satimage", "first-order-theorem-proving": "theorem-proving", "GesturePhaseSegmentationProcessed": "gesture-phase",
+BASE = {"satimage": "satimage", "hazelnut-spread-contaminant-detection": "hazelnut", "GesturePhaseSegmentationProcessed": "gesture-phase",
         "taiwanese_bankruptcy_prediction": "taiwan-bankruptcy", "E-CommereShippingData": "ecommerce-shipping",
         "Bank_Customer_Churn": "bank-churn", "Is-this-a-good-customer": "good-customer", "online_shoppers_intention": "online-shoppers"}
 

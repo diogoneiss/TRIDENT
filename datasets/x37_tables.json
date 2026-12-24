@@ -7,10 +7,10 @@
  "per_stratum": 4,
  "chosen": {
   "N": [
-   "first-order-theorem-proving",
    "satimage",
    "GesturePhaseSegmentationProcessed",
-   "taiwanese_bankruptcy_prediction"
+   "taiwanese_bankruptcy_prediction",
+   "hazelnut-spread-contaminant-detection"
   ],
   "C": [
    "E-CommereShippingData",
@@ -20,7 +20,8 @@
   ]
  },
  "withdrawn": {
-  "PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected"
+  "PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected",
+  "first-order-theorem-proving": "by the user on 2026-12-24, after it was built and before any registered run; 17.3% repeated rows"
  },
  "order": {
   "N": [

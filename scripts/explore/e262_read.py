@@ -21,7 +21,7 @@ from scripts.experiments.report_common import holm, table_of  # noqa: E402
 from scripts.explore import e236_read as e  # noqa: E402
 from scripts.explore.report import DEFAULT_ROOT, finished_runs  # noqa: E402
 
-NUMERICAL = ("satimage", "theorem-proving", "gesture-phase", "taiwan-bankruptcy")
+NUMERICAL = ("satimage", "hazelnut", "gesture-phase", "taiwan-bankruptcy")
 MIXED = ("ecommerce-shipping", "bank-churn", "good-customer", "online-shoppers")
 TABLES = NUMERICAL + MIXED
 MCAR = [f"{t}_{level}" for t in TABLES for level in e.MCAR]
@@ -102,7 +102,6 @@ def render(root: Path) -> str:
 
     table("## 3. MCAR panel (no call beyond section 2)", MCAR, ("impute_score", "rmse_num_z", "mae_num_z", "macro_f1_cat", "dist_score"))
     subsets: dict[str, Callable[[str], bool]] = {
-        "without `theorem-proving` (17% repeated rows)": lambda v: table_of(v) != "theorem-proving",
         "without `good-customer` and `online-shoppers` (TabPFN v2 capped at ten categories)": lambda v: table_of(v) not in ("good-customer", "online-shoppers"),
         "numerical tables": lambda v: table_of(v) in NUMERICAL, "mixed tables": lambda v: table_of(v) in MIXED}
     out += ["", "## 4. Subsets of the MCAR variants (`impute_score`, descriptive)"]

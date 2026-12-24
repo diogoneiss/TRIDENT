@@ -1,36 +1,4 @@
 {
- "theorem-proving": {
-  "did": 1475,
-  "openml_name": "first-order-theorem-proving",
-  "stratum": "N",
-  "rows": 6118,
-  "numerical": 51,
-  "categorical": 0,
-  "classes": {
-   "6": 2554,
-   "1": 1089,
-   "3": 748,
-   "5": 624,
-   "4": 617,
-   "2": 486
-  },
-  "rows_with_a_twin": 0.1728,
-  "mar_drivers": 15,
-  "mar_shift": 0.683,
-  "constant_columns": [],
-  "columns_mostly_one_value": [],
-  "largest_abs_z": 54.8,
-  "sha256": {
-   "splits/theorem-proving_split.json": "76ec2d2e5f7ec0c07dc7e66c39912bc7baafead05fad07d127099332e9910fd3",
-   "theorem-proving/theorem-proving_00nan.csv": "bf05842e649bfdaaa9ab421bfaf5d1d2ddcd7f65213b875460b00a337d2de44a",
-   "theorem-proving/theorem-proving_20nan.csv": "93a8eb9f9d0b4285d1b3e403f2570987ca4225316f162b66b502df7c81d63286",
-   "theorem-proving/theorem-proving_40nan.csv": "996e08cbf48be28ca9fac05478a8ac506ea24ed04d33f394cb8245cf68acfcdd",
-   "theorem-proving/theorem-proving_60nan.csv": "a12507a546f67562c6b08a7688bcd8167d91b82dc3321acb56305eedcf10a156",
-   "theorem-proving/theorem-proving_80nan.csv": "ea325c188847d90e000e813447679274d0318e305e5ae285f26e2bde8cedf3a7",
-   "theorem-proving/theorem-proving_marf_60nan.csv": "53a13dbc173b31fe1bcd66c8733cb51f55005ed7f7a889e5ec451ef5273fa6a7",
-   "theorem-proving/theorem-proving_probit_60nan.csv": "5db4fcc8326fc998d0d2f85fafc736cb12946706566cb989ecfc248df4788614"
-  }
- },
  "satimage": {
   "did": 182,
   "openml_name": "satimage",
@@ -122,6 +90,34 @@
    "taiwan-bankruptcy/taiwan-bankruptcy_80nan.csv": "d465d0db3044d39f46104079951932350ac006d850eccbbf6d53c6edc1c60777",
    "taiwan-bankruptcy/taiwan-bankruptcy_marf_60nan.csv": "a4b922f3c6faebc339f9e15ec49afab42df2968d38773f14a3fc8e9887970d4c",
    "taiwan-bankruptcy/taiwan-bankruptcy_probit_60nan.csv": "088ec9070ce7167b71a2957fb66c73d43d71314e1883189b241d85f1820d0ab1"
+  }
+ },
+ "hazelnut": {
+  "did": 46930,
+  "openml_name": "hazelnut-spread-contaminant-detection",
+  "stratum": "N",
+  "rows": 2400,
+  "numerical": 30,
+  "categorical": 0,
+  "classes": {
+   "0": 1200,
+   "1": 1200
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 9,
+  "mar_shift": 0.862,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 7.2,
+  "sha256": {
+   "splits/hazelnut_split.json": "e2374e5cb910dd7dff82a4f12538192cdb6f3c1f9c0082335fc5db3db27aa99a",
+   "hazelnut/hazelnut_00nan.csv": "e51732453a738ad371eb81dbb293049151924f4366783f862b56738dcdb24950",
+   "hazelnut/hazelnut_20nan.csv": "b5a05add56b6741b1c7192f4e649b9663da0b6de174cb66b9e8378a071dcbf9e",
+   "hazelnut/hazelnut_40nan.csv": "c26e8d2e57180dec5f1ff036015b5fbd09663bd711b357ade16f269949534285",
+   "hazelnut/hazelnut_60nan.csv": "1a4ccc1f2afc92dedaccb461069c6a3ff24bc6611c3caaf95a657e9a53ceeff2",
+   "hazelnut/hazelnut_80nan.csv": "9eb04745e704daf23dab4da451c588b7605d718afd806d5476d70be2990a9f6d",
+   "hazelnut/hazelnut_marf_60nan.csv": "e3c50ddcb2d3e2f1a8bdfbd757d29471861317c158cbdcb55915a121ca12108e",
+   "hazelnut/hazelnut_probit_60nan.csv": "b945dd4cfecaffd52507a5e62b53c45a595d05f9444e4998704fbd8972614c02"
   }
  },
  "ecommerce-shipping": {

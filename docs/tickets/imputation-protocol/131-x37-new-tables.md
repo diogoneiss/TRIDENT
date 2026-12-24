@@ -1,7 +1,7 @@
 # 131: B2 on eight tables no run had read (E262, the user's `X37`)
 
-- **Status:** shelved 2026-12-24 GMT-3 by the user, before any registered run and before the cluster request was sent ("arquive e interrompa isso ... retomamos isso no
-  futuro se desejado"). Pre-registered the same day; the rules below stand if it is resumed.
+- **Status:** in progress. Shelved and reopened by the user on 2026-12-24 GMT-3, with no registered run in between. Two changes, both before the first run and
+  with no score read: `theorem-proving` out, and two lots of four tables (see the amendment).
 - **Question:** does B2's standing on Block 1 (E237: ahead of `bar` and missForest, no call against `strong_live`, not ahead of TabPFN v2) hold on
   tables that no arm, exploration or earlier version of TRIDENT read?
 - **Model:** `configs/b2.json` as frozen by ADR 0039, readout H, one configuration for every table. Nothing is tuned, chosen or rerun on these tables.
@@ -9,13 +9,13 @@
 
 ## Tables
 
-Rule and draw: `datasets/select_x37_tables.py` and `x37_tables.json` (OpenML-CC18 and TabArena-v0.1, seed 20261224; PhishingWebsites withdrawn by the
-user before any download, the first reserve took its place). Build: `datasets/build_x37_tables.py`, hashes and shapes in `x37_build.json`.
+Rule and draw: `datasets/select_x37_tables.py` and `x37_tables.json` (OpenML-CC18 and TabArena-v0.1, seed 20261224; PhishingWebsites and, later,
+first-order-theorem-proving withdrawn by the user; the first reserve of each group took its place). Build: `datasets/build_x37_tables.py`, hashes and shapes in `x37_build.json`.
 
 | base | OpenML | rows | num. / cat. | rows with a twin |
 |---|---|---|---|---|
 | `satimage` | 182 | 6,430 | 36 / 0 | 0 |
-| `theorem-proving` | 1475 first-order-theorem-proving | 6,118 | 51 / 0 | **17.3%** |
+| `hazelnut` | 46930 hazelnut-spread-contaminant-detection | 2,400 | 30 / 0 | 0 |
 | `gesture-phase` | 4538 GesturePhaseSegmentationProcessed | 9,873 | 32 / 0 | 0 |
 | `taiwan-bankruptcy` | 46962 taiwanese_bankruptcy_prediction | 6,819 | 94 / 0 | 0 |
 | `ecommerce-shipping` | 46924 E-CommereShippingData | 10,999 | 6 / 4 | 0 |
@@ -48,7 +48,7 @@ Unit, intervals and tests are E236's: Nadeau–Bengio 95% at 1/4 per variant; Wi
   against `strong_live`, not ahead of TabPFN v2. With eight tables the smallest two-sided p is 0.0078, so a call needs a near sweep.
 - **P3, MAR (8) and probit MNAR (4), against `bar` and TabPFN v2:** E236's tally rule (supported: better on at least half, worse on at most 1; refuted: worse
   on more than better). With four variants the MNAR call is weak.
-- **Beside, no call:** RMSE, MAE, macro-F1 and `dist_score` where logged; the MCAR result without `theorem-proving`; without `good-customer` and
+- **Beside, no call:** RMSE, MAE, macro-F1 and `dist_score` where logged; the MCAR result without `good-customer` and
   `online-shoppers`; by table type and by rate. `sw_score` is not in this read.
 - **Read once** with `scripts/explore/e262_read.py`, after every item is done or FAILED; it refuses earlier. A FAILED item is reported and not
   rerun without the user's word; its variant is read on the seeds left.
@@ -59,10 +59,19 @@ Unit, intervals and tests are E236's: Nadeau–Bengio 95% at 1/4 per variant; Wi
   runs and how long it takes. No score was printed or read, and its files are deleted.
 - "No run had read" holds for TRIDENT. Whether another method's authors used these tables was not checked.
 
+## Amendment 2026-12-24, 02:15 GMT-3, before any registered run
+
+- **`theorem-proving` is out,** by the user, for its 17.3% of repeated rows. The registered rule fills the place: the next of the drawn order, OpenML 46930, here `hazelnut`
+  (no repeated row, no constant column, no repeated extreme value). The draw and the other seven tables' files are unchanged. This is the second withdrawal made by hand
+  after the draw, so the final eight are not purely the draw's; both were made without a score.
+- **Two lots,** by the user, each with two numerical and two mixed tables, the first two of each group's order: lot 1 `satimage`, `gesture-phase`, `ecommerce-shipping`, `bank-churn`;
+  lot 2 `taiwan-bankruptcy`, `hazelnut`, `good-customer`, `online-shoppers`. 22 variants and 132 items each.
+- **One read, after both lots** (*pinned*). With four tables the smallest two-sided Wilcoxon p is 0.125, so lot 1 alone can give no call, and reading it first would let its
+  result decide whether lot 2 runs. If lot 2 is never run, lot 1 is read as descriptive, P1 "not evaluable".
+
 ## Outcome
 
-None: no registered run, no score read, so the eight tables are still unread.
+None yet: no registered run, no score read.
 
-**To resume:** the lists and the data manifest are in `/scratch/diogoneiss/explore/e262-lists/` (13 lists, 264 items; `make.py` rewrites them), the variants in
-`datasets/processed_datasets/` on medusa1, the source ARFFs in `/scratch/diogoneiss/explore/x37-src/`. The cluster needs commit `6c10fd2` or later and the 60 files of
-`x37.sha256`. Estimated at about 33 GPU-hours. If a later line of work reads any of these tables first, this stops being a test on unread tables.
+**To run:** lists and one manifest a lot in `/scratch/diogoneiss/explore/e262-lists/` (`make.py` rewrites them). Lot 1 runs at the cluster's `8641f77` with its files copied; lot 2 needs
+`6c10fd2` or later, where TabPFN v2's ten-category cap is.
