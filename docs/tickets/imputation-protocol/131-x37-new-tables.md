@@ -1,6 +1,6 @@
 # 131: B2 on eight tables no run had read (E262, the user's `X37`)
 
-- **Status:** in progress. Shelved and reopened by the user on 2026-12-24 GMT-3, with no registered run in between. Two changes, both before the first run and
+- **Status:** done, P1 supported. Shelved and reopened by the user on 2026-12-24 GMT-3, with no registered run in between. Two changes, both before the first run and
   with no score read: `theorem-proving` out, and two lots of four tables (see the amendment).
 - **Question:** does B2's standing on Block 1 (E237: ahead of `bar` and missForest, no call against `strong_live`, not ahead of TabPFN v2) hold on
   tables that no arm, exploration or earlier version of TRIDENT read?
@@ -71,7 +71,24 @@ Unit, intervals and tests are E236's: Nadeau–Bengio 95% at 1/4 per variant; Wi
 
 ## Outcome
 
-None yet: no registered run, no score read.
+Read 2026-12-24 14:12 GMT-3 from commit `a95db1f`, once both lots were complete: 132 / 132 runs in each arm, 0 FAILED, every mean/mode check passed. [Report](../../reports/e262-new-tables.md).
+Medians over the tables of B2's gap in `impute_score`, negative when B2 is ahead; tallies are better / none / worse over the variants.
+
+| rule | against | gap | p | tally | call |
+|---|---|---|---|---|---|
+| **P1, MCAR** | `bar` | −2.7% | 0.0234 | 19 / 12 / 1 of 32 | **supported** |
+| P2, MCAR | missForest | −8.9% | Holm 0.0703 | 24 / 8 / 0 | no call |
+| P2, MCAR | `strong_live` | −1.8% | Holm 0.109 | 18 / 13 / 1 | no call |
+| P2, MCAR | TabPFN v2 | +0.5% | Holm 0.461 | 6 / 22 / 4 | no call |
+| P3, MAR | `bar` | - | - | 3 / 5 / 0 of 8 | mixed |
+| P3, MAR | TabPFN v2 | - | - | 1 / 4 / 3 of 8 | **refuted** |
+| P3, probit | `bar` | - | - | 2 / 1 / 1 of 4 | supported (weak: four variants) |
+| P3, probit | TabPFN v2 | - | - | 1 / 2 / 1 of 4 | mixed |
+
+- **Against the expectation from E237:** ahead of `bar`, no call against `strong_live` and not ahead of TabPFN v2 all held. Ahead of missForest did not reach a call, though B2 is worse on none of 32 variants.
+- **Unfavourable:** MAE against TabPFN v2 is 3 / 12 / 17 (+1.6%, p 0.109), and categories against missForest are 3 / 5 / 8 in macro-F1. In several mixed tables at 60 and 80nan every method is near the mean/mode fill.
+- **Reading the report:** in the macro-F1 rows a positive gap is B2 ahead; its header's "negative is B2 ahead" holds for the error scores. `dist_score` was not logged by these runs, so it is not there.
+- **How it was read:** the first call passed an argument the reader ignores (`coverage`), so it ran the full read with its output cut to the last lines; the same command at the same commit then wrote the report. Nothing changed between the two.
 
 **To run:** lists and one manifest a lot in `/scratch/diogoneiss/explore/e262-lists/` (`make.py` rewrites them). Lot 1 runs at the cluster's `8641f77` with its files copied; lot 2 needs
 `6c10fd2` or later, where TabPFN v2's ten-category cap is.

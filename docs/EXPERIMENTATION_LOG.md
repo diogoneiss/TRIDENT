@@ -298,7 +298,7 @@ fails when an entry has no row or a row no entry.
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 | E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | P1 supported; P2 refuted; P3 supported | Under deterministic censoring B2 falls behind bar (0/2/6 of 8) and TabPFN v2 (0/1/7) on impute_score; not-MIWAE adds less bias than MIWAE on 6 of 6 |
-| E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | in progress | |
+| E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | supported | Ahead of `bar` under MCAR (−2.7%, p 0.0234, 19/12/1 of 32); no call on missForest, `strong_live` or TabPFN v2; under MAR behind TabPFN v2 by the tally rule (1/4/3) |
 | E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | done | No MAR cost detected; ahead of MaCoDE, ReMasker and GAIN at both rates and of `bar` at 60nan (Holm p 0.0488); behind TabPFN v2 at 20nan (+3.3%) |
 | E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | done | Self-masking: ahead of `bar` (−5.9%, Holm p 0.0469), no call on TabPFN v2; censoring: no call on either, LOD (told the side) ahead on 7 of 8 tables |
 | E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | done | Descriptive: mostly level with TabPFN v2, HGB and HyperImpute under MAR and self-masking; under censoring B2 falls far from the truth (−0.52 macro-F1) and not-MIWAE's fills serve better |
@@ -7808,7 +7808,7 @@ fails when an entry has no row or a row no entry.
 
 ### E262 · X37: B2 on eight tables no run had read (pre-registered 2026-12-24 GMT-3)
 
-- **Status:** in progress (shelved and reopened by the user on 2026-12-24, before any run)
+- **Status:** done (P1 supported; shelved and reopened by the user on 2026-12-24, before any run)
 - **Hypothesis:** B2's Block 1 standing (E237) holds on tables outside every earlier choice: ahead of `bar` and missForest, no call against
   `strong_live`, not ahead of TabPFN v2.
 - **Scenarios:** B2 (`configs/b2.json`, readout H) and TabPFN v2 on eight OpenML tables drawn by a fixed rule (four numerical, four mixed): 32 MCAR variants
@@ -7818,8 +7818,8 @@ fails when an entry has no row or a row no entry.
   E236's tally rule. Beside: the other metrics, by type and by rate. Read once.
 - **Amendment 2026-12-24, before any run:** by the user, `theorem-proving` (17.3% repeated rows) is out and the next of the drawn order, `hazelnut`, takes its place;
   the study runs in two lots of four tables and is read once, after both.
-- **Results:**
-- **Conclusion:**
+- **Results:** 132 / 132 runs an arm, 0 failed. P1, `bar`: −2.7%, p 0.0234, 19/12/1 of 32. P2: missForest −8.9% (Holm p 0.070, 24/8/0), `strong_live` −1.8% (0.109, 18/13/1), TabPFN v2 +0.5% (0.461, 6/22/4), no call on any. P3, MAR: `bar` 3/5/0 of 8 mixed, TabPFN v2 1/4/3 refuted; probit: `bar` 2/1/1 of 4 supported, TabPFN v2 1/2/1 mixed. MAE against TabPFN v2 3/12/17.
+- **Conclusion:** **P1 supported:** B2's advantage over the simple bar holds on tables no TRIDENT run had read. It is level with TabPFN v2 under MCAR and behind it under MAR. Report: `docs/reports/e262-new-tables.md`.
 - **Sources:** ticket [131](tickets/imputation-protocol/131-x37-new-tables.md); `datasets/select_x37_tables.py`, `datasets/build_x37_tables.py`.
 
 ### E263 · MAR on Block 1's 12 tables, two rates (pre-registered 2026-12-24 GMT-3)
