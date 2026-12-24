@@ -72,6 +72,19 @@ HyperImpute, GAIN, and not-MIWAE under MNAR.
 - **Not held-out tables.** These tables and seeds were read under MCAR (E236 to E242, E253), and B2 was chosen knowing part of that. What is new is the gaps.
 - `texture_censor_60nan` and `wall-robot-navigation_censor_60nan` were read in E261, where B2 fell behind `bar` and TabPFN v2: two of E264's eight censoring tables are known.
 
+## Amendment 2026-12-24, 02:25 GMT-3: how the reader applies the rules (*pinned*, before any score was opened)
+
+The rules above stand. `scripts/explore/e263_read.py` needed these choices, which the ticket left open:
+
+- **Tiers:** `bar`, `strong_live` and `strong` take their best member per run on the score being read, as E243 and E261 did; `strong` includes TabPFN v2 on every score.
+- **Gap:** the ratio of paired fold means, as E236, E242, E253 and E261. **FAILED:** the item leaves both sides of its pair and the pair is listed.
+- **Classics' refit against the B2 run:** equal to a relative 1e-6 is ok; up to 0.005 absolute is read and listed; beyond that the read stops (E261's rule).
+- **Constant column:** `region.pixel.count` of `segment` is constant, so its complete-table SD, the unit of the bias, is zero. It leaves the bias at `probit_60nan` and is listed; it stays in the scores.
+- **ReMasker in Holm over eight:** with 8 tables its smallest p is 0.0078, so it can get a call only if at least two other opponents have a smaller p. The report says so.
+- **Cost of MAR on `dist_score`, `sw_score` and MAE** is printed beside, with no call.
+- **E265 under Censor:** the scaler learns from censored training cells, so some restored values are thousands of SDs out (`segment`, `steel-plates-fault`) and logistic regression
+  does not converge there. The report says so.
+
 ## Outcome
 
 Pending.

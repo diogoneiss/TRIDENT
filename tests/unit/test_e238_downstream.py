@@ -38,3 +38,14 @@ def test_units_e258() -> None:
     assert [found[i] for i in (117, 118, 120, -1)] == [
         ("letter_60nan", 7001), ("letter_60nan", 7002), ("letter_80nan", 7001), ("climate-model-simulation-crashes_80nan", 7003)]
     assert sum("gain" in e238_downstream.methods_of("e258", v) for v, _ in found) == 216
+
+
+def test_units_e265() -> None:
+    found = e238_downstream.units_e265()
+    levels = [level_of(v) for v, _ in found]
+    assert len(set(found)) == 120 and {level: levels.count(level) for level in set(levels)} == {
+        "marf_20nan": 36, "marf_60nan": 36, "probit_60nan": 24, "censor_60nan": 24}
+    assert found[0] == ("texture_censor_60nan", 7001) and found[-1] == ("climate-model-simulation-crashes_probit_60nan", 7003)
+    held = [e238_downstream.methods_of("e265", v) for v, _ in found]
+    assert sum("remasker" in m for m in held) == 72 and sum("notmiwae_mean" in m for m in held) == 48
+    assert all({"gain", "hyperimpute", "macode", "tabpfn", "b2"} <= set(m) for m in held)

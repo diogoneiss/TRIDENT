@@ -597,7 +597,7 @@ def _shape_checks() -> None:
     """The real study's grid, without a file."""
     manifest = json.loads(MANIFEST.read_text())["variants"]
     new = {v for v in SIDED if "_censor" in v}
-    assert new == {v for v in manifest if table_of(v) != "gas-drift"} and len(new) == 19
+    assert new == {v for v in manifest if table_of(v) in {table_of(n) for n in new}} and len(new) == 19  # E264 added its tables to the manifest
     assert (len(PRIMARY), len(MIMIC), len(QUANTILE), len(PAIRS), len(SIDED)) == (8, 1, 5, 14, 30)
     assert not any("gas-drift" in v for v in SIDED) and all(SIDED[p] == c for c, p in PAIRS.items())
     assert len([i for i in ITEMS if i.variant in new]) == 57 and len([i for i in ITEMS if "vae" in sources_of(i.variant)]) == 84
