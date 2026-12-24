@@ -41,3 +41,9 @@ Unit, intervals and tests are E262's: Nadeau–Bengio 95% at 1/4 per variant, a 
 ## To run
 
 Lists in `/scratch/diogoneiss/explore/e266-lists/` (`make.py` rewrites them); data manifest `x37-all.sha256` there. CPU queue in `/scratch/diogoneiss/explore/e266-cpu/`.
+
+## Amendment 2026-12-24 17:35 GMT-3, before any score was opened
+
+- **ReMasker is split over two machines.** Lists 5 and 6 (23 items) run on medusa1's cards, two items a card, beside another user's jobs; the cluster keeps the reference item and lists 1 to 4 (49 items). Same code, settings, data and seeds.
+- medusa1 writes to `e266-remasker-medusa1/`. Its CSVs and fills are copied into `e266-remasker/remasker/` before the read, only where the cluster has no finished item: the cluster's copy counts whenever both exist.
+- Seconds measured on the shared cards are not used as timings.
