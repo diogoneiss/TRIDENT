@@ -60,7 +60,7 @@ def main(argv: list[str]) -> None:
         print(f"SKIP {path.name}: done", flush=True)
         return
     started = time.time()
-    scorers = FoldScorers(fit, 5, fills_directory("TABPFN_FILLS"), path.stem, population=read_population(variant))
+    scorers = FoldScorers(fit, 5, fills_directory("TABPFN_FILLS"), path.stem, population=read_population(variant), seed=seed)
     folds = recompute_folds(variant, seed, 5, 0.2, [], fold_scorer=scorers, on_fold=scorers.on_fold, fold_preprocessing="fold")
     columns = sorted({key for metrics in folds.values() for key in metrics})
     with path.with_suffix(".partial").open("w", newline="") as stream:

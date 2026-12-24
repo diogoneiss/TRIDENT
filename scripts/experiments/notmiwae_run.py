@@ -77,7 +77,7 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}")
+        scorers = FoldScorers(_fit, FOLDS, FILLS, f"{variant}_s{seed}", seed=seed)
         folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=scorers, on_fold=scorers.on_fold,
                                 fold_preprocessing=FOLD_PREPROCESSING)
         columns = sorted({key for metrics in folds.values() for key in metrics})

@@ -20,7 +20,7 @@ import csv
 import sys
 import time
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import pandas as pd
@@ -31,23 +31,23 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
-from src.training.imputation_baselines import score_baselines  # noqa: E402
+from scripts.experiments.fold_fills_export import FoldScorers  # noqa: E402
+from src.training.imputation_baselines import BaselineImputer  # noqa: E402
 from src.training.tabpfn_baseline import fit_tabpfn_imputers  # noqa: E402
 
 FOLDS = 5
 RATE = 0.2
 
 
-def _scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+def _fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
     started = time.time()
-    imputers = fit_tabpfn_imputers(train, numerical, categorical)
-    seconds = time.time() - started
+    imputers: list[BaselineImputer] = [*fit_tabpfn_imputers(train, numerical, categorical)]
+    return imputers, {"baseline/tabpfn/fit_seconds": time.time() - started}
 
-    def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
-        metrics = {key: float(value) for key, value in score_baselines(imputers, test, cells, naive).metrics.items()}
-        return metrics | {"baseline/tabpfn/fit_seconds": seconds}
 
-    return score
+def _scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+    """One fold's scorer without the seed's scores: ``wide_tabpfn_run`` resumes at any fold."""
+    return FoldScorers(_fit, 1, None, "one fold")(train, numerical, categorical)
 
 
 def main(argv: list[str]) -> int:
@@ -62,7 +62,8 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer)
+        scorers = FoldScorers(_fit, FOLDS, None, f"{variant}_s{seed}", seed=seed)
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=scorers, on_fold=scorers.on_fold)
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:

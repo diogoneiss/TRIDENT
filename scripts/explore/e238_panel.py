@@ -66,7 +66,7 @@ sys.path.insert(0, str(REPO))
 
 from scripts.experiments.fold_fills_export import KEYS, read_fills  # noqa: E402
 from scripts.experiments.report_common import table_of  # noqa: E402
-from scripts.experiments.sliced_run import directions, sliced  # noqa: E402
+from scripts.experiments.sliced_run import sliced  # noqa: E402
 from scripts.explore.e236_read import (  # noqa: E402
     BLOCKS,
     DASH,
@@ -86,6 +86,10 @@ from scripts.explore.e238_read import B2_ARMS  # noqa: E402
 from scripts.explore.report import DEFAULT_ROOT, cells_dist_score, finished_runs, markdown, per_column_table  # noqa: E402
 from src.embedder import as_category_strings  # noqa: E402
 from src.training.data import build_folds, fold_scaled, prepare_dataset  # noqa: E402
+from src.training.distribution_metrics import Encoder as Encoder  # noqa: E402  (these names: also imported from here)
+from src.training.distribution_metrics import FloatArray, directions  # noqa: E402
+from src.training.distribution_metrics import ObjectArray as ObjectArray  # noqa: E402
+from src.training.distribution_metrics import sw_distances as sw_distances  # noqa: E402
 from src.training.imputation_metrics import CATEGORICAL, NUMERICAL, _ratio, mean_mode_baselines, score_cells  # noqa: E402
 from src.training.types import DatasetSpec, PreparedDataset  # noqa: E402
 
@@ -102,11 +106,8 @@ RECORDED = ("impute_score", "rmse_num_z", "mae_num_z", "macro_f1_cat")
 MEASURES = (*RECORDED, "dist_score", "sw_score")
 FOLDS = (1, 2, 3, 4, 5)
 REL, ABS, IDENTITY = 1e-6, 0.005, 1e-9  # check 2's ok and flag bounds; check 1's tolerance on numbers
-CHUNK = 256  # directions projected at a time: an n x 256 block, never n x 2048
 PROCESSES = int(os.environ.get("PANEL_PROCESSES", "4"))
 Layout = Mapping[int, Sequence[str]]
-FloatArray = NDArray[np.float64]
-ObjectArray = NDArray[np.object_]
 
 
 @dataclass(frozen=True)
@@ -295,77 +296,6 @@ def gate(rescored: float, recorded: float) -> tuple[str, float]:
     if drift <= REL * abs(recorded):
         return "ok", drift
     return ("flagged" if drift <= ABS else "excluded"), drift
-
-
-class Encoder:
-    """The test rows holding a scored cell as SW sees them: the observed cells in the fold's standardized space, real
-    gaps left in those rows at 0 (numbers) or an all-zero block (categories) on every version, each categorical column
-    one-hot over the training fold's categories plus an ``unseen`` slot, divided by sqrt 2. Numbers first, then the
-    categorical blocks, in feature order (``sliced_run``'s layout)."""
-
-    def __init__(self, train: pd.DataFrame, test: pd.DataFrame, numerical: Sequence[str], cells: pd.DataFrame) -> None:
-        local = cells["row"].to_numpy(dtype=int)
-        position = np.asarray(test.columns.get_indexer(pd.Index(cells["column"])))
-        is_number = np.array([c in set(numerical) for c in test.columns])
-        self.rows = np.unique(local)
-        self.at = np.searchsorted(self.rows, local)
-        part = test.iloc[self.rows]
-        gaps = part.isna().to_numpy()
-        scored = np.zeros_like(gaps)
-        scored[self.at, position] = True
-        self.leftover = int((gaps & ~scored).sum())
-        numbers, categories = np.flatnonzero(is_number), np.flatnonzero(~is_number)
-        slot = np.zeros(len(test.columns), dtype=int)
-        slot[numbers], slot[categories] = np.arange(len(numbers)), np.arange(len(categories))
-        names = [str(c) for c in test.columns]
-        self.numbers = np.nan_to_num(part[[names[j] for j in numbers]].to_numpy(dtype=float), nan=0.0)  # scored cells overwritten
-        self.vocab = [sorted(set(as_category_strings(train[names[j]])[train[names[j]].notna().to_numpy()])) for j in categories]
-        self.codes = np.zeros((len(self.rows), len(categories)), dtype=np.int64)
-        for i, j in enumerate(categories):
-            self.codes[:, i] = self._codes(i, as_category_strings(part[names[j]]))
-        self.codes[gaps[:, categories]] = -1
-        self.cell_number, self.cell_slot = is_number[position], slot[position]
-        self.width = len(numbers) + sum(len(v) + 1 for v in self.vocab)
-
-    def _codes(self, i: int, values: NDArray[np.str_] | ObjectArray) -> NDArray[np.int64]:
-        codes = np.asarray(pd.Categorical(np.asarray(values, dtype=str), categories=self.vocab[i]).codes, dtype=np.int64)
-        codes[codes < 0] = len(self.vocab[i])  # the unseen slot
-        return codes
-
-    def fill(self, values: ObjectArray) -> tuple[FloatArray, NDArray[np.int64]]:
-        numbers, codes = self.numbers.copy(), self.codes.copy()
-        here = self.cell_number
-        numbers[self.at[here], self.cell_slot[here]] = values[here].astype(float)
-        for i in range(len(self.vocab)):
-            here = ~self.cell_number & (self.cell_slot == i)
-            codes[self.at[here], i] = self._codes(i, values[here])
-        return numbers, codes
-
-    def unseen(self, values: ObjectArray) -> int:
-        codes = self.fill(values)[1]
-        return int(sum((codes[:, i] == len(names)).sum() for i, names in enumerate(self.vocab)))
-
-    def encode(self, values: ObjectArray) -> FloatArray:
-        numbers, codes = self.fill(values)
-        blocks = [numbers]
-        for i, names in enumerate(self.vocab):
-            hot = np.zeros((len(codes), len(names) + 1))
-            valid = codes[:, i] >= 0
-            hot[np.flatnonzero(valid), codes[valid, i]] = 1.0 / np.sqrt(2.0)
-            blocks.append(hot)
-        return np.asarray(np.hstack(blocks), dtype=np.float64)
-
-
-def sw_distances(versions: Mapping[str, FloatArray], truth: FloatArray, along: FloatArray) -> dict[str, float]:
-    """``sliced_run.sliced`` of every version against the truth, the truth's sorted projections computed once per
-    chunk of directions (equal chunks, so the mean of chunk means is the mean)."""
-    total = dict.fromkeys(versions, 0.0)
-    for start in range(0, len(along), CHUNK):
-        block = along[start:start + CHUNK]
-        reference = np.sort(truth @ block.T, axis=0)
-        for name, rows in versions.items():
-            total[name] += float(np.abs(np.sort(rows @ block.T, axis=0) - reference).sum())
-    return {name: value / (truth.shape[0] * len(along)) for name, value in total.items()}
 
 
 def shuffled_truth(cells: pd.DataFrame, position: NDArray[np.int64], seed: int, fold: int) -> ObjectArray:

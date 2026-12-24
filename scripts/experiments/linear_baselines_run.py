@@ -22,6 +22,7 @@ Run from the checkout root.
 from __future__ import annotations
 
 import csv
+import itertools
 import sys
 import time
 import warnings
@@ -38,6 +39,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.baseline_cache import BaselineScorer  # noqa: E402
+from src.training.distribution_metrics import fold_distribution_scores  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, score_baselines  # noqa: E402
 from src.training.linear_baselines import (  # noqa: E402
     IceImputer,
@@ -53,8 +55,11 @@ RATE = 0.2
 SMALL_TABLES = ("credit-g", "vehicle", "biodeg", "kc2")
 
 
-def _factory(variant: str):  # type: ignore[no-untyped-def]
+def _factory(variant: str, seed: int):  # type: ignore[no-untyped-def]
+    ordinals = itertools.count(1)  # recompute_folds builds one scorer a fold, in order
+
     def scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+        fold = next(ordinals)
         cached = BaselineScorer(train, numerical, categorical, DEFAULT_BASELINE_CACHE_DIR)
         arms: list[BaselineImputer] = fit_linear_imputers(train, numerical, categorical)
         if variant.split("_")[0] in SMALL_TABLES:
@@ -69,8 +74,10 @@ def _factory(variant: str):  # type: ignore[no-untyped-def]
                 diagnostics[f"baseline/{arm.name}/rounds"] = float(arm.rounds)
 
         def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
-            metrics = {key: float(value) for key, value in cached.score(test, cells, naive).metrics.items()}
-            metrics |= {key: float(value) for key, value in score_baselines(arms, test, cells, naive).metrics.items()}
+            known, fresh = cached.score(test, cells, naive, (seed, fold)), score_baselines(arms, test, cells, naive)
+            metrics = {key: float(value) for key, value in (known.metrics | known.distribution | fresh.metrics).items()}
+            named = {f"baseline/{name}": values for name, values in fresh.fills.items()}
+            metrics |= fold_distribution_scores(named, cells, train, test, numerical, naive, seed, fold)
             return metrics | diagnostics
 
         return score
@@ -92,7 +99,7 @@ def main(argv: list[str]) -> int:
             print(f"SKIP {path.name}: done", flush=True)
             continue
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_factory(variant))
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_factory(variant, seed))
         columns = sorted({key for metrics in folds.values() for key in metrics})
         partial = path.with_suffix(".partial")
         with partial.open("w", newline="") as stream:

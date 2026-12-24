@@ -98,6 +98,8 @@ class ArtifactWriter:
                 # Every fold's timing is kept here for audit; MLflow only
                 # replays the best and worst folds as children.
                 **fold_timings_for_tracking(record),
+                # Here only, never in the summary or MLflow; empty where it could not be computed.
+                **record.result.distribution,
             }
             for record in records
         ]
@@ -264,6 +266,17 @@ class ArtifactWriter:
         partition_path = directory / f"{name}_partition.csv"
         _partition(fold).to_csv(partition_path, index=False)
         return fills_path, partition_path
+
+    def write_baseline_fills(self, fills: pd.DataFrame, seed: int, fold: int) -> Path:
+        """One fold's fills by the classics, as ``scripts/experiments/fold_fills_export.py`` writes and
+        reads them, so a later metric needs no refit. Not logged to MLflow: they are large."""
+        directory = self.results_dir / "imputation" / "classics_fills"
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{self.dataset_name}_s{seed}_fold{fold}.csv"
+        partial = path.with_suffix(".partial")
+        fills.assign(fold=fold)[["fold", *fills.columns]].to_csv(partial, index=False, na_rep="nan")
+        partial.rename(path)
+        return path
 
     def write_per_column_imputation(
         self, per_fold: Mapping[int | str, Mapping[str, pd.DataFrame]]
