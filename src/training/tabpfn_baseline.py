@@ -64,6 +64,7 @@ MAX_CLASSES = 10
 N_ESTIMATORS = 8
 TABPFN_SEED = 0
 PREDICT_ROWS = 5_000
+V35_CHUNK_CELLS = 128 * 768  # rows x columns x estimators in one pass; the package's 2048 * 768 takes over 10 GB on a 3,000-row table
 _NOT_A_CLASS = {"nan", "[MASK]", "[NULL]"}
 
 Kind = Literal["regressor", "classifier"]
@@ -87,6 +88,7 @@ def tabpfn_factory(device: str, model: Version) -> Factory:
         base = importlib.import_module("tabpfn.base")
         path = tabpfn.TabPFNRegressor.create_default_for_version(version).model_path
         models, configs, criterion, inference = base.initialize_tabpfn_model(model_path=path, which="regressor")
+        models[0].inference_chunk_cells = V35_CHUNK_CELLS
         shared["model_path"] = base.ModelSpecs(models[0], configs[0], inference, criterion)
 
     def build(kind: Kind, categorical: list[int]) -> Any:

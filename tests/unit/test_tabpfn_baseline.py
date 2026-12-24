@@ -157,6 +157,7 @@ def test_only_a_named_newer_version_lifts_v2s_caps(monkeypatch: pytest.MonkeyPat
 
 def test_a_newer_version_is_loaded_once_and_shared_by_every_estimator(monkeypatch: pytest.MonkeyPatch) -> None:
     loads: list[str] = []
+    weights = SimpleNamespace(inference_chunk_cells=0)
 
     class Estimator:
         def __init__(self, **options: Any) -> None:
@@ -169,7 +170,7 @@ def test_a_newer_version_is_loaded_once_and_shared_by_every_estimator(monkeypatc
 
     def initialize(model_path: str, which: str) -> tuple[list[object], list[object], None, object]:
         loads.append(model_path)
-        return [object()], [object()], None, object()
+        return [weights], [object()], None, object()
 
     modules = {
         "tabpfn": SimpleNamespace(TabPFNRegressor=Estimator, TabPFNClassifier=Estimator),
@@ -180,3 +181,4 @@ def test_a_newer_version_is_loaded_once_and_shared_by_every_estimator(monkeypatc
     build = tabpfn_baseline.tabpfn_factory("cpu", "v3.5")
     assert build("regressor", []).model_path is build("classifier", [0]).model_path and loads == ["weights"]
     assert tabpfn_baseline.tabpfn_factory("cpu", "v2")("regressor", []).model_path == "weights" and loads == ["weights"]
+    assert weights.inference_chunk_cells == tabpfn_baseline.V35_CHUNK_CELLS
