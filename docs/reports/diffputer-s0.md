@@ -108,3 +108,80 @@ S0 stops here.
 - **No verdict at all** if our last watched score is not the score of the worker's own answer: the scoring would have moved its random stream.
 - **Reported beside:** the largest spike of each arm. Six seeds a side can only see a large difference in frequency.
 - **Ceiling, the user's rule:** if cleared, Rung 1 alone (Block 1 at `40nan`, 180 folds, about 24 GPU-hours), started only on the user's go after this section's result. No Rung 2 or 3 for now.
+
+## Result of the investigation (2026-12-24, 16:27 GMT-3): not cleared
+
+13 of 13 runs ended without a failure and the report ran once (`spike.py report`). **The verdict is "not cleared": conditions 2 and 3 fail. Rung 1 does not start.** Our worker spiked in 19 of 60
+iterations, `main.py` in 4 of 60 (p = 0.012). Of the final answers, 3 of our 6 are above 0.9 (0.93, 3.02, 9.74) and none of `main.py`'s. Seeds 1, 4 and 5 ran on medusa1, 6 to 9 on the cluster, with
+the same `worker.py`. The report as printed:
+
+Out-of-sample RMSE by iteration; bold: RMSE above 0.9
+
+| run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| upstream 4 | 0.6701 | 0.5736 | 0.5639 | 0.5504 | 0.5494 | 0.5417 | 0.5437 | 0.5417 | 0.5470 | 0.5456 |
+| upstream 5 | 0.6731 | 0.5814 | 0.5590 | **1.8755** | 0.5465 | 0.6008 | **1.7529** | 0.5600 | 0.5451 | 0.5532 |
+| upstream 6 | 0.6924 | 0.6880 | 0.6142 | 0.5467 | 0.5480 | 0.5459 | 0.5774 | 0.5708 | 0.7285 | 0.5437 |
+| upstream 7 | 0.6765 | 0.5786 | 0.5573 | 0.7177 | **11.7661** | 0.5824 | 0.5499 | 0.5457 | 0.5508 | 0.5442 |
+| upstream 8 | 0.6660 | 0.5898 | 0.5634 | **4.1446** | 0.5526 | 0.7849 | 0.5523 | 0.5386 | 0.5391 | 0.5834 |
+| upstream 9 | 0.6743 | 0.8455 | 0.5512 | 0.5592 | 0.5471 | 0.5397 | 0.5469 | 0.5480 | 0.5420 | 0.5466 |
+| ours 4 | 0.6746 | 0.6221 | **4.7656** | 0.5609 | 0.5932 | **1.0260** | **4.0520** | **4.2288** | 0.5501 | 0.5526 |
+| ours 5 | 0.6805 | 0.5812 | 0.6120 | 0.5437 | 0.5570 | **1.2678** | 0.5497 | **1.4313** | **314.9727** | **0.9256** |
+| ours 6 | 0.6607 | 0.5793 | 0.5713 | 0.5499 | 0.5436 | **0.9487** | **3.8641** | **2754.0100** | **10.6404** | **3.0230** |
+| ours 7 | 0.6658 | 0.5871 | 0.5590 | 0.5481 | 0.5438 | 0.5421 | 0.5616 | 0.5420 | 0.6157 | 0.5689 |
+| ours 8 | 0.6876 | **1.4437** | 0.5589 | 0.5493 | 0.5500 | **1.8743** | **31.4883** | 0.5471 | 0.5635 | 0.5688 |
+| ours 9 | 0.6662 | 0.5820 | 0.5542 | 0.5562 | **2.1541** | **1.6749** | 0.5470 | 0.5473 | 0.5399 | **9.7437** |
+| ours 1 | 0.6769 | 0.5961 | 0.7880 | 0.5565 | 0.6425 | 0.5447 | 0.5453 | 0.5468 | 0.5474 | **2.3169** |
+
+Out-of-sample MAE by iteration; bold: RMSE above 0.9
+
+| run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| upstream 4 | 0.4626 | 0.3642 | 0.3447 | 0.3410 | 0.3402 | 0.3321 | 0.3352 | 0.3324 | 0.3371 | 0.3312 |
+| upstream 5 | 0.4630 | 0.3733 | 0.3461 | **0.3762** | 0.3383 | 0.3669 | **0.3602** | 0.3481 | 0.3373 | 0.3352 |
+| upstream 6 | 0.4753 | 0.3768 | 0.3478 | 0.3355 | 0.3362 | 0.3357 | 0.3376 | 0.3386 | 0.3432 | 0.3340 |
+| upstream 7 | 0.4684 | 0.3686 | 0.3452 | 0.3617 | **0.4426** | 0.3784 | 0.3467 | 0.3378 | 0.3420 | 0.3350 |
+| upstream 8 | 0.4606 | 0.3729 | 0.3474 | **0.5219** | 0.3424 | 0.3441 | 0.3328 | 0.3306 | 0.3308 | 0.3355 |
+| upstream 9 | 0.4615 | 0.3726 | 0.3407 | 0.3409 | 0.3335 | 0.3303 | 0.3353 | 0.3336 | 0.3309 | 0.3373 |
+| ours 4 | 0.4636 | 0.3739 | **0.4102** | 0.3445 | 0.3494 | **0.3433** | **0.3897** | **0.4132** | 0.3388 | 0.3357 |
+| ours 5 | 0.4644 | 0.3652 | 0.3489 | 0.3341 | 0.3385 | **0.3514** | 0.3367 | **0.3562** | **18.2988** | **0.7028** |
+| ours 6 | 0.4580 | 0.3677 | 0.3469 | 0.3355 | 0.3346 | **0.3459** | **0.4469** | **32.2801** | **6.1027** | **1.7365** |
+| ours 7 | 0.4675 | 0.3707 | 0.3435 | 0.3352 | 0.3327 | 0.3332 | 0.3374 | 0.3328 | 0.3406 | 0.3371 |
+| ours 8 | 0.4699 | **0.3967** | 0.3456 | 0.3377 | 0.3356 | **0.3726** | **0.6060** | 0.3389 | 0.3353 | 0.3357 |
+| ours 9 | 0.4558 | 0.3712 | 0.3411 | 0.3348 | **0.3798** | **0.3718** | 0.3383 | 0.3364 | 0.3314 | **0.5414** |
+| ours 1 | 0.4729 | 0.3729 | 0.3522 | 0.3417 | 0.3387 | 0.3332 | 0.3337 | 0.3357 | 0.3354 | **0.3942** |
+
+Epochs (main.py prints none) by iteration
+
+| run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ours 4 | 2043 | 1432 | **2415** | 2741 | 1381 | **2272** | **3666** | **2096** | 2888 | 1778 |
+| ours 5 | 2097 | 2121 | 1980 | 2429 | 1602 | **2113** | 2024 | **2092** | **2221** | **3196** |
+| ours 6 | 2712 | 2834 | 1708 | 2610 | 2519 | **2099** | **1252** | **2957** | **675** | **2707** |
+| ours 7 | 3086 | 1493 | 1550 | 2351 | 2957 | 2421 | 2052 | 2631 | 1832 | 2047 |
+| ours 8 | 2242 | **1799** | 2087 | 2188 | 1496 | **1956** | **1703** | 2245 | 1727 | 1817 |
+| ours 9 | 3022 | 1889 | 2100 | 3243 | **1764** | **3093** | 1911 | 1507 | 1956 | **1515** |
+| ours 1 | 1928 | 1581 | 1453 | 1617 | 1948 | 1843 | 2140 | 2334 | 1924 | **1171** |
+
+- upstream, seeds 4 to 9: 4 of 60 iterations spiked, by run [0, 2, 0, 1, 1, 0]; largest score 11.7661 (seed 7, iteration 5)
+- ours, seeds 4 to 9: 19 of 60 iterations spiked, by run [4, 4, 5, 0, 3, 3]; largest score 2754.0100 (seed 6, iteration 8)
+- ours, the last score against equivalence.ours' own sampling of the same draws: equal in every run
+- ours 1 repeated: RMSE 2.3169, was 2.3169; its epochs were [1928, 1581, 1453, 1617, 1948, 1843, 2140, 2334, 1924, 1171]
+
+1. main.py spikes in the new seeds: holds.
+2. Our share of spiked iterations is not above main.py's: does NOT hold, p = 0.0119.
+3. At most 1% of the hidden cells carry half of the squared error of our spiked answers: does NOT hold.
+   - seed 5: 1576 of 17295 hidden cells (9.112%) carry half of the squared error: housing_median_age 350, longitude 250, median_house_value 231, median_income 218, latitude 191, population 135, total_bedrooms 81, households 64, total_rooms 56; largest error 12.8 sd
+   - seed 6: 645 of 17295 hidden cells (3.729%) carry half of the squared error: population 645; largest error 20.6 sd
+   - seed 9: 3 of 17295 hidden cells (0.017%) carry half of the squared error: population 3; largest error 649.1 sd
+
+**Not cleared**
+
+### Search for the cause, by reading only (after the result, exploratory)
+
+- **No defect found yet.** `paired.py` is `worker.py`'s scaling, training loop, EM and sampler, and equals `main.py` to the last digit in 30 of 30 iterations. What it replaces is therefore all that is left
+  to blame: the seeding, the batch order (one `torch.randperm` an epoch, where `main.py` seeds a new generator an epoch) and the random draws `main.py` spends on scores and on networks it
+  initialises for every sample. Read line by line, none of them should change how often a spike happens.
+- **A bad iteration can feed the next one:** the completed training rows are the next iteration's data. Our seed 6 stayed above 0.9 from iteration 6 to the end; `main.py`'s test score always recovered in the next iteration.
+- **`main.py`'s own fills of the training rows spike too:** in-sample RMSE above 0.9 in 6 of its 60 iterations, up to 12.0 (seed 7, iteration 5). The instability is the method's; what is not explained is our higher frequency.
+- **Chance is not excluded.** Six runs a side, and p = 0.012 is not overwhelming. The rule was fixed before the runs and stands.
