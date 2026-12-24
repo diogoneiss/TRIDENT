@@ -1,6 +1,6 @@
 """The MAR family: E63's mechanism on more tables and rates, with a slope dial (E64).
 
-    uv run --python 3.11 python datasets/generate_mar_family.py
+    uv run --python 3.11 python datasets/generate_mar_family.py [--bases churn ...] [--rates 0.2 0.6]
 
 The mechanism is ``generate_mar.py``'s, with a new seed, so drivers and draws are independent of
 E63's smoke, and with separate random streams:
@@ -28,6 +28,7 @@ data directory is gitignored; this script is the record.
 
 from __future__ import annotations
 
+import argparse
 import io
 import sys
 from pathlib import Path
@@ -113,9 +114,13 @@ def _write(frame: pd.DataFrame, path: Path) -> None:
 
 
 def main() -> int:
-    for base in BASES:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bases", nargs="+", default=BASES)
+    parser.add_argument("--rates", nargs="+", type=float, default=RATES)
+    options = parser.parse_args()
+    for base in options.bases:
         complete = pd.read_csv(ROOT / base / f"{base}_00nan.csv")
-        for pct in RATES:
+        for pct in options.rates:
             pp = round(pct * 100)
             slopes = (SLOPE, *DIAL_SLOPES) if base in DIAL_BASES and pct == DIAL_RATE else (SLOPE,)
             mar, control, drivers, shifts, control_shifts = family(complete, _categorical(base), pct, slopes)

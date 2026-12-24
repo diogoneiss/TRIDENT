@@ -299,6 +299,9 @@ fails when an entry has no row or a row no entry.
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 | E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | P1 supported; P2 refuted; P3 supported | Under deterministic censoring B2 falls behind bar (0/2/6 of 8) and TabPFN v2 (0/1/7) on impute_score; not-MIWAE adds less bias than MIWAE on 6 of 6 |
 | E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | shelved | Shelved by the user before any run; tables, rules and reader are ready, no score read |
+| E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | in progress | |
+| E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | in progress | |
+| E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | in progress | |
 
 ## Entries
 
@@ -7816,3 +7819,35 @@ fails when an entry has no row or a row no entry.
 - **Results:** None: no run was made and no score was read.
 - **Conclusion:** None. The rules stand if it is resumed.
 - **Sources:** ticket [131](tickets/imputation-protocol/131-x37-new-tables.md); `datasets/select_x37_tables.py`, `datasets/build_x37_tables.py`.
+
+### E263 · MAR on Block 1's 12 tables, two rates (pre-registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2's standing under MCAR (E237) holds when gaps depend on observed columns, and MAR costs it no ground against the strong classics.
+- **Scenarios:** `marf_{20,60}nan` and their uniform controls on 12 tables, seeds 7001–7003. B2 and TabPFN v2 on all 48; MaCoDE, ReMasker (8 tables), HyperImpute and GAIN on the 24 MAR variants.
+- **Measures and decision rule:** `impute_score`. Level, per rate: Wilcoxon over 12 tables, Holm over eight opponents. Cost: (B2 − `strong`) and (B2 − `bar`), MAR minus control, Wilcoxon over 12 tables,
+  Holm over the two rates. `dist_score`, `sw_score` and MAE beside. Read once.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
+
+### E264 · Two MNAR mechanisms on Block 1's 8 numerical tables (pre-registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2 is ahead of `bar` under `probit` self-masking and behind it under deterministic censoring (E261).
+- **Scenarios:** `probit_60nan` and `censor_60nan`, two of the latter's tables from E261. B2, TabPFN v2, MaCoDE, HyperImpute, GAIN, not-MIWAE; ReMasker under `probit` only.
+- **Measures and decision rule:** `impute_score`, Wilcoxon over 8 tables per mechanism. Primary family `bar` and TabPFN v2, Holm over two; the other opponents apart and descriptive, since Holm over nine cannot
+  reach 0.05 with eight tables. Signed bias, `dist_score`, `sw_score` and MAE beside. Read once.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
+
+### E265 · Downstream under MAR and MNAR on Block 1 (pre-registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none tested; descriptive.
+- **Scenarios:** E238's downstream protocol on `marf_{20,60}nan` (12 tables), `probit_60nan` and `censor_60nan` (8 each), 120 units, over every exported fill.
+- **Measures and decision rule:** macro-F1 and PR-AUC of LR, MLP and RF, KMeans ARI; medians and Nadeau–Bengio tallies; no call.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
