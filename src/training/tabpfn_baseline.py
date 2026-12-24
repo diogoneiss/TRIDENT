@@ -17,6 +17,9 @@ imported only when an imputer is fitted, so the rest of the project never needs 
   - Hidden cells are NaN in the features too, so no fill ever feeds another.
 - **The context is capped at ``CONTEXT_ROWS``,** v2's pre-training limit. A fixed-seed subsample
   of the observed rows is taken where a column has more: letter and electricity.
+- **At most ``MAX_CLASSES`` categories a column,** the package's limit for v2. A column with more is
+  fitted on the rows of its commonest ones in the training fold, so a rarer category is never the
+  fill (X37's ``product_type``, ``Browser`` and ``TrafficType``; no earlier table has such a column).
 - **The fill is a point estimate:** the predictive mean for a number, the most probable class for
   a category.
 - **Only the asked-for cells are predicted.** A cell that is missing but not hidden keeps the
@@ -54,6 +57,7 @@ from src.embedder import as_category_strings
 from .imputation_baselines import BaselineImputer
 
 CONTEXT_ROWS = 10_000
+MAX_CLASSES = 10
 N_ESTIMATORS = 8
 TABPFN_SEED = 0
 PREDICT_ROWS = 5_000
@@ -155,6 +159,9 @@ class TabPFNImputer:
         features = [k for k in range(len(self._order)) if k != j]
         if not len(observed) or not features or (categorical and len(np.unique(target)) < 2):
             return _Column(None, constant, features)
+        if categorical and len(codes) > MAX_CLASSES:
+            commonest = codes[np.argsort(-counts, kind="stable")[:MAX_CLASSES]]
+            observed = observed[np.isin(target, commonest)]
         if len(observed) > self._context_rows:
             chosen = np.random.default_rng(TABPFN_SEED + j).choice(observed, self._context_rows, replace=False)
             observed = np.sort(chosen)

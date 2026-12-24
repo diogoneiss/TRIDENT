@@ -1,0 +1,1 @@
+sex,education,product_type,having_children_flg,region,family_status,phone_operator,is_client

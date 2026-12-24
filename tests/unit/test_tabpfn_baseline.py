@@ -96,6 +96,15 @@ def test_the_context_is_capped_by_a_fixed_subsample() -> None:
         np.testing.assert_array_equal(first, second)
 
 
+def test_a_column_of_many_categories_is_fitted_on_its_ten_commonest() -> None:
+    # 12 categories: c00 and c01 once each, the others three times.
+    labels = ["c00", "c01", *[f"c{k:02d}" for k in range(2, 12) for _ in range(3)]]
+    frame, log = pd.DataFrame({"a": np.arange(len(labels), dtype=float), "x": labels}), []
+    TabPFNImputer(["a"], ["x"], factory=_factory(log)).fit(frame)
+    assert sorted(set(log[1].fit_y.tolist())) == list(range(2, 12)), "the codes stay the full vocabulary's"
+    assert len(log[1].fit_x) == 30 and len(log[0].fit_x) == len(labels), "only the column itself loses its rare rows"
+
+
 def test_a_one_class_column_is_filled_with_its_class_and_the_global_stream_is_untouched() -> None:
     frame = _mixed()
     frame["x"] = "blue"

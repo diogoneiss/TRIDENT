@@ -1,0 +1,235 @@
+{
+ "theorem-proving": {
+  "did": 1475,
+  "openml_name": "first-order-theorem-proving",
+  "stratum": "N",
+  "rows": 6118,
+  "numerical": 51,
+  "categorical": 0,
+  "classes": {
+   "6": 2554,
+   "1": 1089,
+   "3": 748,
+   "5": 624,
+   "4": 617,
+   "2": 486
+  },
+  "rows_with_a_twin": 0.1728,
+  "mar_drivers": 15,
+  "mar_shift": 0.683,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 54.8,
+  "sha256": {
+   "splits/theorem-proving_split.json": "76ec2d2e5f7ec0c07dc7e66c39912bc7baafead05fad07d127099332e9910fd3",
+   "theorem-proving/theorem-proving_00nan.csv": "bf05842e649bfdaaa9ab421bfaf5d1d2ddcd7f65213b875460b00a337d2de44a",
+   "theorem-proving/theorem-proving_20nan.csv": "93a8eb9f9d0b4285d1b3e403f2570987ca4225316f162b66b502df7c81d63286",
+   "theorem-proving/theorem-proving_40nan.csv": "996e08cbf48be28ca9fac05478a8ac506ea24ed04d33f394cb8245cf68acfcdd",
+   "theorem-proving/theorem-proving_60nan.csv": "a12507a546f67562c6b08a7688bcd8167d91b82dc3321acb56305eedcf10a156",
+   "theorem-proving/theorem-proving_80nan.csv": "ea325c188847d90e000e813447679274d0318e305e5ae285f26e2bde8cedf3a7",
+   "theorem-proving/theorem-proving_marf_60nan.csv": "53a13dbc173b31fe1bcd66c8733cb51f55005ed7f7a889e5ec451ef5273fa6a7",
+   "theorem-proving/theorem-proving_probit_60nan.csv": "5db4fcc8326fc998d0d2f85fafc736cb12946706566cb989ecfc248df4788614"
+  }
+ },
+ "satimage": {
+  "did": 182,
+  "openml_name": "satimage",
+  "stratum": "N",
+  "rows": 6430,
+  "numerical": 36,
+  "categorical": 0,
+  "classes": {
+   "1.0": 1531,
+   "7.0": 1508,
+   "3.0": 1356,
+   "5.0": 707,
+   "2.0": 703,
+   "4.0": 625
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 11,
+  "mar_shift": 0.87,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 3.9,
+  "sha256": {
+   "splits/satimage_split.json": "33562bc91d94d30bfeeb6fe34dd16a0dc0888ff60c83b4c00fe3b3c6927aa98c",
+   "satimage/satimage_00nan.csv": "9eef549f9d5d51794091bdd0ddd3488c3efb8d2e1e9982bdb77818c996b4b09a",
+   "satimage/satimage_20nan.csv": "f40fa7ee9320115d0736014d4c7c864afac859c9aabd3a0125ffc149026937f1",
+   "satimage/satimage_40nan.csv": "bf3467272a7582e37ab518150c14d1641eb34e59649a0c980892c60b0d59d85b",
+   "satimage/satimage_60nan.csv": "f8e55e06e9b8543ffec31b9c6a07320e809685c08fdf207834af94775ad4da37",
+   "satimage/satimage_80nan.csv": "d02ccb846cf45e503de419b77e828aca3f51a5cfe330f8cc9d3e3bc99af7cba8",
+   "satimage/satimage_marf_60nan.csv": "7d63df783b3fe6b18a68e35dca24173ce882a1904297d1ab9ebca3e115a69791",
+   "satimage/satimage_probit_60nan.csv": "edd2c7c11cecbc79d519d90e87465889da1f97b274f5d7967bcc4f5734eeccf1"
+  }
+ },
+ "gesture-phase": {
+  "did": 4538,
+  "openml_name": "GesturePhaseSegmentationProcessed",
+  "stratum": "N",
+  "rows": 9873,
+  "numerical": 32,
+  "categorical": 0,
+  "classes": {
+   "S": 2950,
+   "D": 2741,
+   "P": 2097,
+   "R": 1087,
+   "H": 998
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 10,
+  "mar_shift": 0.633,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 35.9,
+  "sha256": {
+   "splits/gesture-phase_split.json": "c7345a3e3298fdcfb22ae94bd0700446e96da09b1ce82d038e7ce1fdf51b7851",
+   "gesture-phase/gesture-phase_00nan.csv": "8aad2be6dc568e295d3e650dd45c53db44e7c571c366abc958255856d53e898f",
+   "gesture-phase/gesture-phase_20nan.csv": "b6e9943553e4ab19a9db7ee8d58d8b164e77f25e1b2bed8f2e7349679605a3e6",
+   "gesture-phase/gesture-phase_40nan.csv": "2f70a155e3688e2e486d64904dbadd1579383ee809a39a64bd8bb62ee75a0e63",
+   "gesture-phase/gesture-phase_60nan.csv": "019ea3dbf27243845c5379196401902bc940a4efd93054794baac782e85a1e35",
+   "gesture-phase/gesture-phase_80nan.csv": "73ef1436a8e87cfac011373483cc87ea06162ab32fe9f53a63e503d6bc2836d2",
+   "gesture-phase/gesture-phase_marf_60nan.csv": "a91982c8dde97ffd5dafb0b241f5c56f90cecbf52bec19eb8d4ee0e673f2f63d",
+   "gesture-phase/gesture-phase_probit_60nan.csv": "e278733925888298bd477b3dda3ca090ac05cea75be7cde20b5fe61105f5c216"
+  }
+ },
+ "taiwan-bankruptcy": {
+  "did": 46962,
+  "openml_name": "taiwanese_bankruptcy_prediction",
+  "stratum": "N",
+  "rows": 6819,
+  "numerical": 94,
+  "categorical": 0,
+  "classes": {
+   "No": 6599,
+   "Yes": 220
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 28,
+  "mar_shift": 0.519,
+  "constant_columns": [],
+  "columns_mostly_one_value": [
+   "Liability_Assets_Flag"
+  ],
+  "largest_abs_z": 82.6,
+  "sha256": {
+   "splits/taiwan-bankruptcy_split.json": "282cc935a80eee7ea10399ea7e5e3ef7e2d21cde703f348910e6abb5aa0ea5cb",
+   "taiwan-bankruptcy/taiwan-bankruptcy_00nan.csv": "9f1dc4644ac2e4cadb4a3c2455d5bf5ed7c4b66c72aaac06d074200e0ac1113c",
+   "taiwan-bankruptcy/taiwan-bankruptcy_20nan.csv": "67b07b20855dc40b996f8e12ebe744fbe8b926f727e01c4f199a859e8a6e3079",
+   "taiwan-bankruptcy/taiwan-bankruptcy_40nan.csv": "ebef67255ce1a7ccf897f9fbbc264a13bbc13e9e23ff7d46d9c132d577a82b8c",
+   "taiwan-bankruptcy/taiwan-bankruptcy_60nan.csv": "55ea8833b970e0704cbf3fd4cecaeb72f3cf40b1a1b07c8da65d6bb7246cf0fa",
+   "taiwan-bankruptcy/taiwan-bankruptcy_80nan.csv": "d465d0db3044d39f46104079951932350ac006d850eccbbf6d53c6edc1c60777",
+   "taiwan-bankruptcy/taiwan-bankruptcy_marf_60nan.csv": "a4b922f3c6faebc339f9e15ec49afab42df2968d38773f14a3fc8e9887970d4c",
+   "taiwan-bankruptcy/taiwan-bankruptcy_probit_60nan.csv": "088ec9070ce7167b71a2957fb66c73d43d71314e1883189b241d85f1820d0ab1"
+  }
+ },
+ "ecommerce-shipping": {
+  "did": 46924,
+  "openml_name": "E-CommereShippingData",
+  "stratum": "C",
+  "rows": 10999,
+  "numerical": 6,
+  "categorical": 4,
+  "classes": {
+   "Yes": 6563,
+   "No": 4436
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 3,
+  "mar_shift": 0.947,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 4.2,
+  "sha256": {
+   "splits/ecommerce-shipping_split.json": "c2c9de9c8bf2e7336a3488851334537c4d079d3681f2113d1be161d7b4908d95",
+   "ecommerce-shipping/ecommerce-shipping_00nan.csv": "484b9c9602e3a8c8220f4c8bef3c7963071f1bafc899db5b9e8697e18fb17d34",
+   "ecommerce-shipping/ecommerce-shipping_20nan.csv": "c1870af45695ab7ba40844c55189277f2dc8b8e657d3c8931e172cfa0b4841fc",
+   "ecommerce-shipping/ecommerce-shipping_40nan.csv": "a8a95f31b983d9b30bbe25f38e5791e3a99794a2881e5285529317124f622c35",
+   "ecommerce-shipping/ecommerce-shipping_60nan.csv": "7be0432506cef4ecc0dc98e0fb299e954fca97ef4c240a6e0116780af9519bea",
+   "ecommerce-shipping/ecommerce-shipping_80nan.csv": "77754e1b4d8480b4ea520afadef8a2e7b8be7c167287f007a94839c843a219f3",
+   "ecommerce-shipping/ecommerce-shipping_marf_60nan.csv": "3864fedb8e836db8ee26a941a0eebe7ec437d5d2e35d13d3593b42ec6fb977aa"
+  }
+ },
+ "bank-churn": {
+  "did": 46911,
+  "openml_name": "Bank_Customer_Churn",
+  "stratum": "C",
+  "rows": 10000,
+  "numerical": 6,
+  "categorical": 4,
+  "classes": {
+   "No": 7963,
+   "Yes": 2037
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 3,
+  "mar_shift": 0.97,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 5.1,
+  "sha256": {
+   "splits/bank-churn_split.json": "b77b433f7c1de0487a11109e261fccb614b8d046c7ad2d1137eb03599afe02a4",
+   "bank-churn/bank-churn_00nan.csv": "ba46f04adeff5e9a3a5c556f7c6b319dbc5dad38e9650682b9f9369410bab5a7",
+   "bank-churn/bank-churn_20nan.csv": "8b8edcc8d13b5cfeef502f97cd040700430ff2b86883ac1b5f021d335042775b",
+   "bank-churn/bank-churn_40nan.csv": "419e162cdb4d170bc2f23567a44202d1c4493e223596838dc848470134c85797",
+   "bank-churn/bank-churn_60nan.csv": "eee609e9e41c4e78b617f9694569d2d18828fc4309de58afbcee72d66f728d62",
+   "bank-churn/bank-churn_80nan.csv": "01ad6007f41789ac2711dada9a3faf0390fc67234b031779ceed8772f7c5aac8",
+   "bank-churn/bank-churn_marf_60nan.csv": "8d915e1b432aebf8a09142c4a4cba124e88a315a21617b92aef20d8fd8e22e97"
+  }
+ },
+ "good-customer": {
+  "did": 46938,
+  "openml_name": "Is-this-a-good-customer",
+  "stratum": "C",
+  "rows": 1723,
+  "numerical": 5,
+  "categorical": 8,
+  "classes": {
+   "No": 1527,
+   "Yes": 196
+  },
+  "rows_with_a_twin": 0.0,
+  "mar_drivers": 4,
+  "mar_shift": 0.952,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 17.6,
+  "sha256": {
+   "splits/good-customer_split.json": "bcd9285e501f8439f15bca51a1edbffad48c840b80955e0be7ca2d415471bc51",
+   "good-customer/good-customer_00nan.csv": "e56f768a0c14843702b53c68e786c994681afa2b813fcc7eda1c268406136e01",
+   "good-customer/good-customer_20nan.csv": "15e63197c701788a470c201bfea6c1b9fbb1fc26121c34a92231ba048febfacb",
+   "good-customer/good-customer_40nan.csv": "786b113e36c6a1d1ed1afa6a0617a02d91649459e82b397163c82f76c11e9e38",
+   "good-customer/good-customer_60nan.csv": "c6c32b4ea04e62f714753ab033763fe33d0b7271dc083f567d9d5e6f67068e51",
+   "good-customer/good-customer_80nan.csv": "fc57195bc436b5cdd40f42424470b0de5b4f832db612a1632a84bf57036e41f8",
+   "good-customer/good-customer_marf_60nan.csv": "7648341c72d4b509201612a4664a6526988661d178adbbcbb74b551cd02de5af"
+  }
+ },
+ "online-shoppers": {
+  "did": 46947,
+  "openml_name": "online_shoppers_intention",
+  "stratum": "C",
+  "rows": 12330,
+  "numerical": 10,
+  "categorical": 7,
+  "classes": {
+   "no": 10422,
+   "yes": 1908
+  },
+  "rows_with_a_twin": 0.0163,
+  "mar_drivers": 5,
+  "mar_shift": 0.892,
+  "constant_columns": [],
+  "columns_mostly_one_value": [],
+  "largest_abs_z": 32.8,
+  "sha256": {
+   "splits/online-shoppers_split.json": "04a76201787edb7df88992caa1975cd1aad9146b4620385c2e41f2b508ae3f30",
+   "online-shoppers/online-shoppers_00nan.csv": "e585aa5e7cbf88a672968db65f34050b96bffb167815f012173b06b817138de3",
+   "online-shoppers/online-shoppers_20nan.csv": "0e49fc85233d88376de5fcda4af3e818a5d3f08c69b68955f2931758b50b56b9",
+   "online-shoppers/online-shoppers_40nan.csv": "7dbe14030e1a5caf069141c1df0f6ab74d3764f1ac8bea46f3e86cfb54e4fe15",
+   "online-shoppers/online-shoppers_60nan.csv": "fe8dd89956f3dce90baede4a1214113d6951c5ede01deae853fdedee9a620f44",
+   "online-shoppers/online-shoppers_80nan.csv": "6835031699170b2dd3cdec5cb2417b775b09d03d872bf65e1c95e68877de5e66",
+   "online-shoppers/online-shoppers_marf_60nan.csv": "ce869ccd290d6fd3b314b6c549f2a29e0a8a29b5064b2bb2b77653822dc94fd2"
+  }
+ }
+}
