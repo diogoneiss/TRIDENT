@@ -82,6 +82,12 @@ def tabpfn_factory(device: str, model: Version) -> Factory:
     tabpfn = importlib.import_module("tabpfn")
     version = importlib.import_module("tabpfn.constants").ModelVersion(model)
     estimators = N_ESTIMATORS if model == "v2" else "auto"
+    shared: dict[str, Any] = {}
+    if model != "v2":  # one loaded model serves every column: a copy each (~0.6 GB) fills a 32 GB card at 50 columns
+        base = importlib.import_module("tabpfn.base")
+        path = tabpfn.TabPFNRegressor.create_default_for_version(version).model_path
+        models, configs, criterion, inference = base.initialize_tabpfn_model(model_path=path, which="regressor")
+        shared["model_path"] = base.ModelSpecs(models[0], configs[0], inference, criterion)
 
     def build(kind: Kind, categorical: list[int]) -> Any:
         estimator = tabpfn.TabPFNRegressor if kind == "regressor" else tabpfn.TabPFNClassifier
@@ -91,6 +97,7 @@ def tabpfn_factory(device: str, model: Version) -> Factory:
             categorical_features_indices=categorical or None,
             device=device,
             random_state=TABPFN_SEED,
+            **shared,
         )
 
     return build
