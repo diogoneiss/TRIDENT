@@ -59,7 +59,7 @@ Unit, intervals and tests are E236's: Nadeau–Bengio 95% at 1/4 per variant; Wi
   runs and how long it takes. No score was printed or read, and its files are deleted.
 - "No run had read" holds for TRIDENT. Whether another method's authors used these tables was not checked.
 
-## Amendment 2026-12-24, 02:15 GMT-3, before any registered run
+## Amendment 2026-12-24, 02:08 GMT-3, before any registered run
 
 - **`theorem-proving` is out,** by the user, for its 17.3% of repeated rows. The registered rule fills the place: the next of the drawn order, OpenML 46930, here `hazelnut`
   (no repeated row, no constant column, no repeated extreme value). The draw and the other seven tables' files are unchanged. This is the second withdrawal made by hand
