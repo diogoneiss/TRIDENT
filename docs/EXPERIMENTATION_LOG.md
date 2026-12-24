@@ -303,6 +303,8 @@ fails when an entry has no row or a row no entry.
 | E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | done | Self-masking: ahead of `bar` (−5.9%, Holm p 0.0469), no call on TabPFN v2; censoring: no call on either, LOD (told the side) ahead on 7 of 8 tables |
 | E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | done | Descriptive: mostly level with TabPFN v2, HGB and HyperImpute under MAR and self-masking; under censoring B2 falls far from the truth (−0.52 macro-F1) and not-MIWAE's fills serve better |
 | E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | in progress | |
+| E267 | Can an imputer be chosen by hiding observed cells, under each mechanism (X44)? | 2026-12-24 | in progress | |
+| E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | in progress | |
 
 ## Entries
 
@@ -7866,3 +7868,19 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** `impute_score`. MCAR: Wilcoxon over 8 tables, Holm over MaCoDE, HyperImpute and GAIN; ReMasker by the tally rule. MAR and `probit`: the tally rule per method. RMSE, MAE, macro-F1, `dist_score` and `sw_score` beside. Read once.
 - **Amendment 2026-12-24 17:30 GMT-3, before the read:** 23 of ReMasker's 72 items run on medusa1 instead of the cluster; the cluster's copy counts whenever both exist (ticket 133).
 - **Sources:** ticket [133](tickets/imputation-protocol/133-learned-imputers-on-new-tables.md); `scripts/explore/e266_read.py`.
+
+### E267 · Choosing an imputer by hiding observed cells (registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** the candidate that scores best on masked observed cells is close to the best on the hidden ones under MCAR, and less so under MNAR.
+- **Scenarios:** no training. B2, TabPFN v2, MaCoDE and nine classics on Block 1's variants (MCAR 20–80nan, MAR 20 and 60nan, self-masking and censoring at 60nan), seeds 7001–7003; X37's tables beside, without MaCoDE.
+- **Measures and decision rule:** descriptive, the scores on the hidden cells had been read, those on the masked ones had not. Per fold, the lowest masked `impute_score` is picked and read on the induced cells: regret against the best in hindsight, and against always-B2 and always-TabPFN v2. The choice "holds" at a level with a median regret of at most 2% and no more variants worse than better against always-B2.
+- **Sources:** ticket [134](tickets/imputation-protocol/134-choosing-an-imputer-and-imputed-training-rows.md); `scripts/explore/e267_read.py`.
+
+### E268 · Classifiers trained on imputed rows (registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none tested; descriptive.
+- **Scenarios:** Block 1 under MCAR and MAR at 20 and 60nan, self-masking and censoring at 60nan, 192 units, over the stored fills. Training rows take the fill of the fold in which they were test rows.
+- **Measures and decision rule:** macro-F1 and PR-AUC of logistic regression, MLP, forest and gradient-boosted trees, the last also without imputation; medians and Nadeau–Bengio tallies; no call.
+- **Sources:** ticket [134](tickets/imputation-protocol/134-choosing-an-imputer-and-imputed-training-rows.md); `scripts/explore/e268_downstream.py`.

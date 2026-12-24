@@ -1,0 +1,39 @@
+# 134: choosing an imputer from observed cells, and classifiers trained on imputed rows (E267, E268)
+
+- **Status:** registered 2026-12-24 GMT-3, before either analysis was read.
+- **Why:** two suggestions of the article draft's reviewer, relayed by the user on 2026-12-24 as X44 and X45, who then approved registering both. The Wiki's own text for them is not on medusa1, so the rules below are the agent's.
+- **Both are descriptive.** Every `impute_score` used here on the hidden cells had been read before (E237, E238, E262 to E264), and so had the fills' readings by classifiers trained on complete rows (E238, E252, E258, E265). No default changes on their account.
+- The reviewer's X43 is [133](133-learned-imputers-on-new-tables.md) (E266). X42, the shuffled control under MAR and MNAR, is not registered: Block 3 already has it on four tables.
+
+## E267 (X44): can an imputer be chosen by hiding observed cells?
+
+A user never sees the hidden values. They can hide some observed ones, score every candidate there and keep the best.
+
+- **Cells:** each run scored two sets on every test fold. *Induced*: the cells the variant hides, by its own mechanism. *Masked*: observed cells of the test rows, each hidden with probability 0.2 times its row's observed share and at least one a row, whatever the mechanism, on top of the variant's gaps. The choice sees only the second.
+  Per run that hides 7 to 54% of the observed cells, by rate and width, so the masked task is not equally hard across levels. The masked scores had not been read.
+  In 396 runs both exist for every candidate, and the offline CSVs' mean/mode matches the B2 run's on both sets (checked before registering, counts only).
+- **Candidates, fixed:** B2, TabPFN v2, MaCoDE, mean/mode, kNN-5, kNN-10, HGB, LightGBM, missForest, ICE, SoftImpute, condexp. ReMasker (numerical tables only), HyperImpute and GAIN (no masked scores) and not-MIWAE (MNAR only) are left out.
+- **Levels:** Block 1's 12 tables under MCAR 20 to 80nan and MAR 20 and 60nan; its 8 numerical ones under self-masking and censoring at 60nan. Seeds 7001 to 7003. Beside: X37's eight tables, without MaCoDE, whose scores there belong to E266 and are unread.
+- **The pick:** per fold, the lowest masked `impute_score`, read on the induced cells. Beside: one pick per seed, on the five folds' mean.
+- **Measures:** regret, the pick's induced score above the best candidate's in hindsight, median over variants; the same for always using B2, TabPFN v2 or any other; the pick against always-B2 (the comparison that matters) and always-TabPFN v2 by gap, Nadeau–Bengio tally at 1/4 and an uncorrected Wilcoxon p over tables; rank agreement.
+- **Words:** the choice *holds* at a level when its median regret is at most 2% and it is not worse than always-B2 on more variants than it is better.
+- **The mechanism's effect:** the pick's regret on the same 8 numerical tables at 60nan, MAR, self-masking and censoring minus MCAR.
+- **Expected:** it holds under MCAR and weakens under MNAR, where the observed cells are unlike the hidden ones.
+
+## E268 (X45): classifiers trained on imputed rows
+
+Until now the classifiers trained on complete rows and only the test fold was imputed. A user has no complete rows.
+
+- **Units:** Block 1 under MCAR 20 and 60nan, MAR 20 and 60nan (12 tables), self-masking and censoring at 60nan (8), three seeds: 192.
+- **Fills:** the stored ones, so nothing is trained but classifiers. They cover each fold's test rows only, so a training row takes the fill of the fold in which it was a test row, brought back to raw units with that fold's scaler; every known value must meet the truth there, or the unit stops.
+- **Limit, to be stated in the article:** those other folds' imputers saw the test rows' observed cells (never a label or a hidden value). It is the same for every method. A user would impute the training rows with the imputer fitted on them.
+  *Check:* on seed 7001, kNN-10 and HGB, fitted on the fold's training rows, also fill its training and validation rows, all of which the classifier trains on, and the two readings are compared.
+- **Methods:** mean/mode, kNN-10, HGB, missForest, ICE, B2, TabPFN v2, MaCoDE, ReMasker (numerical), HyperImpute (transductive), GAIN, not-MIWAE (MNAR), and the complete table.
+- **Readers:** E238's logistic regression, MLP and forest, plus gradient-boosted trees (`hgbc`), which can read the gaps themselves: *no imputation* is an arm there. Numbers are standardised on the classifier's training rows, so no value compares with E238's or E265's; training on complete rows is refitted beside.
+- **Measures:** macro-F1 and PR-AUC. B2 minus each method with both sides imputed; each method's loss from training on its fills instead of complete rows; medians and Nadeau–Bengio tallies at 1/4. No call.
+- **Before registering**, units were run to time the script. They printed seconds only, and their CSVs are deleted unread and rerun.
+- **Runs** on medusa1's CPU, after the user sees the time estimate.
+
+## To run
+
+`scripts/explore/e267_read.py read`; `scripts/explore/e268_downstream.py run <variant> <seed>`, then `tally`, which refuses while a unit is missing.
