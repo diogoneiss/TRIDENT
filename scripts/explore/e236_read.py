@@ -166,6 +166,18 @@ def last_status(root: Path, experiment: str) -> dict[str, str]:
     return status
 
 
+def runs_with_spare(root: Path, experiment: str, spare: str) -> tuple[dict[tuple[str, int], Path], dict[str, str]]:
+    """``finished_runs`` and ``last_status`` of a lot run on two machines: the spare's cell counts only where the first one's
+    last word is not ``done`` and the spare's is, so no score decides which copy is read."""
+    runs, status = finished_runs(root, experiment), last_status(root, experiment)
+    others, words = finished_runs(root, spare), last_status(root, spare)
+    for key, run in others.items():
+        name = f"{key[0]}_s{key[1]}"
+        if words.get(name) == "done" and status.get(name, "done" if key in runs else "") != "done":
+            runs[key], status[name] = run, "done"
+    return runs, status
+
+
 def read_offline(directory: Path, variants: list[str], suffix: str = "") -> dict[str, pd.DataFrame]:
     """``<variant>_s<seed><suffix>.csv`` for the study's seeds only (never ``.partial``; ``_ctx20`` only when it is the
     suffix asked for), seeds concatenated."""

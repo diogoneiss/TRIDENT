@@ -106,8 +106,8 @@ from scripts.experiments.imputer_utility import _pr_auc  # noqa: E402
 from scripts.experiments.report_common import table_of, verdict  # noqa: E402
 from scripts.experiments.sliced_run import _ledger  # noqa: E402
 from scripts.explore import e238_panel  # noqa: E402
-from scripts.explore.e236_read import PRIMARY, SECONDARY, SEEDS, last_status, level_of, numerical_only  # noqa: E402
-from scripts.explore.e238_panel import ABS, FOLDS, REL, Item, _folds_complete, b2_complete, fills_dir, gate, provenance  # noqa: E402
+from scripts.explore.e236_read import PRIMARY, SECONDARY, SEEDS, last_status, level_of, numerical_only, runs_with_spare  # noqa: E402
+from scripts.explore.e238_panel import ABS, FOLDS, REL, Item, _folds_complete, b2_complete, fills_dir, gate, provenance, unstable_ice  # noqa: E402
 from scripts.explore.e238_read import B2_ARMS  # noqa: E402
 from scripts.explore.report import DEFAULT_ROOT, finished_runs, markdown, nadeau_bengio_interval  # noqa: E402
 from src.embedder import as_category_strings  # noqa: E402
@@ -252,7 +252,8 @@ def e265_sources(item: Item, methods: Sequence[str], root: Path) -> tuple[Path |
     homes = {**dict.fromkeys(CLASSICS[1:], "e261-classics" if reused else "e263-classics"),
              "tabpfn": "e261-tabpfn/tabpfn" if reused else "e263-tabpfn/tabpfn", "notmiwae_mean": "e261-vae" if reused else "e263-notmiwae",
              "remasker": "e263-remasker/remasker", "macode": "e263-macode/macode", "hyperimpute": "e263-hyperimpute/csv", "gain": "e263-gain/csv"}
-    run_dir = finished_runs(root, "e261-b2" if reused else "e263-b2").get((item.variant, item.seed))
+    runs = finished_runs(root, "e261-b2") if reused else runs_with_spare(root, "e263-b2", "e263-b2-medusa1")[0]
+    run_dir = runs.get((item.variant, item.seed))
     absent = [] if b2_complete(run_dir, item) else ["b2"]
     files: dict[str, tuple[Path, Path]] = {}
     for method in (m for m in methods if m in homes):
@@ -276,9 +277,9 @@ def classics_drift(files: Mapping[str, tuple[Path, Path]], run_dir: Path) -> dic
         key = f"{P}/baseline/{method}/impute_score"
         refit = pd.read_csv(files[method][1]).set_index("fold")[key]
         gates = [gate(float(refit.loc[k]), float(inside[key].loc[k])) for k in FOLDS]
-        if any(verdict_ == "excluded" for verdict_, _ in gates):
+        if any(verdict_ == "excluded" and not unstable_ice(method, run_dir.parent.name, apart) for verdict_, apart in gates):
             raise ValueError(f"{method}: a refit's score is more than {ABS} from the one inside {run_dir.parents[2].name}'s B2 run, or not finite")
-        if any(verdict_ == "flagged" for verdict_, _ in gates):
+        if any(verdict_ != "ok" for verdict_, _ in gates):
             found[method] = max(apart for _, apart in gates)
     return found
 

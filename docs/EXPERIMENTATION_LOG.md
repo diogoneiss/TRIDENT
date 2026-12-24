@@ -7829,6 +7829,7 @@ fails when an entry has no row or a row no entry.
 - **Scenarios:** `marf_{20,60}nan` and their uniform controls on 12 tables, seeds 7001–7003. B2 and TabPFN v2 on all 48; MaCoDE, ReMasker (8 tables), HyperImpute and GAIN on the 24 MAR variants.
 - **Measures and decision rule:** `impute_score`. Level, per rate: Wilcoxon over 12 tables, Holm over eight opponents. Cost: (B2 − `strong`) and (B2 − `bar`), MAR minus control, Wilcoxon over 12 tables,
   Holm over the two rates. `dist_score`, `sw_score` and MAE beside. Read once.
+- **Amendment 2026-12-24 10:00 GMT-3, before the read:** B2 also runs on medusa1; the cluster's copy counts whenever it finished. ICE's refit drift on `splice` is listed, not a stop: its fit depends on the BLAS threads (ticket 132).
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
@@ -7840,6 +7841,7 @@ fails when an entry has no row or a row no entry.
 - **Scenarios:** `probit_60nan` and `censor_60nan`, two of the latter's tables from E261. B2, TabPFN v2, MaCoDE, HyperImpute, GAIN, not-MIWAE; ReMasker under `probit` only.
 - **Measures and decision rule:** `impute_score`, Wilcoxon over 8 tables per mechanism. Primary family `bar` and TabPFN v2, Holm over two; the other opponents apart and descriptive, since Holm over nine cannot
   reach 0.05 with eight tables. Signed bias, `dist_score`, `sw_score` and MAE beside. Read once.
+- **Amendment 2026-12-24 10:00 GMT-3, before the read:** B2 also runs on medusa1; the cluster's copy counts whenever it finished. ICE's refit drift on `splice` is listed, not a stop: its fit depends on the BLAS threads (ticket 132).
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.

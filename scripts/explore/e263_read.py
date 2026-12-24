@@ -58,7 +58,7 @@ from scripts.experiments.fold_fills_export import KEYS, read_fills  # noqa: E402
 from scripts.experiments.report_common import STRONG, WEAK, holm, table_of  # noqa: E402
 from scripts.explore import e238_panel as panel, e242_read as e242  # noqa: E402
 from scripts.explore.e236_read import (  # noqa: E402
-    PRIMARY as BLOCK1, SEEDS, Across, Pair, _p, _pct, across, compare, last_status, level_of, numerical_only, opponent_call, run_rows,
+    PRIMARY as BLOCK1, SEEDS, Across, Pair, _p, _pct, across, compare, last_status, level_of, numerical_only, opponent_call, run_rows, runs_with_spare,
     tabpfn_mismatches,
 )
 from scripts.explore.e238_panel import CLASSICS, FOLDS, Item, ObjectArray  # noqa: E402
@@ -80,7 +80,7 @@ REUSED = ("texture_censor_60nan", "wall-robot-navigation_censor_60nan")  # E261'
 TITLE = {"e263": "E263: B2 under MAR on Block 1's 12 tables", "e264": "E264: B2 under MNAR on Block 1's 8 numerical tables"}
 
 STEM = "impute/induced/baseline"
-B2 = "e263-b2"
+B2, B2_SPARE = "e263-b2", "e263-b2-medusa1"  # the second only for a cell the cluster did not finish (ticket 132, 2026-12-24 10:00)
 TIERS = {"bar": WEAK, "strong_live": STRONG, "strong": (*STRONG, "tabpfn")}
 LEVEL = ("bar", "missforest", "strong_live", "tabpfn", "macode", "remasker", "hyperimpute", "gain")  # E263's eight
 RIVALS = ("strong", "bar")  # the cost of the mechanism: primary, secondary
@@ -186,7 +186,7 @@ def offline_state(name: str, item: Item, root: Path, status: Mapping[str, str]) 
 
 def coverage(study: str, root: Path, manifest: Mapping[str, Any], tables: Tables | None = None) -> Coverage:
     items = [Item(v, s, 0) for v in variants_of(study) for s in SEEDS]
-    arms = {arm: (finished_runs(root, arm), last_status(root, arm)) for arm in (B2, NEW, SPARE)}
+    arms = {B2: runs_with_spare(root, B2, B2_SPARE), **{arm: (finished_runs(root, arm), last_status(root, arm)) for arm in (NEW, SPARE)}}
     logs = {log: last_status(root, log) for log in {source_of(name, i.variant).log for i in items for name in sources_of(i.variant)}}
     counts: dict[tuple[str, str], list[str]] = {}
     missing: list[str] = []
@@ -352,9 +352,9 @@ def item_unit(task: Task) -> Result:
             metrics = score_cells(cells[KEYS].assign(imputed=values), naive).metrics
             record = float(records[method].loc[k])
             verdict, drift = panel.gate(metrics["impute_score"], record)
-            if verdict == "excluded":
+            if verdict == "excluded" and not panel.unstable_ice(method, item.variant, drift):
                 result.problems.append(f"{name} fold {k}: {LABEL[method]}'s fills do not rescore to the record within {panel.ABS}")
-            elif verdict == "flagged":
+            elif verdict != "ok":
                 drifts[method] = max(drift, drifts.get(method, 0.0))
             rows[method, k] = {"variant": item.variant, "method": method, "seed": item.seed, "fold": k, "impute_score": record,
                                "mae_num_z": metrics.get("mae_num_z", np.nan), "dist_score": np.nan, "sw_score": np.nan,
@@ -654,7 +654,7 @@ def assemble(study: str, results: Sequence[Result], manifest: Mapping[str, Any],
     return "\n\n".join([
         header, "These tables and seeds were read under MCAR (E236 to E242, E253) and B2 was chosen knowing part of that; the gaps are new.", coverage_text,
         "Every check passed: mean/mode of every offline CSV equal to the B2 run's (rel 1e-6); every ledger the gaps of its rebuilt fold, with the complete table's values; every fills "
-        "file on the ledger's cells; every fill, the refitted classics' against the B2 run's record, rescoring within 0.005"
+        "file on the ledger's cells; every fill, the refitted classics' against the B2 run's record, rescoring within 0.005 (ICE on `splice` is listed whatever its drift: its fit depends on the BLAS threads)"
         + ("; both variants of a MAR pair on the same rows." if study == "e263" else ".") + (" Beyond rel 1e-6, so read but listed:" if flagged else " None is beyond rel 1e-6."),
         *([markdown(["method", "item", "largest fold drift of `impute_score`"], flagged)] if flagged else []),
         "Fewer than 15 fold pairs:", short_pairs(frame, study), body]).replace("—", "-") + "\n", 0  # e236_read's sign for no value
@@ -1024,6 +1024,17 @@ def _gate_checks(root: Path, manifest: Mapping[str, Any], tables: Tables, result
         _log(root, NEW, censored.item.name, status)
         assert next(t for t in coverage("e264", root, manifest, tables).tasks if t.item == censored.item).run.is_relative_to(root / arm)
     _log(root, NEW, censored.item.name, "done")
+    # Block 1's own cells likewise: the cluster's copy whenever it finished, medusa1's only where that one is done.
+    cell, spare = root / B2 / name, root / B2_SPARE / name
+    shutil.copytree(cell, spare)
+    for cluster, local, arm in (("done", "done", B2), ("start", "done", B2_SPARE), ("FAILED", "done", B2_SPARE)):
+        _log(root, B2, name, cluster)
+        _log(root, B2_SPARE, name, local)
+        assert next(t for t in coverage("e263", root, manifest, tables).tasks if t.item == task.item).run.is_relative_to(root / arm)
+    _log(root, B2, name, "start")
+    _log(root, B2_SPARE, name, "start")
+    stopped("e263", name)
+    _log(root, B2, name, "done")
 
     # FAILED: reported, out of both sides, and the read goes on. A whole item, one fold of an external one, and B2 itself.
     failures = [("e263-macode", f"macode_run:{name}"), ("e263-tabpfn", "tabpfn_cell:cmc_marfctl_20nan_s7001"), ("e263-cpu", "classics:cmc_marf_20nan_s7003"),

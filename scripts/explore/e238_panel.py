@@ -297,6 +297,12 @@ def gate(rescored: float, recorded: float) -> tuple[str, float]:
     return ("flagged" if drift <= ABS else "excluded"), drift
 
 
+def unstable_ice(method: str, variant: str, drift: float) -> bool:
+    """ICE on ``splice``: its fit depends on the number of BLAS threads (2 against 1 changed 7,113 of 36,000 cells, 2026-12-24),
+    so E263 to E265 list a refit's drift there, whatever its size, instead of stopping on it."""
+    return method == "ice" and variant.startswith("splice_") and bool(np.isfinite(drift))
+
+
 class Encoder:
     """The test rows holding a scored cell as SW sees them: the observed cells in the fold's standardized space, real
     gaps left in those rows at 0 (numbers) or an all-zero block (categories) on every version, each categorical column
@@ -887,6 +893,8 @@ def _observed_cell(ledger: pd.DataFrame) -> pd.DataFrame:
 def selftest(processes: int = 2) -> None:
     # The gate's three outcomes, and a score that is not finite.
     assert gate(0.5, 0.5) == ("ok", 0.0) and gate(0.5 + 1e-4, 0.5)[0] == "flagged" and gate(0.51, 0.5)[0] == "excluded"
+    assert unstable_ice("ice", "splice_marf_20nan", 0.02) and not unstable_ice("ice", "splice_marf_20nan", float("nan"))
+    assert not unstable_ice("ice", "cmc_marf_20nan", 0.02) and not unstable_ice("missforest", "splice_marf_20nan", 0.02)
     assert gate(float("nan"), 0.5)[0] == "excluded" and gate(0.5 + 4e-7, 0.5)[0] == "ok"
     assert {m for m in METHODS if applies(m, Item("wdbc_20nan", 7001, 1))} == set(METHODS) - {"notmiwae_mean", "notmiwae_draws", "tabpfn_pm"}
     assert not applies("remasker", Item("cmc_20nan", 7001, 1)) and not applies("remasker", Item("mimic-sofa_natural", 7001, 4))
