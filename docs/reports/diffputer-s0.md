@@ -98,6 +98,7 @@ S0 stops here.
 
 - **Runs:** seeds 4 to 9 in both arms (`main.py`; our worker on its own random stream), and our seed 1 again as a diagnosis, which replaces nothing above. Every run keeps the out-of-sample RMSE of
   **each** of the 10 iterations and the final filled values. Scoring an iteration must not change the worker's random stream.
+- **Machines (11:16, before any run):** seeds 1, 4 and 5 on medusa1; seeds 6 to 9 may run on the cluster, also on RTX 5090s. Both arms of a seed always run on the same machine.
 - **Spike:** an iteration with out-of-sample RMSE above 0.9, the line used above.
 - **Instability of the method, no defect of ours, if all three hold:** (1) `main.py` spikes again in the new seeds; (2) our share of spiked iterations is not above `main.py`'s at one-sided p < 0.05,
   with whole runs permuted between the arms (seeds 4 to 9); (3) in our spiked final answers at most 1% of the hidden cells carry at least half of the squared error, as extreme samples would, and not a
