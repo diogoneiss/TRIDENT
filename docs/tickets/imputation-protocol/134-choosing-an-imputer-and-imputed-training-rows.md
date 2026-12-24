@@ -3,7 +3,7 @@
 - **Status:** registered 2026-12-24 GMT-3, before either analysis was read. E267 read the same day at 18:45 GMT-3; E268 ran from `5121476` with the user's go (192 units, 0 failed) and was read at 19:52 GMT-3.
 - **Why:** two suggestions of the article draft's reviewer, relayed by the user on 2026-12-24 as X44 and X45, who then approved registering both. The Wiki's own text for them is not on medusa1, so the rules below are the agent's.
 - **Both are descriptive.** Every `impute_score` used here on the hidden cells had been read before (E237, E238, E262 to E264), and so had the fills' readings by classifiers trained on complete rows (E238, E252, E258, E265). No default changes on their account.
-- The reviewer's X43 is [133](133-learned-imputers-on-new-tables.md) (E266). X42, the shuffled control under MAR and MNAR, is not registered: Block 3 already has it on four tables.
+- The reviewer's X43 is [133](133-learned-imputers-on-new-tables.md) (E266). X42, the shuffled control under MAR and MNAR, is [135](135-shuffled-control-mar-mnar.md) (E269).
 
 ## E267 (X44): can an imputer be chosen by hiding observed cells?
 

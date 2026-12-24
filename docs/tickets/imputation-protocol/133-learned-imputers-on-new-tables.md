@@ -47,3 +47,8 @@ Lists in `/scratch/diogoneiss/explore/e266-lists/` (`make.py` rewrites them); da
 - **ReMasker is split over two machines.** Lists 5 and 6 (23 items) run on medusa1's cards, two items a card, beside another user's jobs; the cluster keeps the reference item and lists 1 to 4 (49 items). Same code, settings, data and seeds.
 - medusa1 writes to `e266-remasker-medusa1/`. Its CSVs and fills are copied into `e266-remasker/remasker/` before the read, only where the cluster has no finished item: the cluster's copy counts whenever both exist.
 - Seconds measured on the shared cards are not used as timings.
+
+## Amendment 2026-12-24 20:05 GMT-3, before any score was opened
+
+The merge `9b581c8` moved the panel's Sliced Wasserstein code from `scripts/explore/e238_panel.py`, which this read imports, to `src/training/distribution_metrics.py`.
+The two gave equal values (rel 1e-6) on a numerical, a mixed and a MIMIC table before the merge, and `e266_read.py selftest` passes on the merged code. No rule changes.

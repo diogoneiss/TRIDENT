@@ -305,6 +305,7 @@ fails when an entry has no row or a row no entry.
 | E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | in progress | |
 | E267 | Can an imputer be chosen by hiding observed cells, under each mechanism (X44)? | 2026-12-24 | done | Descriptive: yes under MCAR from 40nan and under both MNAR (regret 0.4–1.3%), not under MAR (3.7–3.9%); never worse than always-B2; always TabPFN v2 has the lowest regret under MCAR and MAR |
 | E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | done | Descriptive: B2 stays level with or ahead of every imputer but TabPFN v2 outside censoring; no clear gain over no imputation for boosted trees (−0.069 F1 under censoring); E265's loss under censoring was mostly the complete-row training |
+| E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | in progress | |
 
 ## Entries
 
@@ -7889,3 +7890,11 @@ fails when an entry has no row or a row no entry.
 - **Results:** 192 of 192 units, 0 failed. Outside censoring B2 is level with or ahead of every imputer but TabPFN v2 (B2 −0.000 to −0.017 of macro-F1, mostly no difference per variant). Boosted trees, B2 minus no imputation: +0.005, −0.003, +0.005, +0.000 at MCAR 20/60 and MAR 20/60, −0.002 under self-masking, −0.069 (0/1/7) under censoring. Training on B2's fills instead of complete rows gains 0.38–0.48 under censoring.
 - **Conclusion:** Imputing the training rows too does not change B2's standing. A classifier that reads gaps itself does not clearly gain from B2's fills, and loses under censoring. E265's 0.52 loss and not-MIWAE's lead under censoring came mostly from training on complete rows. Report: `docs/reports/e268-imputed-training-rows.md`.
 - **Sources:** ticket [134](tickets/imputation-protocol/134-choosing-an-imputer-and-imputed-training-rows.md); `scripts/explore/e268_downstream.py`.
+
+### E269 · The shuffled-truth control under MAR and MNAR (registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** none tested; descriptive. Expected: `dist_score` near 0 for the control everywhere, `impute_score` above 1 except under MNAR; MAR like its matched MCAR; the control's `sw_score` well below its MCAR level under censoring, where every hidden cell sits in one tail.
+- **Scenarios:** each column's truths permuted among its scored cells (E182), on E263's 48 variants and E264's 16 plus the same eight tables at MCAR 60nan, seeds 7001–7003, 216 runs already stored. CPU only.
+- **Measures and decision rule:** the control's three scores by level; the variants where its `sw_score` reaches E182's floor of 0.10; B2, TabPFN v2 and missForest against it. No call.
+- **Sources:** ticket [135](tickets/imputation-protocol/135-shuffled-control-mar-mnar.md); `scripts/explore/e269_read.py`.
