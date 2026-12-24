@@ -298,7 +298,7 @@ fails when an entry has no row or a row no entry.
 | E259 | Where does B2 beat TabPFN v2 on Block 1, does validation flag its bad variants, and how is it given the class (S32, S34, B-17)? | 2026-12-23 | done | B2's three wins over TabPFN v2 on Block 1 are all texture (40, 60, 80nan); the score on masked cells ranks all 8 variants above 1.0 on top (AUC 1.00); 9 / 4 / 3 of 16 against the class-conditional fill |
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 | E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | P1 supported; P2 refuted; P3 supported | Under deterministic censoring B2 falls behind bar (0/2/6 of 8) and TabPFN v2 (0/1/7) on impute_score; not-MIWAE adds less bias than MIWAE on 6 of 6 |
-| E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | in progress | |
+| E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | shelved | Shelved by the user before any run; tables, rules and reader are ready, no score read |
 
 ## Entries
 
@@ -7805,7 +7805,7 @@ fails when an entry has no row or a row no entry.
 
 ### E262 · X37: B2 on eight tables no run had read (pre-registered 2026-12-24 GMT-3)
 
-- **Status:** in progress
+- **Status:** shelved (2026-12-24, by the user, before any run)
 - **Hypothesis:** B2's Block 1 standing (E237) holds on tables outside every earlier choice: ahead of `bar` and missForest, no call against
   `strong_live`, not ahead of TabPFN v2.
 - **Scenarios:** B2 (`configs/b2.json`, readout H) and TabPFN v2 on eight OpenML tables drawn by a fixed rule (four numerical, four mixed): 32 MCAR variants
@@ -7813,6 +7813,6 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** `impute_score`. P1, against `bar` on MCAR: supported if Wilcoxon p < 0.05 with B2 ahead and worse on at most 4 of 32; refuted if
   p < 0.05 with `bar` ahead or worse on more than better. P2, missForest, `strong_live` and TabPFN v2, Holm over three. P3, MAR and MNAR against `bar` and TabPFN v2 by
   E236's tally rule. Beside: the other metrics, the read without `theorem-proving` (17% repeated rows), by type and by rate. Read once.
-- **Results:**
-- **Conclusion:**
+- **Results:** None: no run was made and no score was read.
+- **Conclusion:** None. The rules stand if it is resumed.
 - **Sources:** ticket [131](tickets/imputation-protocol/131-x37-new-tables.md); `datasets/select_x37_tables.py`, `datasets/build_x37_tables.py`.

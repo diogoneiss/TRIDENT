@@ -1,6 +1,7 @@
 # 131: B2 on eight tables no run had read (E262, the user's `X37`)
 
-- **Status:** in progress, pre-registered 2026-12-24 GMT-3, before any scored cell. The user launches the cluster runs by pasting the request.
+- **Status:** shelved 2026-12-24 GMT-3 by the user, before any registered run and before the cluster request was sent ("arquive e interrompa isso ... retomamos isso no
+  futuro se desejado"). Pre-registered the same day; the rules below stand if it is resumed.
 - **Question:** does B2's standing on Block 1 (E237: ahead of `bar` and missForest, no call against `strong_live`, not ahead of TabPFN v2) hold on
   tables that no arm, exploration or earlier version of TRIDENT read?
 - **Model:** `configs/b2.json` as frozen by ADR 0039, readout H, one configuration for every table. Nothing is tuned, chosen or rerun on these tables.
@@ -60,4 +61,8 @@ Unit, intervals and tests are E236's: Nadeau–Bengio 95% at 1/4 per variant; Wi
 
 ## Outcome
 
-Pending.
+None: no registered run, no score read, so the eight tables are still unread.
+
+**To resume:** the lists and the data manifest are in `/scratch/diogoneiss/explore/e262-lists/` (13 lists, 264 items; `make.py` rewrites them), the variants in
+`datasets/processed_datasets/` on medusa1, the source ARFFs in `/scratch/diogoneiss/explore/x37-src/`. The cluster needs commit `6c10fd2` or later and the 60 files of
+`x37.sha256`. Estimated at about 33 GPU-hours. If a later line of work reads any of these tables first, this stops being a test on unread tables.
