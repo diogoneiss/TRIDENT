@@ -305,7 +305,7 @@ fails when an entry has no row or a row no entry.
 | E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | in progress | |
 | E267 | Can an imputer be chosen by hiding observed cells, under each mechanism (X44)? | 2026-12-24 | done | Descriptive: yes under MCAR from 40nan and under both MNAR (regret 0.4–1.3%), not under MAR (3.7–3.9%); never worse than always-B2; always TabPFN v2 has the lowest regret under MCAR and MAR |
 | E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | done | Descriptive: B2 stays level with or ahead of every imputer but TabPFN v2 outside censoring; no clear gain over no imputation for boosted trees (−0.069 F1 under censoring); E265's loss under censoring was mostly the complete-row training |
-| E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | in progress | |
+| E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
 
 ## Entries
 
@@ -7893,8 +7893,10 @@ fails when an entry has no row or a row no entry.
 
 ### E269 · The shuffled-truth control under MAR and MNAR (registered 2026-12-24 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (descriptive)
 - **Hypothesis:** none tested; descriptive. Expected: `dist_score` near 0 for the control everywhere, `impute_score` above 1 except under MNAR; MAR like its matched MCAR; the control's `sw_score` well below its MCAR level under censoring, where every hidden cell sits in one tail.
 - **Scenarios:** each column's truths permuted among its scored cells (E182), on E263's 48 variants and E264's 16 plus the same eight tables at MCAR 60nan, seeds 7001–7003, 216 runs already stored. CPU only.
 - **Measures and decision rule:** the control's three scores by level; the variants where its `sw_score` reaches E182's floor of 0.10; B2, TabPFN v2 and missForest against it. No call.
+- **Results:** 216 of 216 runs. The control's `dist_score` is 0.000 at every level and its `impute_score` 1.28–1.41 (0.77 under censoring). Its median `sw_score`: 0.77 and 0.49 under MAR at 20 and 60nan, 0.39 under self-masking, 0.13 under censoring. It beats B2 on `sw_score` on the same 6 of 12 tables under MAR and matched MCAR, and on 8 of 8 under censoring.
+- **Conclusion:** The distribution scores go beside `impute_score`, never in its place, with the control's line printed. Under censoring no imputer reaches the hidden tail. Report: `docs/reports/e269-shuffled-control.md`.
 - **Sources:** ticket [135](tickets/imputation-protocol/135-shuffled-control-mar-mnar.md); `scripts/explore/e269_read.py`.
