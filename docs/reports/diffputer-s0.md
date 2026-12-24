@@ -30,7 +30,7 @@ benchmark table. No scored grid was started: the GPU-hour ceiling is the user's 
 | mean | 0.5764 | 0.5764 | 1.1370 | 0.3361 | 0.3564 |
 | median | 0.5463 | 0.5463 | 0.5474 | 0.3362 | 0.3379 |
 
-- **The paired arm covers** the worker's scaling, training loop and EM, and upstream's own `impute_mask`. It replaces two pieces of the shipped path: the batch order (`torch.randperm`
+- **The paired arm covers** the worker's scaling, training loop and EM, and upstream's own `impute_mask`. It replaces three pieces of the shipped path: the seeding, the batch order (`torch.randperm`
   on the GPU) and the wrapper that averages the 20 samples. Read side by side, the two wrappers differ in the order of the sum (about 1e-7) and in a network `main.py` initialises
   for every sample, which only consumes random numbers. The shipped path as a whole ran at full settings in the three unpaired runs alone.
 - **The 2.32 is unexplained.** The official code spikes too: 3 of its 30 iteration scores are above 0.9 (1.10, 1.10, 0.99; seed 1 twice, seed 2 once), and it recovers in the next one.
@@ -102,6 +102,8 @@ S0 stops here.
 - **Instability of the method, no defect of ours, if all three hold:** (1) `main.py` spikes again in the new seeds; (2) our share of spiked iterations is not above `main.py`'s at one-sided p < 0.05,
   with whole runs permuted between the arms (seeds 4 to 9); (3) in our spiked final answers at most 1% of the hidden cells carry at least half of the squared error, as extreme samples would, and not a
   whole column or a scaling slip.
-- **Otherwise: not cleared,** and the worker is searched for the cause. If none of our new finals spikes, (3) is read on seed 1's repeat; if that does not spike either, (3) is reported as not testable.
+- **Otherwise: not cleared,** and the worker is searched for the cause. If none of our new finals spikes, (3) is read on seed 1's repeat; if that does not spike either, (3) is reported as not testable and the
+  verdict is "not cleared", since the rule asks for all three.
+- **No verdict at all** if our last watched score is not the score of the worker's own answer: the scoring would have moved its random stream.
 - **Reported beside:** the largest spike of each arm. Six seeds a side can only see a large difference in frequency.
 - **Ceiling, the user's rule:** if cleared, Rung 1 alone (Block 1 at `40nan`, 180 folds, about 24 GPU-hours), started only on the user's go after this section's result. No Rung 2 or 3 for now.

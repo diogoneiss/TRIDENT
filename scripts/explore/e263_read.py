@@ -19,6 +19,8 @@ The rules are the ticket's and are printed above each table. What it leaves open
   every score. A run without one of a tier's members has no such tier: the best of fewer would be a weaker opponent.
 - The signed bias leaves out a column constant in the complete training rows (``segment``'s ``region.pixel.count`` under
   ``probit``): E244's unit divides by its standard deviation, and a constant has no high values to hide.
+- E264's two descriptive readings (amendment of 2026-12-24, 10:27) are its sections 5 and 6. LOD, on ``censor_60nan``, is told the
+  side, so it is in no tier, family or call. The cost's MCAR side is records alone: ``e237-b1-b2`` and E236's TabPFN v2.
 
 ``impute_score`` is the record's (B2 and the classics: the B2 run's; the others: their CSV's), ``dist_score`` and ``sw_score``
 are ``e238_panel.item_unit``'s, MAE is ``score_cells``' on the exported fills.
@@ -76,6 +78,7 @@ TABLES = BLOCK1
 ORDERED = tuple(t for t in BLOCK1 if numerical_only(t))  # MNAR needs an order to tilt or cut by; ReMasker runs on these only
 RATES = ("20nan", "60nan")
 MECHANISMS = ("probit_60nan", "censor_60nan")
+MCAR, MCAR_B2, MCAR_TABPFN = "60nan", "e237-b1-b2", "e236-offline/tabpfn"  # E264's descriptive cost: the level, and where its records are
 REUSED = ("texture_censor_60nan", "wall-robot-navigation_censor_60nan")  # E261's
 TITLE = {"e263": "E263: B2 under MAR on Block 1's 12 tables", "e264": "E264: B2 under MNAR on Block 1's 8 numerical tables"}
 
@@ -86,7 +89,7 @@ LEVEL = ("bar", "missforest", "strong_live", "tabpfn", "macode", "remasker", "hy
 RIVALS = ("strong", "bar")  # the cost of the mechanism: primary, secondary
 FAMILIES = {"primary": ("bar", "tabpfn"), "secondary": ("missforest", "strong_live", "macode", "remasker", "hyperimpute", "gain", "notmiwae_mean")}
 METHODS = ("b2", *CLASSICS, "tabpfn", "macode", "remasker", "hyperimpute", "gain", "notmiwae_mean")
-LABEL = {**panel.LABEL, "bar": "`bar`", "strong": "`strong`", "strong_live": "`strong_live`", "hyperimpute": e242.HI, "gain": "GAIN (inductive)"}
+LABEL = {**panel.LABEL, "bar": "`bar`", "strong": "`strong`", "strong_live": "`strong_live`", "hyperimpute": e242.HI, "gain": "GAIN (inductive)", "lod": "LOD (told the side)"}
 BESIDE = ("dist_score", "sw_score", "mae_num_z")
 SCORES = ("impute_score", *BESIDE)
 RATIOS = {"NB 1/4": 0.25, "NB 2/7": 2 / 7}
@@ -128,8 +131,14 @@ def variants_of(study: str) -> list[str]:
     return [f"{table}_{mechanism}" for mechanism in MECHANISMS for table in ORDERED]
 
 
+def mcar_of(study: str) -> list[str]:
+    return [f"{table}_{MCAR}" for table in ORDERED] if study == "e264" else []
+
+
 def sources_of(variant: str) -> list[str]:
     level = level_of(variant)
+    if level == MCAR:
+        return ["tabpfn"]
     if level.startswith("marfctl"):
         return ["classics", "tabpfn"]
     left_out = {"notmiwae"} if level.startswith("marf") else {"remasker"} if level.startswith("censor") else set()
@@ -137,6 +146,8 @@ def sources_of(variant: str) -> list[str]:
 
 
 def source_of(name: str, variant: str) -> Source:
+    if level_of(variant) == MCAR:
+        return replace(SOURCES[name], directory=MCAR_TABPFN, log="e236-offline")
     if variant not in REUSED or name not in IN_E261:
         return SOURCES[name]
     directory, log, prefix = IN_E261[name]
@@ -180,13 +191,15 @@ def offline_state(name: str, item: Item, root: Path, status: Mapping[str, str]) 
         return (), ""
     if last == "start" or not holds(directory / f"{item.name}.csv", source.methods):
         return None, "no CSV with five folds"
+    if level_of(item.variant) == MCAR:  # its fills are not read
+        return tuple(FOLDS), ""
     absent = [k for k in FOLDS if not (directory / "fills" / f"{item.name}_fold{k}.csv").exists()]
     return (None, f"no fills for folds {absent}") if absent else (tuple(FOLDS), "")
 
 
 def coverage(study: str, root: Path, manifest: Mapping[str, Any], tables: Tables | None = None) -> Coverage:
-    items = [Item(v, s, 0) for v in variants_of(study) for s in SEEDS]
-    arms = {B2: runs_with_spare(root, B2, B2_SPARE), **{arm: (finished_runs(root, arm), last_status(root, arm)) for arm in (NEW, SPARE)}}
+    items = [Item(v, s, 0) for v in (*variants_of(study), *mcar_of(study)) for s in SEEDS]
+    arms = {B2: runs_with_spare(root, B2, B2_SPARE), **{arm: (finished_runs(root, arm), last_status(root, arm)) for arm in (NEW, SPARE, MCAR_B2)}}
     logs = {log: last_status(root, log) for log in {source_of(name, i.variant).log for i in items for name in sources_of(i.variant)}}
     counts: dict[tuple[str, str], list[str]] = {}
     missing: list[str] = []
@@ -199,7 +212,7 @@ def coverage(study: str, root: Path, manifest: Mapping[str, Any], tables: Tables
             (failed if state == "FAILED" else missing).append(f"{source} {item.name}{f' ({why})' if why else ''}")
 
     for item in items:
-        arm = B2
+        arm = MCAR_B2 if level_of(item.variant) == MCAR else B2
         if item.variant in REUSED:  # e261_read's rule: the medusa1 copy only for a cell the cluster never finished
             cluster = arms[NEW][1].get(item.name, "done" if (root / NEW / item.name).exists() else "start")
             arm = SPARE if cluster == "start" and (root / SPARE / item.name).exists() else NEW
@@ -225,7 +238,7 @@ def coverage(study: str, root: Path, manifest: Mapping[str, Any], tables: Tables
     def cell(states: Sequence[str]) -> str:
         return f"{states.count('ok')} / {len(states)}" + (f", {states.count('FAILED')} FAILED" if "FAILED" in states else "") if states else "-"
 
-    text = markdown(["source: items present / expected", *levels],
+    text = markdown(["source: items present / expected", *(f"{x} (MCAR)" if x == MCAR else x for x in levels)],
                     [[source, *(cell(counts.get((source, level), [])) for level in levels)] for source in dict.fromkeys(s for s, _ in counts)])
     if failed:
         text += f"\n\n**{len(failed)} FAILED** (not rerun without the user's word; left out of both sides of every pair):\n\n" + "\n".join(f"- {x}" for x in failed)
@@ -313,7 +326,12 @@ def item_unit(task: Task) -> Result:
     logged = raw.set_index("fold")
     records = {"b2": logged["impute/induced/impute_score"], **{m: logged[f"{STEM}/{m}/impute_score"] for m in CLASSICS},
                **{m: csvs[s].set_index("fold")[f"{STEM}/{m}/impute_score"] for s in csvs if s != "classics" for m in sources[s].methods}}
+    if level_of(item.variant) == MCAR:  # the cost's other side, already read in E236 and E237: the records alone, no ledger and no fill
+        result.problems = [f"{name}: a recorded score of {LABEL[m]} is not finite" for m, r in records.items() if not np.isfinite(r.loc[list(FOLDS)]).all()]
+        result.rows = [{"variant": item.variant, "method": m, "seed": item.seed, "fold": k, "impute_score": float(r.loc[k])} for m, r in records.items() for k in FOLDS]
+        return result
     drifts: dict[str, float] = {}
+    told: dict[int, pd.DataFrame] = {}  # LOD's fills per fold, as an export
     rows: dict[tuple[str, int], Row] = {}
     for k, split in enumerate(build_folds(whole.frame, whole.label_column, len(FOLDS), item.seed), start=1):
         dataset = fold_scaled(whole, split)
@@ -337,6 +355,10 @@ def item_unit(task: Task) -> Result:
         result.constant |= set() if signs is None else set(signs.index) - set(biased)
         naive = mean_mode_baselines(features.iloc[train], numerical, categorical)
         fills: dict[str, ObjectArray] = {"b2": cells["imputed"].to_numpy(dtype=object), "mean_mode": cells["column"].map(naive).to_numpy(dtype=object)}
+        if signs is not None and task.sides is not None:  # signs_of stopped on a column with gaps that the manifest does not name
+            shown = features[signs.index].iloc[train]
+            fills["lod"] = cells["column"].map(shown.min().where(signs > 0, shown.max())).to_numpy(dtype=object)
+            told[k] = cells[KEYS].assign(fold=k, lod=fills["lod"])
         for s, (path, folds) in task.files.items():
             if k not in folds:
                 continue
@@ -350,7 +372,7 @@ def item_unit(task: Task) -> Result:
         kept = cells["column"].isin(biased).to_numpy()
         for method, values in fills.items():
             metrics = score_cells(cells[KEYS].assign(imputed=values), naive).metrics
-            record = float(records[method].loc[k])
+            record = metrics["impute_score"] if method == "lod" else float(records[method].loc[k])  # LOD has no record but this one
             verdict, drift = panel.gate(metrics["impute_score"], record)
             if verdict == "excluded":
                 result.problems.append(f"{name} fold {k}: {LABEL[method]}'s fills do not rescore to the record within {panel.ABS}")
@@ -363,7 +385,10 @@ def item_unit(task: Task) -> Result:
         return result
     # The panel opens all five fills files, so an external item with a failed fold keeps the scores its CSV was given.
     directories = {m: path.parent / "fills" for s, (path, folds) in task.files.items() if len(folds) == len(FOLDS) for m in sources[s].methods if m != "mean_mode"}
-    scored = panel.item_unit(panel.Task(item, task.run, directories, whole))
+    with tempfile.TemporaryDirectory() as lod:
+        for k, table in told.items():
+            table.to_csv(Path(lod) / f"{name}_fold{k}.csv", index=False)
+        scored = panel.item_unit(panel.Task(item, task.run, directories | ({"lod": Path(lod)} if told else {}), whole))
     result.problems += scored.problems
     for one in (r for r in scored.rows if r.method != "shuffled"):
         rows[one.method, one.fold] |= {"dist_score": one.dist_score, "sw_score": one.sw_score}
@@ -442,11 +467,15 @@ def level_test(frame: pd.DataFrame, variants: Sequence[str], against: str, score
     return Test(across(compare(arms, "b2", arms, "x", score), score), list(arms.values()))
 
 
+def contrast_of(frame: pd.DataFrame, variant: str, base: str, rival: str, score: str) -> pd.DataFrame:
+    """Per (seed, fold), ``diff``: B2 minus the rival on the variant, minus the same on the base; above 0, the variant's mechanism costs B2 ground."""
+    ours, control = (sides_of(frame, v, rival, score)[["seed", "fold", "diff"]] for v in (variant, base))
+    both = ours.merge(control, on=["seed", "fold"], suffixes=("_variant", "_base"), validate="one_to_one")
+    return both.assign(diff=both["diff_variant"] - both["diff_base"])
+
+
 def contrast(frame: pd.DataFrame, table: str, rate: str, rival: str, score: str) -> pd.DataFrame:
-    """Per (seed, fold), ``diff``: B2 minus the rival under MAR, minus the same under the control; above 0, MAR costs B2 ground."""
-    mar, control = (sides_of(frame, f"{table}_{family}_{rate}", rival, score)[["seed", "fold", "diff"]] for family in ("marf", "marfctl"))
-    both = mar.merge(control, on=["seed", "fold"], suffixes=("_mar", "_control"), validate="one_to_one")
-    return both.assign(diff=both["diff_mar"] - both["diff_control"])
+    return contrast_of(frame, f"{table}_marf_{rate}", f"{table}_marfctl_{rate}", rival, score)
 
 
 def cost_test(frame: pd.DataFrame, rate: str, rival: str, score: str) -> Test:
@@ -476,6 +505,10 @@ def _bounds(folds: pd.DataFrame, rule: str) -> str:
 
 def _points(x: float) -> str:
     return f"{x:+.4f}" if np.isfinite(x) else "-"
+
+
+def _contrast_cells(one: pd.DataFrame) -> list[str]:
+    return [str(len(one)), *(f"{one[x].mean():+.4f}" for x in ("diff_variant", "diff_base", "diff")), *(_bounds(one, rule) for rule in RATIOS)]
 
 
 def level_table(frame: pd.DataFrame, variants: Sequence[str], opponents: Sequence[str], score: str, calls: bool) -> str:
@@ -531,7 +564,7 @@ def means_table(frame: pd.DataFrame, variants: Sequence[str], opponents: Sequenc
 
 def bias_table(frame: pd.DataFrame, mechanism: str) -> str:
     variants, rows = [f"{t}_{mechanism}" for t in ORDERED], []
-    for method in METHODS:
+    for method in (*METHODS, "lod"):
         folds = {v: own(frame, v, method, "bias") for v in variants}
         if not any(map(len, folds.values())):
             continue
@@ -592,12 +625,39 @@ def report_e263(frame: pd.DataFrame) -> str:
         for rate in RATES:
             for t in TABLES:
                 if len(one := contrast(frame, t, rate, rival, "impute_score")):
-                    rows.append([LABEL[rival], rate, t, str(len(one)), f"{one['diff_mar'].mean():+.4f}", f"{one['diff_control'].mean():+.4f}", f"{one['diff'].mean():+.4f}",
-                                 *(_bounds(one, rule) for rule in RATIOS)])
+                    rows.append([LABEL[rival], rate, t, *_contrast_cells(one)])
     out += [markdown(["rival", "rate", "table", "fold pairs", "B2 − rival, MAR", "same, control", "contrast", *(f"{rule}, 95%" for rule in RATIOS)], rows),
             "## 3. Per table, `impute_score`"]
     out += [part for title, variants in groups.items() for part in (f"### {title}", detail_table(frame, variants, LEVEL, "impute_score"))]
     return "\n\n".join([*out, *beside(frame, groups, LEVEL, 4, True)])
+
+
+def descriptive_e264(frame: pd.DataFrame) -> list[str]:
+    """LOD and the cost against MCAR (ticket 132, amendment of 2026-12-24, 10:27): no p-value and no call."""
+    censored = [f"{t}_censor_60nan" for t in ORDERED]
+    out = ["## 5. Descriptive, no call: B2 against LOD on `censor_60nan`",
+           "LOD fills each gap with the column's lowest (left cut) or highest (right cut) observed value of the training fold. It is told the side of the cut, so it is in no tier, "
+           "no Holm family and no call; its signed bias is in section 2. B2 − LOD below 0: B2 is ahead."]
+    for score in SCORES:
+        folds = [sides_of(frame, v, "lod", score) for v in censored]
+        out += [f"### `{score}`, B2 against LOD", detail_table(frame, censored, ["lod"], score),
+                f"Tables better / none / worse for B2: {', '.join(f'{tally(folds, rule)} at {rule}' for rule in RATIOS)}."]
+    rows, totals = [], []
+    for rival in FAMILIES["primary"]:
+        for m in MECHANISMS:
+            costs = {t: one for t in ORDERED if len(one := contrast_of(frame, f"{t}_{m}", f"{t}_{MCAR}", rival, "impute_score"))}
+            rows += [[LABEL[rival], f"`{m}`", t, *_contrast_cells(one)] for t, one in costs.items()]
+            above = sum(float(one["diff"].mean()) > 0 for one in costs.values())
+            totals.append([LABEL[rival], f"`{m}`", f"{above} of {len(costs)}", *(tally(list(costs.values()), rule) for rule in RATIOS)])
+    return [*out, "## 6. Descriptive, no call: cost against MCAR, `impute_score`",
+            "Per table, (B2 − rival) on the mechanism's variant minus the same on the table's `60nan` (MCAR), paired by seed and fold, in the score's points; above 0 (worse), "
+            "the mechanism costs B2 ground. `bar` is chosen in each variant apart. The MCAR side is the recorded scores of `e237-b1-b2` and of E236's TabPFN v2; its fills are not rescored here.",
+            "Limits: the MCAR side was read in E236 and E237, and `texture` and `wall-robot-navigation` under censoring, LOD included, in E261. `impute_score` divides by the "
+            "mean/mode fill's error, which the mechanism moves too, so only the gap to a rival is compared between mechanisms, never a level, and censoring hides 0.51 of the cells of "
+            "`segment` and `steel-plates-fault`, some of whose columns it leaves complete, against 0.60 under MCAR.",
+            markdown(["rival", "mechanism", "tables above 0", *(f"B2 gains / none / loses, {rule}" for rule in RATIOS)], totals),
+            "### Per table, against MCAR",
+            markdown(["rival", "mechanism", "table", "fold pairs", "B2 − rival, mechanism", "same, MCAR", "contrast", *(f"{rule}, 95%" for rule in RATIOS)], rows)]
 
 
 def report_e264(frame: pd.DataFrame, constant: Mapping[str, Sequence[str]], excluded: Mapping[str, Sequence[str]]) -> str:
@@ -623,7 +683,7 @@ def report_e264(frame: pd.DataFrame, constant: Mapping[str, Sequence[str]], excl
         out += ["\n".join(notes)] if notes else []
     out += ["## 3. Per table, `impute_score`"]
     out += [part for m, variants in groups.items() for part in (f"### `{m}`", detail_table(frame, variants, everyone[m], "impute_score"))]
-    return "\n\n".join([*out, *beside(frame, groups, (*FAMILIES["primary"], *FAMILIES["secondary"]), 4, False)])
+    return "\n\n".join([*out, *beside(frame, groups, (*FAMILIES["primary"], *FAMILIES["secondary"]), 4, False), *descriptive_e264(frame)])
 
 
 # ---------------------------------------------------------------- the read
@@ -655,7 +715,7 @@ def assemble(study: str, results: Sequence[Result], manifest: Mapping[str, Any],
         header, "These tables and seeds were read under MCAR (E236 to E242, E253) and B2 was chosen knowing part of that; the gaps are new.", coverage_text,
         "Every check passed: mean/mode of every offline CSV equal to the B2 run's (rel 1e-6); every ledger the gaps of its rebuilt fold, with the complete table's values; every fills "
         "file on the ledger's cells; every fill, the refitted classics' against the B2 run's record, rescoring within 0.005"
-        + ("; both variants of a MAR pair on the same rows." if study == "e263" else ".") + (" Beyond rel 1e-6, so read but listed:" if flagged else " None is beyond rel 1e-6."),
+        + ("; both variants of a MAR pair on the same rows." if study == "e263" else ". Of the MCAR runs of section 6 only the variant, seed, mean/mode and finiteness.") + (" Beyond rel 1e-6, so read but listed:" if flagged else " None is beyond rel 1e-6."),
         *([markdown(["method", "item", "largest fold drift of `impute_score`"], flagged)] if flagged else []),
         "Fewer than 15 fold pairs:", short_pairs(frame, study), body]).replace("—", "-") + "\n", 0  # e236_read's sign for no value
 
@@ -668,7 +728,7 @@ SOLVED = {m: 5.0 for m in METHODS} | {"b2": 0.5}
 
 def _frame(study: str, set_to: Mapping[tuple[str, str], float]) -> pd.DataFrame:
     """Every variant and method at 5 but B2 at 0.5, and ``set_to``'s (variant, method) at its value; the same on every fold and score."""
-    index = pd.MultiIndex.from_product([variants_of(study), METHODS, SEEDS, FOLDS], names=["variant", "method", "seed", "fold"])
+    index = pd.MultiIndex.from_product([[*variants_of(study), *mcar_of(study)], METHODS, SEEDS, FOLDS], names=["variant", "method", "seed", "fold"])
     one = pd.Series([set_to.get((v, m), SOLVED[m]) for v, m, _, _ in index], index=index)
     return pd.DataFrame({score: one for score in (*SCORES, "bias")}).sort_index()
 
@@ -777,6 +837,24 @@ def _rule_checks() -> None:
         n = 7 if mechanism == "probit_60nan" else 6  # ReMasker is out of the censored family
         assert _row(text, second, "missForest")[4] == _p(n * 2 / 256) and _row(text, second, "GAIN (inductive)")[5] == "no call", text[:4000]
         assert ("| ReMasker |" in text.split(second)[1].split("##")[0]) == (n == 7)
+    # LOD far ahead of everything leaves sections 1 to 4 as they are, but for its own line in the censored bias table.
+    lod = frame.loc[(censored := [f"{t}_censor_60nan" for t in ORDERED], ["b2"]), :].rename(index={"b2": "lod"}, level="method") * 0.002
+    beaten = report_e264(pd.concat([frame, lod]).sort_index(), {f"{ORDERED[0]}_probit_60nan": ["flat"]}, {f"{ORDERED[1]}_censor_60nan": ["whole"]})
+    before, after = (x.split("## 5.")[0].splitlines() for x in (text, beaten))
+    own_line = [x for x in after if "LOD" in x]
+    assert len(censored) == 8 and len(own_line) == 1 and own_line[0].startswith("| LOD (told the side) | +0.001") and [x for x in after if x not in own_line] == before, own_line
+    for score in SCORES:
+        part = beaten.split("## 5.")[1].split(f"### `{score}`, B2 against LOD")[1].split("##")[0]
+        assert part.count("| +0.4990 |") == 8 and "for B2: 0 / 0 / 8 at NB 1/4, 0 / 0 / 8 at NB 2/7." in part, part
+    # Cost against MCAR: the bar is HGB on the variants and kNN-5 under MCAR; 0.5 - 0.5 / (1 - i%) + 0.02 is above 0 for i = 1 to 3 only.
+    set_to |= {(f"{t}_{MCAR}", m): x for t in ORDERED for m, x in (("knn5", 0.52), ("tabpfn", 0.51))}
+    cost = report_e264(_frame("e264", set_to), {}, {}).split("## 5.")[1]
+    for rival, m, want in (("`bar`", "probit_60nan", ["3 of 8", "5 / 0 / 3"]), ("`bar`", "censor_60nan", ["3 of 8", "5 / 0 / 3"]),
+                           ("TabPFN v2", "probit_60nan", ["1 of 8", "7 / 0 / 1"]), ("TabPFN v2", "censor_60nan", ["8 of 8", "0 / 0 / 8"])):
+        row = _row(cost, "## 6.", f"{rival} | `{m}`")
+        assert row[2:] == [*want, want[1]], (rival, m, row)
+    assert _row(cost, "### Per table, against MCAR", f"`bar` | `probit_60nan` | {ORDERED[3]}")[3:7] == ["15", "-0.0208", "-0.0200", "-0.0008"], cost
+    assert " p |" not in cost and "**" not in cost
     set_to = {(f"{t}_probit_60nan", m): 0.5 / (1 + (i if i < 3 else -i) / 100) for m in ("hgb", "tabpfn") for i, t in enumerate(ORDERED, start=1)}  # raw p 0.0391 on both
     two = level_table(_frame("e264", set_to), [f"{t}_probit_60nan" for t in ORDERED], FAMILIES["primary"], "impute_score", True)
     assert all(_row(two, LABEL[o])[3:6] == [_p(_exact((1, 2), 8)), _p(2 * _exact((1, 2), 8)), "**no call**"] for o in FAMILIES["primary"]) and _exact((1, 2), 8) < 0.05, two
@@ -806,7 +884,7 @@ def _fake_tables() -> tuple[dict[str, tuple[PreparedDataset, pd.DataFrame]], dic
     tables: dict[str, tuple[PreparedDataset, pd.DataFrame]] = {}
     manifest: dict[str, Any] = {}
     n = 100
-    for i, variant in enumerate(v for study in TITLE for v in variants_of(study)):
+    for i, variant in enumerate(v for side in (variants_of, mcar_of) for study in TITLE for v in side(study)):
         table, level = table_of(variant), level_of(variant)
         rng = np.random.default_rng(SMALL["TABLES"].index(table))
         z = rng.normal(size=(n, 3))
@@ -865,16 +943,20 @@ def _log(root: Path, directory: str, name: str, word: str) -> None:
         log.write(f"2026-12-24 10:00:00 -0300 {word} {name}\n")
 
 
+def _arm(variant: str) -> str:
+    return NEW if variant in REUSED else MCAR_B2 if level_of(variant) == MCAR else B2
+
+
 def _fabricate(root: Path, tables: Tables, processes: int) -> dict[tuple[str, str, int, int], dict[str, float]]:
     """Every file of both studies: each numerical fill is the truth moved by ``_delta`` complete-table standard deviations toward
     the observed side. Returns the bias, and on all-numerical tables the scores, worked out here without the reader's functions."""
-    items = [Item(v, s, 0) for study in TITLE for v in variants_of(study) for s in SEEDS]
+    items = [Item(v, s, 0) for study in TITLE for v in (*variants_of(study), *mcar_of(study)) for s in SEEDS]
     with ProcessPoolExecutor(max_workers=processes) as pool:
         parts = list(pool.map(_fabricate_item, [root] * len(items), items, [tables[i.variant] for i in items]))
     for item in items:
         for source in (source_of(s, item.variant) for s in sources_of(item.variant)):
             _log(root, source.log, f"{source.prefix}:{item.name} (slurm 1 medusa4)", "done")
-        _log(root, NEW if item.variant in REUSED else B2, f"{item.name} config=b2", "done")
+        _log(root, _arm(item.variant), f"{item.name} config=b2", "done")
     return {key: value for part in parts for key, value in part.items()}
 
 
@@ -884,12 +966,12 @@ def _fabricate_item(root: Path, item: Item, pair: tuple[PreparedDataset, pd.Data
     prepared, complete = pair
     numerical, categorical = list(prepared.numerical_columns), list(prepared.categorical_columns)
     sign = {c: 1.0 if level.startswith("censor") and SIDES.get(c) == "left" else -1.0 for c in numerical}
-    run = root / (NEW if variant in REUSED else B2) / item.name / "results" / variant / "20261224_000000"
+    run = root / _arm(variant) / item.name / "results" / variant / "20261224_000000"
     (run / "metrics").mkdir(parents=True)
     (run / "imputation").mkdir()
     (run / "metrics" / "cv_summary.json").write_text("{}")
     names = sources_of(variant)
-    methods = ["b2", *(m for s in names for m in SOURCES[s].methods if m != "mean_mode")]
+    methods = ["b2", *(m for s in dict.fromkeys(("classics", *names)) for m in SOURCES[s].methods if m != "mean_mode")]
     raw, columns, lines = [], [], {s: list[dict[str, Any]]() for s in names}
     for k, split in enumerate(build_folds(prepared.frame, "class", 5, seed), start=1):
         train, test = np.asarray(split.train_indices), np.asarray(split.test_indices)
@@ -907,10 +989,15 @@ def _fabricate_item(root: Path, item: Item, pair: tuple[PreparedDataset, pd.Data
         fills = {m: np.array([a + _delta(m, seed, k) * sign[c] * unit[c] / sd[c] if c in numerical else (naive[c] if (r + METHODS.index(m)) % 3 else a)
                               for a, c, r in zip(actual, column, where[:, 0])], dtype=object) for m in methods}
         fills["mean_mode"] = np.array([naive[c] for c in column], dtype=object)
+        if level.startswith("censor"):  # the lowest or highest value the training rows show
+            fills["lod"] = np.array([((shown[c].min() if sign[c] > 0 else shown[c].max()) - mean[c]) / sd[c] for c in column], dtype=object)
         scores = {m: score_cells(cells.assign(imputed=f), naive) for m, f in fills.items()}
         for m in fills:
             hand: dict[str, float] = {}
-            if not level.startswith("marf") and m != "mean_mode":
+            if m == "lod":
+                pulled = [(f - a) * sign[c] * sd[c] / unit[c] for f, a, c in zip(fills[m], actual, column)]
+                hand["bias"] = float(pd.Series(pulled).groupby(np.asarray(column)).mean().mean())
+            elif not level.startswith("marf") and m != "mean_mode":
                 hand["bias"] = _delta(m, seed, k)
             if not categorical:
                 off, base = (fills[m] - actual).astype(float), actual.astype(float)
@@ -918,7 +1005,7 @@ def _fabricate_item(root: Path, item: Item, pair: tuple[PreparedDataset, pd.Data
                 if m != "mean_mode":  # a constant shift's Wasserstein distance is its size
                     per = pd.DataFrame({"column": column, "off": np.abs(off), "base": np.abs(base)}).groupby("column").mean()
                     hand["dist_score"] = float(per["off"].mean() / per["base"].mean())
-            expected[variant, m, seed, k] = hand
+            expected[variant, m, seed, k] = hand if level != MCAR else {"impute_score": hand["impute_score"]}
         cells.assign(population="induced", imputed=fills["b2"]).sample(frac=1.0, random_state=k).to_csv(run / "imputation" / f"imputation_fold_{k}_cells.csv", index=False)
         raw.append({"fold": k, **{f"impute/induced/{x}": y for x, y in scores["b2"].metrics.items()},
                     **{f"{STEM}/{m}/{x}": y for m in CLASSICS for x, y in scores[m].metrics.items()}})
@@ -958,7 +1045,7 @@ def _study_checks(processes: int) -> None:
             assert code == 3 and "NOT READ" in text and "0 / 9" * (study == "e263") in text and "## 1." not in text, text
         expected = _fabricate(root, tables, processes)
         seen, results = {}, {}
-        for study, items in (("e263", 36), ("e264", 12)):
+        for study, items in (("e263", 36), ("e264", 18)):
             covered = coverage(study, root, manifest, tables)
             assert not covered.missing and not covered.failed and len(covered.tasks) == items, covered.text
             results[study] = run_tasks(covered.tasks, processes)
@@ -968,14 +1055,28 @@ def _study_checks(processes: int) -> None:
             for key in frame.index:
                 for score, by_hand in expected[key].items():
                     assert np.isclose(frame.loc[key, score], by_hand, rtol=1e-6, atol=1e-6), (key, score, frame.loc[key, score], by_hand)
-            assert set(frame.index) == {key for key in expected if key[0] in variants_of(study)}
-            assert np.isfinite(frame[["impute_score", "dist_score", "sw_score", "mae_num_z"]].to_numpy()).all() and frame["bias"].isna().all() == (study == "e263")
+            assert set(frame.index) == {key for key in expected if key[0] in (*variants_of(study), *mcar_of(study))}
+            assert np.isfinite(frame.loc[variants_of(study), ["impute_score", "dist_score", "sw_score", "mae_num_z"]].to_numpy()).all() and frame["bias"].isna().all() == (study == "e263")
         # Sign: positive is a pull to the observed side under both mechanisms, whatever the column's side; the page shows it, without the constant column.
         ours = float(np.mean([_delta("b2", s, k) for s in SEEDS for k in FOLDS]))
         for mechanism in MECHANISMS:
             row = _row(seen["e264"], "## 2.", f"### `{mechanism}`", "B2")
             assert all(x.startswith(f"{ours:+.3f}") for x in row[1:]), row
         assert "- segment_probit_60nan: flat constant in the training rows" in seen["e264"] and "- segment_censor_60nan: flat left complete" in seen["e264"]
+        # LOD and the cost against MCAR on the page, against the numbers worked out by hand; LOD pulls to the observed side and is in no other table.
+        def mean_of(variant: str, method: str, score: str) -> float:
+            return float(np.mean([expected[variant, method, s, k][score] for s in SEEDS for k in FOLDS]))
+        for score in ("impute_score", "dist_score", "mae_num_z"):
+            mine, theirs = (mean_of("segment_censor_60nan", m, score) for m in ("b2", "lod"))
+            row = _row(seen["e264"], "## 5.", f"### `{score}`, B2 against LOD", "segment | LOD (told the side)")
+            assert row[2:7] == ["15", f"{mine:.4f}", f"{theirs:.4f}", f"{mine / theirs - 1:+.1%}", f"{mine - theirs:+.4f}"], row
+        pulled, row = [mean_of(f"{t}_censor_60nan", "lod", "bias") for t in ORDERED], _row(seen["e264"], "## 2.", "### `censor_60nan`", "LOD (told the side)")
+        assert min(pulled) > 0 and [x[:6] for x in row[1:3]] == [f"{x:+.3f}" for x in pulled], (row, pulled)
+        assert sum("LOD" in x for x in seen["e264"].split("## 5.")[0].splitlines()) == 1 and "LOD" not in seen["e263"]
+        for m in MECHANISMS:
+            on, off = (mean_of(v, "b2", "impute_score") - mean_of(v, "tabpfn", "impute_score") for v in (f"segment_{m}", f"segment_{MCAR}"))
+            row = _row(seen["e264"], "### Per table, against MCAR", f"TabPFN v2 | `{m}` | segment")
+            assert row[3:7] == ["15", f"{on:+.4f}", f"{off:+.4f}", f"{on - off:+.4f}"], row
         # The page's level and cost against the numbers worked out by hand on segment.
         hand = pd.DataFrame.from_dict(expected, orient="index").rename_axis(["variant", "method", "seed", "fold"]).sort_index()
         both = {f: sides_of(hand, f"segment_{f}_60nan", "strong", "impute_score") for f in ("marf", "marfctl")}
@@ -990,6 +1091,7 @@ def _gate_checks(root: Path, manifest: Mapping[str, Any], tables: Tables, result
     covered = {study: coverage(study, root, manifest, tables) for study in TITLE}
     task = next(t for t in covered["e263"].tasks if t.item.name == "segment_marf_60nan_s7002")
     censored = next(t for t in covered["e264"].tasks if t.item.name == "texture_censor_60nan_s7002")
+    mcar = next(t for t in covered["e264"].tasks if t.item.name == f"texture_{MCAR}_s7002")
     name = task.item.name
 
     def stopped(study: str, needle: str) -> None:
@@ -1002,6 +1104,7 @@ def _gate_checks(root: Path, manifest: Mapping[str, Any], tables: Tables, result
     paths = [(study, path, needle) for study, t in (("e263", task), ("e264", censored)) for s, (csv, _) in t.files.items()
              for path, needle in ((csv, f"{s} {t.item.name}"), (csv.parent / "fills" / f"{t.item.name}_fold4.csv", f"{s} {t.item.name}"))]
     paths += [("e263", task.run / "imputation" / "imputation_fold_3_cells.csv", f"nine live baselines {name}")]
+    paths += [("e264", mcar.files["tabpfn"][0], f"tabpfn {mcar.item.name}"), ("e264", raw_path(mcar.run), f"nine live baselines {mcar.item.name}")]
     assert task.files["classics"][0].parent.name == "e263-classics" and censored.files["classics"][0].parent.name == "e261-classics"
     assert {p.parent.parent.name for s, (p, _) in censored.files.items() if s in EXTERNAL} == {"e263-hyperimpute", "e263-gain"} and "remasker" not in censored.files
     for study, path, needle in paths:
@@ -1092,6 +1195,8 @@ def _gate_checks(root: Path, manifest: Mapping[str, Any], tables: Tables, result
     for s in ("tabpfn", "macode", "remasker", *EXTERNAL):
         for by in (0.01, float("nan")):
             fails(task, task.files[s][0], lift(f"{STEM}/{s}/impute_score", by), f"fold 2: {LABEL[s]}'s fills do not rescore")
+    fails(mcar, mcar.files["tabpfn"][0], lift(f"{STEM}/mean_mode/mae_num_z", 1e-4), "its mean/mode is not the B2 run's (B2 seed 7002 fold 2 mean_mode/mae_num_z)")
+    fails(mcar, mcar.files["tabpfn"][0], lift(f"{STEM}/tabpfn/impute_score", float("nan")), "a recorded score of TabPFN v2 is not finite")
     fails(censored, censored.files["notmiwae"][0], lift(f"{STEM}/notmiwae_mean/impute_score", 0.01), "not-MIWAE's fills do not rescore")
     fails(task, task.files["gain"][0], lift(f"{STEM}/gain/sw_score", 1e-3), "do not give the CSV's sw_score again")
     fails(task, ledger, lambda f: f.iloc[1:], "fold 3: the ledger is not the gaps")
@@ -1099,7 +1204,8 @@ def _gate_checks(root: Path, manifest: Mapping[str, Any], tables: Tables, result
     fails(mixed, mixed.run / "imputation" / "imputation_fold_3_cells.csv", lambda f: f.assign(actual=f["actual"].replace({"p": "q"})), "fold 3: u: a cell's actual")
     assert censored.sides is not None
     for sides, needle in (({**censored.sides, "a": "right"}, "not on the manifest's side"), ({"a": "left"}, "not the ones the mechanism touches")):
-        assert needle in item_unit(replace(censored, sides=sides)).problems[0]
+        stop = item_unit(replace(censored, sides=sides))  # LOD would fill the wrong end, or leave a column without a value
+        assert needle in stop.problems[0] and not stop.rows
     # A small drift of a refitted classic is listed, and the B2 run's score is the one read; the refit's own CSV score never is.
     kept = raw.read_bytes()
     lift(f"{STEM}/ice/impute_score", 1e-4)(pd.read_csv(raw)).to_csv(raw, index=False)
