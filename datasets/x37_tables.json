@@ -1,0 +1,349 @@
+{
+ "suites": {
+  "99": "OpenML-CC18",
+  "457": "TabArena-v0.1"
+ },
+ "seed": 20261224,
+ "per_stratum": 4,
+ "order": {
+  "N": [
+   {
+    "did": 1475,
+    "name": "first-order-theorem-proving",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 6118,
+    "classes": 6,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 51,
+    "categorical": 0,
+    "licence": "Public"
+   },
+   {
+    "did": 182,
+    "name": "satimage",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 6430,
+    "classes": 6,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 36,
+    "categorical": 0,
+    "licence": "Public"
+   },
+   {
+    "did": 4538,
+    "name": "GesturePhaseSegmentationProcessed",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 9873,
+    "classes": 5,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 32,
+    "categorical": 0,
+    "licence": "Public"
+   },
+   {
+    "did": 46962,
+    "name": "taiwanese_bankruptcy_prediction",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 6819,
+    "classes": 2,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 94,
+    "categorical": 0,
+    "licence": "CC BY 4.0"
+   },
+   {
+    "did": 46930,
+    "name": "hazelnut-spread-contaminant-detection",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 2400,
+    "classes": 2,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 30,
+    "categorical": 0,
+    "licence": "CC BY-SA"
+   },
+   {
+    "did": 28,
+    "name": "optdigits",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 5620,
+    "classes": 10,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 64,
+    "categorical": 0,
+    "licence": "Public"
+   },
+   {
+    "did": 1487,
+    "name": "ozone-level-8hr",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 2534,
+    "classes": 2,
+    "refused": "",
+    "stratum": "N",
+    "numerical": 72,
+    "categorical": 0,
+    "licence": "Public"
+   }
+  ],
+  "C": [
+   {
+    "did": 46924,
+    "name": "E-CommereShippingData",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 10999,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 6,
+    "categorical": 4,
+    "licence": "Public Domain"
+   },
+   {
+    "did": 4534,
+    "name": "PhishingWebsites",
+    "version": 1,
+    "suites": [
+     "OpenML-CC18"
+    ],
+    "rows": 11055,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 0,
+    "categorical": 30,
+    "licence": "Public"
+   },
+   {
+    "did": 46911,
+    "name": "Bank_Customer_Churn",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 10000,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 6,
+    "categorical": 4,
+    "licence": "Public"
+   },
+   {
+    "did": 46938,
+    "name": "Is-this-a-good-customer",
+    "version": 2,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 1723,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 5,
+    "categorical": 8,
+    "licence": "CC0: Public Domain"
+   },
+   {
+    "did": 46947,
+    "name": "online_shoppers_intention",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 12330,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 10,
+    "categorical": 7,
+    "licence": "CC BY 4.0"
+   },
+   {
+    "did": 46956,
+    "name": "seismic-bumps",
+    "version": 4,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 2584,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 11,
+    "categorical": 4,
+    "licence": "CC BY 4.0"
+   },
+   {
+    "did": 46916,
+    "name": "coil2000_insurance_policies",
+    "version": 1,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 9822,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 80,
+    "categorical": 5,
+    "licence": "CC BY 4.0"
+   },
+   {
+    "did": 46969,
+    "name": "NATICUSdroid",
+    "version": 3,
+    "suites": [
+     "TabArena-v0.1"
+    ],
+    "rows": 7491,
+    "classes": 2,
+    "refused": "",
+    "stratum": "C",
+    "numerical": 0,
+    "categorical": 86,
+    "licence": "CC BY 4.0"
+   }
+  ]
+ },
+ "refused": {
+  "3": "kr-vs-kp: used: itself or another version",
+  "6": "letter: used: itself or another version",
+  "11": "balance-scale: features",
+  "12": "mfeat-factors: used: the digits of mfeat-zernike",
+  "14": "mfeat-fourier: used: the digits of mfeat-zernike",
+  "15": "breast-w: missing values",
+  "16": "mfeat-karhunen: used: the digits of mfeat-zernike",
+  "18": "mfeat-morphological: used: the digits of mfeat-zernike",
+  "22": "mfeat-zernike: used: itself or another version",
+  "23": "cmc: used: itself or another version",
+  "29": "credit-approval: missing values",
+  "31": "credit-g: used: itself or another version",
+  "32": "pendigits: used: itself or another version",
+  "37": "diabetes: used: itself or another version",
+  "38": "sick: missing values",
+  "44": "spambase: used: itself or another version",
+  "46": "splice: used: itself or another version",
+  "50": "tic-tac-toe: used: itself or another version",
+  "54": "vehicle: used: itself or another version",
+  "151": "electricity: used: itself or another version",
+  "188": "eucalyptus: missing values",
+  "300": "isolet: features",
+  "307": "vowel: 1 or 2 categorical columns",
+  "458": "analcatdata_authorship: identifier or text: BookID",
+  "469": "analcatdata_dmft: features",
+  "554": "mnist_784: rows",
+  "1049": "pc4: used: NASA MDP, as kc2",
+  "1050": "pc3: used: NASA MDP, as kc2",
+  "1053": "jm1: used: NASA MDP, as kc2",
+  "1063": "kc2: used: itself or another version",
+  "1067": "kc1: used: NASA MDP, as kc2",
+  "1068": "pc1: used: NASA MDP, as kc2",
+  "1461": "bank-marketing: rows",
+  "1462": "banknote-authentication: features",
+  "1464": "blood-transfusion-service-center: features",
+  "1468": "cnae-9: features",
+  "1478": "har: features",
+  "1480": "ilpd: 1 or 2 categorical columns",
+  "1485": "madelon: features",
+  "1486": "nomao: used: itself or another version",
+  "1489": "phoneme: features",
+  "1494": "qsar-biodeg: used: itself or another version",
+  "1497": "wall-robot-navigation: used: itself or another version",
+  "1501": "semeion: features",
+  "1510": "wdbc: used: itself or another version",
+  "1590": "adult: rows",
+  "4134": "Bioresponse: features",
+  "6332": "cylinder-bands: missing values",
+  "23381": "dresses-sales: missing values",
+  "23517": "numerai28.6: rows",
+  "40499": "texture: used: itself or another version",
+  "40668": "connect-4: rows",
+  "40670": "dna: features",
+  "40701": "churn: used: itself or another version",
+  "40923": "Devnagari-Script: rows",
+  "40927": "CIFAR_10: rows",
+  "40966": "MiceProtein: missing values",
+  "40975": "car: features",
+  "40978": "Internet-Advertisements: features",
+  "40979": "mfeat-pixel: used: the digits of mfeat-zernike",
+  "40982": "steel-plates-fault: used: itself or another version",
+  "40983": "wilt: features",
+  "40984": "segment: used: itself or another version",
+  "40994": "climate-model-simulation-crashes: used: itself or another version",
+  "40996": "Fashion-MNIST: rows",
+  "41027": "jungle_chess_2pcs_raw_endgame_complete: rows",
+  "46904": "airfoil_self_noise: regression",
+  "46905": "Amazon_employee_access: rows",
+  "46906": "anneal: smallest class",
+  "46907": "Another-Dataset-on-used-Fiat-500: regression",
+  "46908": "APSFailure: rows",
+  "46910": "bank-marketing: rows",
+  "46912": "Bioresponse: features",
+  "46913": "blood-transfusion-service-center: features",
+  "46915": "churn: used: itself or another version",
+  "46917": "concrete_compressive_strength: regression",
+  "46918": "credit-g: used: itself or another version",
+  "46919": "credit_card_clients_default: rows",
+  "46920": "customer_satisfaction_in_airline: rows",
+  "46921": "diabetes: used: itself or another version",
+  "46922": "Diabetes130US: rows",
+  "46923": "diamonds: regression",
+  "46927": "Fitness_Club: features",
+  "46928": "Food_Delivery_Time: regression",
+  "46929": "GiveMeSomeCredit: rows",
+  "46931": "healthcare_insurance_expenses: regression",
+  "46932": "heloc: hidden missing values: FICO's data dictionary codes missing as -7, -8 and -9",
+  "46933": "hiva_agnostic: features",
+  "46934": "houses: regression",
+  "46935": "HR_Analytics_Job_Change_of_Data_Scientists: missing values",
+  "46937": "in_vehicle_coupon_recommendation: hidden missing values: car, Bar, CoffeeHouse, CarryAway, RestaurantLessThan20, Restaurant20To50",
+  "46939": "kddcup09_appetency: rows",
+  "46940": "Marketing_Campaign: missing values",
+  "46941": "maternal_health_risk: features",
+  "46942": "miami_housing: regression",
+  "46949": "physiochemical_protein: regression",
+  "46950": "polish_companies_bankruptcy: missing values",
+  "46952": "qsar-biodeg: used: itself or another version",
+  "46953": "QSAR-TID-11: regression",
+  "46954": "QSAR_fish_toxicity: regression",
+  "46955": "SDSS17: rows",
+  "46958": "splice: used: itself or another version",
+  "46960": "students_dropout_and_academic_success: hidden missing values: Mothers_qualification, Fathers_qualification",
+  "46961": "superconductivity: regression",
+  "46963": "website_phishing: family of PhishingWebsites",
+  "46964": "wine_quality: regression",
+  "46979": "jm1: used: NASA MDP, as kc2",
+  "46980": "MIC: smallest class"
+ }
+}
