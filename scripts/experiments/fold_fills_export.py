@@ -67,6 +67,11 @@ def hidden_mask(frame: pd.DataFrame, cells: pd.DataFrame) -> NDArray[np.bool_]:
     return hidden
 
 
+def computed(scores: Mapping[str, float]) -> dict[str, float]:
+    """The scores without the ones left NaN, so a runner's CSV has an empty cell there and not ``nan``."""
+    return {name: value for name, value in scores.items() if np.isfinite(value)}
+
+
 class _Recorded:
     """An imputer that keeps the frame its last ``impute`` returned, keyed by the hidden mask it was given."""
 
@@ -168,7 +173,7 @@ class FoldScorers:
                 exported = True
             if self.seed is not None:
                 named = {f"baseline/{name}": values for name, values in scored.fills.items()}
-                metrics |= fold_distribution_scores(named, cells, train, test, numerical, naive, self.seed, fold)
+                metrics |= computed(fold_distribution_scores(named, cells, train, test, numerical, naive, self.seed, fold))
             return metrics | dict(extras)
 
         return score

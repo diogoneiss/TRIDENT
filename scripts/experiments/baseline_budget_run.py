@@ -53,7 +53,7 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import _cells, _frame_values  # noqa: E402
-from scripts.experiments.fold_fills_export import fold_preprocessing  # noqa: E402
+from scripts.experiments.fold_fills_export import computed, fold_preprocessing  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.data import build_folds, evaluation_mask, fold_scaled, in_variant_dtypes, load_complete_sibling, prepare_dataset  # noqa: E402
 from src.training.distribution_metrics import ObjectArray, fold_distribution_scores  # noqa: E402
@@ -169,7 +169,7 @@ def _fold(
                     metrics[f"impute/{population}/baseline/{family}{suffix}/{name}"] = score
     for population, (frame, scored) in test.items():
         named = {f"impute/{population}/baseline/{name}": values for name, values in fills[population].items()}
-        metrics |= fold_distribution_scores(named, scored, train, frame, numerical, naive, seed, ordinal)
+        metrics |= computed(fold_distribution_scores(named, scored, train, frame, numerical, naive, seed, ordinal))
     return metrics, choices
 
 

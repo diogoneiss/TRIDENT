@@ -2,7 +2,7 @@
 one run whose CSV is compared with the panel's own ``item_unit``. Nothing here needs a GPU."""
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
 
@@ -12,12 +12,14 @@ import pandas.testing as pdt
 import pytest
 import torch
 
-from scripts.experiments.fold_fills_export import read_fills
+from scripts.backfill_baseline_imputers import recompute_folds
+from scripts.experiments.fold_fills_export import FoldScorers, computed, read_fills
 from scripts.explore import e238_panel
 from src.training import baseline_cache, decoding, distribution_metrics
 from src.training.baseline_cache import BaselineScorer
 from src.training.data import dataset_directory
 from src.training.distribution_metrics import fold_distribution_scores
+from src.training.imputation_baselines import BaselineImputer, KnnImputer
 from src.training.imputation_metrics import CATEGORICAL, NUMERICAL, mean_mode_baselines
 from src.training.runner import run_training
 from src.training.types import DatasetSpec, Hyperparameters, RuntimeOptions, TrainingRequest
@@ -51,6 +53,7 @@ def test_the_mean_mode_scores_one_the_truth_zero_and_a_failure_only_its_own_cell
     assert scores["mean/dist_score"] == pytest.approx(1.0) and scores["mean/sw_score"] == pytest.approx(1.0)
     assert scores["truth/dist_score"] == 0.0 and scores["truth/sw_score"] == 0.0
     assert all(np.isnan(scores[f"{name}/{score}"]) for name in ("short", "nan") for score in ("dist_score", "sw_score"))
+    assert list(computed(scores)) == ["mean/dist_score", "mean/sw_score", "truth/dist_score", "truth/sw_score"]
     said = capsys.readouterr().out
     assert said.count("left empty") == 4 and "seed 11 fold 1 induced: short/sw_score left empty: " in said
 
@@ -129,6 +132,22 @@ def _matches_the_panel(variant: str, run: Path) -> None:
     assert compared == 5 * 2 * (len(CLASSICS) + 2)
 
 
+def _offline_agrees(variant: str, run: Path) -> None:
+    """An offline runner's CSV row (``FoldScorers`` with the folds' seed) against the run's own columns."""
+    def fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
+        imputer = KnnImputer(numerical, categorical, n_neighbors=5)
+        imputer.fit(train)
+        return [imputer], {}
+
+    scorers = FoldScorers(fit, 5, None, variant, seed=SEED)
+    folds = recompute_folds(variant, SEED, 5, 0.2, [], fold_scorer=scorers, on_fold=scorers.on_fold, fold_preprocessing="fold")
+    raw = pd.read_csv(run / "metrics" / "raw_fold_metrics.csv").set_index("fold")
+    stem = f"impute/{e238_panel.population(variant)}/baseline/knn5"
+    for fold, metrics in folds.items():
+        for score in ("dist_score", "sw_score"):
+            assert metrics[f"{stem}/{score}"] == pytest.approx(raw.at[fold, f"{stem}/{score}"], rel=1e-6)
+
+
 @pytest.mark.integration
 @pytest.mark.parametrize("variant", ["kc2_60nan", "credit-g_60nan", "mimic-sofa_natural"])
 def test_a_runs_columns_are_the_panels_own(variant: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -138,6 +157,7 @@ def test_a_runs_columns_are_the_panels_own(variant: str, tmp_path: Path, monkeyp
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
     first = _run(variant, tmp_path / "a")
     _matches_the_panel(variant, first)
+    _offline_agrees(variant, first)
     (tmp_path / "b").mkdir()
     (tmp_path / "a" / "cache").rename(tmp_path / "b" / "cache")
     monkeypatch.setattr(BaselineScorer, "_fitted", lambda *args: pytest.fail("a hit fitted an imputer"))

@@ -37,6 +37,7 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
+from scripts.experiments.fold_fills_export import computed  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.baseline_cache import BaselineScorer  # noqa: E402
 from src.training.distribution_metrics import fold_distribution_scores  # noqa: E402
@@ -75,9 +76,9 @@ def _factory(variant: str, seed: int):  # type: ignore[no-untyped-def]
 
         def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
             known, fresh = cached.score(test, cells, naive, (seed, fold)), score_baselines(arms, test, cells, naive)
-            metrics = {key: float(value) for key, value in (known.metrics | known.distribution | fresh.metrics).items()}
+            metrics = {key: float(value) for key, value in (known.metrics | computed(known.distribution) | fresh.metrics).items()}
             named = {f"baseline/{name}": values for name, values in fresh.fills.items()}
-            metrics |= fold_distribution_scores(named, cells, train, test, numerical, naive, seed, fold)
+            metrics |= computed(fold_distribution_scores(named, cells, train, test, numerical, naive, seed, fold))
             return metrics | diagnostics
 
         return score
