@@ -12,6 +12,7 @@
 - **Expected from the earlier tables:** ahead of MaCoDE (E238: 39/9/0 on Block 1), of GAIN (E253: 44/4/0) and of ReMasker (E238: 16/0/0 on Block 2); no call on HyperImpute (E242: p 0.052, 21/20/7), which was ahead on
   `dist_score` and `sw_score` by count.
 - **A timing test ran first:** MaCoDE for at most 25 epochs a fit on six of the tables and ReMasker for at most 6 on the four numerical ones, fold 1 of `40nan`, seed 1. It printed seconds, memory and whether the fills were finite; no score was computed.
+- **HyperImpute and GAIN were tried too** (17:12 GMT-3), fold 1 of `taiwan-bankruptcy_60nan` and `online-shoppers_60nan`, seed 1, in a directory apart: all four ended ok, in 23 to 227 s. No score was computed.
 
 ## Arms
 
