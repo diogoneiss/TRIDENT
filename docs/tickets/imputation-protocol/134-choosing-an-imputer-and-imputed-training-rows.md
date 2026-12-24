@@ -1,6 +1,6 @@
 # 134: choosing an imputer from observed cells, and classifiers trained on imputed rows (E267, E268)
 
-- **Status:** registered 2026-12-24 GMT-3, before either analysis was read. E267 read the same day at 18:45 GMT-3; E268 waits for the user's go.
+- **Status:** registered 2026-12-24 GMT-3, before either analysis was read. E267 read the same day at 18:45 GMT-3; E268 ran from `5121476` with the user's go (192 units, 0 failed) and was read at 19:52 GMT-3.
 - **Why:** two suggestions of the article draft's reviewer, relayed by the user on 2026-12-24 as X44 and X45, who then approved registering both. The Wiki's own text for them is not on medusa1, so the rules below are the agent's.
 - **Both are descriptive.** Every `impute_score` used here on the hidden cells had been read before (E237, E238, E262 to E264), and so had the fills' readings by classifiers trained on complete rows (E238, E252, E258, E265). No default changes on their account.
 - The reviewer's X43 is [133](133-learned-imputers-on-new-tables.md) (E266). X42, the shuffled control under MAR and MNAR, is not registered: Block 3 already has it on four tables.
@@ -41,6 +41,15 @@ Until now the classifiers trained on complete rows and only the test fold was im
 - **Measures:** macro-F1 and PR-AUC. B2 minus each method with both sides imputed; each method's loss from training on its fills instead of complete rows; medians and Nadeau–Bengio tallies at 1/4. No call.
 - **Before registering**, units were run to time the script. They printed seconds only, and their CSVs are deleted unread and rerun.
 - **Runs** on medusa1's CPU, after the user sees the time estimate.
+
+### Outcome of E268 (2026-12-24 19:52 GMT-3, [report](../../reports/e268-imputed-training-rows.md))
+
+- **The standing holds when the training rows are imputed too.** Under MCAR, MAR and self-masking B2 is level with or ahead of every imputer but TabPFN v2, which is slightly ahead (macro-F1 −0.000 to −0.017 in 19 of 20 medians, +0.004 in the other; most variants without a difference).
+- **For gradient-boosted trees, B2's fills bring no clear gain over no imputation:** macro-F1 +0.005 (2/10/0), −0.003 (2/8/2), +0.005 (2/10/0), +0.000 (1/11/0) and −0.002 (1/6/1) at MCAR 20/60, MAR 20/60 and self-masking. Under censoring imputing costs 0.069 (0/1/7): the gap itself is informative there.
+- **Training on complete rows overstated the loss under MNAR.** With imputed training rows B2 gains 0.38 to 0.48 of macro-F1 under censoring, and its distance from the complete table there is 0.10 to 0.14, not the 0.52 E265 printed for the forest.
+  not-MIWAE's lead over B2 under censoring, 0.104 in E265 (1/2/5), is 0.013 here (0/6/2). E265 describes a classifier trained on complete data only.
+- **Under censoring** TabPFN v2 is ahead of B2 (−0.021 to −0.034 of macro-F1), and for the forest so is the mean/mode fill (−0.043, 0/4/4).
+- **The join's check:** kNN-10 and HGB read alike whether the training fills are joined over folds or made by the fold's own imputer, except under censoring, where HGB's joined fills read 0.011 to 0.023 lower. Differences of that size there are not evidence.
 
 ## To run
 
