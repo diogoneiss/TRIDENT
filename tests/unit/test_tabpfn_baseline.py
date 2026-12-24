@@ -8,8 +8,10 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from src.training.tabpfn_baseline import TabPFNImputer
+from src.training import tabpfn_baseline
+from src.training.tabpfn_baseline import TabPFNImputer, fit_tabpfn_imputers
 
 
 class _Fake:
@@ -138,3 +140,15 @@ def test_the_frames_own_gaps_ride_along_so_the_induced_call_needs_no_pass_of_its
     # The stacked predict held a's gap rows under the gaps-only view: b observed there.
     asked_a = log[0].predicted[0]
     assert len(asked_a) == 2 and not np.isnan(asked_a[:, 0]).any()
+
+
+def test_only_a_named_newer_version_lifts_v2s_caps(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = 11_000
+    frame = pd.DataFrame({"a": np.arange(rows, dtype=float), "x": [f"c{i % 12:02d}" for i in range(rows)]})
+    fits: dict[str, list[_Fake]] = {"v2": [], "v3.5": []}
+    monkeypatch.setattr(tabpfn_baseline, "tabpfn_factory", lambda device, version: _factory(fits[version]))
+    fit_tabpfn_imputers(frame, ["a"], ["x"])
+    fit_tabpfn_imputers(frame, ["a"], ["x"], "v3.5")
+    assert [len(fake.fit_y) for fake in fits["v2"]] == [10_000, 11_000 // 12 * 10 + 8], "10,000 rows; the 10 commonest classes"
+    assert [len(fake.fit_y) for fake in fits["v3.5"]] == [rows, rows]
+    assert len(np.unique(fits["v3.5"][1].fit_y)) == 12

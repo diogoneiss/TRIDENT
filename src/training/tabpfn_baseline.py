@@ -33,6 +33,9 @@ imported only when an imputer is fitted, so the rest of the project never needs 
     fills.
 - **Fixed settings:** 8 estimators (v2's default, named so that no wide-table rule raises it),
   ``random_state`` 0, the GPU when there is one.
+- **A newer version, opt-in (2026-12-24):** ``version="v3.5"`` takes that checkpoint at its own defaults, and the two caps, which
+  are v2's limits, are lifted. Its weights are gated (tabpfn-3-5-license-v1.0: research yes, commercial use no) and are looked for
+  under ``TABPFN_MODEL_CACHE_DIR`` like v2's. Every caller that names no version gets v2.
 - **Random streams:** everything runs inside ``torch.random.fork_rng``, with numpy's global
   stream saved and restored, so the streams every seeded result depends on are untouched (ADR
   0007 decision 6).
@@ -64,20 +67,27 @@ PREDICT_ROWS = 5_000
 _NOT_A_CLASS = {"nan", "[MASK]", "[NULL]"}
 
 Kind = Literal["regressor", "classifier"]
+Version = Literal["v2", "v3.5"]
 # Builds one unfitted estimator: its kind and the positions of its categorical features.
 Factory = Callable[[Kind, list[int]], Any]
 
 
 def tabpfn_v2_factory(device: str) -> Factory:
     """The real estimators, TabPFN v2's checkpoints, imported on first use."""
+    return tabpfn_factory(device, "v2")
+
+
+def tabpfn_factory(device: str, model: Version) -> Factory:
+    """The real estimators of one version's checkpoints, imported on first use."""
     tabpfn = importlib.import_module("tabpfn")
-    version = importlib.import_module("tabpfn.constants").ModelVersion.V2
+    version = importlib.import_module("tabpfn.constants").ModelVersion(model)
+    estimators = N_ESTIMATORS if model == "v2" else "auto"
 
     def build(kind: Kind, categorical: list[int]) -> Any:
         estimator = tabpfn.TabPFNRegressor if kind == "regressor" else tabpfn.TabPFNClassifier
         return estimator.create_default_for_version(
             version,
-            n_estimators=N_ESTIMATORS,
+            n_estimators=estimators,
             categorical_features_indices=categorical or None,
             device=device,
             random_state=TABPFN_SEED,
@@ -103,12 +113,14 @@ class TabPFNImputer:
         numerical_columns: Sequence[str],
         categorical_columns: Sequence[str],
         factory: Factory | None = None,
-        context_rows: int = CONTEXT_ROWS,
+        context_rows: int | None = CONTEXT_ROWS,
+        max_classes: int | None = MAX_CLASSES,
     ) -> None:
         self._numerical = list(numerical_columns)
         self._categorical = list(categorical_columns)
         self._factory = factory
         self._context_rows = context_rows
+        self._max_classes = max_classes
         self._order: list[str] = []
         self._classes: dict[str, list[str]] = {}
         self._fitted: dict[str, _Column] = {}
@@ -159,10 +171,10 @@ class TabPFNImputer:
         features = [k for k in range(len(self._order)) if k != j]
         if not len(observed) or not features or (categorical and len(np.unique(target)) < 2):
             return _Column(None, constant, features)
-        if categorical and len(codes) > MAX_CLASSES:
-            commonest = codes[np.argsort(-counts, kind="stable")[:MAX_CLASSES]]
+        if categorical and self._max_classes is not None and len(codes) > self._max_classes:
+            commonest = codes[np.argsort(-counts, kind="stable")[:self._max_classes]]
             observed = observed[np.isin(target, commonest)]
-        if len(observed) > self._context_rows:
+        if self._context_rows is not None and len(observed) > self._context_rows:
             chosen = np.random.default_rng(TABPFN_SEED + j).choice(observed, self._context_rows, replace=False)
             observed = np.sort(chosen)
         positions = [p for p, k in enumerate(features) if self._order[k] in self._classes]
@@ -245,8 +257,13 @@ def fit_tabpfn_imputers(
     train_frame: pd.DataFrame,
     numerical_columns: Sequence[str],
     categorical_columns: Sequence[str],
+    version: Version = "v2",
 ) -> list[BaselineImputer]:
-    """TabPFN v2, fit on this fold's training split. Once per fold."""
-    imputer = TabPFNImputer(numerical_columns, categorical_columns)
+    """TabPFN, fit on this fold's training split. Once per fold."""
+    if version == "v2":
+        imputer = TabPFNImputer(numerical_columns, categorical_columns)
+    else:
+        factory = tabpfn_factory("cuda" if torch.cuda.is_available() else "cpu", version)
+        imputer = TabPFNImputer(numerical_columns, categorical_columns, factory, context_rows=None, max_classes=None)
     imputer.fit(train_frame)
     return [imputer]
