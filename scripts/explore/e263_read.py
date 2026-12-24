@@ -352,9 +352,9 @@ def item_unit(task: Task) -> Result:
             metrics = score_cells(cells[KEYS].assign(imputed=values), naive).metrics
             record = float(records[method].loc[k])
             verdict, drift = panel.gate(metrics["impute_score"], record)
-            if verdict == "excluded" and not panel.unstable_ice(method, item.variant, drift):
+            if verdict == "excluded":
                 result.problems.append(f"{name} fold {k}: {LABEL[method]}'s fills do not rescore to the record within {panel.ABS}")
-            elif verdict != "ok":
+            elif verdict == "flagged":
                 drifts[method] = max(drift, drifts.get(method, 0.0))
             rows[method, k] = {"variant": item.variant, "method": method, "seed": item.seed, "fold": k, "impute_score": record,
                                "mae_num_z": metrics.get("mae_num_z", np.nan), "dist_score": np.nan, "sw_score": np.nan,
@@ -654,7 +654,7 @@ def assemble(study: str, results: Sequence[Result], manifest: Mapping[str, Any],
     return "\n\n".join([
         header, "These tables and seeds were read under MCAR (E236 to E242, E253) and B2 was chosen knowing part of that; the gaps are new.", coverage_text,
         "Every check passed: mean/mode of every offline CSV equal to the B2 run's (rel 1e-6); every ledger the gaps of its rebuilt fold, with the complete table's values; every fills "
-        "file on the ledger's cells; every fill, the refitted classics' against the B2 run's record, rescoring within 0.005 (ICE on `splice` is listed whatever its drift: its fit depends on the BLAS threads)"
+        "file on the ledger's cells; every fill, the refitted classics' against the B2 run's record, rescoring within 0.005"
         + ("; both variants of a MAR pair on the same rows." if study == "e263" else ".") + (" Beyond rel 1e-6, so read but listed:" if flagged else " None is beyond rel 1e-6."),
         *([markdown(["method", "item", "largest fold drift of `impute_score`"], flagged)] if flagged else []),
         "Fewer than 15 fold pairs:", short_pairs(frame, study), body]).replace("—", "-") + "\n", 0  # e236_read's sign for no value

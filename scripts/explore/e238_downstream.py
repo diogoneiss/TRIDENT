@@ -107,7 +107,7 @@ from scripts.experiments.report_common import table_of, verdict  # noqa: E402
 from scripts.experiments.sliced_run import _ledger  # noqa: E402
 from scripts.explore import e238_panel  # noqa: E402
 from scripts.explore.e236_read import PRIMARY, SECONDARY, SEEDS, last_status, level_of, numerical_only, runs_with_spare  # noqa: E402
-from scripts.explore.e238_panel import ABS, FOLDS, REL, Item, _folds_complete, b2_complete, fills_dir, gate, provenance, unstable_ice  # noqa: E402
+from scripts.explore.e238_panel import ABS, FOLDS, REL, Item, _folds_complete, b2_complete, fills_dir, gate, provenance  # noqa: E402
 from scripts.explore.e238_read import B2_ARMS  # noqa: E402
 from scripts.explore.report import DEFAULT_ROOT, finished_runs, markdown, nadeau_bengio_interval  # noqa: E402
 from src.embedder import as_category_strings  # noqa: E402
@@ -277,9 +277,9 @@ def classics_drift(files: Mapping[str, tuple[Path, Path]], run_dir: Path) -> dic
         key = f"{P}/baseline/{method}/impute_score"
         refit = pd.read_csv(files[method][1]).set_index("fold")[key]
         gates = [gate(float(refit.loc[k]), float(inside[key].loc[k])) for k in FOLDS]
-        if any(verdict_ == "excluded" and not unstable_ice(method, run_dir.parent.name, apart) for verdict_, apart in gates):
+        if any(verdict_ == "excluded" for verdict_, _ in gates):
             raise ValueError(f"{method}: a refit's score is more than {ABS} from the one inside {run_dir.parents[2].name}'s B2 run, or not finite")
-        if any(verdict_ != "ok" for verdict_, _ in gates):
+        if any(verdict_ == "flagged" for verdict_, _ in gates):
             found[method] = max(apart for _, apart in gates)
     return found
 

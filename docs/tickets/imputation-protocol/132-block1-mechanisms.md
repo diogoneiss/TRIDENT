@@ -90,10 +90,10 @@ The rules above stand. `scripts/explore/e263_read.py` needed these choices, whic
 - **Where B2 runs.** The cluster's B2 lots are slow (11 of 186 cells by 09:43), so medusa1 also runs them, to `e263-b2-medusa1`, from the ends of the same lists, once its cards
   are free (the user's word, 24/12: move the work here or run it on both). The settings are the lists' own.
 - **Which copy counts:** the cluster's whenever its last word on the cell is `done`, else medusa1's. No score takes part in the choice.
+- **When:** the reads and E265 start only once no B2 job of these lists is alive on either machine, so the choice of copy cannot change between them.
 - **BLAS threads:** medusa1's cells use `OPENBLAS_NUM_THREADS=2`, as E263's classics did; the cluster's use 4, or 2 for a job sent with that change.
 - **ICE on `splice` is unstable.** Refits of `splice_marf_60nan` (s7003, fold 1, 600 rows) at 2 and 4 threads agree in every cell; at 1 thread 7,113 of 36,000 differ. Another CPU may do
-  the same. The rule "a refitted classic more than 0.005 from the B2 run's record stops the read" therefore does not hold for ICE on `splice`: its drift is listed, whatever its size.
-  `impute_score` stays the B2 run's record; `dist_score`, `sw_score`, MAE and the downstream use the refit's fills. `texture`'s linear fills agree at 1 and 4 threads (to 1e-14).
+  the same, which was not measured. The rule stands: a refitted classic more than 0.005 from the B2 run's record stops the read before any score is shown. `texture`'s linear fills agree at 1 and 4 threads (to 1e-14).
 
 ## Outcome
 
