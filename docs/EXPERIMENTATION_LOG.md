@@ -306,6 +306,7 @@ fails when an entry has no row or a row no entry.
 | E267 | Can an imputer be chosen by hiding observed cells, under each mechanism (X44)? | 2026-12-24 | done | Descriptive: yes under MCAR from 40nan and under both MNAR (regret 0.4–1.3%), not under MAR (3.7–3.9%); never worse than always-B2; always TabPFN v2 has the lowest regret under MCAR and MAR |
 | E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | done | Descriptive: B2 stays level with or ahead of every imputer but TabPFN v2 outside censoring; no clear gain over no imputation for boosted trees (−0.069 F1 under censoring); E265's loss under censoring was mostly the complete-row training |
 | E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
+| E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 | in progress | |
 
 ## Entries
 
@@ -7900,3 +7901,13 @@ fails when an entry has no row or a row no entry.
 - **Results:** 216 of 216 runs. The control's `dist_score` is 0.000 at every level and its `impute_score` 1.28–1.41 (0.77 under censoring). Its median `sw_score`: 0.77 and 0.49 under MAR at 20 and 60nan, 0.39 under self-masking, 0.13 under censoring. It beats B2 on `sw_score` on the same 6 of 12 tables under MAR and matched MCAR, and on 8 of 8 under censoring.
 - **Conclusion:** The distribution scores go beside `impute_score`, never in its place, with the control's line printed. Under censoring no imputer reaches the hidden tail. Report: `docs/reports/e269-shuffled-control.md`.
 - **Sources:** ticket [135](tickets/imputation-protocol/135-shuffled-control-mar-mnar.md); `scripts/explore/e269_read.py`.
+
+### E270 · TabPFN v3.5 against v2, and B2 against v3.5 (registered 2026-12-24 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** v3.5 ahead of v2 on most tables, by a few percent, and B2 behind v3.5 under MCAR.
+- **Scenarios:** v3.5 in v2's column-wise wrapper, 8 estimators, without v2's caps, seeds 7001–7003. Stage 1: Block 1's 12 tables at MCAR 20 to 80nan (144 items). Stage 2: X37's eight tables, 44 variants (132). Stage 3: MAR at 20 and 60nan, self-masking and censoring at 60nan (120). B2 and v2 are not rerun. Code: `feat/tabpfn-v35` at `c9a66c9`.
+- **Measures and decision rule:** `impute_score`. Stage 1, and again stage 2 on its MCAR variants: P1, v3.5 against v2; P2, B2 against v3.5; two-sided Wilcoxon over tables, Holm over the two. An ordering is general only when both stages call it. Mechanisms: E236's tally rule per level. Beside, without a call: MAE, macro-F1, `dist_score`, `sw_score` with the shuffled control. One read a stage.
+- **Results:** pending.
+- **Conclusion:** pending.
+- **Sources:** ticket [136](tickets/imputation-protocol/136-tabpfn-v2-vs-v35.md); `scripts/explore/e270_read.py`.
