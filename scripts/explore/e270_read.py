@@ -1,9 +1,10 @@
 """E270's read (ticket imputation-protocol/136): TabPFN v3.5 against v2, and B2 against v3.5. One read a stage.
 
-    uv run --python 3.11 python -B scripts/explore/e270_read.py coverage | read <1|2|3> | selftest
+    uv run --python 3.11 python -B scripts/explore/e270_read.py coverage | read <1|2|3> [<FAILED item>...] | selftest
 
 Run from the checkout root with ``TRIDENT_DATASETS_ROOT`` set and everything committed. Prints Markdown. ``E270_PROCESSES``
-(default 16), one BLAS thread each. Exit 3 while a v3.5 item of the stage is neither here nor FAILED; no score is printed then.
+(default 16), one BLAS thread each. Exit 3, with no score printed, while a v3.5 item of the stage is open, or FAILED and not named on the
+command line (naming it says its failure was explained). A variant missing an item leaves the read.
 
 Stage 1: Block 1's 12 tables, MCAR 20 to 80nan. Stage 2: X37's eight tables. Stage 3: MAR at 20 and 60nan (12 tables),
 self-masking and censoring at 60nan (8). B2's runs and v2's CSVs and fills are E237's, E238's, E262's, E261's, E263's and E264's.
@@ -32,6 +33,7 @@ import pandas as pd  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
+from scripts.experiments.fold_fills_export import read_fills  # noqa: E402
 from scripts.experiments.report_common import holm, table_of  # noqa: E402
 from scripts.explore import e236_read as e, e238_panel as panel, e262_read as x37  # noqa: E402
 from scripts.explore.e238_downstream import e265_sources  # noqa: E402
@@ -48,6 +50,7 @@ STAGES: dict[int, dict[str, list[str]]] = {
 NAMES = {"b2": "B2", "v2": "TabPFN v2", "v35": "TabPFN v3.5", "shuffled": "shuffled truth"}
 PAIRS = (("v35", "v2"), ("b2", "v35"), ("b2", "v2"))  # the third was read before; it is printed for reference
 RECORDED, DISTANCES = ("impute_score", "mae_num_z", "macro_f1_cat"), ("dist_score", "sw_score")
+SHOWN = [(s, m) for s in DISTANCES for m in NAMES if (s, m) != ("dist_score", "shuffled")]
 CAPPED = ("good-customer", "online-shoppers")  # columns over v2's ten classes
 LEAST = {1: (12, 44), 2: (8, 30)}  # tables and MCAR variants a primary needs
 
@@ -64,7 +67,7 @@ def new(item: panel.Item, root: Path) -> tuple[Path, Path] | None:
     """v3.5's fills directory and record of an item that is whole: five folds in the CSV and five fills files."""
     for home in HOMES:
         record = root / home / "tabpfn" / f"{item.name}.csv"
-        if record.exists() and len(pd.read_csv(record, usecols=["fold"])) == 5 and all(
+        if record.exists() and sorted(pd.read_csv(record, usecols=["fold"])["fold"]) == [1, 2, 3, 4, 5] and all(
                 (record.parent / "fills" / f"{item.name}_fold{k}.csv").exists() for k in range(1, 6)):
             return record.parent / "fills", record
     return None
@@ -108,7 +111,7 @@ def unit(task: Task) -> tuple[pd.DataFrame, list[str]]:
     raw, old, mine = (pd.read_csv(path).set_index("fold").sort_index()
                       for path in (task.run / "metrics" / "raw_fold_metrics.csv", task.v2[1], task.v35[1]))
     problems = [f"{item.name}: {name}'s mean/mode {score} is not the run's" for name, frame in (("v2", old), ("v3.5", mine))
-                for score in ("mae_num_z", "acc_cat") if (key := f"{stem}/baseline/mean_mode/{score}") in raw
+                for score in e.MEAN_MODE if (key := f"{stem}/baseline/mean_mode/{score}") in raw
                 and not (key in frame and np.allclose(raw[key], frame[key], rtol=1e-6, atol=0.0, equal_nan=True))]
     out = pd.DataFrame({"variant": item.variant, "seed": item.seed, "fold": raw.index}).set_index("fold", drop=False)
     for method, frame, prefix in (("b2", raw, stem), ("v2", old, f"{stem}/baseline/tabpfn"), ("v35", mine, f"{stem}/baseline/tabpfn")):
@@ -116,6 +119,12 @@ def unit(task: Task) -> tuple[pd.DataFrame, list[str]]:
             out[f"{method}/{score}"] = frame[f"{prefix}/{score}"] if f"{prefix}/{score}" in frame else np.nan
         if not np.isfinite(out[f"{method}/impute_score"]).all():
             problems.append(f"{item.name}: {method} has a fold without impute_score")
+    if np.array_equal(out["v35/impute_score"], out["v2/impute_score"]):
+        problems.append(f"{item.name}: v3.5's scores are v2's, the version was not set")
+    for k in raw.index:
+        why = panel.aligned(panel.read_ledger(task.run, k, panel.population(item.variant)), read_fills(task.v35[0] / f"{item.name}_fold{k}.csv"), "tabpfn")[1]
+        if why:
+            problems.append(f"{item.name} fold {k} v3.5: {why}")
     scored = panel.item_unit(panel.Task(item, task.run, {"tabpfn": task.v2[0]}, panel.load(item.variant)))
     problems += scored.problems + [f"{item.name} fold {r.fold} {r.method}: {r.check1}" for r in scored.rows if r.check1]
     for row in scored.rows:
@@ -167,9 +176,9 @@ def render(stage: int, arm: e.Arm, dropped: Sequence[str], failed: Sequence[str]
                     t = e.across(p, score)
                     table.append([name, f"{NAMES[a]} against {NAMES[b]}", f"`{score}`", str(t.tables), f"{t.median:+.1%}", f"{t.p:.3g}", tally(p)])
     out.append("## 4. Every score, no call (p uncorrected)\n\n" + markdown(["variants", "A against B", "score", "tables", "median gap", "p", "better / none / worse"], table))
-    out.append("## 5. The distribution scores beside the shuffled control (E269)\n\nMedian over variants. The control has the right distributions and the wrong rows.\n\n" + markdown(
-        ["variants", *(f"{NAMES[m]}, `{s}`" for s in DISTANCES for m in ("b2", "v2", "v35", "shuffled"))],
-        [[name, *(f"{np.median([arm[v][f'{m}/{s}'].mean() for v in variants if v in arm]):.3f}" for s in DISTANCES for m in ("b2", "v2", "v35", "shuffled"))]
+    out.append("## 5. The distribution scores beside the shuffled control (E269)\n\nMedian over variants. The control has the right distributions and the wrong rows; its `dist_score` is 0 (E269).\n\n" + markdown(
+        ["variants", *(f"{NAMES[m]}, `{s}`" for s, m in SHOWN)],
+        [[name, *(f"{np.median([arm[v][f'{m}/{s}'].mean() for v in variants if v in arm]):.3f}" for s, m in SHOWN)]
          for name, variants in groups.items() if any(v in arm for v in variants)]))
     every = {k: pairs(arm, *k, "impute_score", list(arm)) for k in PAIRS[:2]}
     out.append("## 6. Per variant, `impute_score`\n\n" + markdown(["variant", "B2", "TabPFN v2", "TabPFN v3.5", "v3.5 against v2", "B2 against v3.5"], [
@@ -182,6 +191,9 @@ def assemble(units: Sequence[tuple[pd.DataFrame, list[str]]]) -> tuple[e.Arm, li
     dropped = [p for _, problems in units for p in problems]
     bad = {str(frame["variant"].iloc[0]) for frame, problems in units if problems}
     whole = pd.concat([frame for frame, _ in units], ignore_index=True)
+    short = {str(v) for v, n in whole.groupby("variant")["seed"].nunique().items() if n < len(e.SEEDS)}
+    dropped += [f"{v}: a seed is missing" for v in sorted(short)]
+    bad |= short
     return {str(v): g.drop(columns="variant").reset_index(drop=True) for v, g in whole.groupby("variant") if v not in bad}, dropped
 
 
@@ -209,8 +221,9 @@ def selftest() -> None:
         if stage != 1:
             assert "TabPFN v3.5 against TabPFN v2: **SUPPORTED**" in text and "B2 against TabPFN v3.5: **REFUTED**" in text
         units[0] = (units[0][0], ["x: broken"])
-        less, dropped = assemble(units)
-        assert len(less) == len(arm) - 1 and "Left out: x: broken" in render(stage, less, dropped, [], "h")
+        less, dropped = assemble(units[:-1])  # and the last variant lacks a seed
+        text = render(stage, less, dropped, [], "h")
+        assert len(less) == len(arm) - 2 and "Left out: x: broken; " in text and "a seed is missing" in text
     print("selftest ok")
 
 
@@ -223,7 +236,7 @@ def main(argv: Sequence[str]) -> int:
             tasks, failed, still = tasks_of(stage, DEFAULT_ROOT)
             print(f"stage {stage}: {len(tasks)} whole, {len(failed)} FAILED, {len(still)} open")
         return 0
-    if len(argv) != 2 or argv[0] != "read" or argv[1] not in ("1", "2", "3"):
+    if len(argv) < 2 or argv[0] != "read" or argv[1] not in ("1", "2", "3"):
         sys.exit(__doc__)
     stage = int(argv[1])
     if subprocess.run(["git", "status", "--porcelain", "--", "scripts", "src", "docs/tickets"], capture_output=True, text=True, check=True, cwd=REPO).stdout:
@@ -231,6 +244,9 @@ def main(argv: Sequence[str]) -> int:
     tasks, failed, still = tasks_of(stage, DEFAULT_ROOT)
     if still:
         print(f"NOT READ: {len(still)} items open, e.g. {still[:4]}", file=sys.stderr)
+        return 3
+    if set(failed) != set(argv[2:]):
+        print(f"NOT READ: FAILED items {sorted(failed)}; explain them, then name them on the command line", file=sys.stderr)
         return 3
     processes = int(os.environ.get("E270_PROCESSES", "16"))
     with ProcessPoolExecutor(processes) as pool:

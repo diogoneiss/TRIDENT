@@ -7906,7 +7906,7 @@ fails when an entry has no row or a row no entry.
 
 - **Status:** in progress
 - **Hypothesis:** v3.5 ahead of v2 on most tables, by a few percent, and B2 behind v3.5 under MCAR.
-- **Scenarios:** v3.5 in v2's column-wise wrapper, 8 estimators, without v2's caps, seeds 7001–7003. Stage 1: Block 1's 12 tables at MCAR 20 to 80nan (144 items). Stage 2: X37's eight tables, 44 variants (132). Stage 3: MAR at 20 and 60nan, self-masking and censoring at 60nan (120). B2 and v2 are not rerun. Code: `feat/tabpfn-v35` at `c9a66c9`.
+- **Scenarios:** v3.5 in v2's column-wise wrapper, 8 estimators, without v2's caps, seeds 7001–7003. Stage 1: Block 1's 12 tables at MCAR 20 to 80nan (144 items). Stage 2: X37's eight tables, 44 variants (132). Stage 3: MAR at 20 and 60nan, self-masking and censoring at 60nan (120). B2 and v2 are not rerun. Code: `feat/tabpfn-v35` at `ce40408` (amended before any item ran).
 - **Measures and decision rule:** `impute_score`. Stage 1, and again stage 2 on its MCAR variants: P1, v3.5 against v2; P2, B2 against v3.5; two-sided Wilcoxon over tables, Holm over the two. An ordering is general only when both stages call it. Mechanisms: E236's tally rule per level. Beside, without a call: MAE, macro-F1, `dist_score`, `sw_score` with the shuffled control. One read a stage.
 - **Results:** pending.
 - **Conclusion:** pending.
