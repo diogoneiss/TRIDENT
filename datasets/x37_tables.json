@@ -5,6 +5,23 @@
  },
  "seed": 20261224,
  "per_stratum": 4,
+ "chosen": {
+  "N": [
+   "first-order-theorem-proving",
+   "satimage",
+   "GesturePhaseSegmentationProcessed",
+   "taiwanese_bankruptcy_prediction"
+  ],
+  "C": [
+   "E-CommereShippingData",
+   "Bank_Customer_Churn",
+   "Is-this-a-good-customer",
+   "online_shoppers_intention"
+  ]
+ },
+ "withdrawn": {
+  "PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected"
+ },
  "order": {
   "N": [
    {

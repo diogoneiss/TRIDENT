@@ -11,7 +11,7 @@ Pool: OpenML-CC18 (study 99) and TabArena-v0.1 (study 457). A table is eligible 
   6. purely numerical (stratum N, no nominal column) or with at least 3 categorical ones (stratum C, E197's rule);
   7. of two tables of one family in the pool, the lower OpenML ID (``FAMILY``).
 Draw: each stratum sorted by OpenML ID, permuted by ``default_rng(SEED)`` (N first, then C), its first four taken. The rest of
-each order is the reserve list, used in order if a table fails when it is built.
+each order is the reserve list, used in order if a table fails when it is built or is withdrawn (``WITHDRAWN``, after the draw).
 """
 import json
 import re
@@ -34,6 +34,7 @@ SIBLINGS = {"kc1": "NASA MDP, as kc2", "pc1": "NASA MDP, as kc2", "pc3": "NASA M
 CODED = {"heloc": "FICO's data dictionary codes missing as -7, -8 and -9"}
 HIDDEN = {"?", "unknown", "na", "n/a", "nan", "none", "missing", "null", ""}
 FAMILY = {"website_phishing": "PhishingWebsites"}
+WITHDRAWN = {"PhishingWebsites": "by the user on 2026-12-24, after the draw and before any download; many repeated rows were expected"}
 ID = re.compile(r"(^|_)id$|(?<=[a-z])ID$")
 
 
@@ -94,14 +95,15 @@ def main() -> None:
     for s in "NC":
         members = [p for p in pool if p["stratum"] == s]
         order[s] = [members[i] for i in rng.permutation(len(members))]
+    chosen = {s: [p["name"] for p in members if p["name"] not in WITHDRAWN][:PER_STRATUM] for s, members in order.items()}
     for p in pool:
         print(f"{p['did']:>6} {p['name']:<42} {p['refused'] or 'eligible, stratum ' + str(p['stratum'])}")
     for s, members in order.items():
         print(f"\nstratum {s}, {len(members)} eligible, seed {SEED}:")
-        for k, p in enumerate(members):
-            print(f"  {'CHOSEN ' if k < PER_STRATUM else 'reserve'} {p['did']:>6} {p['name']:<40} rows {p['rows']:>6} num {p['numerical']:>3} cat {p['categorical']:>3} "
+        for p in members:
+            print(f"  {'CHOSEN ' if p['name'] in chosen[s] else 'out    ' if p['name'] in WITHDRAWN else 'reserve'} {p['did']:>6} {p['name']:<40} rows {p['rows']:>6} num {p['numerical']:>3} cat {p['categorical']:>3} "
                   f"classes {p['classes']:>2} {p['licence']} {p['suites']}")
-    RECORD.write_text(json.dumps({"suites": SUITES, "seed": SEED, "per_stratum": PER_STRATUM, "order": order,
+    RECORD.write_text(json.dumps({"suites": SUITES, "seed": SEED, "per_stratum": PER_STRATUM, "chosen": chosen, "withdrawn": WITHDRAWN, "order": order,
                                   "refused": {str(p["did"]): f"{p['name']}: {p['refused']}" for p in pool if p["refused"]}}, indent=1) + "\n")
 
 
