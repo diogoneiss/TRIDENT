@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
 
 ROOT = Path.cwd()
 if not (ROOT / "train.py").exists():
@@ -75,7 +76,7 @@ def main(argv: list[str]) -> None:
         for fold, metrics in sorted(folds.items()):
             writer.writerow([variant, seed, fold, *(metrics.get(column, "") for column in columns)])
     path.with_suffix(".partial").rename(path)
-    print(f"DONE {path.name}: {len(folds)} folds, {time.time() - started:.0f} s", flush=True)
+    print(f"DONE {path.name}: {len(folds)} folds, {time.time() - started:.0f} s, peak {torch.cuda.max_memory_reserved() / 2**30 if torch.cuda.is_available() else 0:.1f} GB", flush=True)
 
 
 if __name__ == "__main__":
