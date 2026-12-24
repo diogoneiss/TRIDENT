@@ -91,3 +91,17 @@ Seconds a fold interpolated on the table's rows from five of the six timings, on
 3. Whether to look into the 2.32 first, with more seeds or a record of each iteration's score. Seed 1 was not rerun, as instructed.
 
 S0 stops here.
+
+## Investigation of the 2.32: registered 2026-12-24, 10:27 GMT-3, before any extra run
+
+**Question:** is the 2.32 a defect of our worker or the method's own instability? California, MCAR 30%, split 0, full settings, as above.
+
+- **Runs:** seeds 4 to 9 in both arms (`main.py`; our worker on its own random stream), and our seed 1 again as a diagnosis, which replaces nothing above. Every run keeps the out-of-sample RMSE of
+  **each** of the 10 iterations and the final filled values. Scoring an iteration must not change the worker's random stream.
+- **Spike:** an iteration with out-of-sample RMSE above 0.9, the line used above.
+- **Instability of the method, no defect of ours, if all three hold:** (1) `main.py` spikes again in the new seeds; (2) our share of spiked iterations is not above `main.py`'s at one-sided p < 0.05,
+  with whole runs permuted between the arms (seeds 4 to 9); (3) in our spiked final answers at most 1% of the hidden cells carry at least half of the squared error, as extreme samples would, and not a
+  whole column or a scaling slip.
+- **Otherwise: not cleared,** and the worker is searched for the cause. If none of our new finals spikes, (3) is read on seed 1's repeat; if that does not spike either, (3) is reported as not testable.
+- **Reported beside:** the largest spike of each arm. Six seeds a side can only see a large difference in frequency.
+- **Ceiling, the user's rule:** if cleared, Rung 1 alone (Block 1 at `40nan`, 180 folds, about 24 GPU-hours), started only on the user's go after this section's result. No Rung 2 or 3 for now.

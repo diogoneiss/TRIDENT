@@ -7842,6 +7842,7 @@ fails when an entry has no row or a row no entry.
 - **Measures and decision rule:** `impute_score`, Wilcoxon over 8 tables per mechanism. Primary family `bar` and TabPFN v2, Holm over two; the other opponents apart and descriptive, since Holm over nine cannot
   reach 0.05 with eight tables. Signed bias, `dist_score`, `sw_score` and MAE beside. Read once.
 - **Amendment 2026-12-24 10:00 GMT-3, before the read:** B2 also runs on medusa1; the cluster's copy counts whenever it finished. The reads wait until no B2 job of these lists is alive (ticket 132).
+- **Amendment 2026-12-24 10:27 GMT-3, before the read:** two descriptive readings, no call: B2 against the LOD reference under censoring, and each mechanism's cost to B2 against MCAR at 60nan (rivals `bar` and TabPFN v2).
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.

@@ -95,6 +95,26 @@ The rules above stand. `scripts/explore/e263_read.py` needed these choices, whic
 - **ICE on `splice` is unstable.** Refits of `splice_marf_60nan` (s7003, fold 1, 600 rows) at 2 and 4 threads agree in every cell; at 1 thread 7,113 of 36,000 differ. Another CPU may do
   the same, which was not measured. The rule stands: a refitted classic more than 0.005 from the B2 run's record stops the read before any score is shown. `texture`'s linear fills agree at 1 and 4 threads (to 1e-14).
 
+## Amendment 2026-12-24, 10:27 GMT-3: two descriptive readings added to E264 (the user's word, before any score was opened)
+
+Neither carries a call or enters a Holm family; the rules above are unchanged.
+
+- **LOD, on `censor_60nan` only.** E261's reference: each gap gets the column's lowest (left) or highest (right) observed value of the training fold. It is told the side of the cut, so it is
+  never in `bar`. B2 − LOD per table on `impute_score`, `dist_score`, `sw_score` and MAE, with the tallies at 1/4 and 2/7, and LOD's signed bias. `probit` has no cut, so no LOD there.
+- **Cost against MCAR, per mechanism.** For each table, (B2 − rival) on `probit_60nan` or `censor_60nan` minus the same on the table's `60nan` (MCAR), paired by seed and fold, in `impute_score`
+  points; above 0, the mechanism costs B2 ground. Rivals: `bar`, chosen in each variant apart, and TabPFN v2. Sources of the MCAR side: `e237-b1-b2` and E236's TabPFN v2.
+- **What limits it:** the MCAR side was read in E236 and E237, and `texture` and `wall-robot-navigation` under censoring, LOD included, in E261. `impute_score` divides by the mean/mode fill's error, which the
+  mechanism moves too, so levels are not compared between mechanisms, only the gap to a rival. Censoring hides 0.51 of the cells of `steel-plates-fault`, and leaves columns of
+  `segment` complete, against 0.60 under MCAR.
+
+## Why B2 finished 9 of 186 cells in 7h50 on the cluster (2026-12-24)
+
+- **CPU contention inside the cell, not the GPU.** Each list began with its four `splice` cells, so each job ran four at once on 8 CPUs with 4 BLAS threads each. ICE, one of the nine classics `cell.py` refits,
+  fits a one-hot logistic regression per column there and spent hours; `splice` cells took 368 to 447 minutes. Training one fold takes about 90 seconds.
+- **Measured on medusa1** (four `splice` cells on 8 CPUs, ICE of fold 1): over 480 s at 4 BLAS threads, 84 to 112 s at 2, 39 to 84 s at 1. `OMP_WAIT_POLICY=PASSIVE` was set and does not help.
+- **For the next lots:** `OPENBLAS_NUM_THREADS` × cells at once ≤ CPUs (2 with P=4 and 8 CPUs), set after the environment script; heavy tables spread over the list, not at its head; and one cell of the
+  heaviest table timed at the job's own P and CPUs before the lot is sent.
+
 ## Outcome
 
 Pending.
