@@ -1,5 +1,7 @@
 # DiffPuter as a black box: sanity check S0 (2026-12-24, GMT-3)
 
+**Update, 2026-12-24, 16:27 GMT-3: the investigation of the 2.32 ended "not cleared" (last section). Rung 1 was not started.**
+
 Asked for by the user on 2026-12-23. **S0 passes on its formal criterion; the older unpaired comparison fails, on one seed.** No score of DiffPuter's fills was computed on any
 benchmark table. No scored grid was started: the GPU-hour ceiling is the user's to set.
 
@@ -84,6 +86,8 @@ Seconds a fold interpolated on the table's rows from five of the six timings, on
 - Several folds share a card's memory easily (under 1 GB each); the gain in throughput was not measured.
 
 ## Decisions left to the user
+
+(Items 1 and 3 were settled later: Rung 1 alone if cleared, and the investigation below, which did not clear it.)
 
 1. The ceiling in GPU-hours, and with it which rungs run.
 2. Whether a grid read by `impute_score` is acceptable. It is built on RMSE, so one spike in one fold can decide a table. MAE and medians would be read beside it, by a rule
@@ -182,6 +186,8 @@ Epochs (main.py prints none) by iteration
 - **No defect found yet.** `paired.py` is `worker.py`'s scaling, training loop, EM and sampler, and equals `main.py` to the last digit in 30 of 30 iterations. What it replaces is therefore all that is left
   to blame: the seeding, the batch order (one `torch.randperm` an epoch, where `main.py` seeds a new generator an epoch) and the random draws `main.py` spends on scores and on networks it
   initialises for every sample. Read line by line, none of them should change how often a spike happens.
-- **A bad iteration can feed the next one:** the completed training rows are the next iteration's data. Our seed 6 stayed above 0.9 from iteration 6 to the end; `main.py`'s test score always recovered in the next iteration.
+- **Training length does not differ between the two random streams:** mean 2,244 epochs an iteration on `main.py`'s stream (30 iterations, `paired.py`) and 2,165 on ours (90), p = 0.52 with whole
+  runs permuted. Our spiked iterations did not train for less either (p = 0.45). So the early stopping is not the cause, and what is left is the batch order, the sampling or chance.
+- **Whether a bad iteration feeds the next one is untested for our worker:** its fills of the training rows were not scored. `main.py` recovered from in-sample RMSE of 8.7, 9.3 and 12.0.
 - **`main.py`'s own fills of the training rows spike too:** in-sample RMSE above 0.9 in 7 of its 60 iterations, up to 12.0 (seed 7, iteration 5). The instability is the method's; what is not explained is our higher frequency.
 - **Chance is not excluded.** Six runs a side, and p = 0.012 is not overwhelming. The rule was fixed before the runs and stands.
