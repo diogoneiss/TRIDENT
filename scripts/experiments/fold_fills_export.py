@@ -25,6 +25,7 @@ import pandas as pd
 from numpy.typing import NDArray
 
 from scripts.backfill_baseline_imputers import FoldScorer
+from src.training.distribution_metrics import fold_distribution_scores
 from src.training.imputation_baselines import BaselineImputer, score_baselines
 from src.training.data import has_complete_sibling
 from src.training.imputation_metrics import NUMERICAL, score_cells
@@ -64,6 +65,11 @@ def hidden_mask(frame: pd.DataFrame, cells: pd.DataFrame) -> NDArray[np.bool_]:
     hidden = np.zeros(frame.shape, dtype=bool)
     hidden[cells["row"].to_numpy(dtype=int), frame.columns.get_indexer(pd.Index(cells["column"]))] = True
     return hidden
+
+
+def computed(scores: Mapping[str, float]) -> dict[str, float]:
+    """The scores without the ones left NaN, so a runner's CSV has an empty cell there and not ``nan``."""
+    return {name: value for name, value in scores.items() if np.isfinite(value)}
 
 
 class _Recorded:
@@ -136,11 +142,13 @@ class FoldScorers:
     """``recompute_folds``'s ``fold_scorer`` and ``on_fold`` for one (variant, seed): a new one per seed, since it
     counts folds. ``recompute_folds`` builds a fold's scorer once per fold, in order (no ``done``)."""
 
-    def __init__(self, fit: Fitter, folds: int, fills: Path | None, stem: str, population: str = "induced") -> None:
+    def __init__(self, fit: Fitter, folds: int, fills: Path | None, stem: str, population: str = "induced",
+                 seed: int | None = None) -> None:
+        """``seed``, the folds' own, also gives every imputer's ``dist_score`` and ``sw_score``."""
         if population not in ("induced", "masked"):
             raise ValueError(f"population must be induced or masked, not {population!r}")
         self.fit, self.folds, self.fills, self.stem, self.population = fit, folds, fills, stem, population
-        self.fold = 0
+        self.fold, self.seed = 0, seed
 
     def __call__(self, train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
         self.fold += 1
@@ -157,11 +165,15 @@ class FoldScorers:
             export = self.fills is not None and not cells.empty and bool((cells["population"] == self.population).all())
             if export and exported:
                 raise RuntimeError(f"{self.stem}: a second {self.population} call reached fold {fold}; its fills would overwrite the first")
-            metrics = {key: float(value) for key, value in score_baselines(imputers, test, cells, naive).metrics.items()}
+            scored = score_baselines(imputers, test, cells, naive)
+            metrics = {key: float(value) for key, value in scored.metrics.items()}
             if export:
                 assert self.fills is not None
                 export_fills(self.fills / f"{self.stem}_fold{fold}.csv", fold, methods, test, cells, naive, metrics)
                 exported = True
+            if self.seed is not None:
+                named = {f"baseline/{name}": values for name, values in scored.fills.items()}
+                metrics |= computed(fold_distribution_scores(named, cells, train, test, numerical, naive, self.seed, fold))
             return metrics | dict(extras)
 
         return score

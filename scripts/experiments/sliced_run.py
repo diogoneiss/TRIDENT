@@ -37,6 +37,7 @@ from scripts.experiments.decode_metric_report import _scores  # noqa: E402
 from scripts.experiments.hybrid_fresh_seeds import MCAR  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.data import build_folds, prepare_dataset  # noqa: E402
+from src.training.distribution_metrics import DIRECTIONS as DIRECTIONS, directions as directions  # noqa: E402  (also imported from here)
 from src.training.imputation_baselines import BaselineImputer, fit_baseline_imputers  # noqa: E402
 from src.training.imputation_metrics import NUMERICAL, _ratio, class_mean_mode_baselines, mean_mode_baselines  # noqa: E402
 from src.training.lightgbm_baseline import fit_lightgbm_imputers  # noqa: E402
@@ -56,16 +57,9 @@ BAR = ("knn5", "knn10", "hgb", "lgbm")
 STRONG = ("missforest", "condexp", "softimpute", "ice")
 SCORES = ("sw_score", "dist_score", "impute_score")
 P = "impute/induced"
-DIRECTIONS = 2048  # 128 against 256 moved a fold of kc2_20nan by up to 0.03; 2048 against 4096 is checked in the ticket
 SESOI = 0.01  # of the opponent's mean, as E181
 CONTROL = 0.10  # the shuffled truths' sw_score a variant must reach for the score to be read on it
 GATE = 0.005  # a refit whose impute_score is further than this from what E181's run logged is not read
-
-
-def directions(seed: int, fold: int, width: int, count: int = DIRECTIONS) -> NDArray[np.float64]:
-    """``count`` unit vectors, the same for every imputer of the fold."""
-    drawn = np.random.default_rng([seed, fold]).normal(size=(count, width))
-    return np.asarray(drawn / np.linalg.norm(drawn, axis=1, keepdims=True), dtype=np.float64)
 
 
 def sliced(filled: NDArray[np.float64], truth: NDArray[np.float64], along: NDArray[np.float64]) -> float:

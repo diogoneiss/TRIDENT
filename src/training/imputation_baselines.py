@@ -360,6 +360,7 @@ def score_baselines(
 
     metrics: dict[str, float] = {}
     per_column: list[pd.DataFrame] = []
+    fills: dict[str, NDArray[np.object_]] = {}
     for imputer in imputers:
         filled = imputer.impute(frame, hidden)
         if not filled.columns.equals(frame.columns):
@@ -368,6 +369,7 @@ def score_baselines(
         imputed = [
             float(guess) if kind == NUMERICAL else str(guess) for guess, kind in zip(guesses, kinds)
         ]
+        fills[imputer.name] = np.array(imputed, dtype=object)
         scored = score_cells(cells.assign(imputed=imputed), baselines)
         metrics.update(
             {
@@ -381,4 +383,5 @@ def score_baselines(
     return ImputationScores(
         metrics=metrics,
         per_column=pd.concat(per_column, ignore_index=True)[["column", "metric", "value"]],
+        fills=fills,
     )

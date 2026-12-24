@@ -699,6 +699,9 @@ class FoldResult:
     fold: FoldKey
     dataset_name: str
     metrics: dict[str, float | int | str]
+    # ``dist_score`` and ``sw_score`` per population and imputer, for ``raw_fold_metrics.csv`` alone.
+    # Apart from ``metrics``, whose keys every fold must share with finite values: these may be NaN.
+    distribution: Mapping[str, float] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -794,6 +797,9 @@ class DecodingOutcome:
     baseline_per_column: Mapping[str, Any] = field(default_factory=dict)
     # ``--export_gap_fills``: one row per gap of the whole table, filled by this fold's model.
     gap_fills: Any = None
+    # The classics' fills on the population the variant is read on (``induced``, or ``masked`` without
+    # a complete table): ``row``, ``column``, ``kind``, ``actual`` and one column per method.
+    baseline_fills: Any = None
 
 
 @dataclass(frozen=True)

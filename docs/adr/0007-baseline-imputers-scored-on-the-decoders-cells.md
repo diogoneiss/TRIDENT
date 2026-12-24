@@ -235,6 +235,10 @@ the `impute/masked/...` family reads the same way. `baseline/mean_mode/impute_sc
     backfilled, since a hit is the computation. Checked: the pre-training ablation's check
     cell (`credit-g_20nan` s42 B, GPU) gives all 57 fold columns identical with the cache
     empty and full (96.5 s, then 49.0 s).
+    **Amended 2026-12-24 (the user's request):** an entry also holds the imputers' fills and
+    their `dist_score` and `sw_score`. The key gains a version (`VERSION`, now 2), the scipy
+    version, `distribution_metrics.py`'s source and the `(seed, fold)` that draws the sliced
+    directions, so no earlier entry is read. An entry with a score left empty is not stored.
 
 ## Consequences
 

@@ -402,7 +402,13 @@ When cross-validation is enabled (`--cv_folds <K>`), individual metrics are comp
 - A summary containing the `mean` and standard deviation (`mean ± std`) is computed and printed as a confidence interval table directly to the console at the end of the run.
 - You can also programmatically compute these summary stats using the `compute_cv_summary(df_or_path)` function in `train.py`.
 
-#### MLflow Cross-Validation Comparisons
+#### Distributional scores per fold
+
+Every imputation run writes `dist_score` (marginal) and `sw_score` (sliced Wasserstein, joint) for the model, the mean/mode and each classic in `metrics/raw_fold_metrics.csv`, as `impute/<population>/dist_score` and `impute/<population>/baseline/<method>/dist_score` (`sw_score` alike). They are in that file only, not in `metrics.csv`, `cv_summary.json` or MLflow. A score that could not be computed is empty, and the run's output says why (`WARNING ... left empty`). The offline runners write the same columns in their per-fold CSVs. The code is `src/training/distribution_metrics.py`, shared with `scripts/explore/e238_panel.py`.
+
+The classics' fills are in `imputation/classics_fills/<variant>_s<seed>_fold<k>.csv`, on the population the variant is read on (`induced`, or `masked` without a complete table); `read_fills` in `scripts/experiments/fold_fills_export.py` reads them.
+
+## MLflow Cross-Validation Comparisons
 
 Each training invocation is a top-level MLflow run. Filter `tags.run_role = parent` and `tags.task` (`classification` or `imputation`) before comparing executions, and compare runs that share `tags.lr_scheduler`: the schedule changes results, so it is tagged on every parent, diagnostic child and Optuna run. Runs recorded before the tag existed were backfilled with `lr_scheduler = cosine_legacy` and also carry `lr_scheduler_backfilled = true` ([ADR 0003](docs/adr/0003-selectable-learning-rate-schedule.md); re-run `scripts/backfill_lr_scheduler_tag.py --apply` against any other tracking store). For a cross-validation run, compare `cv/test/f1_macro/mean` with `cv/test/f1_macro/ci95_lower`, `cv/test/f1_macro/ci95_upper`, and `cv/test/f1_macro/std`; the same `mean`, `ci95_lower`, `ci95_upper`, `std`, `min`, `max`, and `fold_count` fields are logged under `cv/test/<metric>/...` for every numeric final fold metric.
 

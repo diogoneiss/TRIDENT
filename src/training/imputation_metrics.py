@@ -4,11 +4,12 @@ Pure functions over a table of scored cells, so they can be exercised without tr
 anything. See ADR 0004 decision 6.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray
 from sklearn.metrics import f1_score
 
 NUMERICAL = "numerical"
@@ -24,11 +25,15 @@ class ImputationScores:
 
     ``metrics`` are pooled over the fold and rank it; ``per_column`` is the same errors
     column by column, in long form, which says where a poor fold went wrong without
-    crowding the tracking store on a table of fifty-seven columns.
+    crowding the tracking store on a table of fifty-seven columns. For baseline imputers,
+    ``fills`` holds each one's guesses in the scored cells' order, and ``distribution`` its
+    ``dist_score`` and ``sw_score`` where they were asked for.
     """
 
     metrics: dict[str, float]
     per_column: pd.DataFrame
+    fills: Mapping[str, NDArray[np.object_]] = field(default_factory=dict)
+    distribution: dict[str, float] = field(default_factory=dict)
 
 
 def score_cells(cells: pd.DataFrame, baselines: Mapping[str, float | str]) -> ImputationScores:

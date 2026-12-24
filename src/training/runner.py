@@ -312,6 +312,8 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                     per_column[ordinal] = _per_column_scores(
                         prepared, fold, finetuning.scored_cells, finetuning.baseline_per_column
                     )
+                    if finetuning.baseline_fills is not None:
+                        artifacts.write_baseline_fills(finetuning.baseline_fills, seed=request.seed, fold=ordinal)
                     if finetuning.gap_fills is not None:
                         for path in artifacts.write_gap_fills(
                             f"imputation{suffix}",
@@ -335,6 +337,7 @@ def run_training(request: TrainingRequest) -> TrainingResult:
                     fold=ordinal if request.cv_folds is not None else "single_split",
                     dataset_name=request.dataset.dataset_name,
                     metrics=finetuning.result.metrics,
+                    distribution=finetuning.result.distribution,
                 )
                 results.append(result)
                 records.append(fold_tracker.to_record(result))

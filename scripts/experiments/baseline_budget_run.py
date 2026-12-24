@@ -53,9 +53,10 @@ if not (ROOT / "train.py").exists():
 sys.path.insert(0, str(ROOT))
 
 from scripts.backfill_baseline_imputers import _cells, _frame_values  # noqa: E402
-from scripts.experiments.fold_fills_export import fold_preprocessing  # noqa: E402
+from scripts.experiments.fold_fills_export import computed, fold_preprocessing  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.data import build_folds, evaluation_mask, fold_scaled, in_variant_dtypes, load_complete_sibling, prepare_dataset  # noqa: E402
+from src.training.distribution_metrics import ObjectArray, fold_distribution_scores  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
 from src.training.imputation_metrics import NUMERICAL, mean_mode_baselines, score_cells  # noqa: E402
 from src.training.tuned_baselines import SHRINKAGE, build, grid, shrink  # noqa: E402
@@ -98,7 +99,8 @@ def _guesses(imputer: BaselineImputer, population: Population) -> np.ndarray:
     return np.asarray(imputer.impute(frame, hidden).to_numpy(dtype=object)[rows, positions])
 
 
-def _score(population: Population, guesses: np.ndarray, naive: Mapping[str, float | str], alpha: float) -> dict[str, float]:
+def _imputed(population: Population, guesses: np.ndarray, naive: Mapping[str, float | str], alpha: float) -> ObjectArray:
+    """The guesses as scored: numbers shrunk to the mean by ``alpha``, categories as strings."""
     _, cells = population
     kinds = cells["kind"].to_numpy()
     imputed: list[float | str] = []
@@ -107,7 +109,12 @@ def _score(population: Population, guesses: np.ndarray, naive: Mapping[str, floa
             imputed.append(float(shrink(np.array(float(guess)), np.array(float(naive[column])), alpha)))
         else:
             imputed.append(str(guess))
-    scored = score_cells(cells.assign(imputed=imputed), naive).metrics
+    return np.array(imputed, dtype=object)
+
+
+def _score(population: Population, guesses: np.ndarray, naive: Mapping[str, float | str], alpha: float) -> dict[str, float]:
+    cells = population[1]
+    scored = score_cells(cells.assign(imputed=_imputed(population, guesses, naive, alpha)), naive).metrics
     return {name: float(value) for name, value in scored.items() if not name.startswith("n_")}
 
 
@@ -127,11 +134,14 @@ def _fold(
     alphas = SHRINKAGE if level >= 60 else (0.0,)
     metrics: dict[str, float] = {}
     choices: dict[str, str] = {}
+    fills: dict[str, dict[str, ObjectArray]] = {population: {} for population in test}
 
     mean_mode = MeanModeImputer(numerical, categorical)
     mean_mode.fit(train)
     for population, cells in test.items():
-        for name, value in _score(cells, _guesses(mean_mode, cells), naive, 0.0).items():
+        guessed = _guesses(mean_mode, cells)
+        fills[population]["mean_mode"] = _imputed(cells, guessed, naive, 0.0)
+        for name, value in _score(cells, guessed, naive, 0.0).items():
             metrics[f"impute/{population}/baseline/mean_mode/{name}"] = value
 
     for family in families:
@@ -153,8 +163,13 @@ def _fold(
             value, label, alpha, imputer = best[signal]
             choices[f"{family}{suffix}"] = f"{label}_a{alpha}"
             for population, cells in test.items():
-                for name, score in _score(cells, _guesses(imputer, cells), naive, alpha).items():
+                guessed = _guesses(imputer, cells)
+                fills[population][f"{family}{suffix}"] = _imputed(cells, guessed, naive, alpha)
+                for name, score in _score(cells, guessed, naive, alpha).items():
                     metrics[f"impute/{population}/baseline/{family}{suffix}/{name}"] = score
+    for population, (frame, scored) in test.items():
+        named = {f"impute/{population}/baseline/{name}": values for name, values in fills[population].items()}
+        metrics |= computed(fold_distribution_scores(named, scored, train, frame, numerical, naive, seed, ordinal))
     return metrics, choices
 
 

@@ -15,6 +15,7 @@ root, with ``OMP_NUM_THREADS=4``.
 
 from __future__ import annotations
 
+import itertools
 import sys
 import time
 from collections.abc import Mapping, Sequence
@@ -27,7 +28,7 @@ if not (ROOT / "train.py").exists():
     sys.exit(f"run from the TRIDENT checkout root, not {ROOT}")
 sys.path.insert(0, str(ROOT))
 
-from scripts.backfill_baseline_imputers import FoldScorer, recompute_folds  # noqa: E402
+from scripts.backfill_baseline_imputers import FoldScorer, FoldScorerFactory, recompute_folds  # noqa: E402
 from src.training import lightgbm_baseline, missforest  # noqa: E402
 from src.training.baseline_cache import BaselineScorer  # noqa: E402
 from src.training.types import DEFAULT_BASELINE_CACHE_DIR  # noqa: E402
@@ -37,13 +38,19 @@ FOLDS = 5
 RATE = 0.2
 
 
-def _scorer(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
-    scorer = BaselineScorer(train, numerical, categorical, DEFAULT_BASELINE_CACHE_DIR)
+def _factory(seed: int) -> FoldScorerFactory:
+    ordinals = itertools.count(1)  # recompute_folds builds one scorer a fold, in order
 
-    def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
-        return {key: float(value) for key, value in scorer.score(test, cells, naive).metrics.items()}
+    def make(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> FoldScorer:
+        draw = (seed, next(ordinals))  # part of the key a live run looks up
+        scorer = BaselineScorer(train, numerical, categorical, DEFAULT_BASELINE_CACHE_DIR)
 
-    return score
+        def score(test: pd.DataFrame, cells: pd.DataFrame, naive: Mapping[str, float | str]) -> Mapping[str, float]:
+            return {key: float(value) for key, value in scorer.score(test, cells, naive, draw).metrics.items()}
+
+        return score
+
+    return make
 
 
 def main(argv: list[str]) -> int:
@@ -54,7 +61,7 @@ def main(argv: list[str]) -> int:
     variant, seeds = argv[0], [int(seed) for seed in argv[1:]]
     for seed in seeds:
         started = time.time()
-        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_scorer)
+        folds = recompute_folds(variant, seed, FOLDS, RATE, [], fold_scorer=_factory(seed))
         mean_mode = [value for fold in folds.values() for key, value in fold.items() if key.endswith("/baseline/mean_mode/impute_score")]
         assert all(abs(value - 1.0) < 1e-9 for value in mean_mode), f"{variant} s{seed}: mean/mode is not 1"
         print(f"WARM {variant} s{seed}: {len(folds)} folds, {len(mean_mode)} populations, {time.time() - started:.0f} s", flush=True)

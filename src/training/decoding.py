@@ -23,10 +23,11 @@ from src.utils import preprocess_table
 from .data import evaluation_mask, in_variant_dtypes
 from .baseline_cache import BaselineScorer
 from .calibration import Calibration, apply_calibration, fit_calibration
-from .distribution_metrics import distribution_scores, naive_distances
+from .distribution_metrics import distribution_scores, fold_distribution_scores, naive_distances
 from .imputation_metrics import (
     CATEGORICAL,
     CLASS_SCORE,
+    ImputationScores,
     NUMERICAL,
     _ratio,
     class_conditional_score,
@@ -303,10 +304,23 @@ def train_and_evaluate_decoder(
         metrics.update({f"impute/masked/{name}": value for name, value in distribution_scores(cells, baselines).items()})
     # Scored here, while ``cells`` holds the masked population alone: the induced cells
     # are appended to it further down.
-    masked_baselines = baseline_scorer.score(test_frame, cells, baselines)
+    draw = (seed, fold_ordinal)
+    masked_baselines = baseline_scorer.score(test_frame, cells, baselines, draw)
     metrics.update(
         {f"impute/masked/{name}": value for name, value in masked_baselines.metrics.items()}
     )
+
+    def distribution_of(population: str, scored: pd.DataFrame, of_baselines: ImputationScores) -> dict[str, float]:
+        """``dist_score`` and ``sw_score`` of the model's cells and of every baseline's."""
+        name = f"impute/{population}"
+        own = fold_distribution_scores(
+            {name: scored["imputed"].to_numpy(dtype=object)},
+            scored, fold_frame, test_frame, dataset.numerical_columns, baselines, *draw,
+        )
+        return own | {f"{name}/{key}": value for key, value in of_baselines.distribution.items()}
+
+    distribution = distribution_of("masked", cells, masked_baselines)
+    baseline_fills = _fills_table(cells, masked_baselines)
     baseline_per_column = {"masked": masked_baselines.per_column}
     test_classes = classes[fold.test_indices]
     if classwise:
@@ -377,10 +391,12 @@ def train_and_evaluate_decoder(
         # The induced cells are the frame's own gaps, so the mask adds nothing here; one
         # code path for both populations all the same. The baselines are scored on the raw
         # cells: the same positions, and nothing of the model's guesses.
-        induced_baselines = baseline_scorer.score(test_frame, raw_induced, baselines)
+        induced_baselines = baseline_scorer.score(test_frame, raw_induced, baselines, draw)
         metrics.update(
             {f"impute/induced/{name}": value for name, value in induced_baselines.metrics.items()}
         )
+        distribution |= distribution_of("induced", induced, induced_baselines)
+        baseline_fills = _fills_table(raw_induced, induced_baselines)
         baseline_per_column["induced"] = induced_baselines.per_column
         if classwise:
             metrics.update(
@@ -624,13 +640,23 @@ def train_and_evaluate_decoder(
             fold=fold_ordinal,
             dataset_name=dataset.frame.attrs.get("dataset_name", ""),
             metrics={**metrics, **validation_metrics},
+            # A run that ranks by ``dist_score`` already has its own there; that value stays.
+            distribution={name: value for name, value in distribution.items() if name not in metrics},
         ),
         train_losses=train_losses,
         validation_losses=validation_losses,
         scored_cells=cells,
         baseline_per_column=baseline_per_column,
         gap_fills=_fill_gaps(model, features, fold, device) if export_gap_fills else None,
+        baseline_fills=baseline_fills,
     )
+
+
+def _fills_table(cells: pd.DataFrame, scores: ImputationScores) -> pd.DataFrame | None:
+    """The scored cells beside every classic's fill; the mean/mode's is left out, being the training
+    fold's own mean and mode (``scripts/experiments/fold_fills_export.py``'s layout)."""
+    fills = {name: values for name, values in scores.fills.items() if name != "mean_mode"}
+    return cells[["row", "column", "kind", "actual"]].assign(**fills) if fills else None
 
 
 def _class_conditional_scores(prefix: str, metrics, cells: pd.DataFrame, classes, class_baselines, baselines) -> dict[str, float]:
