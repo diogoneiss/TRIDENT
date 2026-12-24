@@ -1,6 +1,6 @@
 # 132: MAR and MNAR on Block 1's tables, and downstream there (E263, E264, E265)
 
-- **Status:** E263 and E264 read 2026-12-24, E265 running; pre-registered 2026-12-24 GMT-3, before any run on the new variants. The user launches the cluster runs by pasting the request.
+- **Status:** E263 and E264 read 2026-12-24, E265 read the same day; pre-registered 2026-12-24 GMT-3, before any run on the new variants. The user launches the cluster runs by pasting the request.
 - **Why:** points 1 and 2 of the user's advisor: give the mechanism axis and the downstream check outside MCAR the density of Block 1's 12 tables.
 - **Model:** `configs/b2.json` (ADR 0039), readout H, one configuration for every table. Seeds 7001–7003, five folds, `FOLD_PREPROCESSING fold`.
 - *Pinned* marks a choice the user's message left open and the agent made before any run.
@@ -134,23 +134,44 @@ Read once, 2026-12-24 13:29 GMT-3, from commit `c929d99`, after the cluster's la
 | GAIN | −27.5%, **ahead** | 0.0039 | −21.0%, **ahead** | 0.0039 |
 
 - **Cost of MAR: none detected,** at either rate, against `strong` (Holm p 0.60 and 0.62) or `bar` (0.52 and 0.22). That is not a proof of no cost: single tables' intervals are wide.
-- **Beside:** `dist_score` is worse than `bar`'s at the median (+20% and +24%; 1 / 6 / 5 and 2 / 4 / 6).
+- **Beside, unfavourable:** MAE is worse than TabPFN v2's by +31.1% (0 / 2 / 8 of 10 tables) at 20nan and +25.3% (0 / 0 / 10) at 60nan, raw p 0.002 both; `dist_score` is worse than `bar`'s at the
+  median (+20% and +24%; 1 / 6 / 5 and 2 / 4 / 6).
+- **Beside, favourable:** MAR's cost against `strong` leans B2's way at 60nan on `dist_score` and `sw_score` (1 of 12 tables above 0 on each, raw p 0.016 and 0.0015).
 
 ### E264, MNAR on 8 numerical tables
 
-- **Self-masking (`probit`):** **ahead of `bar`** (−5.9%, Holm p 0.0469, 6 / 2 / 0); no call against TabPFN v2 (−0.2%, p 0.74, 2 / 4 / 2). Descriptively, no secondary opponent has more than one table ahead.
+- **Self-masking (`probit`):** **ahead of `bar`** (−5.9%, Holm p 0.0469, 6 / 2 / 0); no call against TabPFN v2 (−0.2%, p 0.74, 2 / 4 / 2). Descriptively, no secondary opponent has more than one table ahead; MAE is
+  +4.6% against TabPFN v2 (1 / 2 / 5).
 - **Censoring:** **no call** against `bar` (+0.2%, Holm p 0.219, 0 / 6 / 2) or TabPFN v2 (+0.2%, 0.219, 1 / 4 / 3). B2 scores 0.99 or more on five of the eight tables, about a mean fill's error, and both opponents 0.985 or more on the same five.
-  not-MIWAE, which models the mechanism, is ahead at the median (+4.7%, 1 / 3 / 4), descriptively.
+  **No call is not parity:** on `texture` B2 is 21.8% behind `bar` and 17.8% behind TabPFN v2. On the six tables E261 had not read: 0 / 5 / 1 and 1 / 4 / 1.
+  The hypothesis that B2 is behind `bar` under censoring was not confirmed. not-MIWAE, which models the mechanism, is ahead at the median (+4.7%, 1 / 3 / 4), descriptively.
 - **LOD, told the side:** ahead of B2 on 7 of 8 tables in `impute_score` (the other none), and on all 8 in `dist_score`, `sw_score` and MAE.
 - **Bias:** toward the observed side in every method on average: B2 +0.27 SD under `probit` (mean/mode +0.50) and +1.28 under censoring (mean/mode +1.49, LOD +0.83, not-MIWAE +0.66).
 - **Cost against MCAR, descriptive:** `probit` costs B2 nothing against TabPFN v2 (it gains on 4 tables, loses on 0) and is mixed against `bar` (1 / 6 / 1). Censoring costs it ground against `bar` on 6 of 8 tables.
 
 ### Disclosures
 
+- **Where B2's 186 cells came from:** 37 from the cluster, 149 from medusa1; 14 ran on both, and the cluster's copy counted. The cluster's files had the same hashes after the read as at its last copy.
 - The two calls against `bar` are close to the limit (Holm p 0.0488 and 0.0469).
 - HyperImpute: its XGBoost repair acted in 20 of the 600 folds, and 18 of 61,708 learner evaluations failed.
 - ICE's dependence on BLAS threads on `splice` did not show: no classic's refit was beyond a relative 1e-6 in E263. In E264 seven kNN fills drifted, by at most 1e-4.
 
-### E265, downstream
+### E265, downstream (descriptive, no call)
 
-Pending.
+120 of 120 units, 0 failed. [Report](../../reports/e265-downstream-mechanisms.md). Medians over the variants of B2 minus the method in the forest's macro-F1; tallies are B2 better / none / worse at 1/4.
+
+| against | MAR 20nan (12) | MAR 60nan (12) | self-masking (8) | censoring (8) |
+|---|---|---|---|---|
+| truth | −0.019 (0/5/7) | −0.068 (0/3/9) | −0.182 (0/1/7) | −0.523 (0/1/7) |
+| mean/mode | +0.015 (7/4/1) | +0.066 (8/4/0) | +0.297 (7/1/0) | +0.004 (3/4/1) |
+| HGB | +0.000 (2/10/0) | −0.001 (0/11/1) | +0.030 (3/5/0) | −0.007 (1/7/0) |
+| TabPFN v2 | −0.004 (0/10/2) | −0.006 (1/7/4) | +0.001 (1/6/1) | +0.002 (1/6/1) |
+| MaCoDE | +0.001 (1/10/1) | +0.009 (2/9/1) | +0.036 (4/3/1) | +0.022 (4/4/0) |
+| HyperImpute | −0.000 (0/11/1) | +0.003 (0/12/0) | +0.001 (1/7/0) | −0.008 (2/5/1) |
+| GAIN | +0.013 (6/6/0) | +0.045 (7/5/0) | +0.248 (6/2/0) | +0.047 (4/4/0) |
+| not-MIWAE | - | - | +0.006 (0/8/0) | −0.104 (1/2/5) |
+
+- **Under MAR and self-masking** B2's fills read level with or better than HGB's and HyperImpute's on almost every table, and mostly level with TabPFN v2's, which reads slightly better at MAR 60nan.
+- **Under censoring** B2's fills cost the forest 0.52 of macro-F1 against the truth on the median table; the other methods read close to B2, except not-MIWAE, whose fills serve better.
+- **Limit the report does not print:** under censoring the scaler learns from censored cells, so some restored values are thousands of SDs out (`segment`, `steel-plates-fault`) and logistic
+  regression does not converge there; its columns are the least reliable.
