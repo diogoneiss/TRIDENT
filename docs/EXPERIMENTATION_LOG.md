@@ -7864,5 +7864,5 @@ fails when an entry has no row or a row no entry.
 - **Hypothesis:** as on the earlier tables, B2 is ahead of MaCoDE, GAIN and ReMasker, with no call on HyperImpute.
 - **Scenarios:** E262's 44 variants, seeds 7001–7003 and folds. MaCoDE, HyperImpute (transductive) and GAIN on all; ReMasker on the four numerical tables (24 variants). B2's runs are E262's, read before this registration and not rerun.
 - **Measures and decision rule:** `impute_score`. MCAR: Wilcoxon over 8 tables, Holm over MaCoDE, HyperImpute and GAIN; ReMasker by the tally rule. MAR and `probit`: the tally rule per method. RMSE, MAE, macro-F1, `dist_score` and `sw_score` beside. Read once.
-- **Amendment 2026-12-24 17:35 GMT-3, before the read:** 23 of ReMasker's 72 items run on medusa1 instead of the cluster; the cluster's copy counts whenever both exist (ticket 133).
+- **Amendment 2026-12-24 17:30 GMT-3, before the read:** 23 of ReMasker's 72 items run on medusa1 instead of the cluster; the cluster's copy counts whenever both exist (ticket 133).
 - **Sources:** ticket [133](tickets/imputation-protocol/133-learned-imputers-on-new-tables.md); `scripts/explore/e266_read.py`.
