@@ -14,9 +14,13 @@ Results and metrics under /scratch/diogoneiss/explore/<experiment>/. Run from th
 from __future__ import annotations
 
 import json
+import os
 import sys
 from argparse import Namespace
 from pathlib import Path
+
+# Before any library loads OpenMP: LightGBM's 8 threads a cell otherwise spin, over 19 times slower with 4 cells on 8 CPUs.
+os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
 
 ROOT = Path.cwd()
 if not (ROOT / "train.py").exists():
