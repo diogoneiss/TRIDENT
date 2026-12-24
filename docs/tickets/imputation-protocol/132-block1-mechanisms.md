@@ -1,6 +1,6 @@
 # 132: MAR and MNAR on Block 1's tables, and downstream there (E263, E264, E265)
 
-- **Status:** in progress, pre-registered 2026-12-24 GMT-3, before any run on the new variants. The user launches the cluster runs by pasting the request.
+- **Status:** E263 and E264 read 2026-12-24, E265 running; pre-registered 2026-12-24 GMT-3, before any run on the new variants. The user launches the cluster runs by pasting the request.
 - **Why:** points 1 and 2 of the user's advisor: give the mechanism axis and the downstream check outside MCAR the density of Block 1's 12 tables.
 - **Model:** `configs/b2.json` (ADR 0039), readout H, one configuration for every table. Seeds 7001–7003, five folds, `FOLD_PREPROCESSING fold`.
 - *Pinned* marks a choice the user's message left open and the agent made before any run.
@@ -116,5 +116,41 @@ Neither carries a call or enters a Holm family; the rules above are unchanged.
   heaviest table timed at the job's own P and CPUs before the lot is sent.
 
 ## Outcome
+
+Read once, 2026-12-24 13:29 GMT-3, from commit `c929d99`, after the cluster's last B2 job had ended (13:08). Every item was present, none FAILED, every check passed. Reports:
+[E263](../../reports/e263-mar.md), [E264](../../reports/e264-mnar.md). Percentages are the median over the tables of B2's gap in `impute_score`, negative when B2 is ahead.
+
+### E263, MAR on 12 tables
+
+| B2 against | 20nan | Holm p | 60nan | Holm p |
+|---|---|---|---|---|
+| `bar` | −2.2%, no call | 0.209 | −3.5%, **ahead** | 0.0488 |
+| missForest | −4.1%, no call | 0.231 | −7.0%, **ahead** | 0.0039 |
+| `strong_live` | +1.0%, no call | 1 | −4.7%, no call | 0.128 |
+| TabPFN v2 | +3.3%, **behind** | 0.0293 | +3.3%, no call (0 / 6 / 6) | 0.127 |
+| MaCoDE | −12.2%, **ahead** | 0.0068 | −11.2%, **ahead** | 0.0039 |
+| ReMasker (8 tables) | −27.3%, **ahead** | 0.0391 | −16.5%, **ahead** | 0.0391 |
+| HyperImpute (transductive) | −0.3%, no call | 1 | −6.2%, no call | 0.128 |
+| GAIN | −27.5%, **ahead** | 0.0039 | −21.0%, **ahead** | 0.0039 |
+
+- **Cost of MAR: none detected,** at either rate, against `strong` (Holm p 0.60 and 0.62) or `bar` (0.52 and 0.22). That is not a proof of no cost: single tables' intervals are wide.
+- **Beside:** `dist_score` is worse than `bar`'s at the median (+20% and +24%; 1 / 6 / 5 and 2 / 4 / 6).
+
+### E264, MNAR on 8 numerical tables
+
+- **Self-masking (`probit`):** **ahead of `bar`** (−5.9%, Holm p 0.0469, 6 / 2 / 0); no call against TabPFN v2 (−0.2%, p 0.74, 2 / 4 / 2). Descriptively, no secondary opponent has more than one table ahead.
+- **Censoring:** **no call** against `bar` (+0.2%, Holm p 0.219, 0 / 6 / 2) or TabPFN v2 (+0.2%, 0.219, 1 / 4 / 3). B2 scores 0.99 or more on five of the eight tables, about a mean fill's error, and both opponents 0.985 or more on the same five.
+  not-MIWAE, which models the mechanism, is ahead at the median (+4.7%, 1 / 3 / 4), descriptively.
+- **LOD, told the side:** ahead of B2 on 7 of 8 tables in `impute_score` (the other none), and on all 8 in `dist_score`, `sw_score` and MAE.
+- **Bias:** toward the observed side in every method on average: B2 +0.27 SD under `probit` (mean/mode +0.50) and +1.28 under censoring (mean/mode +1.49, LOD +0.83, not-MIWAE +0.66).
+- **Cost against MCAR, descriptive:** `probit` costs B2 nothing against TabPFN v2 (it gains on 4 tables, loses on 0) and is mixed against `bar` (1 / 6 / 1). Censoring costs it ground against `bar` on 6 of 8 tables.
+
+### Disclosures
+
+- The two calls against `bar` are close to the limit (Holm p 0.0488 and 0.0469).
+- HyperImpute: its XGBoost repair acted in 20 of the 600 folds, and 18 of 61,708 learner evaluations failed.
+- ICE's dependence on BLAS threads on `splice` did not show: no classic's refit was beyond a relative 1e-6 in E263. In E264 seven kNN fills drifted, by at most 1e-4.
+
+### E265, downstream
 
 Pending.

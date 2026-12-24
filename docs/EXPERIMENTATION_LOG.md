@@ -299,8 +299,8 @@ fails when an entry has no row or a row no entry.
 | E260 | Where does HyperImpute stand on MIMIC's transplanted patterns? | 2026-12-23 | done | Descriptive: B2 better than HyperImpute in impute_score on the 3 MIMIC transplants (−15 to −24%); on mimic-wide its sw_score is worse (+11.9%) |
 | E261 | Does B2 hold under deterministic censoring of large tables, and does it lean less to the observed side? | 2026-12-23 | P1 supported; P2 refuted; P3 supported | Under deterministic censoring B2 falls behind bar (0/2/6 of 8) and TabPFN v2 (0/1/7) on impute_score; not-MIWAE adds less bias than MIWAE on 6 of 6 |
 | E262 | Does B2's standing hold on eight tables no run had read (X37)? | 2026-12-24 | in progress | |
-| E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | in progress | |
-| E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | in progress | |
+| E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | done | No MAR cost detected; ahead of MaCoDE, ReMasker and GAIN at both rates and of `bar` at 60nan (Holm p 0.0488); behind TabPFN v2 at 20nan (+3.3%) |
+| E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | done | Self-masking: ahead of `bar` (−5.9%, Holm p 0.0469), no call on TabPFN v2; censoring: no call on either, LOD (told the side) ahead on 7 of 8 tables |
 | E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | in progress | |
 
 ## Entries
@@ -7824,27 +7824,27 @@ fails when an entry has no row or a row no entry.
 
 ### E263 · MAR on Block 1's 12 tables, two rates (pre-registered 2026-12-24 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (level mixed by opponent; no MAR cost detected)
 - **Hypothesis:** B2's standing under MCAR (E237) holds when gaps depend on observed columns, and MAR costs it no ground against the strong classics.
 - **Scenarios:** `marf_{20,60}nan` and their uniform controls on 12 tables, seeds 7001–7003. B2 and TabPFN v2 on all 48; MaCoDE, ReMasker (8 tables), HyperImpute and GAIN on the 24 MAR variants.
 - **Measures and decision rule:** `impute_score`. Level, per rate: Wilcoxon over 12 tables, Holm over eight opponents. Cost: (B2 − `strong`) and (B2 − `bar`), MAR minus control, Wilcoxon over 12 tables,
   Holm over the two rates. `dist_score`, `sw_score` and MAE beside. Read once.
 - **Amendment 2026-12-24 10:00 GMT-3, before the read:** B2 also runs on medusa1; the cluster's copy counts whenever it finished. The reads wait until no B2 job of these lists is alive (ticket 132).
-- **Results:**
-- **Conclusion:**
+- **Results:** Every item present, 0 failed. 20nan: B2 behind TabPFN v2 (+3.3%, Holm p 0.029), ahead of MaCoDE (−12.2%), ReMasker (−27.3%) and GAIN (−27.5%); no call on `bar`, missForest, `strong_live`, HyperImpute. 60nan: ahead of `bar` (−3.5%, Holm p 0.0488), missForest (−7.0%), MaCoDE (−11.2%), ReMasker (−16.5%) and GAIN (−21.0%); no call on `strong_live`, TabPFN v2 (+3.3%, 0/6/6), HyperImpute. Cost of MAR: none detected at either rate, against `strong` or `bar`. `dist_score` is worse than `bar`'s at the median (+20%, +24%).
+- **Conclusion:** **No cost of MAR detected.** Under MAR, B2 is ahead of the deep imputers at both rates and of the simple bar at 60nan, and behind TabPFN v2 at 20nan. Report: `docs/reports/e263-mar.md`.
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
 
 ### E264 · Two MNAR mechanisms on Block 1's 8 numerical tables (pre-registered 2026-12-24 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (probit: ahead of bar; censor: no call)
 - **Hypothesis:** B2 is ahead of `bar` under `probit` self-masking and behind it under deterministic censoring (E261).
 - **Scenarios:** `probit_60nan` and `censor_60nan`, two of the latter's tables from E261. B2, TabPFN v2, MaCoDE, HyperImpute, GAIN, not-MIWAE; ReMasker under `probit` only.
 - **Measures and decision rule:** `impute_score`, Wilcoxon over 8 tables per mechanism. Primary family `bar` and TabPFN v2, Holm over two; the other opponents apart and descriptive, since Holm over nine cannot
   reach 0.05 with eight tables. Signed bias, `dist_score`, `sw_score` and MAE beside. Read once.
 - **Amendment 2026-12-24 10:00 GMT-3, before the read:** B2 also runs on medusa1; the cluster's copy counts whenever it finished. The reads wait until no B2 job of these lists is alive (ticket 132).
 - **Amendment 2026-12-24 10:27 GMT-3, before the read:** two descriptive readings, no call: B2 against the LOD reference under censoring, and each mechanism's cost to B2 against MCAR at 60nan (rivals `bar` and TabPFN v2).
-- **Results:**
-- **Conclusion:**
+- **Results:** every item present, 0 failed. `probit`: ahead of `bar` (−5.9%, Holm p 0.0469, 6/2/0), no call on TabPFN v2 (−0.2%, 2/4/2). `censor`: no call on `bar` (+0.2%, 0/6/2) or TabPFN v2 (+0.2%, 1/4/3). Descriptive: not-MIWAE ahead under censoring (+4.7%, 1/3/4); LOD, told the side, ahead on 7 of 8 tables; bias toward the observed side +0.27 SD (`probit`) and +1.28 SD (`censor`); against MCAR, censoring costs B2 ground to `bar` on 6 of 8 tables, `probit` on 1.
+- **Conclusion:** **Ahead of `bar` under self-masking, no call under censoring.** The hypothesis holds for `probit`; under censoring B2 is not significantly behind, but it and both primary opponents impute about as badly as the mean on most tables. Report: `docs/reports/e264-mnar.md`.
 - **Sources:** ticket [132](tickets/imputation-protocol/132-block1-mechanisms.md); `datasets/e263_tables.sha256`.
 
 ### E265 · Downstream under MAR and MNAR on Block 1 (pre-registered 2026-12-24 GMT-3)
