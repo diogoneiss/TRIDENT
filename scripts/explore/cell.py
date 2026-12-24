@@ -3,7 +3,8 @@
 ``v2``, TRIDENT v2 as frozen on 2026-12-17; ``v1`` is the H readout and fold preprocessing alone, the exploration's
 ``v2-ref``); no variant's file under ``datasets/hiperparams/`` is read. Extra ``key=value`` pairs (JSON values, or
 bare strings): ``config=<name>`` and ``stage=<explore|confirm>`` (default explore) are the cell's own; any other
-UPPER-case key overrides the configuration (``EPOCHS_PRE=0``), a lower-case one is a training flag.
+UPPER-case key overrides the configuration (``EPOCHS_PRE=0``), a lower-case one is a training flag. Runs are not mirrored
+(``disable_mirror=false`` turns it back on); every line sent to the SLURM cluster also carries ``disable_mlflow=true``.
 
     uv run --python 3.11 python -B scripts/explore/cell.py <experiment> <variant> <seed> [key=value ...]
 
@@ -62,6 +63,8 @@ def main(argv: list[str]) -> None:
     args = Namespace(**{
         "dataset_name": variant, "label_column": "class", "output_dir": str(out / "results"),
         "metrics_dir": str(out / "metrics"), "disable_mlflow": False, "plot_losses": False, "save_model": False,
+        # Temporary (2026-12-24): each finished run's live mirror scanned every mirror run. scripts/mirror_runs.py does it in bulk.
+        "disable_mirror": True,
         "seed": seed, "cv_folds": 5, "task": "imputation", "hyperparams_override": config,
         "mlflow_tags": {"experiment": experiment, "stage": stage, "base_config": base}, **flags,
     })
