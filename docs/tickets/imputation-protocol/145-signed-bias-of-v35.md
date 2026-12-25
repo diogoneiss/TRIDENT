@@ -20,3 +20,21 @@ Under self-masking v3.5 has the smallest bias, or is level with HyperImpute, and
 ## Amendment 2026-12-25 12:06 GMT-3
 
 The first read stopped at the coverage check and printed no bias: the linked copy of the data left out v2's MCAR records, which E264's coverage asks for and the bias does not use. They are linked now; nothing else changed.
+
+## Outcome, 2026-12-25 12:09 GMT-3
+
+48 of 48 items, every check passed. Report: `docs/reports/e279-signed-bias-v35.md`, reader at `2f43ef9`. No call.
+
+| Absolute bias of v3.5 against | Self-masking: smaller / none / larger | Censoring: smaller / none / larger |
+|---|---|---|
+| TabPFN v2 | 7 / 0 / 1 | 4 / 1 / 3 |
+| B2 | 7 / 1 / 0 | 3 / 3 / 2 |
+| HGB | 7 / 1 / 0 | 2 / 2 / 4 |
+| HyperImpute | 3 / 4 / 1 | 5 / 3 / 0 |
+| not-MIWAE | 5 / 2 / 1 | 1 / 0 / 7 |
+
+- **Self-masking:** v3.5 has the smallest mean bias of the 17 methods, +0.223, before HyperImpute (+0.246), v2 (+0.265) and B2 (+0.269). It still fills below the truth on all eight tables.
+- **Censoring:** v3.5's mean is +1.259, beside v2's +1.254 and B2's +1.275. HGB is slightly nearer (+1.246). not-MIWAE is far nearer (+0.657), and so is LOD, which is told the side of the cut (+0.827).
+- **As expected on both,** except that against HyperImpute the lead under self-masking is on 3 tables of 8.
+- **Limits:** one rate, eight numerical tables, one draw of the gaps. The intervals are not corrected for the number of tables.
+- **For the article:** `05-results-by-regime.tex` gives HyperImpute the smallest bias under self-masking (0.25). With v3.5 in the field it is v3.5's (0.22). "Every imputer fills below the truth" also holds for v3.5.

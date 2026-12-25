@@ -315,7 +315,7 @@ fails when an entry has no row or a row no entry.
 | E276 | Would another draw of the gaps change the order between B2, TabPFN v3.5, HGB and missForest? | 2026-12-25 | in progress | |
 | E277 | Does the order by distribution belong to the method, or to filling with a mean? | 2026-12-25 | in progress | |
 | E278 | What do the gaps cost against the choice of imputer when classifiers train on imputed rows, at 40 and 80nan and on MIMIC? | 2026-12-25 | in progress | |
-| E279 | How large is TabPFN v3.5's signed bias under MNAR, on the article's eight tables? | 2026-12-25 | in progress | |
+| E279 | How large is TabPFN v3.5's signed bias under MNAR, on the article's eight tables? | 2026-12-25 | done | Self-masking: smallest mean bias of 17 methods (+0.223; B2 +0.269), below the truth on 8 of 8. Censoring: +1.259, beside v2 (+1.254) and B2 (+1.275), far behind not-MIWAE (+0.657) |
 
 ## Entries
 
@@ -8007,10 +8007,10 @@ fails when an entry has no row or a row no entry.
 
 ### E279 · Signed bias of TabPFN v3.5 under MNAR (registered 2026-12-25 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** v3.5 has the smallest bias under self-masking and is level with v2 under censoring.
 - **Scenarios:** E264's measure and code on v3.5's stored fills, 8 numerical tables of Block 1 at `probit_60nan` and `censor_60nan`, seeds 7001–7003. No model runs.
 - **Measures and decision rule:** descriptive, no call. Mean aligned bias per table, and v3.5's absolute bias against five methods' with Nadeau–Bengio intervals at 1/4.
-- **Results:**
-- **Conclusion:**
+- **Results:** 48 of 48 items. Self-masking: mean bias +0.223, the smallest of 17 methods; smaller than B2's on 7 tables of 8 (7 / 1 / 0) and than v2's on 7 (7 / 0 / 1). Censoring: +1.259 against v2's +1.254 and B2's +1.275 (3 / 3 / 2 against B2); not-MIWAE +0.657.
+- **Conclusion:** under self-masking v3.5 is the least biased and still fills below the truth on every table. Under censoring it is no better than v2; only a model of the mechanism, or knowing the side of the cut, moves the bias much. Report: `docs/reports/e279-signed-bias-v35.md`.
 - **Sources:** ticket [145](tickets/imputation-protocol/145-signed-bias-of-v35.md); `scripts/explore/e279_bias.py`.
