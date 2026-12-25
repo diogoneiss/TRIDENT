@@ -311,6 +311,7 @@ fails when an entry has no row or a row no entry.
 | E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
 | E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | in progress | |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
+| E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7958,3 +7959,13 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [140](tickets/imputation-protocol/140-b2-four-layers.md).
+
+### E275 · A draw instead of the mean as TabPFN v3.5's fill (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** the draw leads the mean and B2 on `sw_score`, and is level or behind downstream.
+- **Scenarios:** three draws at temperature 1 and the mean, from the same predictors, on E270's 132 variants of stages 1 to 3, seeds 7001–7003 (396 items). Downstream: E268's procedure on its 64 variants.
+- **Measures and decision rule:** Block 1, MCAR. P1, draw against mean on `sw_score`; P2, B2 against draw on `sw_score`; P3, draw against mean on PR-AUC averaged over four classifiers (20 and 60nan). Two-sided Wilcoxon over 12 tables, Holm over the three. P1 and P2 again on X37's 8 tables; general only when both sets agree. The shuffled truth is read beside every `sw_score`.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [141](tickets/imputation-protocol/141-draws-from-tabpfn.md); `scripts/explore/e271_routes.py`.

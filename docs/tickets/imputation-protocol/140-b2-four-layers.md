@@ -9,7 +9,7 @@
 - **Arms:** `configs/b2.json` with `LAYERS=4`, against B2's own runs (`e262-b2`, `e237-b1-b2`). Nothing else changes.
 - **Variants:** X37's eight tables at MCAR 20 to 80nan (32 variants, 96 runs) and Block 1's twelve at MCAR 60 and 80nan (24, 72 runs). Seeds 7001 to 7003.
 - **Reference:** B2 itself again on `diabetes_60nan`, seed 7001, on the cluster; its five folds must give the recorded scores.
-- **Test, each set apart:** each table's median relative gap over its rates, two-sided Wilcoxon over tables, for `sw_score` and `dist_score`, Holm over the two.
+- **Test, each set apart:** each table's mean relative gap over its rates (`e236_read.across`; written "median" until 2026-12-25 02:07 GMT-3, corrected before any run), two-sided Wilcoxon over tables, for `sw_score` and `dist_score`, Holm over the two.
 - **Confirmed:** `sw_score` favours 4 layers on both sets, and `impute_score` is worse on at most 3 of the 56 variants (Nadeau–Bengio at 1/4). **Refuted:** `sw_score` favours B2 on either set. Otherwise **open**.
 - **Beside:** MAE, macro-F1, training time.
 - **Read once,** when every run is whole or FAILED. A change of B2's configuration would still need its own decision and an ADR.
