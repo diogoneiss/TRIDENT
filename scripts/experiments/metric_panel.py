@@ -62,7 +62,7 @@ FITTERS: Sequence[Callable[[pd.DataFrame, Sequence[str], Sequence[str]], list[Ba
 # E56: TabPFN v2 alone, the optional extra's baseline (``src/training/tabpfn_baseline.py``).
 # E72: MIWAE and not-MIWAE, clean-room (``scripts/experiments/not_miwae.py``).
 # E73: one not-MIWAE fit read with two fills (``fit_notmiwae_fills``).
-NAMED_FITTERS = {"tabpfn": (fit_tabpfn_imputers,), "vae": (fit_vae_imputers,), "notmiwae_fills": (fit_notmiwae_fills,)}
+NAMED_FITTERS: dict[str, Sequence[Callable[[pd.DataFrame, Sequence[str], Sequence[str]], list[BaselineImputer]]]] = {"tabpfn": (fit_tabpfn_imputers,), "vae": (fit_vae_imputers,), "notmiwae_fills": (fit_notmiwae_fills,)}
 
 
 def _ratio(value: float, naive: float) -> float:

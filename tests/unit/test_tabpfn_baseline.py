@@ -4,12 +4,15 @@ The estimators are a duck-typed fake, so these tests need neither the ``tabpfn``
 weights; the fake records what the wrapper hands it.
 """
 
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from src.training.tabpfn_baseline import TabPFNImputer
+from src.training import tabpfn_baseline
+from src.training.tabpfn_baseline import TabPFNImputer, fit_tabpfn_imputers
 
 
 class _Fake:
@@ -138,3 +141,44 @@ def test_the_frames_own_gaps_ride_along_so_the_induced_call_needs_no_pass_of_its
     # The stacked predict held a's gap rows under the gaps-only view: b observed there.
     asked_a = log[0].predicted[0]
     assert len(asked_a) == 2 and not np.isnan(asked_a[:, 0]).any()
+
+
+def test_only_a_named_newer_version_lifts_v2s_caps(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = 11_000
+    frame = pd.DataFrame({"a": np.arange(rows, dtype=float), "x": [f"c{i % 12:02d}" for i in range(rows)]})
+    fits: dict[str, list[_Fake]] = {"v2": [], "v3.5": []}
+    monkeypatch.setattr(tabpfn_baseline, "tabpfn_factory", lambda device, version: _factory(fits[version]))
+    fit_tabpfn_imputers(frame, ["a"], ["x"])
+    fit_tabpfn_imputers(frame, ["a"], ["x"], "v3.5")
+    assert [len(fake.fit_y) for fake in fits["v2"]] == [10_000, 11_000 // 12 * 10 + 8], "10,000 rows; the 10 commonest classes"
+    assert [len(fake.fit_y) for fake in fits["v3.5"]] == [rows, rows]
+    assert len(np.unique(fits["v3.5"][1].fit_y)) == 12
+
+
+def test_a_newer_version_is_loaded_once_and_shared_by_every_estimator(monkeypatch: pytest.MonkeyPatch) -> None:
+    loads: list[str] = []
+    weights = SimpleNamespace(inference_chunk_cells=0)
+
+    class Estimator:
+        def __init__(self, **options: Any) -> None:
+            self.options = {"model_path": "weights", **options}
+            self.model_path = self.options["model_path"]
+
+        @classmethod
+        def create_default_for_version(cls, version: str, **options: Any) -> "Estimator":
+            return cls(**options)
+
+    def initialize(model_path: str, which: str) -> tuple[list[object], list[object], None, object]:
+        loads.append(model_path)
+        return [weights], [object()], None, object()
+
+    modules = {
+        "tabpfn": SimpleNamespace(TabPFNRegressor=Estimator, TabPFNClassifier=Estimator),
+        "tabpfn.constants": SimpleNamespace(ModelVersion=str),
+        "tabpfn.base": SimpleNamespace(initialize_tabpfn_model=initialize, ModelSpecs=lambda *parts: parts),
+    }
+    monkeypatch.setattr("src.training.tabpfn_baseline.importlib.import_module", modules.__getitem__)
+    build = tabpfn_baseline.tabpfn_factory("cpu", "v3.5")
+    assert build("regressor", []).model_path is build("classifier", [0]).model_path and loads == ["weights"]
+    assert tabpfn_baseline.tabpfn_factory("cpu", "v2")("regressor", []).model_path == "weights" and loads == ["weights"]
+    assert weights.inference_chunk_cells == tabpfn_baseline.V35_CHUNK_CELLS

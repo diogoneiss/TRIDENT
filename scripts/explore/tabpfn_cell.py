@@ -11,6 +11,8 @@ exploration cells' own, which proves the folds and cells are the same. One CSV p
 ``TABPFN_FILLS=<dir>`` also writes each fold's fills of the population the variant is read on (``read_population``:
 induced; masked for a variant without a complete sibling, mimic ``*_natural``) to ``<dir>/<csv stem>_fold<k>.csv``
 (``scripts/experiments/fold_fills_export.py``); a call whose CSV is already done is skipped, fills included.
+``TABPFN_VERSION=v3.5`` takes that checkpoint instead of v2's, without v2's caps on rows and classes. The columns keep the
+name ``baseline/tabpfn/…``, so such a call must name its own ``TABPFN_OUT``.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
 
 ROOT = Path.cwd()
 if not (ROOT / "train.py").exists():
@@ -34,9 +37,10 @@ sys.path.insert(0, str(ROOT))
 from scripts.backfill_baseline_imputers import recompute_folds  # noqa: E402
 from scripts.experiments.fold_fills_export import FoldScorers, fills_directory, read_population  # noqa: E402
 from src.training.imputation_baselines import BaselineImputer, MeanModeImputer  # noqa: E402
-from src.training.tabpfn_baseline import fit_tabpfn_imputers  # noqa: E402
+from src.training.tabpfn_baseline import Version, fit_tabpfn_imputers  # noqa: E402
 
 OUT = Path(os.environ.get("TABPFN_OUT", "/scratch/diogoneiss/explore/tabpfn"))
+VERSIONS: dict[str, Version] = {"v2": "v2", "v3.5": "v3.5"}
 
 
 def main(argv: list[str]) -> None:
@@ -44,6 +48,9 @@ def main(argv: list[str]) -> None:
         sys.exit(__doc__)
     variant, seed = argv[0], int(argv[1])
     context_nan = float(argv[2]) if len(argv) > 2 else 0.0
+    version = VERSIONS[os.environ.get("TABPFN_VERSION", "v2")]
+    if version != "v2" and "TABPFN_OUT" not in os.environ:
+        sys.exit(f"TABPFN_VERSION={version} needs a TABPFN_OUT of its own: v2's CSVs have the same names")
     warnings.filterwarnings("ignore", category=UserWarning)
 
     def fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
@@ -51,7 +58,7 @@ def main(argv: list[str]) -> None:
         naive.fit(train)
         context = train.mask(np.random.default_rng(2026).random(train.shape) < context_nan) if context_nan else train
         started = time.time()
-        imputers: list[BaselineImputer] = [naive, *fit_tabpfn_imputers(context, numerical, categorical)]
+        imputers: list[BaselineImputer] = [naive, *fit_tabpfn_imputers(context, numerical, categorical, version)]
         return imputers, {"baseline/tabpfn/fit_seconds": time.time() - started}
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -69,7 +76,7 @@ def main(argv: list[str]) -> None:
         for fold, metrics in sorted(folds.items()):
             writer.writerow([variant, seed, fold, *(metrics.get(column, "") for column in columns)])
     path.with_suffix(".partial").rename(path)
-    print(f"DONE {path.name}: {len(folds)} folds, {time.time() - started:.0f} s", flush=True)
+    print(f"DONE {path.name}: {len(folds)} folds, {time.time() - started:.0f} s, peak {torch.cuda.max_memory_reserved() / 2**30 if torch.cuda.is_available() else 0:.1f} GB", flush=True)
 
 
 if __name__ == "__main__":
