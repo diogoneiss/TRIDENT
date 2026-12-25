@@ -311,7 +311,7 @@ fails when an entry has no row or a row no entry.
 | E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
 | E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | done | OTBench's way is 22% behind ours on `impute_score` on both sets (general), no call on `sw_score`; B2, behind v3.5 used our way, is not separated from v3.5 used OTBench's way |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
-| E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | in progress | |
+| E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | done | The draw beats the mean on `sw_score` by 38% and 50% and leaves B2 behind on both sets (general), but costs 0.025 of PR-AUC downstream and 40 to 45% of `impute_score` |
 
 ## Entries
 
@@ -7963,10 +7963,10 @@ fails when an entry has no row or a row no entry.
 
 ### E275 · A draw instead of the mean as TabPFN v3.5's fill (registered 2026-12-25 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** the draw leads the mean and B2 on `sw_score`, and is level or behind downstream.
 - **Scenarios:** three draws at temperature 1 and the mean, from the same predictors, on E270's 132 variants of stages 1 to 3, seeds 7001–7003 (396 items). Downstream: E268's procedure on its 64 variants.
 - **Measures and decision rule:** Block 1, MCAR. P1, draw against mean on `sw_score`; P2, B2 against draw on `sw_score`; P3, draw against mean on PR-AUC averaged over four classifiers (20 and 60nan). Two-sided Wilcoxon over 12 tables, Holm over the three. P1 and P2 again on X37's 8 tables; general only when both sets agree. The shuffled truth is read beside every `sw_score`.
-- **Results:**
-- **Conclusion:**
-- **Sources:** ticket [141](tickets/imputation-protocol/141-draws-from-tabpfn.md); `scripts/explore/e271_routes.py`.
+- **Results:** 396 of 396 items and 192 of 192 downstream units. P1: draw ahead of the mean on `sw_score`, -37.9% on Block 1 (36 / 4 / 8 of 48, Holm p 0.0093) and -49.6% on X37 (25 / 4 / 3 of 32, 0.016), general. P2: B2 behind the draw, +72.5% (0 / 5 / 43, 0.0015) and +130.6% (1 / 4 / 27, 0.016), general. P3: draw behind the mean downstream, PR-AUC -0.0247 (0 / 9 / 15 of 24, 0.0015), Block 1 only. `impute_score` 45.1% and 39.9% worse. Probabilities averaged over the draws: PR-AUC -0.0057 (p 0.20, no call).
+- **Conclusion:** a draw improves the filled table's distribution and worsens its cells and the classifiers trained on it. B2 is level with v3.5 on `sw_score` only while v3.5 fills with its mean. Under censoring no arm passes the shuffled truth. Report: `docs/reports/e275-draw-instead-of-mean.md`.
+- **Sources:** ticket [141](tickets/imputation-protocol/141-draws-from-tabpfn.md); `scripts/explore/e271_routes.py`, `scripts/explore/e275_downstream.py`, `scripts/explore/e273_read.py`.
