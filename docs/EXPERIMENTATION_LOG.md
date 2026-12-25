@@ -314,6 +314,7 @@ fails when an entry has no row or a row no entry.
 | E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | done | The draw beats the mean on `sw_score` by 38% and 50% and leaves B2 behind on both sets (general), but costs 0.025 of PR-AUC downstream and 40 to 45% of `impute_score` |
 | E276 | Would another draw of the gaps change the order between B2, TabPFN v3.5, HGB and missForest? | 2026-12-25 | in progress | |
 | E277 | Does the order by distribution belong to the method, or to filling with a mean? | 2026-12-25 | in progress | |
+| E278 | What do the gaps cost against the choice of imputer when classifiers train on imputed rows, at 40 and 80nan and on MIMIC? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7992,3 +7993,13 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [143](tickets/imputation-protocol/143-a-draw-for-every-method.md).
+
+### E278 · Cost of the gaps against cost of the choice, with imputed training rows (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** at 80nan the gaps cost less than the article's 0.238 of PR-AUC, and still more than twice the choice of imputer at 60 and 80nan.
+- **Scenarios:** E268's procedure on stored fills, Block 1 at MCAR 40 and 80nan and three MIMIC tables with transplanted gaps, seeds 7001–7003 (81 units); TabPFN v3.5's mean added. No imputer is trained.
+- **Measures and decision rule:** descriptive, no call. Cost of the gaps: complete table minus the best imputer. Cost of the choice: best minus worst of the article's strong five. Medians over tables, logistic PR-AUC first. The article's "two to five times" stays if the ratio at 60 and 80nan rounds to between 2 and 5.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [144](tickets/imputation-protocol/144-downstream-40-80-and-mimic.md); `scripts/explore/e278_downstream.py`.
