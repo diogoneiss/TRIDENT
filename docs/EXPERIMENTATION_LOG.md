@@ -307,7 +307,7 @@ fails when an entry has no row or a row no entry.
 | E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | done | Descriptive: B2 stays level with or ahead of every imputer but TabPFN v2 outside censoring; no clear gain over no imputation for boosted trees (−0.069 F1 under censoring); E265's loss under censoring was mostly the complete-row training |
 | E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
 | E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 | in progress (stage 4) | Stages 1 to 3: v3.5 ahead of v2 (median -6.6% on Block 1, -3.3% on new tables) and B2 behind v3.5 (+8.4%, +4.6%), both general; no difference detected between B2 and v3.5 on `sw_score` under MCAR |
-| E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | in progress | |
+| E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | done | OTBench's way is 40% behind on impute_score, nearly all from sampling; one draw at temperature 1 halves sw_score (exploration, one seed) |
 | E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
 | E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | in progress | |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
@@ -7921,12 +7921,12 @@ fails when an entry has no row or a row no entry.
 
 ### E271 · Ways to impute with TabPFN v3.5: column-wise means against OTBench's sequential sampler (registered 2026-12-25 GMT-3)
 
-- **Status:** in progress
+- **Status:** done (exploration, no call)
 - **Hypothesis:** drawing instead of predicting costs `impute_score`; feeding fills to later columns costs little; 8 estimators against 1 give under 2%.
 - **Scenarios:** 24 arms from the same fitted predictors: 8 or 1 estimators; the row's other gaps left empty or fed with earlier columns' fills; mean, median, a draw, or OTBench's near-zero-temperature sample. The 18 variants of the exploration set, seed 11.
 - **Measures and decision rule:** descriptive, exploration tables only, no claim and no default. `impute_score`, MAE, macro-F1, `dist_score`, `sw_score` against `e8_alone_mean`, this repository's way.
-- **Results:**
-- **Conclusion:**
+- **Results:** 18 of 18 variants ([report](reports/e271-ways-to-impute-with-tabpfn.md)). OTBench's way against this repository's: `impute_score` +40.3% (0 / 5 / 13), `sw_score` +8.1% (6 / 7 / 5). By step: 1 estimator -0.3%, feeding +3.2%, near-mode sampling +35.4%. One draw at temperature 1: `impute_score` +36.9%, `sw_score` -53.9% (14 / 3 / 1).
+- **Conclusion:** The gap comes from sampling, not from the number of estimators; feeding earlier fills costs a little and helps on no variant. The near-zero temperature has neither the mean's error nor the draw's distribution. One seed on exploration tables; E273 tests OTBench's way on the confirmation tables.
 - **Sources:** ticket [137](tickets/imputation-protocol/137-ways-to-impute-with-tabpfn.md); `scripts/explore/e271_routes.py`.
 
 ### E272 · Every remaining study against TabPFN v2, repeated with v3.5 (registered 2026-12-25 GMT-3)
