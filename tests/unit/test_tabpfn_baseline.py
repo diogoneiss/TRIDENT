@@ -153,6 +153,9 @@ def test_only_a_named_newer_version_lifts_v2s_caps(monkeypatch: pytest.MonkeyPat
     assert [len(fake.fit_y) for fake in fits["v2"]] == [10_000, 11_000 // 12 * 10 + 8], "10,000 rows; the 10 commonest classes"
     assert [len(fake.fit_y) for fake in fits["v3.5"]] == [rows, rows]
     assert len(np.unique(fits["v3.5"][1].fit_y)) == 12
+    fit_tabpfn_imputers(frame, ["a"], ["x"], "v3.5", context_rows=10_000)
+    assert np.array_equal(fits["v3.5"][2].fit_y, fits["v2"][0].fit_y), "the capped arm's context is v2's, row for row"
+    assert len(np.unique(fits["v3.5"][3].fit_y)) == 12, "the class cap stays lifted"
 
 
 def test_a_newer_version_is_loaded_once_and_shared_by_every_estimator(monkeypatch: pytest.MonkeyPatch) -> None:

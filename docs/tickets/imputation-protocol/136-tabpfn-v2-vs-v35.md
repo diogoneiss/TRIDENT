@@ -91,3 +91,10 @@ The user's go: "pode! estou buscando trabalho pra toda a madrugada". The pilot r
   A second arm runs v3.5 with v2's cap on those four variants (12 items), descriptive: uncapped against capped v3.5 is what the longer context adds, capped v3.5 against v2 is the version alone.
 - **Read once** with `e270_read.py read 4`, when the 90 and the 12 are whole or FAILED. The reader gains the stage while the items run, before any score is read. An early check compares only the mean/mode columns with B2's run.
 - **Expected:** v3.5 ahead of v2 and of B2 on the four OpenML tables; on MIMIC smaller gaps, and little from the longer context.
+
+### Amendment, 2026-12-25 01:10 GMT-3, before any score of stage 4 was read
+
+- **medusa1 lost card 0 at 00:57** ("Unable to determine the device handle for GPU0"), and CUDA no longer opens on card 1 either. Four items had ended (`letter_60nan`, `pendigits_60nan`, `vehicle_60nan`, `biodeg_60nan`, seed 7001) and count.
+  The four then running (`mimic-wide_natural`, `mimic-sofa_natural`, `mimic-cardio_natural`, `mimic-sofa-donor_tmatch_20nan`, seed 7001) died in CUDA within 11 seconds of each other: the machine's failure, not the items'. They run again.
+- **The other 86 items and the 12 capped ones go to the cluster,** at the same settings. The capped arm's code (`TABPFN_CONTEXT_ROWS=10000`) keeps v2's context row for row and leaves the uncapped path as it was. Outputs: `e270-tabpfn35-slurm/` and `e270-tabpfn35-cap10k/`.
+- **Disclosure:** while finding the failure's cause, the agent printed the pilot's CSV for `mimic-wide_natural`, seed 11 (five rows without their header). No other version's score was beside it, and the rules above were already committed (`6a3f9bc`).

@@ -12,7 +12,8 @@ exploration cells' own, which proves the folds and cells are the same. One CSV p
 induced; masked for a variant without a complete sibling, mimic ``*_natural``) to ``<dir>/<csv stem>_fold<k>.csv``
 (``scripts/experiments/fold_fills_export.py``); a call whose CSV is already done is skipped, fills included.
 ``TABPFN_VERSION=v3.5`` takes that checkpoint instead of v2's, without v2's caps on rows and classes. The columns keep the
-name ``baseline/tabpfn/…``, so such a call must name its own ``TABPFN_OUT``.
+name ``baseline/tabpfn/…``, so such a call must name its own ``TABPFN_OUT``. ``TABPFN_CONTEXT_ROWS=<n>`` caps v3.5's context
+(E270's stage 4: v2's 10,000).
 """
 
 from __future__ import annotations
@@ -51,6 +52,9 @@ def main(argv: list[str]) -> None:
     version = VERSIONS[os.environ.get("TABPFN_VERSION", "v2")]
     if version != "v2" and "TABPFN_OUT" not in os.environ:
         sys.exit(f"TABPFN_VERSION={version} needs a TABPFN_OUT of its own: v2's CSVs have the same names")
+    rows = int(os.environ["TABPFN_CONTEXT_ROWS"]) if "TABPFN_CONTEXT_ROWS" in os.environ else None
+    if rows is not None and version == "v2":
+        sys.exit("TABPFN_CONTEXT_ROWS is for v3.5: v2 has its own cap")
     warnings.filterwarnings("ignore", category=UserWarning)
 
     def fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
@@ -58,7 +62,7 @@ def main(argv: list[str]) -> None:
         naive.fit(train)
         context = train.mask(np.random.default_rng(2026).random(train.shape) < context_nan) if context_nan else train
         started = time.time()
-        imputers: list[BaselineImputer] = [naive, *fit_tabpfn_imputers(context, numerical, categorical, version)]
+        imputers: list[BaselineImputer] = [naive, *fit_tabpfn_imputers(context, numerical, categorical, version, rows)]
         return imputers, {"baseline/tabpfn/fit_seconds": time.time() - started}
 
     OUT.mkdir(parents=True, exist_ok=True)

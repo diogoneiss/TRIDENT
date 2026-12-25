@@ -267,12 +267,14 @@ def fit_tabpfn_imputers(
     numerical_columns: Sequence[str],
     categorical_columns: Sequence[str],
     version: Version = "v2",
+    context_rows: int | None = None,
 ) -> list[BaselineImputer]:
-    """TabPFN, fit on this fold's training split. Once per fold."""
+    """TabPFN, fit on this fold's training split. Once per fold. ``context_rows`` caps a newer version's context, which has
+    no cap otherwise; v2 always has its own."""
     if version == "v2":
         imputer = TabPFNImputer(numerical_columns, categorical_columns)
     else:
         factory = tabpfn_factory("cuda" if torch.cuda.is_available() else "cpu", version)
-        imputer = TabPFNImputer(numerical_columns, categorical_columns, factory, context_rows=None, max_classes=None)
+        imputer = TabPFNImputer(numerical_columns, categorical_columns, factory, context_rows=context_rows, max_classes=None)
     imputer.fit(train_frame)
     return [imputer]
