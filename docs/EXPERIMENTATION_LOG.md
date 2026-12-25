@@ -308,6 +308,7 @@ fails when an entry has no row or a row no entry.
 | E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
 | E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 | in progress (stage 4) | Stages 1 to 3: v3.5 ahead of v2 (median -6.6% on Block 1, -3.3% on new tables) and B2 behind v3.5 (+8.4%, +4.6%), both general; no difference detected between B2 and v3.5 on `sw_score` under MCAR |
 | E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | in progress | |
+| E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7925,3 +7926,13 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [137](tickets/imputation-protocol/137-ways-to-impute-with-tabpfn.md); `scripts/explore/e271_routes.py`.
+
+### E272 · Every remaining study against TabPFN v2, repeated with v3.5 (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** v3.5 ahead of v2 in most groups, so B2's standing against TabPFN gets worse or stays; no conclusion on a mechanism's cost changes sign.
+- **Scenarios:** the 210 items v2 ran on confirmation tables and E270 does not cover, seeds 7001–7003: `gas-drift` (E240), MIMIC's patterns with and without 20% extra context gaps (E236, E247), MAR's rate-matched control (E249, E263), self-masking at 80nan (E250), its other pairs and slopes (E251), censoring at 20 and 40nan, by quartile and its control (E261). v3.5 as in E270. Nothing else is rerun.
+- **Measures and decision rule:** each study's own measure, comparison and rule, v3.5 in v2's place; per study, *stands* or *changes*. No new claim across studies. One read a study, when its items are whole.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [138](tickets/imputation-protocol/138-v2-studies-repeated-with-v35.md).
