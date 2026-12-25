@@ -309,6 +309,8 @@ fails when an entry has no row or a row no entry.
 | E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 | in progress (stage 4) | Stages 1 to 3: v3.5 ahead of v2 (median -6.6% on Block 1, -3.3% on new tables) and B2 behind v3.5 (+8.4%, +4.6%), both general; no difference detected between B2 and v3.5 on `sw_score` under MCAR |
 | E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | in progress | |
 | E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
+| E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | in progress | |
+| E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7936,3 +7938,23 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [138](tickets/imputation-protocol/138-v2-studies-repeated-with-v35.md).
+
+### E273 · OTBench's way to impute with TabPFN v3.5, on the confirmation tables (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** OTBench's way is behind this repository's on `impute_score`, so the article's choice does not hold TabPFN back; on `sw_score` it may lead.
+- **Scenarios:** ten of E271's arms on E270's 132 variants of stages 1 to 3, seeds 7001–7003 (396 items). Registered before E271's read, whose results choose nothing here.
+- **Measures and decision rule:** MCAR, Block 1 (12 tables) and again X37 (8). P1, `e1_fed_near` against `e8_alone_mean` on `impute_score`; P2, the same on `sw_score`; P3, B2 against `e1_fed_near` on `impute_score`. Two-sided Wilcoxon over tables, Holm over the three; general only when both sets call it the same way. Steps and mechanisms: descriptive.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [139](tickets/imputation-protocol/139-otbench-way-confirmed.md); `scripts/explore/e271_routes.py`.
+
+### E274 · B2 with 4 layers, on tables it was not picked on (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** 4 layers lead on `sw_score` on the larger tables, with no loss on `impute_score`.
+- **Scenarios:** `configs/b2.json` with `LAYERS=4` against B2's own runs: X37's 8 tables at MCAR 20 to 80nan (96 runs) and Block 1's 12 at 60 and 80nan (72), seeds 7001–7003.
+- **Measures and decision rule:** per set, `sw_score` and `dist_score`, two-sided Wilcoxon over tables, Holm over the two. *Confirmed* when `sw_score` favours 4 layers on both sets and `impute_score` is worse on at most 3 variants of 56 by Nadeau–Bengio at 1/4. No default changes on this alone.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [140](tickets/imputation-protocol/140-b2-four-layers.md).

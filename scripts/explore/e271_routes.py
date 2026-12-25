@@ -1,6 +1,6 @@
 """E271 (ticket 137): TabPFN v3.5 held fixed, the way its predictions become fills varied. Exploration tables only.
 
-    TABPFN_MODEL_CACHE_DIR=<weights> python -B scripts/explore/e271_routes.py run <out> <variant> <seed> [--folds 1,2]
+    TABPFN_MODEL_CACHE_DIR=<weights> python -B scripts/explore/e271_routes.py run <out> <variant> <seed> [--folds 1,2] [--arms e8_alone_mean,e1_fed_near_1]
     ... gate <out> <reference fills dir> [<variant>_s<seed> ...]   the arm e8_alone_mean against the wrapper's own fills
     ... selftest                                                   no weights needed
 
@@ -15,7 +15,7 @@
 
 A column's predictor is fitted once per ensemble size, on the training rows where the column is observed, gaps left NaN: what the
 wrapper does, and what ``density_`` of ``tabpfn-extensions`` 0.7.0 does. So the arms of one size differ in nothing but the rows
-asked and the readout, and share each forward pass.
+asked and the readout, and share each forward pass. ``--arms`` runs some of them (E273), with the fills the whole set gives.
 """
 
 from __future__ import annotations
@@ -97,8 +97,9 @@ def ask(estimator: Any, rows: NDArray[np.float64], categorical: bool) -> NDArray
 class Routes:
     """Every arm of one ensemble size on one fold. ``fills`` runs once per (frame, hidden) and serves each ``Arm``."""
 
-    def __init__(self, size: int, wrapper: TabPFNImputer, key: Sequence[int]) -> None:
+    def __init__(self, size: int, wrapper: TabPFNImputer, key: Sequence[int], wanted: Sequence[str] = ARMS) -> None:
         self.size, self.wrapper, self.key = size, wrapper, [*key, size]
+        self.readouts = {how: [r for r in readouts if f"e{size}_{how}_{r}" in wanted] for how, readouts in READOUTS.items()}
         self._last: tuple[tuple[int, bytes], dict[str, pd.DataFrame]] | None = None
 
     def fills(self, frame: pd.DataFrame, hidden: NDArray[np.bool_]) -> dict[str, pd.DataFrame]:
@@ -115,7 +116,8 @@ class Routes:
     def _compute(self, frame: pd.DataFrame, missing: NDArray[np.bool_]) -> dict[str, pd.DataFrame]:
         w = self.wrapper
         base = w._matrix(frame, missing)
-        arms = {(how, readout): base.copy() for how, readouts in READOUTS.items() for readout in readouts}
+        arms = {(how, readout): base.copy() for how, readouts in self.readouts.items() for readout in readouts}
+        fed = self.readouts["fed"]
         for position, column in enumerate(map(str, frame.columns)):
             j, fitted, classes = w._order.index(column), w._fitted[column], w._classes.get(column)
             asked = np.flatnonzero(missing[:, position])
@@ -126,12 +128,12 @@ class Routes:
                 for matrix in arms.values():
                     matrix[asked, j] = constant
                 continue
-            blocks = [base[asked], *(arms["fed", readout][asked] for readout in FED)]
+            blocks = [base[asked], *(arms["fed", readout][asked] for readout in fed)]
             stacked = np.concatenate(blocks)[:, fitted.features]
             predicted = ask(fitted.estimator, stacked, classes is not None)
             codes = np.asarray(fitted.estimator.classes_, dtype=float) if classes else None
             for (how, readout), matrix in arms.items():
-                start = len(asked) * (0 if how == "alone" else 1 + FED.index(readout))
+                start = len(asked) * (0 if how == "alone" else 1 + fed.index(readout))
                 values = read(predicted, readout, slice(start, start + len(asked)), [*self.key, j])
                 matrix[asked, j] = values if codes is None else codes[values.astype(int)]
         return {f"e{self.size}_{how}_{readout}": self._frame(frame, missing, matrix) for (how, readout), matrix in arms.items()}
@@ -161,17 +163,21 @@ class Arm:
         return self.routes.fills(frame, hidden)[self.name]
 
 
-def fit_arms(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str], build: Factory, key: Sequence[int]) -> list[BaselineImputer]:
+def fit_arms(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str], build: Factory, key: Sequence[int],
+             wanted: Sequence[str] = ARMS) -> list[BaselineImputer]:
     arms: list[BaselineImputer] = []
     for size in SIZES:
+        names = [name for name in ARMS if name in wanted and name.startswith(f"e{size}_")]
+        if not names:
+            continue
         wrapper = TabPFNImputer(numerical, categorical, sized(build, size), context_rows=None, max_classes=None)
         wrapper.fit(train)
-        routes = Routes(size, wrapper, key)
-        arms += [Arm(name, routes) for name in ARMS if name.startswith(f"e{size}_")]
+        routes = Routes(size, wrapper, key, names)
+        arms += [Arm(name, routes) for name in names]
     return arms
 
 
-def run(out: Path, variant: str, seed: int, wanted: Sequence[int]) -> None:
+def run(out: Path, variant: str, seed: int, wanted: Sequence[int], names: Sequence[str] = ARMS) -> None:
     warnings.filterwarnings("ignore", category=UserWarning)
     path = out / f"{variant}_s{seed}{'' if len(wanted) == 5 else '_folds' + ''.join(map(str, wanted))}.csv"
     if path.exists():
@@ -184,7 +190,7 @@ def run(out: Path, variant: str, seed: int, wanted: Sequence[int]) -> None:
     def fit(train: pd.DataFrame, numerical: Sequence[str], categorical: Sequence[str]) -> tuple[list[BaselineImputer], dict[str, float]]:
         naive = MeanModeImputer(numerical, categorical)
         naive.fit(train)
-        return [naive, *(fit_arms(train, numerical, categorical, build, [seed, number]) if number in wanted else [])], {}
+        return [naive, *(fit_arms(train, numerical, categorical, build, [seed, number], names) if number in wanted else [])], {}
 
     scorers = FoldScorers(fit, 5, out / "fills", path.stem, population=population, seed=seed)
 
@@ -287,6 +293,9 @@ def selftest() -> None:
     assert len(set(drawn)) > 1 and set(alone.loc[hidden[:, 1], "x"]) == {"p"}, "OTBench's classes are drawn, ours are the likeliest"
     again = fit_arms(train, ["a", "b", "c"], ["x"], lambda kind, positions: _Fake(kind), [11, 1])
     assert all(arm.impute(test, hidden).equals(got[arm.name]) for arm in again), "a rerun gives the same draws"
+    some = ["e1_fed_near_2", "e8_alone_mean"]
+    few = fit_arms(train, ["a", "b", "c"], ["x"], lambda kind, positions: _Fake(kind), [11, 1], some)
+    assert {arm.name for arm in few} == set(some) and all(arm.impute(test, hidden).equals(got[arm.name]) for arm in few), "--arms changes no fill"
     print("selftest ok")
 
 
@@ -295,12 +304,15 @@ def main() -> None:
     parser.add_argument("command", choices=("run", "gate", "selftest"))
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--folds", default="1,2,3,4,5")
+    parser.add_argument("--arms", default=",".join(ARMS))
     options = parser.parse_args()
+    if unknown := set(options.arms.split(",")) - set(ARMS):
+        parser.error(f"no such arms: {sorted(unknown)}")
     if options.command == "selftest":
         selftest()
     elif options.command == "run":
         out, variant, seed = options.rest
-        run(Path(out), variant, int(seed), [int(fold) for fold in options.folds.split(",")])
+        run(Path(out), variant, int(seed), [int(fold) for fold in options.folds.split(",")], options.arms.split(","))
     else:
         sys.exit(1 if gate(Path(options.rest[0]), Path(options.rest[1]), options.rest[2:]) else 0)
 

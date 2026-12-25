@@ -1,4 +1,4 @@
-"""The extended clean timing: what one table costs to impute, nine methods on 14 variants, seed 7001 (descriptive, no call).
+"""The extended clean timing: what one table costs to impute, ten methods on 14 variants, seed 7001 (descriptive, no call).
 
     P=".venv/bin/python -B scripts/explore/timing_extended.py"
     $P run    [--out DIR] [--methods b2,gain] [--variants cmc_60nan] [--threads 4] [--card 0] [--cap 10800] [--smoke]
@@ -28,6 +28,8 @@ workers only ever fill the gaps.) Folds, scaling and export are outside the cloc
   ``src/training/tabpfn_baseline.py`` is untouched. The pass over the context moves into the fit, once. All the columns' caches
   do not fit the card together, so one column is held at a time; ``cache_mb`` is their sum, what repeated imputation without
   refitting would have to hold.
+- **tabpfn35:** TabPFN v3.5 in the same imputer, without v2's row and class caps (E270). Each fit reads the weights from disk once,
+  inside ``fit_seconds``.
 - **remasker:** the paper's re-mask rule, tables without categorical columns only.
 - **gain:** its worker, with a clock around the class's ``fit`` and ``transform`` put on from outside.
 - **hyperimpute:** transductive, one call on training and test rows together. It has no separate imputing step: only
@@ -79,7 +81,7 @@ NUMERICAL = tuple(f"{name}_60nan" for name in (
 CATEGORICAL = tuple(f"{name}_60nan" for name in ("tic-tac-toe", "cmc", "churn", "splice"))
 VARIANTS = (*NUMERICAL, *CATEGORICAL, "gas-drift_60nan", "mimic-wide_natural")
 FOLDS = (1,)
-LABEL = {"b2": "B2", "tabpfn": "TabPFN v2", "tabpfn_cached": "TabPFN v2, cached", "macode": "MaCoDE", "remasker": "ReMasker",
+LABEL = {"b2": "B2", "tabpfn": "TabPFN v2", "tabpfn_cached": "TabPFN v2, cached", "tabpfn35": "TabPFN v3.5", "macode": "MaCoDE", "remasker": "ReMasker",
          "hyperimpute": "HyperImpute", "gain": "GAIN", "hgb": "HGB", "missforest": "missForest"}
 WORKERS = ("hyperimpute", "gain")
 ON_CPU = (*WORKERS, "hgb", "missforest")
@@ -314,6 +316,8 @@ class CachedTabPFN:
 
 
 def cache_bytes(estimator: Any) -> float:
+    if not hasattr(estimator, "executor_"):  # a column with one value: the package keeps the value and builds nothing
+        return 0.0
     return float(sum(tensor.nbytes for cache in estimator.executor_.kv_caches for entry in cache.kv.values()
                      for tensor in (entry.key, entry.value)))
 
@@ -336,6 +340,8 @@ def _fit(method: str, train: pd.DataFrame, numerical: Sequence[str], categorical
     imputer: Any
     if method == "tabpfn":
         return tabpfn_baseline.fit_tabpfn_imputers(train, numerical, categorical)[0]
+    if method == "tabpfn35":
+        return tabpfn_baseline.fit_tabpfn_imputers(train, numerical, categorical, "v3.5")[0]
     if method == "macode":
         return macode.fit_macode_imputers(train, numerical, categorical, epochs=1 if quick else macode.EPOCHS)[0]
     if method == "remasker":

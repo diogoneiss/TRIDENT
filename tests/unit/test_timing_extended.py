@@ -142,7 +142,7 @@ def test_assemble_keeps_finished_folds_and_marks_the_rest(monkeypatch: pytest.Mo
 
 def test_items() -> None:
     pairs = timing.items(tuple(timing.LABEL), timing.VARIANTS)
-    assert len(timing.VARIANTS) == 14 and len(pairs) == 14 * 8 + 9
+    assert len(timing.VARIANTS) == 14 and len(pairs) == 14 * 9 + 9
     assert ("remasker", "gas-drift_60nan") in pairs and ("remasker", "mimic-wide_natural") not in pairs and ("remasker", "cmc_60nan") not in pairs
 
 
@@ -236,11 +236,12 @@ def test_cached_tabpfn_holds_one_column_and_books_its_builds_as_fit(clock: list[
 
     row, _ = timing.time_imputer(Imputer, pd.DataFrame({"a": [np.nan], "b": [np.nan], "c": [1.0]}))
     assert row["fit_seconds"] == 21 and row["impute_seconds"] == 4.5 and row["total_seconds"] == 25.5
+    assert timing.cache_bytes(SimpleNamespace(is_constant_target_=True)) == 0
     assert row["cache_mb"] == 3 * 128 / 2**20 and not alive and timing.CachedTabPFN.held is None
 
 
 def _fake_pass(out: Path, smoke: bool = False) -> None:
-    fits = dict(zip(timing.LABEL, (10.0, 1.0, 2.0, 40.0, 50.0, 0.0, 15.0, 5.0, 20.0)))
+    fits = dict(zip(timing.LABEL, (10.0, 1.0, 2.0, 3.0, 40.0, 50.0, 0.0, 15.0, 5.0, 20.0)))
     for method, variant in timing.items(tuple(timing.LABEL), timing.VARIANTS):
         done: list[dict[str, Any]] = []
         for fold in timing.FOLDS:
@@ -265,9 +266,9 @@ def test_render(tmp_path: Path) -> None:
     assert "—" not in text
     assert "| B2 | cmc_60nan | 1 of 1 | 10.0 | 2.0 | 12.0 | n/a | n/a | 1.0 | true |  |" in text
     assert "| HyperImpute | cmc_60nan | 1 of 1 | n/a | n/a | 30.0 | n/a | n/a | 1.0 | true | transductive, no separate imputing step |" in text
-    assert "nan×" not in text and "| gas-drift_60nan | 0.25× | 0.33× | 3.50× | 4.33× | 2.50× | 1.42× | 0.58× | n/a |" in text
-    assert "| HGB | wdbc_60nan | 1 of 1 | 5.0 | 2.0 | 7.0 | n/a | n/a | 1.0 | false |  |" in text and "1 of 121 items were not exclusive" in text
-    assert "| cmc_60nan | 0.25× | 0.33× | 3.50× | n/a | 2.50× | 1.42× | 0.58× | 1.83× |" in text  # total against B2's 12 s
+    assert "nan×" not in text and "| gas-drift_60nan | 0.25× | 0.33× | 0.42× | 3.50× | 4.33× | 2.50× | 1.42× | 0.58× | n/a |" in text
+    assert "| HGB | wdbc_60nan | 1 of 1 | 5.0 | 2.0 | 7.0 | n/a | n/a | 1.0 | false |  |" in text and "1 of 135 items were not exclusive" in text
+    assert "| cmc_60nan | 0.25× | 0.33× | 0.42× | 3.50× | n/a | 2.50× | 1.42× | 0.58× | 1.83× |" in text  # total against B2's 12 s
     assert "| missForest | gas-drift_60nan | 1 | capped | over 9 s |" in text
     assert "| 2.5e-01 | 100.00% |" in text
     (tmp_path / "gain_cmc_60nan_s7001.csv").unlink()
