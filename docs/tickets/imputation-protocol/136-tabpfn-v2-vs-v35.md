@@ -1,6 +1,6 @@
 # 136: TabPFN v2 against v3.5 as an imputer, and B2 against v3.5
 
-- **Status:** registered as E270 on 2026-12-24 GMT-3, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 is not registered.
+- **Status:** done on 2026-12-24 GMT-3: **v3.5 ahead of v2, and B2 behind v3.5, on both sets of tables.** Registered as E270 the same day, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 is not registered.
 - **Why:** the article compares B2 with TabPFN v2 only, and v3.5 is the version the package now installs. A reviewer will ask. The user asked for the comparison on 2026-12-24.
 
 ## What is known, exploration only
@@ -56,3 +56,23 @@ v3.5 ahead of v2 on most tables, by a few percent, and B2 behind v3.5 under MCAR
 ## Amendment, 2026-12-24 20:50 GMT-3, before any item on seeds 7001 to 7003 ran
 
 An independent review of the reader and the queue changed the following: the reader aligns v3.5's fills too, a variant missing a seed no longer counts, FAILED items must be named to read past them, the inference settings that come with each version are listed, and the heaviest stage 1 variants joined the pilot. The first pilot items also showed that v3.5 needs over 6 GB on tables of 3,000 rows unless its forward pass is split sooner, so the code moved from `c9a66c9` to `ce40408` for every item, on both machines.
+
+## Outcome, 2026-12-24 GMT-3 (stages 2 and 3 read at 23:22, stage 1 at 23:39)
+
+396 of 396 items, none FAILED, no variant left out. The cluster's reference item equals medusa1's in all 69,048 predictions. Reports: `docs/reports/e270-tabpfn-v35-stage1-block1.md`, `-stage2-new-tables.md`, `-stage3-mechanisms.md`.
+
+`impute_score`, MCAR; better / none / worse is for the first arm, per variant.
+
+| | tables | median gap | variants | Holm p |
+|---|---|---|---|---|
+| P1, v3.5 against v2, Block 1 | 12 | -6.6% | 35 / 13 / 0 | 0.00098 |
+| P1, v3.5 against v2, new tables | 8 | -3.3% | 26 / 6 / 0 | 0.016 |
+| P2, B2 against v3.5, Block 1 | 12 | +8.4% | 0 / 4 / 44 | 0.00098 |
+| P2, B2 against v3.5, new tables | 8 | +4.6% | 0 / 8 / 24 | 0.016 |
+
+- **Both orderings are general by the rule fixed here:** the two stages call them the same way.
+- **Mechanisms, Block 1's tables, B2 against v3.5:** behind under MAR 20nan (0 / 3 / 9, +16.2%), MAR 60nan (0 / 3 / 9, +9.7%) and self-masking (0 / 1 / 7); mixed under censoring (2 / 5 / 1), where all three stay near mean/mode. v3.5 is ahead of v2 on the first three and behind it under censoring (0 / 6 / 2), by at most 4.2% (`texture`).
+- **Distribution scores, no call:** under MCAR no difference is detected between B2 and v3.5 on `sw_score` (Block 1 +1.5%, p 0.38; new tables +2.8%, p 0.38) or `dist_score` (p 0.27 and 0.46). At 80nan on Block 1 B2 is ahead on `sw_score` (6 / 5 / 1, p 0.021 uncorrected). Under MAR 20nan B2 is behind on both.
+- **B2 against v2, no call:** on Block 1 B2 is 2.5% behind (3 / 20 / 25); on the new tables level (6 / 22 / 4).
+- **Expected and seen:** the direction, yes. The size on Block 1 is larger than "a few percent": over 20% on `texture`, `mfeat-zernike` and `steel-plates-fault` at most rates.
+- **For the article:** v3.5 becomes the upper reference and v2 stays, since every mechanism study has it. B2's claim rests on no pretrained weights, no licence limit, the lead over the classics, and level distribution scores under MCAR.
