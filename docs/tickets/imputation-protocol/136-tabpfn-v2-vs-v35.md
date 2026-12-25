@@ -1,6 +1,6 @@
 # 136: TabPFN v2 against v3.5 as an imputer, and B2 against v3.5
 
-- **Status:** done on 2026-12-24 GMT-3: **v3.5 ahead of v2, and B2 behind v3.5, on both sets of tables.** Registered as E270 the same day, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 is not registered.
+- **Status:** done on 2026-12-24 GMT-3: **v3.5 ahead of v2, and B2 behind v3.5, on both sets of tables.** Registered as E270 the same day, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 was registered on 2026-12-25 and is open (last section).
 - **Why:** the article compares B2 with TabPFN v2 only, and v3.5 is the version the package now installs. A reviewer will ask. The user asked for the comparison on 2026-12-24.
 
 ## What is known, exploration only
@@ -76,3 +76,18 @@ An independent review of the reader and the queue changed the following: the rea
 - **B2 against v2, no call:** on Block 1 B2 is 2.5% behind (3 / 20 / 25); on the new tables level (6 / 22 / 4).
 - **Expected and seen:** the direction, yes. The size on Block 1 is larger than "a few percent": over 20% on `texture` at every rate, on `mfeat-zernike` up to 60nan and on `steel-plates-fault` up to 40nan.
 - **For the article:** v3.5 becomes the upper reference and v2 stays, since every mechanism study has it. B2's claim rests on no pretrained weights, no licence limit, the lead over the classics, and level distribution scores under MCAR.
+
+## Stage 4, registered 2026-12-25 GMT-3 before any of its items ran on seeds 7001 to 7003
+
+The user's go: "pode! estou buscando trabalho pra toda a madrugada". The pilot ran `letter_60nan` and `mimic-wide_natural` on seed 11; no score of them was read.
+
+- **Question:** do the two orderings hold on the large and the clinical tables? It is the rest of E236's grid, so v3.5 gets a value in every cell of the article's panel where v2 has one.
+- **Items (90):** Block 2, `pendigits`, `letter`, `vehicle`, `biodeg` at MCAR 20 to 80nan (48); Block 3, the same four at `marf` and `probit` 60nan (24); Block 4, the three MIMIC cohorts, natural gaps and their donors at `tmatch_20nan` (18). Seeds 7001 to 7003. The settings are stages 1 to 3's (`ce40408`, 8 GB cap), on medusa1's cards beside other users' jobs.
+  Wider than the plan's three tables: the same rule costs little more on the rest of the grid.
+- **Disclosure:** B2's and v2's scores on this grid were read in E236 to E238. Only v3.5's are new. These tables were met by earlier decisions about B2.
+- **Rule:** four tables or fewer cannot carry a Wilcoxon call. `impute_score`, Nadeau–Bengio at 1/4 per variant and E236's tally rule per level group (MCAR 16 variants, MAR 4, self-masking 4, natural 3, `tmatch` 3), for v3.5 against v2 and B2 against v3.5. No general claim; the ones of stages 1 and 2 stand whatever comes out here.
+  Beside, no call: MAE, macro-F1, `dist_score`, `sw_score`. `*_natural` is read on the masked population, as in E236. v2 is its plain arm, not PM.
+- **Context length:** v2's cap of 10,000 rows binds on `letter_20nan`, some columns of `letter_marf_60nan`, `mimic-wide_natural` and `mimic-wide-donor_tmatch_20nan`, so there v3.5 against v2 mixes the version with the context.
+  A second arm runs v3.5 with v2's cap on those four variants (12 items), descriptive: uncapped against capped v3.5 is what the longer context adds, capped v3.5 against v2 is the version alone.
+- **Read once** with `e270_read.py read 4`, when the 90 and the 12 are whole or FAILED. The reader gains the stage while the items run, before any score is read. An early check compares only the mean/mode columns with B2's run.
+- **Expected:** v3.5 ahead of v2 and of B2 on the four OpenML tables; on MIMIC smaller gaps, and little from the longer context.
