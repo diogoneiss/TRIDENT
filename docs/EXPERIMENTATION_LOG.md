@@ -315,6 +315,7 @@ fails when an entry has no row or a row no entry.
 | E276 | Would another draw of the gaps change the order between B2, TabPFN v3.5, HGB and missForest? | 2026-12-25 | in progress | |
 | E277 | Does the order by distribution belong to the method, or to filling with a mean? | 2026-12-25 | in progress | |
 | E278 | What do the gaps cost against the choice of imputer when classifiers train on imputed rows, at 40 and 80nan and on MIMIC? | 2026-12-25 | in progress | |
+| E279 | How large is TabPFN v3.5's signed bias under MNAR, on the article's eight tables? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -8003,3 +8004,13 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [144](tickets/imputation-protocol/144-downstream-40-80-and-mimic.md); `scripts/explore/e278_downstream.py`.
+
+### E279 · Signed bias of TabPFN v3.5 under MNAR (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** v3.5 has the smallest bias under self-masking and is level with v2 under censoring.
+- **Scenarios:** E264's measure and code on v3.5's stored fills, 8 numerical tables of Block 1 at `probit_60nan` and `censor_60nan`, seeds 7001–7003. No model runs.
+- **Measures and decision rule:** descriptive, no call. Mean aligned bias per table, and v3.5's absolute bias against five methods' with Nadeau–Bengio intervals at 1/4.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [145](tickets/imputation-protocol/145-signed-bias-of-v35.md); `scripts/explore/e279_bias.py`.
