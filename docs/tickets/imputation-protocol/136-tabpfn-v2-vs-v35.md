@@ -71,8 +71,8 @@ An independent review of the reader and the queue changed the following: the rea
 | P2, B2 against v3.5, new tables | 8 | +4.6% | 0 / 8 / 24 | 0.016 |
 
 - **Both orderings are general by the rule fixed here:** the two stages call them the same way.
-- **Mechanisms, Block 1's tables, B2 against v3.5:** behind under MAR 20nan (0 / 3 / 9, +16.2%), MAR 60nan (0 / 3 / 9, +9.7%) and self-masking (0 / 1 / 7); mixed under censoring (2 / 5 / 1), where all three stay near mean/mode. v3.5 is ahead of v2 on the first three and behind it under censoring (0 / 6 / 2), by at most 4.2% (`texture`).
+- **Mechanisms, Block 1's tables, B2 against v3.5:** behind under MAR 20nan (0 / 3 / 9, +16.2%), MAR 60nan (0 / 3 / 9, +9.7%) and self-masking (0 / 1 / 7); mixed under censoring (2 / 5 / 1), where all three stay near mean/mode on most tables. v3.5 is ahead of v2 on the first three and behind it under censoring (0 / 6 / 2), by at most 4.2% (`texture`).
 - **Distribution scores, no call:** under MCAR no difference is detected between B2 and v3.5 on `sw_score` (Block 1 +1.5%, p 0.38; new tables +2.8%, p 0.38) or `dist_score` (p 0.27 and 0.46). At 80nan on Block 1 B2 is ahead on `sw_score` (6 / 5 / 1, p 0.021 uncorrected). Under MAR 20nan B2 is behind on both.
 - **B2 against v2, no call:** on Block 1 B2 is 2.5% behind (3 / 20 / 25); on the new tables level (6 / 22 / 4).
-- **Expected and seen:** the direction, yes. The size on Block 1 is larger than "a few percent": over 20% on `texture`, `mfeat-zernike` and `steel-plates-fault` at most rates.
+- **Expected and seen:** the direction, yes. The size on Block 1 is larger than "a few percent": over 20% on `texture` at every rate, on `mfeat-zernike` up to 60nan and on `steel-plates-fault` up to 40nan.
 - **For the article:** v3.5 becomes the upper reference and v2 stays, since every mechanism study has it. B2's claim rests on no pretrained weights, no licence limit, the lead over the classics, and level distribution scores under MCAR.
