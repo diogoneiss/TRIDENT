@@ -15,3 +15,14 @@
 - **Read once,** when every item is whole or FAILED.
 
 A sampled fill loses to the mean on `impute_score` by construction, so P1 alone says little of the sampler's quality; P2 is there for that.
+
+## Amendment, 2026-12-25 08:25 GMT-3, before any score was read
+
+An independent review of the reader found cases this ticket left open. They are settled as E270 settled them:
+
+- **An item left out takes its variant with it.** A variant counts only with its three seeds.
+- **A call needs every table of its set and most of its variants:** 12 tables and 44 of 48 variants on Block 1, 8 and 30 of 32 on X37. Otherwise it is *not evaluable*.
+- **The 52 variants under a mechanism** get E236's tally per mechanism and over all of them. Neither is a general claim.
+- **State of the data:** 396 of 396 items whole, none FAILED (03:40 to 06:00). No score opened.
+- **Reader:** `scripts/explore/e273_read.py`, committed with this amendment.
+- **Beside P2, no call:** `sw_score` against the shuffled truth, since a lead on it can be had without knowing the row (E269).

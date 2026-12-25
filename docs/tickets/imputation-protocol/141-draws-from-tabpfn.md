@@ -29,3 +29,14 @@ B2 fills with its mean too, and it predicts no distribution for a number, so P2 
 ## Expected
 
 P1: the draw ahead. P2: B2 behind. P3: the draw level or behind, since downstream PR-AUC has followed cell error here.
+
+## Amendment, 2026-12-25 08:25 GMT-3, before any score was read
+
+An independent review of the reader found cases this ticket left open. They are settled as E270 settled them:
+
+- **An item left out takes its variant with it.** A variant counts only with its three seeds.
+- **A call needs every table of its set and most of its variants:** 12 tables and 44 of 48 variants on Block 1, 8 and 30 of 32 on X37, 12 and 22 of 24 for P3. Otherwise it is *not evaluable*.
+- **The 52 variants under a mechanism** get E236's tally per mechanism and over all of them. Neither is a general claim.
+- **State of the data:** 396 of 396 items whole, none FAILED (03:41 to 07:17). The downstream units are running on medusa1. No score opened.
+- **Reader:** `scripts/explore/e273_read.py`, committed with this amendment.
+- **Downstream runner:** `scripts/explore/e275_downstream.py` (`949bc6f`).

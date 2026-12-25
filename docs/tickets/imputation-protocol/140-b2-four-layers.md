@@ -13,3 +13,13 @@
 - **Confirmed:** `sw_score` favours 4 layers on both sets, and `impute_score` is worse on at most 3 of the 56 variants (Nadeau–Bengio at 1/4). **Refuted:** `sw_score` favours B2 on either set. Otherwise **open**.
 - **Beside:** MAE, macro-F1, training time.
 - **Read once,** when every run is whole or FAILED. A change of B2's configuration would still need its own decision and an ADR.
+
+## Amendment, 2026-12-25 08:25 GMT-3, before any score was read
+
+An independent review of the reader (`scripts/explore/e274_read.py`) found cases this ticket left open:
+
+- **"Favours"** is Holm p < 0.05 over `sw_score` and `dist_score` within a set. Only `sw_score` enters the verdict.
+- **A variant left out** may be a worse one, so it counts against the "at most 3 of the 56".
+- **A missing table** leaves the verdict open, but does not hide a refutation from the other set.
+- **The reference** must give B2's recorded `impute/*` scores at rel 1e-6, or nothing is read.
+- **State of the data:** the runs are under way. No score opened.
