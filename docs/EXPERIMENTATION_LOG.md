@@ -312,6 +312,7 @@ fails when an entry has no row or a row no entry.
 | E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | done | OTBench's way is 22% behind ours on `impute_score` on both sets (general), no call on `sw_score`; B2, behind v3.5 used our way, is not separated from v3.5 used OTBench's way |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
 | E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | done | The draw beats the mean on `sw_score` by 38% and 50% and leaves B2 behind on both sets (general), but costs 0.025 of PR-AUC downstream and 40 to 45% of `impute_score` |
+| E276 | Would another draw of the gaps change the order between B2, TabPFN v3.5, HGB and missForest? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7970,3 +7971,13 @@ fails when an entry has no row or a row no entry.
 - **Results:** 396 of 396 items and 192 of 192 downstream units. P1: draw ahead of the mean on `sw_score`, -37.9% on Block 1 (36 / 4 / 8 of 48, Holm p 0.0093) and -49.6% on X37 (25 / 4 / 3 of 32, 0.016), general. P2: B2 behind the draw, +72.5% (0 / 5 / 43, 0.0015) and +130.6% (1 / 4 / 27, 0.016), general. P3: draw behind the mean downstream, PR-AUC -0.0247 (0 / 9 / 15 of 24, 0.0015), Block 1 only. `impute_score` 45.1% and 39.9% worse. Probabilities averaged over the draws: PR-AUC -0.0057 (p 0.20, no call).
 - **Conclusion:** a draw improves the filled table's distribution and worsens its cells and the classifiers trained on it. B2 is level with v3.5 on `sw_score` only while v3.5 fills with its mean. Under censoring no arm passes the shuffled truth. Report: `docs/reports/e275-draw-instead-of-mean.md`.
 - **Sources:** ticket [141](tickets/imputation-protocol/141-draws-from-tabpfn.md); `scripts/explore/e271_routes.py`, `scripts/explore/e275_downstream.py`, `scripts/explore/e273_read.py`.
+
+### E276 · Two new draws of Block 1's gaps (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** B2's order against TabPFN v3.5, HGB and missForest does not depend on which cells were hidden.
+- **Scenarios:** draws 2 and 3 of Block 1 at 60nan under MCAR and MAR (48 variants, the shipped mechanisms with new seeds), seeds 7001–7003. B2 (144 cells, with HGB and missForest beside) and v3.5 (144 items).
+- **Measures and decision rule:** `impute_score` primary, `sw_score` secondary, three opponents by two mechanisms. A line whose draw 1 has Wilcoxon p below 0.05 *holds* when draws 2 and 3 keep the sign of its median gap and the tally word does not turn. The order does not depend on the draw when every such primary line holds.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [142](tickets/imputation-protocol/142-new-draws-of-the-gaps.md); `datasets/generate_mcar_draws.py`, `datasets/generate_mar_draws.py`.
