@@ -1,6 +1,6 @@
 # 136: TabPFN v2 against v3.5 as an imputer, and B2 against v3.5
 
-- **Status:** done on 2026-12-24 GMT-3: **v3.5 ahead of v2, and B2 behind v3.5, on both sets of tables.** Registered as E270 the same day, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 was registered on 2026-12-25 and is open (last section).
+- **Status:** done on 2026-12-24 GMT-3: **v3.5 ahead of v2, and B2 behind v3.5, on both sets of tables.** Registered as E270 the same day, stages 1 to 3, with the user's go ("concordo!"), before any item on seeds 7001 to 7003 ran. Stage 4 was registered on 2026-12-25 and read the same day (last section): the same two orderings on the four large OpenML tables, and B2 closer on MIMIC.
 - **Why:** the article compares B2 with TabPFN v2 only, and v3.5 is the version the package now installs. A reviewer will ask. The user asked for the comparison on 2026-12-24.
 
 ## What is known, exploration only
@@ -98,3 +98,23 @@ The user's go: "pode! estou buscando trabalho pra toda a madrugada". The pilot r
   The four then running (`mimic-wide_natural`, `mimic-sofa_natural`, `mimic-cardio_natural`, `mimic-sofa-donor_tmatch_20nan`, seed 7001) died in CUDA within 11 seconds of each other: the machine's failure, not the items'. They run again.
 - **The other 86 items and the 12 capped ones go to the cluster,** at the same settings. The capped arm's code (`TABPFN_CONTEXT_ROWS=10000`) keeps v2's context row for row and leaves the uncapped path as it was. Outputs: `e270-tabpfn35-slurm/` and `e270-tabpfn35-cap10k/`.
 - **Disclosure:** while finding the failure's cause, the agent printed the pilot's CSV for `mimic-wide_natural`, seed 11 (five rows without their header). No other version's score was beside it, and the rules above were already committed (`6a3f9bc`).
+
+### Outcome of stage 4, read once on 2026-12-25 02:32 GMT-3
+
+90 of 90 items and 12 of 12 capped ones, none FAILED, no variant left out. Report: `docs/reports/e270-tabpfn-v35-stage4-large-and-clinical.md`, reader at `6fd3ccd`.
+
+`impute_score`, better / none / worse for the first arm, E236's tally rule:
+
+| group | v3.5 against v2 | B2 against v3.5 | median gap, B2 |
+|---|---|---|---|
+| MCAR, 4 tables | 16 / 0 / 0, supported | 0 / 0 / 16, refuted | +20.7% |
+| MAR 60nan | 4 / 0 / 0, supported | 0 / 0 / 4, refuted | +22.9% |
+| self-masking 60nan | 4 / 0 / 0, supported | 0 / 0 / 4, refuted | +8.3% |
+| MIMIC, natural gaps | 3 / 0 / 0, supported | 1 / 1 / 1, mixed | +1.4% |
+| MIMIC, `tmatch` 20nan | 2 / 1 / 0, supported | 0 / 1 / 2, refuted | +3.1% |
+
+- **The gap to B2 is widest here:** +48.9% on `pendigits_20nan` and +47.9% on `letter_20nan`, shrinking to +6.1% and +3.0% at 80nan.
+- **`sw_score`, no call:** on these four tables B2 is behind v3.5 under MCAR too (2 / 4 / 10, +13.4%), unlike Block 1 and the new tables. So "level with v3.5 on distribution under MCAR" holds for those two sets, not for every table.
+- **MIMIC, no call:** on natural gaps B2 leads v3.5 on `sw_score` (3 / 0 / 0, -3.4%), and on `mimic-wide_natural` on `impute_score` as well (-1.2%). The shuffled truth is ahead of all three imputers on `sw_score` there (0.399 against 0.58 to 0.60), so that lead says little about the rows.
+- **Context length:** the longer context gives v3.5 at most 1.4% of `impute_score` (`letter_20nan`); with v2's cap it still leads v2 by 5.4 to 32.1%. The gain is the version's. On `letter_marf_60nan` the cap changes no scored cell (all predictions equal), so that variant measures nothing.
+- **Expected and seen:** the orderings on the OpenML tables, the smaller gaps on MIMIC, and little from the context. Not expected: `mimic-wide_natural`.
