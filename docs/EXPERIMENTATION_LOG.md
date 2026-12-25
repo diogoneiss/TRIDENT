@@ -313,6 +313,7 @@ fails when an entry has no row or a row no entry.
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
 | E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | done | The draw beats the mean on `sw_score` by 38% and 50% and leaves B2 behind on both sets (general), but costs 0.025 of PR-AUC downstream and 40 to 45% of `impute_score` |
 | E276 | Would another draw of the gaps change the order between B2, TabPFN v3.5, HGB and missForest? | 2026-12-25 | in progress | |
+| E277 | Does the order by distribution belong to the method, or to filling with a mean? | 2026-12-25 | in progress | |
 
 ## Entries
 
@@ -7981,3 +7982,13 @@ fails when an entry has no row or a row no entry.
 - **Results:**
 - **Conclusion:**
 - **Sources:** ticket [142](tickets/imputation-protocol/142-new-draws-of-the-gaps.md); `datasets/generate_mcar_draws.py`, `datasets/generate_mar_draws.py`.
+
+### E277 · A draw for every method (registered 2026-12-25 GMT-3)
+
+- **Status:** in progress
+- **Hypothesis:** part of the order on `sw_score` comes from filling with a mean, not from the model.
+- **Scenarios:** B2, TabPFN v3.5, MaCoDE, HGB and missForest, each with its mean and with the same residual draw, on Block 1 at MCAR 20 and 60nan, seeds 7001–7003. Numbers: the fill plus an error on fold k's own validation rows, every observed cell hidden once in five disjoint masks. Classes: sampled from the method's predicted probabilities. All five are fitted again (72 items each), B2 with its weights saved.
+- **Measures and decision rule:** primary, B2 against v3.5 on `sw_score`, both with the residual draw, two-sided Wilcoxon over 12 tables, p < 0.05. Secondary, B2 against the other three, Holm over three. The same tests on the mean fills say whether an order belongs to the method or changes with the readout. v3.5's own draw is descriptive. Downstream by E268's procedure, no call.
+- **Results:**
+- **Conclusion:**
+- **Sources:** ticket [143](tickets/imputation-protocol/143-a-draw-for-every-method.md).
