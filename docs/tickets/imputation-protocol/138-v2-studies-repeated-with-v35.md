@@ -28,3 +28,16 @@
 ## Expected
 
 *Stands* for every conclusion on a mechanism's cost. B2's calls against TabPFN: worse under MAR's control and `gas-drift`, open under `probit_80nan` and censoring, where v3.5 was behind v2 at 60nan.
+
+## Amendment, 2026-12-25 09:27 GMT-3, before any score was read
+
+An independent review ran the reader on the real files without showing any v3.5 score, and found cases this ticket left open:
+
+- **Stands or changes, line by line.** A line *stands* when its call is the same word with v3.5 as with v2; where the study makes no call, its Nadeau-Bengio 1/4 word is compared. A study *stands* only when every line does. A gap whose sign turns while the word stays "none" stands, with both numbers shown.
+- **v2 is read again beside v3.5,** by the same code and on the same variants. The published result is quoted where it differs.
+- **E251:** the slopes are read with `kc2` and `spambase` left out, for v2 too. Its rule ranks the size of the bias, so a bias that only turns sign stands. Four of its lines (`biodeg` at each slope) are not in the published ranking and say so.
+- **E263:** only its cost of MAR is read here, with E249. **E264 has no read of its own:** its `marf`, `probit` and `censor` items at 60nan were read in E270.
+- **MAR's control** (`marfctl`) enters only as the cost of MAR. The expected "B2 worse under MAR's control" gets no call.
+- **E261's P1 and P3** do not involve TabPFN and cannot move; the page says so.
+- **State of the data:** 210 of 210 items whole, none FAILED. No score opened.
+- **Reader:** `scripts/explore/e272_read.py`, committed with this amendment. One page per study, each read once.
