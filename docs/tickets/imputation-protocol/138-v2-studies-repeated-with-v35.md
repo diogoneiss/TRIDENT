@@ -1,6 +1,6 @@
 # 138: the studies against TabPFN v2, repeated with v3.5 (E272)
 
-- **Status:** registered 2026-12-25 GMT-3, before any item ran. The user asked for v2's experiments to be repeated with v3.5.
+- **Status:** done, each study read once on 2026-12-25 between 09:27 and 09:42 GMT-3: **E249/E263 and E261 stand; E240, E236 block 4 with E247, E250 and E251 change.** Registered 2026-12-25 GMT-3, before any item ran. The user asked for v2's experiments to be repeated with v3.5.
 - **Why:** E270 made v3.5 the article's upper reference, and several mechanism studies still rest on v2 alone.
 - **Disclosed:** B2's and v2's scores in all of these were read before. E270 read v3.5 on MCAR, MAR, self-masking and censoring at 60nan, so the direction here is half known.
 
@@ -41,3 +41,25 @@ An independent review ran the reader on the real files without showing any v3.5 
 - **E261's P1 and P3** do not involve TabPFN and cannot move; the page says so.
 - **State of the data:** 210 of 210 items whole, none FAILED. No score opened.
 - **Reader:** `scripts/explore/e272_read.py`, committed with this amendment. One page per study, each read once.
+
+## Outcome, 2026-12-25 09:42 GMT-3
+
+210 of 210 items, none left out. Reports: `docs/reports/e272-*-v35.md`, reader at `4c91cac`.
+
+| Study | Result | Lines that keep their call | B2 against TabPFN on `impute_score`, v2 to v3.5 |
+|---|---|---|---|
+| E240, `gas-drift` | **changes** | 0 of 1 | 4 / 0 / 0 to 0 / 2 / 2; +9.4% with v3.5 |
+| E236 block 4 and E247, MIMIC | **changes** | 14 of 27 | plain context, 6 variants: 4 / 2 / 0 to 1 / 2 / 3 |
+| E249 and E263, cost of MAR | **stands** | 3 of 3 | not compared; no cost detected with either |
+| E250, self-masking at 80nan | **changes** | 0 of 1 | 2 / 2 / 0 to 0 / 0 / 4; +2.8% |
+| E251, bias | **changes** | 1 of 8 | `probit_20nan`: none on both to worse on both, +17.7% and +44.0% |
+| E261, censoring | **stands** | 4 of 4 | 0 / 1 / 7 to 1 / 3 / 4 |
+
+- **Every variant where B2 led v2 in these studies is lost with v3.5, but one:** `mimic-wide_natural` with a plain context, -1.2%, and there v3.5 with 20% extra context gaps is ahead of B2 by 3.2%. One new lead appears, in E261: B2 is ahead on `wall-robot-navigation_censor_60nan` by 0.3%.
+- **`gas-drift`:** B2 stays ahead of the classical bar at the four rates, and v3.5 is ahead of B2 at 20 and 60nan. At 80nan they are level (-0.8%).
+- **What stands on MIMIC is the pattern's effect:** from uniform to real gap patterns, B2 loses less than TabPFN on `cardio` and `wide`, with v3.5 as with v2 (-0.0385 and -0.0239, from -0.0768 and -0.0512). It narrows the gap and does not turn the order.
+- **Extra gaps in the context** still help v3.5 on `mimic-wide` (-0.0090) and no longer on `cardio` (+0.0006).
+- **Bias under self-masking:** B2's shift was level with v2's and is larger than v3.5's on `biodeg` at 60nan for three of four slopes.
+- **Expected and seen:** the cost of MAR stands, B2 is worse on `gas-drift`. Expected and not seen: "stands for every conclusion on a mechanism's cost", since E251's ranks change.
+- **Limits:** where v2's caps bind (`letter`, `gas-drift`, `mimic-wide`), the change mixes the model and the caps. The three MIMIC tables are one hospital, and two share patients.
+- **For the article:** "on clinical gaps the order inverts" and "B2 leads at 80nan under self-masking" hold against v2 only.

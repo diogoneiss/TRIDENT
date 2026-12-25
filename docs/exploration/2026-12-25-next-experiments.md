@@ -1,6 +1,6 @@
 # What to run next (proposals of 2026-12-25, none registered)
 
-Ordered by value to the article, then novelty. Written after E270 stage 4, E273 and E275 were read; E272 and E274 were not. GPU-hours are estimates from past logs.
+Ordered by value to the article, then novelty. Written after E270 stage 4, E273 and E275 were read, and checked again after E272 (09:42 GMT-3), which did not change the order. E274 is not read. GPU-hours are estimates from past logs.
 
 | # | question | what runs | GPU-h | novelty |
 |---|---|---|---|---|
@@ -17,3 +17,4 @@ Ordered by value to the article, then novelty. Written after E270 stage 4, E273 
 - **2 on the exploration tables, one seed, 13 of 18 variants (probe, not a result):** half-way between mean and draw cost 2.6% of `impute_score` and gained 25% of `sw_score`; the quantile map cost 12% and gained 43%.
 - **Ready for the cluster without new model code:** 4. 1 needs the MaCoDE sampling option; 6 needs a new head.
 - **Not proposed:** training B2 on TabPFN v3.5's fills. Its licence forbids using outputs to train or distil a competing model (section on Outputs).
+- **Dropped after E272:** real gap patterns copied into v3.5's context. Random extra gaps no longer help it on `cardio` and help little on `mimic-wide` (-0.0090).

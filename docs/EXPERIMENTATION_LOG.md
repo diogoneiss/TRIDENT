@@ -308,7 +308,7 @@ fails when an entry has no row or a row no entry.
 | E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
 | E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 to 2026-12-25 | done | v3.5 ahead of v2 (median -6.6% on Block 1, -3.3% on new tables) and B2 behind v3.5 (+8.4%, +4.6%), both general. Stage 4: the same on four large tables (B2 +20.7% under MCAR); on MIMIC's natural gaps B2 against v3.5 is mixed (1 / 1 / 1). `sw_score` under MCAR: level on the first two sets, B2 behind on the four large tables |
 | E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | done | OTBench's way is 40% behind on impute_score, nearly all from sampling; one draw at temperature 1 halves sw_score (exploration, one seed) |
-| E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
+| E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | done | Cost of MAR and censoring stand; `gas-drift`, MIMIC, self-masking at 80nan and the bias ranks change: B2's leads over v2 are lost to v3.5, but for `mimic-wide_natural` with a plain context |
 | E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | done | OTBench's way is 22% behind ours on `impute_score` on both sets (general), no call on `sw_score`; B2, behind v3.5 used our way, is not separated from v3.5 used OTBench's way |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
 | E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | done | The draw beats the mean on `sw_score` by 38% and 50% and leaves B2 behind on both sets (general), but costs 0.025 of PR-AUC downstream and 40 to 45% of `impute_score` |
@@ -7933,13 +7933,13 @@ fails when an entry has no row or a row no entry.
 
 ### E272 · Every remaining study against TabPFN v2, repeated with v3.5 (registered 2026-12-25 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** v3.5 ahead of v2 in most groups, so B2's standing against TabPFN gets worse or stays; no conclusion on a mechanism's cost changes sign.
 - **Scenarios:** the 210 items v2 ran on confirmation tables and E270 does not cover, seeds 7001–7003: `gas-drift` (E240), MIMIC's patterns with and without 20% extra context gaps (E236, E247), MAR's rate-matched control (E249, E263), self-masking at 80nan (E250), its other pairs and slopes (E251), censoring at 20 and 40nan, by quartile and its control (E261). v3.5 as in E270. Nothing else is rerun.
 - **Measures and decision rule:** each study's own measure, comparison and rule, v3.5 in v2's place; per study, *stands* or *changes*. No new claim across studies. One read a study, when its items are whole.
-- **Results:**
-- **Conclusion:**
-- **Sources:** ticket [138](tickets/imputation-protocol/138-v2-studies-repeated-with-v35.md).
+- **Results:** 210 of 210 items. *Stands:* E249 and E263 (no cost of MAR detected, 3 of 3 lines) and E261 (censoring, 4 of 4). *Changes:* E240 (`gas-drift`, B2 from 4 / 0 / 0 to 0 / 2 / 2, +9.4%), E236 block 4 with E247 (MIMIC, 14 of 27 lines stand; plain context, B2 from 4 / 2 / 0 to 1 / 2 / 3 of 6), E250 (self-masking at 80nan, from 2 / 2 / 0 to 0 / 0 / 4, +2.8%), E251 (bias, 1 of 8 lines stands).
+- **Conclusion:** B2's leads over TabPFN in these studies were leads over v2: with v3.5 only `mimic-wide_natural` with a plain context is left among them (-1.2%). Real gap patterns still cost TabPFN more than B2 on `cardio` and `wide`, without turning the order. Reports: `docs/reports/e272-*-v35.md`.
+- **Sources:** ticket [138](tickets/imputation-protocol/138-v2-studies-repeated-with-v35.md); `scripts/explore/e272_read.py`.
 
 ### E273 · OTBench's way to impute with TabPFN v3.5, on the confirmation tables (registered 2026-12-25 GMT-3)
 
