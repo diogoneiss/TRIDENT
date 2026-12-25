@@ -47,7 +47,7 @@ def new_files(root: Path) -> tuple[Files, list[str]]:
 
 def frame_of(root: Path, files: Files | None, processes: int) -> tuple[pd.DataFrame, list[str]]:
     """E264's rows on the MNAR variants, with v2's TabPFN (None) or v3.5's in its place."""
-    kept: dict[str, tuple[Path, Path] | None] = {f"{v}_s{s}": None for v in e263.variants_of("e264") for s in SEEDS}
+    kept: dict[str, tuple[Path, Path] | None] = {f"{v}_s{s}": None for v in (*e263.variants_of("e264"), *e263.mcar_of("e264")) for s in SEEDS}
     with tempfile.TemporaryDirectory() as tmp:
         e272.mirror(root, Path(tmp), kept | (files or {}), [])
         covered = e263.coverage("e264", Path(tmp), json.loads(MANIFEST.read_text())["variants"])

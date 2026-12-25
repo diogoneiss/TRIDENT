@@ -16,3 +16,7 @@
 ## Expected
 
 Under self-masking v3.5 has the smallest bias, or is level with HyperImpute, and still fills below the truth on all eight tables. Under censoring it is level with v2, far behind not-MIWAE.
+
+## Amendment 2026-12-25 12:06 GMT-3
+
+The first read stopped at the coverage check and printed no bias: the linked copy of the data left out v2's MCAR records, which E264's coverage asks for and the bias does not use. They are linked now; nothing else changed.
