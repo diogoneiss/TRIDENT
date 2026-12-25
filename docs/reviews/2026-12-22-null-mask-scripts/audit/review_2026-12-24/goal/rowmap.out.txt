@@ -1,0 +1,12 @@
+(5000, 9) ['date', 'day', 'period', 'nswprice', 'nswdemand', 'vicprice', 'vicdemand', 'transfer', 'class']
+{'date': 0.6, 'day': 0.6, 'period': 0.6, 'nswprice': 0.6, 'nswdemand': 0.6, 'vicprice': 0.6, 'vicdemand': 0.6, 'transfer': 0.6, 'class': 0.0}
+complete rows: 1
+cols with gaps: ['date', 'day', 'period', 'nswprice', 'nswdemand', 'vicprice', 'vicdemand', 'transfer'] complete rows over them: 1 rows with exactly one gap: 44
+{0: 1, 1: 44, 2: 240, 3: 675, 4: 1086, 5: 1292, 6: 1101, 7: 447, 8: 114}
+1 1000 0 999 row indexes full table: 0.152259129358366 cell is NaN in variant: 0.5642665566329689 masked: 1036
+2 1000 0 999 row indexes full table: 0.15010309278350514 cell is NaN in variant: 0.5663917525773196 masked: 1020
+3 1000 0 999 row indexes full table: 0.13031693077564638 cell is NaN in variant: 0.5660967472894078 masked: 1023
+4 1000 0 999 row indexes full table: 0.15699873896595207 cell is NaN in variant: 0.5559058427910887 masked: 1031
+5 1000 0 999 row indexes full table: 0.15245314803116444 cell is NaN in variant: 0.5622236260265319 masked: 1019
+disjoint folds: 5000 1000
+{'DIM': 128, 'HIDDEN_DIM': 16, 'HEADS': 16, 'LAYERS': 2, 'DIM_FEED': 32, 'DROPOUT': 0.2, 'EPOCHS_PRE': 0, 'BATCH': 256, 'LR_PRE': 0.00034, 'WEIGHT_DECAY_PRE': 0.005, 'PROB_MASCARA': 0.5, 'LR_SCHEDULER': 'cosine', 'PRETRAIN_OBJECTIVE': 'embedding_normalized', 'EPOCHS_DECODE': 750, 'LR_DECODE': 0.001, 'WEIGHT_DECAY_DECODE': 0.0019, 'LAMBDA_NUM': 1.0, 'EVAL_MASK_RATE': 0.2, 'DECODE_PATIENCE': 0, 'DECODE_FREEZE_EPOCHS': 0, 'DECODE_ENCODER_LR_SCALE': 1.0, 'DECODE_SW_WEIGHT': 0.0, 'DECODE_HUBER_DELTA': 0.0, 'DECODE_MASK_WEIGHTING': 'uniform', 'MASK_RULE': 'row', 'MASK_RATE_MIN': 0.15, 'MASK_RATE_MAX': 0.75, 'FOLD_PREPROCESSING': 'fold', 'EMBEDDING_LOOKUP': 'per_column', 'MIN_STEPS_PER_EPOCH': 0, 'TRAIN_ROWS': 0, 'DECODER_HEADS': 'batched', 'DECODE_GAP_TOKEN': 'mask', 'DECODE_CHECKPOINT': 'loss', 'DECODE_METRIC': 'impute_score', 'DECODE_CALIBRATION': 'none', 'PRETRAIN_GAP_TOKEN': 'null', 'ENCODER_FINAL_NORM': 'none', 'ACTIVATION': 'gelu', 'NUMERICAL_EMBEDDING': 'ple', 'PLE_BINS': 16, 'NUMERICAL_HEAD': 'mse', 'HL_BINS': 64, 'ENCODER_MODE': 'full', 'MAE_DECODER_LAYERS': 1}

@@ -1,0 +1,55 @@
+
+## marf_60nan: b median +0.020 IQR [-0.196,+0.120]; LR>10.8 on 35%; d_mu median +0.0001; d_ctx median +0.0294 [+0.0135,+0.0500]; ess median 0.99
+   const (truth) rmse median -0.16%; hgb/mean rmse 0.910
+   ungated                                rmse +1.39% (mean +1.39%, max +1.62%) mae +10.07% bias +0.040 (hgb +0.012) on 100% cols
+   LR>10.8                                rmse +1.20% (mean +1.20%, max +1.42%) mae +7.45% bias +0.028 (hgb +0.012) on 35% cols
+   LR>10.8 & ess>.2                       rmse +1.20% (mean +1.20%, max +1.42%) mae +7.45% bias +0.028 (hgb +0.012) on 35% cols
+   LR & d_ctx<0.01                        rmse +0.02% (mean +0.02%, max +0.04%) mae +0.34% bias +0.011 (hgb +0.012) on 1% cols
+   LR & d_ctx<0.02                        rmse +0.03% (mean +0.03%, max +0.05%) mae +0.45% bias +0.007 (hgb +0.012) on 4% cols
+   LR & d_ctx<d_mu                        rmse +0.02% (mean +0.02%, max +0.04%) mae +0.53% bias +0.009 (hgb +0.012) on 2% cols
+   LR & d_ctx<0.5d_mu                     rmse +0.02% (mean +0.02%, max +0.04%) mae +0.34% bias +0.011 (hgb +0.012) on 1% cols
+   LR & b>0?no; d_ctx<0.5d_mu & ess>.2    rmse +0.02% (mean +0.02%, max +0.04%) mae +0.34% bias +0.011 (hgb +0.012) on 1% cols
+
+## marfctl_60nan: b median +0.005 IQR [-0.050,+0.043]; LR>10.8 on 0%; d_mu median -0.0003; d_ctx median -0.0165 [-0.0215,-0.0120]; ess median 1.00
+   const (truth) rmse median -0.13%; hgb/mean rmse 0.909
+   ungated                                rmse +0.07% (mean +0.07%, max +0.10%) mae +1.38% bias +0.018 (hgb +0.014) on 100% cols
+   LR>10.8                                rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR>10.8 & ess>.2                       rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR & d_ctx<0.01                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR & d_ctx<0.02                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR & d_ctx<d_mu                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR & d_ctx<0.5d_mu                     rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+   LR & b>0?no; d_ctx<0.5d_mu & ess>.2    rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.014 (hgb +0.014) on 0% cols
+
+## mcar_60nan: b median +0.006 IQR [-0.045,+0.061]; LR>10.8 on 0%; d_mu median -0.0004; d_ctx median -0.0162 [-0.0205,-0.0126]; ess median 1.00
+   const (truth) rmse median -0.15%; hgb/mean rmse 0.957
+   ungated                                rmse +0.10% (mean +0.10%, max +0.12%) mae +1.71% bias +0.015 (hgb +0.007) on 100% cols
+   LR>10.8                                rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR>10.8 & ess>.2                       rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR & d_ctx<0.01                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR & d_ctx<0.02                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR & d_ctx<d_mu                        rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR & d_ctx<0.5d_mu                     rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+   LR & b>0?no; d_ctx<0.5d_mu & ess>.2    rmse +0.00% (mean +0.00%, max +0.00%) mae +0.00% bias +0.007 (hgb +0.007) on 0% cols
+
+## probit2p0_60nan: b median +0.232 IQR [+0.105,+0.448]; LR>10.8 on 37%; d_mu median +0.0002; d_ctx median -0.0098 [-0.0188,+0.0011]; ess median 0.99
+   const (truth) rmse median -4.08%; hgb/mean rmse 0.984
+   ungated                                rmse -2.40% (mean -2.40%, max -2.40%) mae -0.14% bias -0.600 (hgb -0.879) on 100% cols
+   LR>10.8                                rmse -2.27% (mean -2.27%, max -2.22%) mae -0.86% bias -0.625 (hgb -0.879) on 37% cols
+   LR>10.8 & ess>.2                       rmse -0.49% (mean -0.49%, max -0.37%) mae +2.04% bias -0.795 (hgb -0.879) on 28% cols
+   LR & d_ctx<0.01                        rmse -1.20% (mean -1.20%, max -1.07%) mae +2.00% bias -0.717 (hgb -0.879) on 32% cols
+   LR & d_ctx<0.02                        rmse -1.84% (mean -1.84%, max -1.81%) mae +0.33% bias -0.662 (hgb -0.879) on 35% cols
+   LR & d_ctx<d_mu                        rmse -2.27% (mean -2.27%, max -2.22%) mae -0.86% bias -0.625 (hgb -0.879) on 37% cols
+   LR & d_ctx<0.5d_mu                     rmse -2.10% (mean -2.10%, max -2.03%) mae -0.88% bias -0.658 (hgb -0.879) on 34% cols
+   LR & b>0?no; d_ctx<0.5d_mu & ess>.2    rmse -0.48% (mean -0.48%, max -0.37%) mae +2.10% bias -0.797 (hgb -0.879) on 27% cols
+
+## probit_60nan: b median +0.176 IQR [+0.103,+0.275]; LR>10.8 on 25%; d_mu median +0.0001; d_ctx median -0.0159 [-0.0209,-0.0109]; ess median 0.99
+   const (truth) rmse median -1.08%; hgb/mean rmse 0.973
+   ungated                                rmse -0.56% (mean -0.56%, max -0.44%) mae +8.51% bias -0.149 (hgb -0.260) on 100% cols
+   LR>10.8                                rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR>10.8 & ess>.2                       rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR & d_ctx<0.01                        rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR & d_ctx<0.02                        rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR & d_ctx<d_mu                        rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR & d_ctx<0.5d_mu                     rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols
+   LR & b>0?no; d_ctx<0.5d_mu & ess>.2    rmse -0.22% (mean -0.22%, max -0.16%) mae +4.82% bias -0.200 (hgb -0.260) on 25% cols

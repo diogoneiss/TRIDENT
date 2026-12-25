@@ -1,0 +1,38 @@
+share of table rows at the column's modal value: {'date': 0.004, 'transfer': 0.389, 'nswprice': 0.009, 'vicprice': 0.387, 'nswdemand': 0.002, 'vicdemand': 0.387}
+scored cells at a point mass: twin 19.4%, mechanism 16.8%
+
+# 1. null vs b2, by whether the truth sits on a point mass (transfer, vicprice, vicdemand have one)
+twin rmse: all cells  +2.6% [ +0.7,  +4.5] 0/10 folds<0 | at-mode cells only +12.5% [ -5.3, +33.6] 1/10 folds<0 | all but at-mode cells  +2.3% [ +0.5,  +4.1] 0/10 folds<0 | the three columns without a point mass  +1.9% [ -0.6,  +4.4] 1/10 folds<0
+twin mae: all cells  +3.7% [ -0.2,  +7.7] 0/10 folds<0 | at-mode cells only +23.9% [ -5.1, +61.7] 0/10 folds<0 | all but at-mode cells  +2.5% [ -0.4,  +5.4] 0/10 folds<0 | the three columns without a point mass  +2.1% [ -2.2,  +6.6] 2/10 folds<0
+   twin: share of the SSE gap (null - b2) on at-mode cells: 11% (they are 19% of cells and 2.4% of B2's SSE)
+   twin, at-mode cells: RMSE b2 0.280 null 0.314 chain5 0.281 b0t 0.310 | MAE b2 0.160 null 0.196 chain5 0.150 b0t 0.187
+mechanism rmse: all cells  -4.8% [ -7.6,  -1.9] 10/10 folds<0 | at-mode cells only  +7.0% [-20.2, +43.6] 4/10 folds<0 | all but at-mode cells  -4.8% [ -7.6,  -2.0] 10/10 folds<0 | the three columns without a point mass  -6.9% [-10.5,  -3.2] 10/10 folds<0
+mechanism mae: all cells  -7.7% [-10.5,  -4.7] 10/10 folds<0 | at-mode cells only +13.7% [-19.8, +61.3] 3/10 folds<0 | all but at-mode cells  -8.3% [-11.2,  -5.3] 10/10 folds<0 | the three columns without a point mass  -8.8% [-12.9,  -4.5] 10/10 folds<0
+   mechanism: share of the SSE gap (null - b2) on at-mode cells: -0% (they are 17% of cells and 0.3% of B2's SSE)
+   mechanism, at-mode cells: RMSE b2 0.191 null 0.201 chain5 0.314 b0t 0.216 | MAE b2 0.126 null 0.143 chain5 0.168 b0t 0.120
+net of twin, null vs b2, excluding at-mode cells in both variants: RMSE  -7.0% [ -9.6,  -4.2] 10/10 folds<0 | MAE -10.5% [-14.2,  -6.6] 10/10 folds<0
+ruler vs null excluding at-mode cells: mech  -7.6% [-10.9,  -4.2] 10/10 folds<0 | twin  -3.0% [ -7.0,  +1.3] 9/10 folds<0 | net  -4.8% [-11.0,  +1.8] 8/10 folds<0
+ruler vs null on at-mode cells: mech +56.0% [+17.3, +107.4] 0/10 folds<0 | twin  -8.9% [-28.9, +16.7] 7/10 folds<0
+
+# 2. What averaging buys a Transformer: the mean of the B2 and null-arm fills (two different single models, same cells)
+avg vs b2 | all: mech  -3.3% [ -5.1,  -1.5] 10/10 folds<0 | twin  +0.3% [ -0.7,  +1.2] 3/10 folds<0 | net  -3.6% [ -5.2,  -1.9] 10/10 folds<0
+avg vs b2 | pm: mech  -3.8% [ -5.7,  -1.8] 10/10 folds<0 | twin  -0.2% [ -1.2,  +0.9] 4/10 folds<0 | net  -3.6% [ -5.6,  -1.6] 10/10 folds<0
+avg vs b2 | ps: mech  -0.3% [ -1.8,  +1.3] 5/10 folds<0 | twin  +1.0% [ -0.5,  +2.5] 2/10 folds<0 | net  -1.2% [ -3.3,  +0.9] 9/10 folds<0
+avg vs null | all: mech  +1.6% [ +0.3,  +2.8] 0/10 folds<0 | twin  -2.3% [ -3.4,  -1.1] 10/10 folds<0 | net  +3.9% [ +2.1,  +5.7] 0/10 folds<0
+avg vs null | pm: mech  +2.1% [ +0.7,  +3.5] 0/10 folds<0 | twin  -1.5% [ -2.5,  -0.5] 10/10 folds<0 | net  +3.7% [ +2.0,  +5.4] 0/10 folds<0
+avg vs null | ps: mech  -1.6% [ -3.6,  +0.3] 9/10 folds<0 | twin  -3.5% [ -5.4,  -1.7] 10/10 folds<0 | net  +2.0% [ -0.8,  +4.8] 2/10 folds<0
+chain5 vs avg | all: mech  -8.6% [-12.1,  -5.0] 10/10 folds<0 | twin  -1.0% [ -4.8,  +3.1] 5/10 folds<0 | net  -7.7% [-14.0,  -1.0] 9/10 folds<0
+chain5 vs avg | pm: mech  -9.1% [-12.9,  -5.1] 10/10 folds<0 | twin  +2.5% [ -1.7,  +6.9] 1/10 folds<0 | net -11.3% [-17.4,  -4.8] 10/10 folds<0
+chain5 vs avg | ps: mech  -5.8% [ -9.6,  -1.7] 10/10 folds<0 | twin  -7.2% [-12.3,  -1.9] 10/10 folds<0 | net  +1.6% [ -6.4, +10.2] 4/10 folds<0
+chain5 vs null | all: mech  -7.2% [-10.1,  -4.2] 10/10 folds<0 | twin  -3.2% [ -7.2,  +1.0] 9/10 folds<0 | net  -4.1% [-10.0,  +2.2] 8/10 folds<0
+chain5 vs null | pm: mech  -7.2% [-10.3,  -4.0] 10/10 folds<0 | twin  +1.0% [ -3.2,  +5.2] 4/10 folds<0 | net  -8.1% [-13.7,  -2.1] 10/10 folds<0
+chain5 vs null | ps: mech  -7.3% [-10.9,  -3.6] 10/10 folds<0 | twin -10.5% [-15.1,  -5.7] 10/10 folds<0 | net  +3.6% [ -3.0, +10.5] 1/10 folds<0
+chain5 vs b2 | all: mech -11.7% [-16.4,  -6.6] 10/10 folds<0 | twin  -0.7% [ -4.4,  +3.2] 5/10 folds<0 | net -11.0% [-18.2,  -3.2] 10/10 folds<0
+chain5 vs b2 | pm: mech -12.5% [-17.8,  -7.0] 10/10 folds<0 | twin  +2.4% [ -2.2,  +7.1] 3/10 folds<0 | net -14.5% [-21.8,  -6.6] 10/10 folds<0
+chain5 vs b2 | ps: mech  -6.0% [-10.8,  -1.0] 10/10 folds<0 | twin  -6.3% [-11.6,  -0.7] 9/10 folds<0 | net  +0.3% [ -8.7, +10.2] 4/10 folds<0
+error correlation between the two Transformers on the twin: 0.963; mechanism: 0.969
+error correlation ruler vs null on the twin: 0.919; ruler vs b2: 0.926
+   if K null-arm seeds had the same pairwise error correlation as b2/null on the twin (0.963): RMSE change from averaging K = -0.9%
+   if K null-arm seeds had the same pairwise error correlation as b2/null on the twin (0.963): RMSE change from averaging K = -1.5%
+   if K null-arm seeds had the same pairwise error correlation as b2/null on the twin (0.963): RMSE change from averaging K = -1.7%
+   if K null-arm seeds had the same pairwise error correlation as b2/null on the twin (0.963): RMSE change from averaging K = -1.8%

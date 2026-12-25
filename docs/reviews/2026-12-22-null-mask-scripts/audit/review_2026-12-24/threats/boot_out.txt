@@ -1,0 +1,81 @@
+# 1. Row-clustered bootstrap over the 5,000 table rows (a row carries its cells in both draws and both variants; models fixed; 4000 reps; percentile 95%)
+#    This is cell-sampling uncertainty only: it answers 'would another sample of rows scored by THESE fitted models agree', not 'would refitted models agree'.
+rmse chain5 vs null | all: mech  -7.2% [ -9.0,  -6.5] P(<0)=1.000 | twin  -3.2% [ -4.4,  -1.7] P(<0)=1.000 | net  -4.1% [ -7.1,  -2.4] P(<0)=1.000
+rmse chain5 vs null | pm: mech  -7.2% [ -9.5,  -6.4] P(<0)=1.000 | twin  +1.0% [ -0.4,  +2.6] P(<0)=0.073 | net  -8.1% [-11.4,  -6.4] P(<0)=1.000
+rmse chain5 vs null | ps: mech  -7.3% [ -8.8,  -5.5] P(<0)=1.000 | twin -10.5% [-11.8,  -9.1] P(<0)=1.000 | net  +3.6% [ +1.4,  +5.9] P(<0)=0.001
+rmse null vs b2 | all: mech  -4.8% [ -6.1,  -4.3] P(<0)=1.000 | twin  +2.6% [ +2.1,  +3.1] P(<0)=0.000 | net  -7.2% [ -8.6,  -6.6] P(<0)=1.000
+rmse null vs b2 | pm: mech  -5.7% [ -7.6,  -5.1] P(<0)=1.000 | twin  +1.4% [ +0.8,  +2.0] P(<0)=0.000 | net  -7.0% [ -8.9,  -6.2] P(<0)=1.000
+rmse null vs b2 | ps: mech  +1.4% [ +0.8,  +2.6] P(<0)=0.000 | twin  +4.7% [ +3.9,  +5.8] P(<0)=0.000 | net  -3.1% [ -4.3,  -1.7] P(<0)=1.000
+rmse chain5 vs b2 | all: mech -11.7% [-14.4, -10.6] P(<0)=1.000 | twin  -0.7% [ -2.0,  +0.8] P(<0)=0.795 | net -11.0% [-14.8,  -9.0] P(<0)=1.000
+rmse chain5 vs b2 | pm: mech -12.5% [-16.3, -11.3] P(<0)=1.000 | twin  +2.4% [ +1.0,  +4.1] P(<0)=0.001 | net -14.5% [-19.1, -12.6] P(<0)=1.000
+rmse chain5 vs b2 | ps: mech  -6.0% [ -7.5,  -3.8] P(<0)=1.000 | twin  -6.3% [ -7.4,  -4.8] P(<0)=1.000 | net  +0.3% [ -1.7,  +2.9] P(<0)=0.331
+mae chain5 vs null | all: mech  -8.8% [ -9.4,  -8.2] P(<0)=1.000 | twin  -4.8% [ -5.6,  -4.1] P(<0)=1.000 | net  -4.2% [ -5.1,  -3.1] P(<0)=1.000
+mae chain5 vs null | pm: mech  -9.0% [ -9.7,  -8.3] P(<0)=1.000 | twin  +0.3% [ -0.6,  +1.3] P(<0)=0.236 | net  -9.3% [-10.4,  -8.2] P(<0)=1.000
+mae chain5 vs null | ps: mech  -8.1% [ -9.2,  -7.0] P(<0)=1.000 | twin -14.2% [-15.1, -13.3] P(<0)=1.000 | net  +7.1% [ +5.4,  +8.9] P(<0)=0.000
+mae null vs b2 | all: mech  -7.7% [ -8.2,  -7.1] P(<0)=1.000 | twin  +3.7% [ +3.2,  +4.1] P(<0)=0.000 | net -10.9% [-11.6, -10.3] P(<0)=1.000
+mae null vs b2 | pm: mech  -9.6% [-10.3,  -9.0] P(<0)=1.000 | twin  +2.1% [ +1.6,  +2.6] P(<0)=0.000 | net -11.5% [-12.3, -10.8] P(<0)=1.000
+mae null vs b2 | ps: mech  +0.4% [ -0.4,  +1.3] P(<0)=0.156 | twin  +6.6% [ +5.8,  +7.5] P(<0)=0.000 | net  -5.8% [ -6.9,  -4.7] P(<0)=1.000
+mae chain5 vs b2 | all: mech -15.8% [-16.5, -15.1] P(<0)=1.000 | twin  -1.3% [ -2.1,  -0.6] P(<0)=1.000 | net -14.6% [-15.6, -13.6] P(<0)=1.000
+mae chain5 vs b2 | pm: mech -17.8% [-18.6, -16.9] P(<0)=1.000 | twin  +2.5% [ +1.5,  +3.4] P(<0)=0.000 | net -19.8% [-20.9, -18.6] P(<0)=1.000
+mae chain5 vs b2 | ps: mech  -7.7% [ -8.9,  -6.5] P(<0)=1.000 | twin  -8.5% [ -9.4,  -7.6] P(<0)=1.000 | net  +0.9% [ -0.7,  +2.5] P(<0)=0.146
+
+# 2. Anatomy of the tail: the 36 cells (0.1%) with the largest squared error of the null arm, mechanism variant
+by column: {'vicprice': 24, 'nswprice': 12} | by (draw, fold): {(21, 1): 10, (21, 3): 2, (21, 4): 3, (21, 5): 3, (22, 1): 3, (22, 2): 2, (22, 3): 6, (22, 4): 3, (22, 5): 4}
+distinct table rows: 16 | distinct (table row, column): 22 | partner missing: 32 of 36
+of those (row, column) cells, scored in both draws: 15
+truth (fold sd units) of the 36: min 10.2 median 24.0 max 58.9
+   b2: share of its own total SSE on these 36 cells 44.8% | RMSE on them 30.38 | mean imputed +0.33 vs mean truth +27.04
+   null: share of its own total SSE on these 36 cells 48.2% | RMSE on them 30.27 | mean imputed +0.47 vs mean truth +27.04
+   chain5: share of its own total SSE on these 36 cells 52.1% | RMSE on them 29.44 | mean imputed +1.28 vs mean truth +27.04
+   b0t: share of its own total SSE on these 36 cells 49.6% | RMSE on them 30.25 | mean imputed +0.51 vs mean truth +27.04
+   chain5 vs null: pooled RMSE ratio on the 36 cells -2.7% (30/36 cells better), on the other 35,964 -10.0%, on all -6.5%
+   null vs b2: pooled RMSE ratio on the 36 cells -0.4% (25/36 cells better), on the other 35,964 -6.9%, on all -3.9%
+   chain5 vs b2: pooled RMSE ratio on the 36 cells -3.1% (35/36 cells better), on the other 35,964 -16.2%, on all -10.1%
+   chain5 vs null: pooled -6.45%; leave-one-table-row-out range [-7.08%, -6.41%]; rows whose removal moves it by more than 0.5 pt: 1
+   null vs b2: pooled -3.90%; leave-one-table-row-out range [-4.33%, -3.89%]; rows whose removal moves it by more than 0.5 pt: 0
+   chain5 vs b2: pooled -10.11%; leave-one-table-row-out range [-11.11%, -10.08%]; rows whose removal moves it by more than 0.5 pt: 4
+
+# 3. Cell-level win rate (share of cells where the arm's |error| is smaller), mechanism / twin
+chain5 vs null | all: mech 58.5% | twin 55.8%
+chain5 vs null | pm: mech 58.6% | twin 51.6%
+chain5 vs null | ps: mech 58.2% | twin 62.0%
+null vs b2 | all: mech 55.9% | twin 45.8%
+null vs b2 | pm: mech 58.3% | twin 46.8%
+null vs b2 | ps: mech 50.3% | twin 44.4%
+chain5 vs b2 | all: mech 61.9% | twin 52.8%
+chain5 vs b2 | pm: mech 63.0% | twin 49.4%
+chain5 vs b2 | ps: mech 59.4% | twin 58.0%
+
+# 4. Draw 22: cells of the table that draw 21 also scored ('repeated') vs cells draw 21 never scored ('fresh'), mechanism variant
+draw 22 cells: 18000 fresh: 4139 | fresh share partner-missing: 0.568 repeated: 0.739 | mean truth fresh 0.34 repeated 1.00
+chain5 vs null | draw 22 fresh cells (n=4139): RMSE  -5.7% [ -9.7,  -1.5] (5/5) | MAE  -4.7% [-11.2,  +2.4] (4/5)
+chain5 vs null | draw 22 repeated cells (n=13861): RMSE  -6.5% [-11.0,  -1.6] (5/5) | MAE  -9.0% [-11.5,  -6.5] (5/5)
+null vs b2 | draw 22 fresh cells (n=4139): RMSE  -3.7% [ -7.9,  +0.6] (5/5) | MAE  -4.2% [ -9.2,  +1.1] (5/5)
+null vs b2 | draw 22 repeated cells (n=13861): RMSE  -4.4% [ -7.1,  -1.6] (5/5) | MAE  -8.8% [-10.3,  -7.3] (5/5)
+chain5 vs b2 | draw 22 fresh cells (n=4139): RMSE  -9.2% [-13.9,  -4.2] (5/5) | MAE  -8.7% [-15.1,  -1.7] (5/5)
+chain5 vs b2 | draw 22 repeated cells (n=13861): RMSE -10.6% [-16.4,  -4.3] (5/5) | MAE -17.0% [-19.4, -14.6] (5/5)
+repeated (table row, column) cells: 13861
+   chain5 vs null: correlation across draws of the per-cell loss difference: squared 0.77, absolute 0.31, Spearman abs 0.25
+   null vs b2: correlation across draws of the per-cell loss difference: squared 0.40, absolute 0.29, Spearman abs 0.23
+   chain5 vs b2: correlation across draws of the per-cell loss difference: squared 0.81, absolute 0.40, Spearman abs 0.37
+   b2: correlation across draws of the per-cell error itself: 0.92
+   null: correlation across draws of the per-cell error itself: 0.92
+   chain5: correlation across draws of the per-cell error itself: 0.90
+
+# 5. The null arm's cost on the MCAR twin (null vs b2, slope 0), per column and by partner state
+rmse date: all  +1.9% [ -0.9,  +4.9] 8/10 worse | pm  +1.5% [ -1.4,  +4.5] 7/10 worse | ps  +2.9% [ -0.9,  +6.9] 9/10 worse
+rmse transfer: all  +1.8% [ -1.2,  +4.9] 8/10 worse | pm  +1.2% [ -1.0,  +3.4] 8/10 worse | ps  +3.3% [ -4.1, +11.2] 7/10 worse
+rmse nswprice: all  +1.4% [ -3.5,  +6.5] 7/10 worse | pm  -0.2% [ -7.7,  +7.9] 5/10 worse | ps  +3.0% [ -2.1,  +8.3] 9/10 worse
+rmse vicprice: all  +7.5% [ -4.0, +20.3] 10/10 worse | pm  +1.6% [ -7.6, +11.7] 9/10 worse | ps +18.3% [ -2.4, +43.3] 10/10 worse
+rmse nswdemand: all  +2.3% [ -0.2,  +5.0] 8/10 worse | pm  +1.6% [ -0.8,  +4.1] 8/10 worse | ps  +4.0% [ -1.9, +10.2] 8/10 worse
+rmse vicdemand: all  +3.5% [ -0.2,  +7.4] 9/10 worse | pm  +2.4% [ -1.3,  +6.2] 8/10 worse | ps  +6.6% [ -0.9, +14.7] 10/10 worse
+rmse ALL: all  +2.6% [ +0.7,  +4.5] 10/10 worse | pm  +1.4% [ -0.5,  +3.3] 8/10 worse | ps  +4.7% [ +1.6,  +7.8] 10/10 worse
+mae date: all  +0.5% [ -3.2,  +4.4] 4/10 worse | pm  +1.2% [ -2.5,  +5.0] 6/10 worse | ps  -0.5% [ -6.1,  +5.4] 5/10 worse
+mae transfer: all  +1.7% [ -2.4,  +6.0] 5/10 worse | pm  +0.1% [ -3.8,  +4.0] 5/10 worse | ps  +4.9% [ -2.7, +13.1] 8/10 worse
+mae nswprice: all  +3.5% [ -5.1, +12.8] 5/10 worse | pm  +1.7% [ -4.5,  +8.3] 6/10 worse | ps  +7.0% [ -7.7, +24.1] 9/10 worse
+mae vicprice: all  +9.1% [ -0.3, +19.4] 9/10 worse | pm  +3.2% [ -3.6, +10.4] 8/10 worse | ps +21.0% [ +3.9, +41.0] 9/10 worse
+mae nswdemand: all  +2.9% [ -0.8,  +6.8] 8/10 worse | pm  +1.7% [ -1.8,  +5.4] 7/10 worse | ps  +5.2% [ -2.0, +12.9] 9/10 worse
+mae vicdemand: all  +7.7% [ +0.3, +15.6] 10/10 worse | pm  +5.7% [ -0.8, +12.7] 9/10 worse | ps +11.5% [ -1.4, +26.1] 10/10 worse
+mae ALL: all  +3.7% [ -0.2,  +7.7] 10/10 worse | pm  +2.1% [ -0.9,  +5.2] 10/10 worse | ps  +6.6% [ +0.4, +13.2] 10/10 worse
+share of the twin's SSE gap (null - b2) by column: {'date': 11.0, 'nswdemand': 13.0, 'nswprice': 8.0, 'transfer': 11.0, 'vicdemand': 19.0, 'vicprice': 38.0} | by partner state: pm 32%, ps 68%
+twin: share of the SSE gap carried by the 36 largest-error cells: 20%; by the 360 largest: 32%

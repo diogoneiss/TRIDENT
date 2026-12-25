@@ -1,0 +1,36 @@
+
+### nsc2p0: headline impute_score (all 8 columns, lower is better), B2 vs each panel baseline, 10 pairs, NB 1/4
+B2 mean 0.8178
+  vs hgb        mean 0.7975  B2 relative  +2.6% [ -0.3%, +5.5%]  B2 better in 1/10 folds
+  vs lgbm       mean 0.7958  B2 relative  +2.8% [ -0.1%, +5.7%]  B2 better in 0/10 folds
+  vs missforest mean 0.8619  B2 relative  -5.2% [-10.1%, -0.1%]  B2 better in 10/10 folds
+  vs condexp    mean 0.9624  B2 relative -15.2% [-21.0%, -8.9%]  B2 better in 10/10 folds
+  vs softimpute mean 0.9880  B2 relative -17.4% [-24.1%,-10.0%]  B2 better in 10/10 folds
+  vs ice        mean 0.9288  B2 relative -12.1% [-16.8%, -7.0%]  B2 better in 10/10 folds
+  vs knn10      mean 0.9567  B2 relative -14.6% [-20.3%, -8.7%]  B2 better in 10/10 folds
+  vs mean_mode  mean 1.0000  B2 relative -18.3% [-24.5%,-11.7%]  B2 better in 10/10 folds
+  vs per-fold best of hgb/lgbm (oracle 'bar'):  +2.9% [ +0.0%, +5.8%]
+  mechanism columns, pooled RMSE per fold (cells-weighted mean of squared per-column RMSE):
+    B2 1.399 vs hgb        1.353: B2 relative  +3.7% [ -0.1%, +7.6%]  B2 better in 0/10
+    B2 1.399 vs lgbm       1.351: B2 relative  +3.8% [ +0.4%, +7.3%]  B2 better in 0/10
+    B2 1.399 vs missforest 1.461: B2 relative  -4.8% [-10.3%, +0.9%]  B2 better in 9/10
+    B2 1.399 vs ice        1.602: B2 relative -13.4% [-19.6%, -6.8%]  B2 better in 10/10
+    B2 1.399 vs mean_mode  1.736: B2 relative -20.4% [-28.1%,-12.0%]  B2 better in 10/10
+
+### nsc0p0: headline impute_score (all 8 columns, lower is better), B2 vs each panel baseline, 10 pairs, NB 1/4
+B2 mean 0.8329
+  vs hgb        mean 0.8499  B2 relative  -2.0% [ -5.4%, +1.6%]  B2 better in 8/10 folds
+  vs lgbm       mean 0.8503  B2 relative  -2.0% [ -5.5%, +1.5%]  B2 better in 8/10 folds
+  vs missforest mean 0.9088  B2 relative  -8.3% [-13.7%, -2.6%]  B2 better in 10/10 folds
+  vs condexp    mean 0.8866  B2 relative  -6.0% [-12.0%, +0.4%]  B2 better in 8/10 folds
+  vs softimpute mean 0.9365  B2 relative -11.0% [-17.7%, -3.8%]  B2 better in 9/10 folds
+  vs ice        mean 0.9074  B2 relative  -8.1% [-15.8%, +0.3%]  B2 better in 9/10 folds
+  vs knn10      mean 0.9463  B2 relative -12.0% [-14.2%, -9.7%]  B2 better in 10/10 folds
+  vs mean_mode  mean 1.0000  B2 relative -16.7% [-19.6%,-13.8%]  B2 better in 10/10 folds
+  vs per-fold best of hgb/lgbm (oracle 'bar'):  -1.8% [ -5.1%, +1.7%]
+  mechanism columns, pooled RMSE per fold (cells-weighted mean of squared per-column RMSE):
+    B2 0.787 vs hgb        0.797: B2 relative  -1.5% [ -6.0%, +3.2%]  B2 better in 7/10
+    B2 0.787 vs lgbm       0.798: B2 relative  -1.6% [ -6.4%, +3.5%]  B2 better in 7/10
+    B2 0.787 vs missforest 0.860: B2 relative  -9.1% [-16.7%, -0.8%]  B2 better in 9/10
+    B2 0.787 vs ice        0.867: B2 relative -10.1% [-20.2%, +1.2%]  B2 better in 9/10
+    B2 0.787 vs mean_mode  0.990: B2 relative -20.9% [-25.0%,-16.6%]  B2 better in 10/10

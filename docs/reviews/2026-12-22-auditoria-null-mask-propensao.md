@@ -2,10 +2,37 @@
 
 - **Data:** 2026-12-22 (GMT-3). Modo exploração: sem ticket, ADR ou pré-registro.
 - **Objeto:** a proposta de dois estágios (valor + propensão no pré-treino; IPW na perda, cabeça de propensão como regularizador e/ou termo de seleção no decode) sobre o `B2`.
-- **Fontes lidas:** `origin/feat/imputation-task@81d9fee` (o checkout local está 23 commits atrás), os ramos `origin/feat/decoder-null-query@58f430c` e `origin/feat/decode-mask-propensity`, o log E31–E238, ADR 0014 e 0039, os relatórios `e236-*`, `e237-*`, `e238-*`, e a wiki (`synthesis/null-token-embeddings-x-mnar-identification`, `synthesis/masked-embedding-reconstruction-x-null-token-embeddings`, fichas de Yang, Shannon, Marformer, Knockout, DuETT, not-MIWAE, GNR, Li et al.).
-- **Método:** seis auditorias independentes (identificação, equivalência de estimadores, forma dos tokens, headroom e premissas, literatura, teto de oráculo), dois desenhos concorrentes e dois refutadores. Scripts e saídas das simulações em `%LOCALAPPDATA%\Temp\claude\s\956866396532\scratchpad\` (`ident/`, `ipw_lens/`, `tilt_gate/`, `design/`, `verify_math/`).
+- **Fontes lidas:** `origin/feat/imputation-task@81d9fee` (o checkout local estava 23 commits atrás; ver a nota no começo da seção 2 para o que veio depois), os ramos `origin/feat/decoder-null-query@58f430c` e `origin/feat/decode-mask-propensity`, o log E31–E238, ADR 0014 e 0039, os relatórios `e236-*`, `e237-*`, `e238-*`, e a wiki (`synthesis/null-token-embeddings-x-mnar-identification`, `synthesis/masked-embedding-reconstruction-x-null-token-embeddings`, fichas de Yang, Shannon, Marformer, Knockout, DuETT, not-MIWAE, GNR, Li et al.).
+- **Método:** seis auditorias independentes (identificação, equivalência de estimadores, forma dos tokens, headroom e premissas, literatura, teto de oráculo), dois desenhos concorrentes e dois refutadores. Scripts e saídas das simulações em [`2026-12-22-null-mask-scripts/audit/`](2026-12-22-null-mask-scripts/audit/) (`ident/`, `ipw_lens/`, `tilt_gate/`, `design/`, `verify_math/`, `oracle/`, `sm_check/`).
 - **Alvo (decisão do usuário, 2026-12-22):** MNAR sem autocensura; self-masking fica como análise de sensibilidade. A seção 5 foi reescrita para isso.
-- **Limite de toda a evidência nova:** as simulações são quadraturas, médias em bins ou um análogo com HGB. **Nenhum número novo aqui é do B2.** Onde o repositório já mediu, cito o experimento.
+- **Limite de toda a evidência nova:** as simulações nas seções 1 a 4 e 6-A são quadraturas, médias em bins ou um análogo com HGB, **nunca o B2**. O B2 real só aparece nos pilotos locais de 5.8 e 5.9. Onde o repositório já mediu, cito o experimento.
+
+---
+
+## 0. Estado em 2026-12-25 (vale sobre as seções 1, 4, 5.3 a 5.6 e 6 onde divergirem)
+
+**Em uma frase:** o B2 real lê o padrão de lacunas quando recebe dois tokens, mas árvores encadeadas com indicadores de lacuna ficam à frente dos dois neste mecanismo; o estimador novo (etapa C) está suspenso e a linha segue como avaliação.
+
+- **Alvo:** MNAR sem autocensura, a família `nsc` (5.1). Self-masking é só sensibilidade.
+- **O que rodou no B2 real:** pilotos locais, 5.000 linhas da `electricity`, 60%, slope 2,0, pares dependentes, dois sorteios, 10 pares de dobra. **Nada rodou no servidor** e os pilotos não contam para o portão do 5.5.
+
+| Colunas do mecanismo, 10 pares | RMSE | RMSE no gêmeo MCAR | MAE |
+|---|---|---|---|
+| Dois tokens (braço `null`) contra B2 | −4,8% [−7,6%, −1,9%] | +2,6% [+0,7%, +4,5%] | −7,7% [−10,5%, −4,7%] |
+| Régua (HGB encadeado com indicadores) contra dois tokens | −7,2% [−10,1%, −4,2%] | −3,2% [−7,2%, +1,0%] | −8,8% [−10,9%, −6,7%] |
+| Régua contra B2 | −11,7% [−16,4%, −6,6%] | −0,7% [−4,4%, +3,2%] | −15,8% [−18,7%, −12,7%] |
+| Controle: B2 + constante por coluna e estado do parceiro, contra B2 | −4,0% [−6,5%, −1,5%] | +0,4% [−0,1%, +0,9%] | −5,0% [−7,1%, −2,8%] |
+
+- **O controle é novo e pesa.** Doze médias por dobra, sem retreino e sem ler a verdade de nenhuma lacuna, igualam os dois tokens em RMSE (+0,8% [−1,3%, +3,0%]). Os dois tokens continuam à frente em MAE nas células de parceiro ausente (o controle fica +3,8% [+0,7%, +7,1%]) e nos pares por posição. O controle foi ajustado nas células observadas escondidas das próprias linhas de teste (transdutivo) e criado depois de ver os resultados.
+- **O viés deixou de ser a evidência firme.** 5.9 o chama assim; um deslocamento dos preenchimentos do B2 pela média ponderada dos resíduos, com pesos de oráculo, leva o viés de 0,61 a 0,27, o nível da régua, sem ganho de RMSE além do controle simples e com MAE 11% a 13% pior que os dois tokens. O MAE é mais difícil de enganar.
+- **O B2 fica atrás das árvores do painel no piloto:** `impute_score` +2,6% [−0,3%, +5,5%] contra HGB e +2,8% [−0,1%, +5,7%] contra LightGBM, melhor em 1 e em 0 de 10 dobras. No gêmeo é −2,0% contra os dois.
+- **Etapa C (código de treino): suspensa.** Como escrita, devolve "inconclusivo" em 82% a 93% das vezes para um candidato do tamanho esperado (2 a 3 pontos além dos dois tokens). O que a reabriria está no fim do 5.5.
+- **Próximo passo:** a Etapa 1a no servidor (5.4): B2, painel, régua e controle. Os dois tokens só na 1b, se o B2 ficar atrás. Antes dela faltam quatro itens de código pequenos e uma mescla (lista em 5.4).
+- **Não autorizado:** código de treino, rodada em tabela de confirmação, mudança de padrão.
+
+**Nomes.** *Régua*: `pilot-chain5`, HGB encadeado com indicadores de lacuna, média de 5 fluxos de sorteios; implementação nossa de uma rota que a busca do 5.8 aponta como publicada, em artigos ainda não lidos no original. *Árvores de um passe*: `pilot-b0t`. *Braço `null`* ou *dois tokens* nos pilotos: o B2 treinado com `DECODE_GAP_TOKEN="null"` e lido coluna a coluna; nas tabelas do **análogo** (5.2, 5.8 e etapa B) "dois tokens" é um HGB. *Parceiro* e *driver* são a mesma coluna. *Gêmeo*: a mesma família com slope 0. *Sorteio*: a máscara, salvo em "sorteios da régua", que são preenchimentos. Placares a/b/c são melhor/sem diferença/pior. `elec5k` e `elec5kp` são a mesma subamostra, com pares por posição e com pares dependentes.
+
+**Revisão de 2026-12-24.** Cinco revisores e cinco verificadores independentes; scripts e saídas em `audit/review_2026-12-24/`. Os três contrastes da tabela na variante com mecanismo mantêm o veredito em 23 de 23 perturbações (MAE, corte e winsorização de caudas, cada coluna e cada par de fora); o tamanho da vantagem da régua sobre os dois tokens varia de −6,0% a −10,7%.
 
 ---
 
@@ -16,8 +43,8 @@
 1. **(a) IPW na perda** não muda o minimizador quando $\hat\pi$ é função do mesmo contexto que a cabeça de valor lê, e $1/(1-\pi)$ é o peso errado para as células avaliadas (o certo é a razão de chances $\pi/(1-\pi)$). Em expectativa é o mesmo objetivo ponderado do E65, com mais variância.
 2. **(b) Cabeça de propensão como regularizador** não altera o estimando; é uma aposta de amostra finita. Como pretexto, valor + presença em `[MASK]` já está publicado (DuETT, MLHC 2023).
 3. **(c) Termo de seleção** é o único elo que move o preenchimento em direção à população $M=1$. Exige uma restrição de exclusão (self-masking puro) que os dados não testam; se a verdade for MAR, o viés é de +1,07 DP no caso analítico.
-4. **O que a separação `[NULL]`/`[MASK]` compra de fato** é condicionar no padrão de lacunas $M_{-j}$. Isso só corrige o B2 sob dependência entre colunas com alvo ignorável (a lacuna de uma coluna informa o valor de outra). Nenhum gerador do repositório produz esse mecanismo; ele passou a ser o alvo do plano (seção 5).
-5. **A proposta mira onde o B2 já lidera e onde o benchmark não consegue premiá-la.** O maior déficit replicado do B2 é MCAR em tabelas pequenas contra o TabPFN v2 (`impute_score` +2,5%, 3/20/25; MAE +7,0%), onde $\pi$ é constante.
+4. **O que a separação `[NULL]`/`[MASK]` compra de fato** é condicionar no padrão de lacunas $M_{-j}$. Isso só corrige o B2 sob dependência entre colunas com alvo ignorável (a lacuna de uma coluna informa o valor de outra). Nenhum gerador do repositório produzia esse mecanismo; ele passou a ser o alvo do plano (seção 5) e o gerador existe em `explore/nsc-mnar`.
+5. **A proposta mira onde o B2 já lidera e onde o benchmark não consegue premiá-la.** O maior déficit replicado do B2 é MCAR em tabelas pequenas contra o TabPFN v2 (`impute_score` +2,5%, 3/20/25; MAE +7,0%), onde $\pi$ é constante. **Atualizado em 2026-12-25:** contra o TabPFN v3.5 a distância é maior (E270: +8,4% no Bloco 1, 0/4/44; +4,6% em tabelas novas, 0/8/24), e apareceu uma fraqueza sob censura determinística (E261), ver seção 2.
 
 O que sobra vale um teste barato, em ordem de custo (seção 5). No alvo novo a previsão é que a leitura do padrão apareça e que o imposto do regime `[NULL]` decida se ela vira ganho.
 
@@ -25,12 +52,29 @@ O que sobra vale um teste barato, em ordem de custo (seção 5). No alvo novo a 
 
 ## 2. Auditoria das premissas
 
+> **Lido até `81d9fee` (E238).** O que veio depois no `origin/feat/imputation-task`, lido no índice do log em 2026-12-25 (`6fd3ccd`):
+>
+> | Toca em | Entrada | O que mudou |
+> |---|---|---|
+> | P2 | E241, E243, E266 | Contra as linhas de base simples ajustadas na validação, o Bloco 1 fica misto (21/18/9). Sem chamada em `dist_score` e `sw_score` contra o melhor clássico. Nas tabelas novas o B2 fica à frente de MaCoDE, HyperImpute e GAIN sob MCAR; ReMasker misto. |
+> | P4 | E256, E261, E264 | O not-MIWAE não é mais "a única evidência direta": o B2 vence em 7 de 7 variantes `probit` (mediana −7,6%). Sob **censura determinística** o quadro muda: E261 põe o B2 atrás de `bar` (0/2/6) e do TabPFN v2 (0/1/7); o E264, mais amplo, não separou nenhum dos dois. |
+> | P5 | E262, E263, E270 | Sob MAR o B2 fica atrás do TabPFN v2 a 20nan (+3,3%). O **TabPFN v3.5** passa a ser a referência de cima do artigo e fica à frente do B2 no geral. E272 repete os estudos com ele e ainda está aberto. |
+> | P6, P9 | E239 | Sem pré-treino: 1/15/0 no Bloco 2, com 41% menos tempo de treino. Reforça a redundância. |
+> | 3.6 | E249, E263 | O controle pareado de MAR rodou duas vezes: nenhum custo do mecanismo detectado (poder baixo). |
+> | 3.6 | família Censor | `probit` não é mais a única família em que uma correção MNAR é pontuável. |
+> | 4.7, 5.7, 6-A | `docs/exploration/2026-12-23-mechanism-tilt.md` | O dial de seleção rodou no B2 real e foi **descartado**: −0,29% sob censura e +33,8% de mediana nas variantes MCAR e `probit`; com trava, −0,42% e 0,00%. Nunca corrige `probit`. |
+> | 6 | `docs/exploration/2026-12-20-row-attention.md` (ramo `feat/row-attention`), `2026-12-22-huber-on-b2.md` | Atenção entre linhas encerrada com dois testes negativos. A perda Huber baixa o MAE 9,8% e piora o `impute_score` 1,7%: troca, não ganho. |
+> | 5.5 | E269 | `dist_score` é cego à linha (uma verdade embaralhada tira 0,000) e `sw_score` põe o embaralhado à frente do B2 em 6 de 12 tabelas sob MAR. Nenhum dos dois decide mais nada em 5.5. |
+> | 5.9 | E246 | Fator de Nadeau–Bengio: as chamadas ficam em 1/4, com 2/7 impresso ao lado. 93 de 8.096 vereditos mudam. |
+>
+> **Nenhuma entrada do `origin` cobre MNAR entre colunas.** O degrau `nsc` continua sendo o único identificado sem rodada ali.
+
 | # | Premissa | Veredito | Evidência |
 |---|---|---|---|
 | P1 | Protocolo congelado e sem vazamento, com seeds inéditas 7001–7003 | exagerada | Pré-processamento por dobra, leitura H e configuração única: certo (ADR 0039). Mas o B2 foi **escolhido** na ablação do Bloco 2 do E236 nessas seeds ("selection data, not evidence"), o E237 é replicação em tabelas vistas, as seeds estão gastas, e as tabelas MIMIC têm corte de percentis sobre a coorte inteira antes das dobras. |
 | P2 | B2 vence os 9 clássicos em todos os blocos | exagerada | Medianas de `impute_score` favoráveis nos quatro blocos. Por tabela no Bloco 1 fica atrás de pelo menos um clássico em `climate-model`, `splice`, `wdbc` e `diabetes`. Em `dist_score` HGB (+10,8%, 17/8/23), LightGBM (+4,1%, 16/11/21) e MaCoDE (+9,4%, 18/9/21) estão à frente em mais variantes do Bloco 1. |
 | P3 | Vence ReMasker 51/4/1 e MaCoDE 68/9/1 | exagerada | A aritmética confere. Os rivais não foram ajustados; ReMasker falta em 4 das 12 tabelas do Bloco 1 e na MIMIC; MaCoDE tem `dist_score` melhor em 21 de 48 variantes do Bloco 1. |
-| P4 | Vence not-MIWAE em MNAR (2/1/1, SW −17,5%) | exagerada | Números conferem, mas 2/1/1 é o mínimo da regra; o B2 perde em `vehicle` (+5,4%). É também a única evidência direta do repositório sobre um termo de seleção, e ela é mista. |
+| P4 | Vence not-MIWAE em MNAR (2/1/1, SW −17,5%) | exagerada | Números conferem, mas 2/1/1 é o mínimo da regra; o B2 perde em `vehicle` (+5,4%). Era, na data da leitura, a única evidência direta do repositório sobre um termo de seleção, e ela é mista (ver E256 na nota acima). |
 | P5 | Placar contra o TabPFN v2 | exagerada | Perdas confirmadas. SW mediano favorável nos quatro blocos (descritivo). "Tabelas grandes": Bloco 2 −0,6%, 4/10/2, pior em `pendigits_20nan` (+4,3%). MIMIC contra o TabPFN com 20% de NaN no contexto: −0,7% (1/2/0), MAE +6,1%. A vantagem de 419–1.532× é só do passe de inferência: no tempo total (ajuste + imputação) o TabPFN v2 leva 0,08× a 0,59× do B2 (`e236-timing.md`). |
 | P6 | O pré-treino de 2 estágios **falhou** contra o B2 | exagerada | 0/11/5 é o Bloco 2, onde o B2 foi escolhido. Fora dele: Bloco 1 1/46/1 (B2 nominalmente atrás, +0,3%), Bloco 4 0/6/0, e na exploração o `b2-pretrain` ficou à frente (−0,56%, MAE p 0,004). A ADR 0039 diz "no difference detected". Pré-treino e épocas de decode (450 contra 750) mudaram juntos. |
 | P7 | E65 refutado (0/6/6 MAR, 0/7/5 MCAR) | confirmada | Log L2351. Rodou na receita de outubro; `MASK_RULE=row` recusa `DECODE_MASK_WEIGHTING=propensity` (`types.py` L443). |
@@ -77,7 +121,7 @@ Os dois primeiros igualam $\tau_j$ sob MCAR e sob MAR com drivers sempre observa
 - **Não identificação:** para qualquer lei candidata $q(x_j\mid c)$ dos ausentes existe um mecanismo que reproduz a mesma lei observada. Capacidade, tokens e estágios não ajudam; só uma hipótese.
 - **A hipótese que compra identificação** (Li et al. 2023, pela wiki): $M_j\perp X_{-j}\mid X_j$. Então $\operatorname{logit}\pi^*_j(c)\approx a'_j+b_j\,\mu_0(c)$: o slope é o de uma regressão logística do indicador de lacuna na **própria predição do modelo**. Não precisa de cabeça de propensão nem de segundo token. Verificado por quadratura: slopes 0,500 / 0,852 / 2,006 para 0,5 / 0,85 / 2,0 verdadeiros; o preenchimento $\mu_0+\hat b\,s_0^2$ mantém 90–100% do ganho de oráculo num mundo gaussiano.
 - **Preço:** se a verdade é MAR num correlato, a mesma regressão devolve $b=c/\rho$ e um deslocamento de +1,07 DP (RMSE 1,333 contra 0,800). No análogo: `kc2` marf +7,9% de RMSE e +64% de MAE. Nenhum portão testado separa MAR de self-masking.
-- **Verossimilhança de seleção identificada só pela forma** (gaussiana × logística, estilo not-MIWAE) lê assimetria como seleção: em dados MCAR assimétricos o perfil sobe até a borda da grade, com média implícita dos ausentes 2,2 DP abaixo da observada. É por aqui que o Caminho 1 degradaria MCAR, e os exames da MIMIC são assimétricos.
+- **Verossimilhança de seleção identificada só pela forma** (gaussiana × logística, estilo not-MIWAE) lê assimetria como seleção: em dados MCAR assimétricos o perfil sobe até a borda da grade, com média implícita dos ausentes 2,2 DP abaixo da observada. É por aqui que o Caminho 1 degradaria MCAR, e os exames da MIMIC são assimétricos. *(Corrigido em 6-A, item 1: vale sem contexto informativo ou com $w$ livre.)*
 
 ### 3.5 Forma dos tokens na inferência
 
@@ -118,6 +162,8 @@ Consistente com E72/E73: o único isolamento limpo de um termo de mecanismo comp
 
 ## 4. O desenho mais forte nesta linha
 
+> **Superada por 5.8 e 5.9.** A mistura de vistas nunca foi implementada e não é mais o próximo passo. A seção fica como registro do raciocínio.
+
 **Recomendação: estágio único sobre o B2, modelando a lei observada $p(x_{obs},m)$ com duas cabeças e duas leituras, mais um dial de seleção opcional.** Minha previsão é que ele não passa da barra no conjunto de exploração; o desenho existe para que o teste, se rodado, seja atribuível.
 
 ### 4.1 Papéis
@@ -153,12 +199,16 @@ Identidade exata com o B2 em dois casos só: flags desligadas; e $\rho=1,\ \gamm
 
 ### 4.6 O que fica de fora, e por quê
 
+> **Corrigido em 5.8:** há outros pesos admissíveis, os que dependem do valor do próprio alvo (A e D). O "único braço admissível" abaixo vale só para pesos função do contexto.
+
 - **Dois estágios:** os registros mostram redundância, não apagamento (P9).
 - **IPW com $\hat\pi$ do mesmo contexto:** inerte (3.2). Único braço admissível, e só no controle entre colunas: B2 com pesos por **chances** de uma propensão *cross-fitted* que lê o padrão, média 1 por coluna, temperada ($w^\gamma$, $\gamma\in\{0{,}5,\,1\}$), clip no peso normalizado, ESS registrado.
 - **$\hat\pi$ como entrada ou viés de atenção:** sem informação nova.
 - **Verossimilhança de seleção identificada pela forma:** alucina seleção em colunas assimétricas.
 
 ### 4.7 Dial de seleção (opt-in, nunca padrão)
+
+> **Rodou no B2 real e foi descartado** (nota no começo da seção 2). A expectativa de "0 nos gêmeos MCAR" não se confirmou: sem trava, +33,8% de mediana nas variantes MCAR e `probit`.
 
 Sob $M_j\perp X_{-j}\mid X_j$: $\hat b_j$ é o slope da regressão logística de $M_{ij}$ em $\hat\mu_j(c_i)$ nas linhas de validação, e o preenchimento é $\hat\mu_j+\hat b_j s_j^2$, só para células numéricas. $b_j=0$ é o B2. É uma **curva de sensibilidade** (pattern-mixture $\delta$), não um ganho de acurácia: danosa sob MAR, sem forma para categóricas, e na MIMIC natural só pode piorar o escore. Calibração esperada em colunas gaussianas: slope ~0,41 / 0,60 / 0,85 a 20 / 60 / 80% (nominal 0,5), ~2,2 (nominal 2,0), 0 nos gêmeos MCAR. Se houver portão, que seja não ponderado ou com teste sanduíche: o LR ponderado dispara em 2–5% das colunas MCAR contra 0,1% nominal.
 
@@ -175,6 +225,8 @@ Scaler, vocabulário e bins do PLE: treino da dobra (B2). Cabeça: linhas de tre
 Seis arquivos sob o portão estrito do mypy: `src/utils.py` (`draw_row_mask` não devolve as taxas), `src/embedder.py` (`EpochMasker.apply` usa `masked_positions` e mantém `null_flags`: lacuna em $S$ precisa de campo próprio em `EncodedTable`), `src/models.py` (BCE em `TridentDecoder.forward` **e** em `_batched_loss`), `src/training/decoding.py` (`shown` é uma função para a tabela inteira; a mistura pede por linha), `types.py`, `config.py` (`complete_configuration`, senão o `cell.py` recusa as chaves). Hoje não existe BCE, peso por célula nem cabeça de propensão em nenhum dos quatro ramos.
 
 ### 4.11 Novidade para um periódico Q1
+
+> **Atualizada em 5.8 ("Novidade, revista depois da busca") e 5.6.** O termo de seleção não é mais o item em que a linha aposta.
 
 | Componente | Trabalho mais próximo | Leitura de um revisor |
 |---|---|---|
@@ -198,7 +250,7 @@ Só tabelas de exploração; seeds **11 e 12** (regra de extensão única em 5.5
 
 ### 5.1 Mecanismo e gerador
 
-Família `nsc` em `datasets/mnar_family.py`, reusando `hide()`. **Escrita em 2026-12-22**, com testes em `tests/unit/test_mnar_family.py`; nada foi commitado:
+Família `nsc` em `datasets/mnar_family.py`, reusando `hide()`. **Escrita em 2026-12-22**, com testes em `tests/unit/test_mnar_family.py`, no commit `15ed88e` de `explore/nsc-mnar`:
 
 - As colunas numéricas são pareadas por posição, (0,1), (2,3), …; uma opção `--pairs a:b` fixa os pares à mão. A coluna $j$ perde `round(n·pct)` células, sorteadas sem reposição com pesos $\Phi(\text{slope}\cdot z_{k(j)})$, $k(j)$ o parceiro e $z$ padronizado na tabela completa.
 - Nenhuma coluna dirige a própria lacuna, e cada coluna tem seu fluxo (`SeedSequence([seed, j])`), logo os indicadores são independentes dado $X$: sem autocensura e sem coluders, o modelo *block-parallel* de dois blocos.
@@ -266,34 +318,58 @@ O que isso muda no plano:
 - **Em `kc2` os dois tokens pioram de forma consistente**, não por ruído: pior em 18 de 21 colunas em 5 sorteios, com o parceiro observado ou ausente, e +2,3% já no gêmeo MCAR. Com 522 linhas e colunas muito colineares, o token único quase não tem viés a corrigir (o resto da linha já prediz o alvo) e os indicadores custam. A portadora foi escolhida depois de ver as três tabelas; `kc2` fica como **guarda de dano**, com a previsão registrada de que o braço `null` piora lá.
 - **Positividade fraca no ponto de decisão.** Na `electricity` a 60% e slope 2,0, só 6% das células ficam observadas no decil mais alto do driver (mínimo 3,5% por coluna). O slope 1,0 e a taxa de 40% são as réplicas com mais suporte.
 
-### 5.3 Variantes (11)
+### 5.3 Variantes
 
-**Atualizado em 5.8:** os pares por posição da `electricity` são quase independentes dado o resto da linha (correlação parcial 0,02, 0,16 e 0,05). Eles medem a leitura do padrão e não deixam viés residual para um estimador corrigir. As variantes abaixo ficam como estão, porque são as do portão; um segundo grupo com pares dependentes entra para medir o resíduo. **A lista de pares é provisória:** `transfer`, `vicprice` e `vicdemand` ficam num valor só em 38,5% das linhas (o início da série). Só nas linhas em que variam, a correlação parcial é 0,81 para `nswdemand`–`vicdemand`, 0,33 para `nswprice`–`vicprice` e 0,31 para `date`–`transfer` (0,51 na amostra toda, em parte efeito desse regime); `period`–`nswdemand` tem 0,50 e não usa as colunas com massa. Fixar os pares na tabela completa antes de gerar.
+> **Consolidada em 2026-12-25** (o texto anterior está em `9218dec`).
+
+Dois grupos de pares na `electricity`, porque medem coisas diferentes (5.8, decisão 2):
+
+- **Por posição:** quase independentes dado o resto da linha (correlação parcial 0,02, 0,16 e 0,05). Medem a leitura do padrão. São os do portão, como fixado antes de qualquer piloto.
+- **Dependentes, lista fixada em 2026-12-25 na tabela inteira:** `nswdemand:vicdemand`, `date:transfer`, `nswprice:vicprice`, os mesmos dos pilotos. Correlação parcial nas 45.312 linhas: +0,62, +0,51 e +0,27; só nas 27.888 linhas fora do regime inicial, em que `transfer`, `vicprice` e `vicdemand` ficam parados num valor (38,5% da tabela): +0,81, +0,30 e +0,30 (`groundwork/elec_dep_full.txt`). `vicdemand:transfer` (−0,54) e `period:nswdemand` (+0,50) são mais fortes que dois dos escolhidos, mas repetiriam colunas já pareadas. A escolha veio depois de ver os pilotos.
 
 | Papel | Variantes |
 |---|---|
 | Alvo, portadora | `electricity_nsc2p0_s<seed>_60nan`, `electricity_nsc2p0_s<seed>_40nan`, com os gêmeos `electricity_nsc0p0_s<seed>_60nan` e `_40nan` |
 | Dose | `electricity_nsc1p0_s<seed>_60nan` |
-| Alvo em linhas clínicas reais | `mimic-sofa-donor_nsc2p0_s<seed>_40nan` com o gêmeo `nsc0p0` |
+| Segundo grupo, pares dependentes | `electricity` a 60%, slope 2,0, e o gêmeo, com o marcador de nome que falta no gerador (5.4) |
+| Alvo em linhas clínicas reais, **fora até decisão do usuário** | `mimic-sofa-donor_nsc2p0_s<seed>_40nan` com o gêmeo `nsc0p0` |
 | Guarda de dano (tabela pequena e colinear) | `kc2_nsc2p0_s<seed>_60nan` com o gêmeo |
-| Guardas | `mimic-sofa_natural`, `mimic-sofa-donor_tmatch_20nan` |
+| Guardas (só na Etapa 1b) | `mimic-sofa_natural`, `mimic-sofa-donor_tmatch_20nan` |
 
 - A variante em `mimic-sofa-donor` (linhas completas da MIMIC, já usadas pelo `tmatch`) é a que aproxima "um exame é pedido por causa de outro resultado". Os pares são escolhidos pela lista de colunas, no servidor, preferindo alvos que o resto da linha prediz mal (em `kc2` o ganho some quando prediz bem), e **só entra como alvo se o análogo HGB mostrar ganho líquido lá**; a tabela não está neste checkout. Continua sendo um mecanismo sintético sobre linhas reais: não existe tabela clínica pública com mecanismo MNAR verificado.
-- `mimic-sofa_natural` e `mimic-sofa-donor_tmatch_20nan` também são variantes do Bloco 4 do E236 (outras seeds): permitido pelo README, a declarar.
+- `mimic-sofa_natural` e `mimic-sofa-donor_tmatch_20nan` também são variantes do Bloco 4 do E236 (outras seeds), e a tabela doadora foi lida em mais três entradas confirmatórias desde então (E247, E252, E260). **O README da exploração lista `mimic-sofa`, não a tabela doadora:** o uso dela como guarda tem precedente (`nq-smoke`); como alvo novo, não. Por isso o alvo clínico fica fora até o usuário decidir.
 
 ### 5.4 Etapas
 
-**Etapa 0, zero GPU, no servidor** (o `mlflow.db` local termina em 2026-10-16):
+> **Consolidada em 2026-12-25** (o texto anterior está em `9218dec`).
+
+**Antes de qualquer célula.** Os quatro primeiros são código e pedem autorização; nenhum toca o treino:
+
+1. Gerador: um marcador no nome para variantes com `--pairs` (hoje as duas escolhas de pares dão o mesmo nome e a segunda é recusada), com a mudança correspondente na expressão do `nsc_read.py`, no mesmo commit; sem ela o leitor pula as variantes marcadas sem avisar. Sem código dá para usar outro número de sorteio no grupo dependente, ao custo de rodar mais gêmeos.
+2. Gerador: gravar o `.nsc.json` antes de imprimir. No Windows com a saída redirecionada ele grava o CSV, quebra no caractere "−" e deixa a tabela sem o registro dos pares. Até lá, `PYTHONUTF8=1`.
+3. Régua: `pilot/ruler_averaged.py` tem os caminhos e os nomes dos pilotos fixos e falharia em colunas de texto. Falta receber raiz de dados, raiz das rodadas, referência e nome de saída.
+4. Leitor: a comparação do B2 com o painel, a régua e o controle nas colunas do mecanismo. Os cálculos existem em `audit/review_2026-12-24/goal/panel.py` e `posthoc.py`, presos aos pilotos. Desde esta semana o `origin` grava por dobra os preenchimentos dos clássicos (`classics_fills/`) e as distâncias em `raw_fold_metrics.csv`, então o painel sai sem reajuste.
+5. Mesclar `origin/feat/imputation-task` em `explore/nsc-mnar`. O `cell.py` mudou (não espelha mais as rodadas, e linhas para o cluster levam `disable_mlflow=true`).
+6. O usuário diz onde roda: placas da medusa1 ou o cluster SLURM. O relatório só dizia "no servidor".
+
+**Rodar de uma worktree** (preferência do usuário) funciona, com três cuidados:
+
+- **Store do MLflow.** `run_batch.sh` e `card_daemon.sh` apagam `MLFLOW_TRACKING_URI`, e numa worktree o endereço padrão (`sqlite:///mlflow.db`, relativo) criaria um store novo e vazio. Cada linha da lista leva `disable_mlflow=true`: os leitores desta linha usam só os arquivos em `/scratch/diogoneiss/explore/<experimento>/`. O preço é não haver rodadas `stage=explore` no MLflow; quem as quiser lá roda do checkout principal.
+- **Tabelas.** `datasets/processed_datasets/` é ignorado pelo git e chega à worktree só com `mimic-cardio-toy`. Ligar cada tabela-base do checkout principal: `ln -s <principal>/datasets/processed_datasets/electricity datasets/processed_datasets/electricity`, e o mesmo para `kc2`. Gerador, treino e `nsc_read.py` passam a ver a mesma pasta. A `mimic-sofa-donor` vem de `TRIDENT_DATASETS_ROOT`; uma tabela-base não pode existir nas duas raízes.
+- **Sincronização.** O `sync_remote.py` espelha `.git` com remoção: num servidor que o Windows sincroniza, os metadados da worktree sumiriam no próximo envio de código. A medusa1 recebe por `git pull` e não tem esse problema.
+
+Gerar as variantes uma vez e copiar o CSV junto com o `.nsc.json`, byte a byte, para onde mais elas rodarem.
+
+**Etapa 0, zero GPU, no servidor:**
 
 1. Gerar as variantes e conferir as checagens de aceitação.
-2. Rodar o análogo HGB em `mimic-sofa-donor` e na `electricity` inteira (aqui rodou numa amostra de 15.000 linhas).
-3. Piso de ruído medido: dos lotes `b1-ple` (B2, seeds 11–14), diferenças B2 contra B2 entre pares de seeds e DP pareado por dobra. Todo número de poder desta auditoria **assume** DP de 1–2%.
-4. Imposto do `[NULL]` com a forma casada, de graça: `impute/masked/*` dos braços `null` e `mask` do E67 e do E235 (mesmas células, cada braço na forma em que treinou). Não verifiquei se as chaves foram gravadas para os dois braços.
+2. Rodar o análogo HGB na `electricity` inteira (aqui rodou em 15.000 linhas).
+3. **Ruído, para fixar 2 ou 4 seeds.** O passo anterior (B2 contra B2 entre seeds) não dá para fazer: a seed do treino também sorteia as dobras, então a dobra 1 da seed 11 e a da seed 12 têm linhas diferentes, e repetir a mesma seed na mesma placa dá diferença zero. No lugar dele: o DP pareado por dobra do log-RMSE entre braços já rodados na `electricity` inteira na medusa1 (`b2-pretrain` contra `b1-ple`, seeds 11 e 12), se os arquivos ainda existirem.
 
-**Etapa 1, flags existentes, sem código de modelo.** Dois braços, seeds 11 e 12:
+**Etapa 1, flags existentes, sem código de modelo,** em duas partes, seeds 11 e 12:
 
-- `B2`;
-- `B2` com `DECODE_GAP_TOKEN='"null"'` e `score_column_wise=true`. A validação em `types.py` no `origin` só recusa `MASK_RULE=row` com `DECODE_MASK_WEIGHTING=propensity`; a combinação não foi executada.
+- **1a: `B2`** nas variantes `electricity` e `kc2` do 5.3. Sobre as mesmas células, em CPU: o painel (já sai de cada rodada), a régua e o controle B2 + constante.
+- **1b: `B2` com `DECODE_GAP_TOKEN='"null"'` e `score_column_wise=true`** nas mesmas variantes, mais as duas guardas nos dois braços. Só se a 1a der "B2 atrás" (5.5), ou se o usuário mandar.
 
 A leitura por coluna existe: as células da leitura coluna a coluna entram no ledger com `population = induced_column_wise` e o nome da coluna, e as métricas em `impute/induced/column_wise/*` (`decoding.py` L431–444 no `origin`). Os leitores foram escritos em 2026-12-22:
 
@@ -301,16 +377,16 @@ A leitura por coluna existe: as células da leitura coluna a coluna entram no le
 - `scripts/explore/nsc_read.py` calcula a métrica da regra (5.5), só nas colunas pareadas e a partir do ledger.
 
 ```
-uv run --python 3.11 python -B scripts/explore/cell.py nsc-b2   electricity_nsc2p0_s11_60nan 11 config=b2
-uv run --python 3.11 python -B scripts/explore/cell.py nsc-null electricity_nsc2p0_s11_60nan 11 config=b2 'DECODE_GAP_TOKEN="null"' score_column_wise=true
+uv run --python 3.11 python -B scripts/explore/cell.py nsc-b2   electricity_nsc2p0_s11_60nan 11 config=b2 disable_mlflow=true
+uv run --python 3.11 python -B scripts/explore/cell.py nsc-null electricity_nsc2p0_s11_60nan 11 config=b2 'DECODE_GAP_TOKEN="null"' score_column_wise=true disable_mlflow=true
 uv run --python 3.11 python -B scripts/explore/nsc_read.py nsc-null --against nsc-b2
 uv run --python 3.11 python -B scripts/explore/nsc_read.py nsc-null --against nsc-null --against-read headline   # contraste 3
 uv run --python 3.11 python -B scripts/explore/report.py nsc-null --against nsc-b2 --read column_wise            # guardas
 ```
 
-O valor de `DECODE_GAP_TOKEN` tem de chegar ao `cell.py` como a string JSON `"null"`, com as aspas: um `null` sem aspas vira o nulo do JSON e a célula para com "Unknown decode gap token" (falha visível, nunca um braço `mask` silencioso). Conferido com um treino curto de verdade (6 épocas, `kc2` a 60%, sorteio 21, MLflow desligado, numa cópia da ponta do `origin` fora do repositório; **não é resultado**): os dois braços treinam, o braço `null` grava `induced_column_wise` no ledger, o `nsc_read.py` pareia os braços sem recusar (mesmas células e mesmas verdades), o RMSE recalculado do ledger bate com o logado (diferença relativa de 1e-16, nas duas populações) e o `report.py --read column_wise` devolve `dist_score`. Na `electricity` e no servidor nada rodou.
+O valor de `DECODE_GAP_TOKEN` tem de chegar ao `cell.py` como a string JSON `"null"`, com as aspas: um `null` sem aspas vira o nulo do JSON e a célula para com "Unknown decode gap token" (falha visível, nunca um braço `mask` silencioso). Na lista do `run_batch.sh` a linha leva as aspas simples, como acima, porque o `xargs` tira um nível; na fila do `card_daemon.sh`, que não usa `xargs`, vai `DECODE_GAP_TOKEN="null"` sem as simples. Conferido com um treino curto de verdade (6 épocas, `kc2` a 60%, sorteio 21, MLflow desligado, numa cópia da ponta do `origin` fora do repositório; **não é resultado**): os dois braços treinam, o braço `null` grava `induced_column_wise` no ledger, o `nsc_read.py` pareia os braços sem recusar (mesmas células e mesmas verdades), o RMSE recalculado do ledger bate com o logado (diferença relativa de 1e-16, nas duas populações) e o `report.py --read column_wise` devolve `dist_score`. Depois disso rodaram os pilotos na subamostra da `electricity` (5.8, 5.9); no servidor, nada.
 
-Contrastes, pareados por dobra, só nas colunas dentro do mecanismo:
+Contrastes da 1b, pareados por dobra, só nas colunas dentro do mecanismo:
 
 1. **Primário (diferença de diferenças):** (`null` coluna a coluna − `B2` induzido) na variante `nsc`, menos o mesmo no gêmeo. Isola a leitura do padrão do imposto do regime `[NULL]`.
 2. **Absoluto:** (`null` coluna a coluna − `B2` induzido) na variante `nsc`. É o que um usuário veria.
@@ -318,52 +394,77 @@ Contrastes, pareados por dobra, só nas colunas dentro do mecanismo:
 
 Diagnósticos em todo braço: viés com sinal nas lacunas induzidas; as mesmas métricas separadas em "parceiro observado" e "parceiro ausente"; MAE e `dist_score` (no `nsc_read.py`, W1: a média por coluna da distância de Wasserstein, o numerador do `dist_score`). A leitura coluna a coluna custa um passe por coluna com lacuna (8 na `electricity`), o que muda o argumento de tempo contra os rivais; os **segundos não são medidos** na Etapa 1, porque o treino não cronometra essa leitura e o `timing_cell.py` não aceita `score_column_wise`.
 
-**Etapa 2, código novo, conforme o resultado** (5.5): a mistura de vistas com leitura em $K$ partições (4.2–4.4), para ter o ganho em poucos passes e sem imposto sob MCAR; e a correção por razão de chances nas células de parceiro ausente.
+**Etapa 2:** não há. A mistura de vistas e a correção por razão de chances que estavam aqui foram substituídas pelos candidatos do 5.8, e a etapa C que os testaria está suspensa (5.5).
 
-### 5.5 Regras, fixadas antes de rodar
+### 5.5 Regras do servidor (reescritas em 2026-12-25)
 
-Decide a `electricity` a 60%, slope 2,0.
+**Quando foram escritas:** depois dos pilotos e da revisão de 2026-12-24, antes de existir qualquer escore `nsc` no servidor. O texto anterior está em `9218dec`; a versão anterior aos pilotos, em `15ed88e`.
 
-- **Métrica:** RMSE por dobra das células das colunas dentro do mecanismo, lido do ledger (`induced` no B2, `induced_column_wise` no braço `null`; o ledger guarda todas as células, com `in_preview` só marcando a amostra), em unidades padronizadas da dobra. A mediana por coluna vai ao lado. A chave do MLflow junta todas as colunas, inclusive `day` e `transfer`, e não é a métrica da regra. Quem calcula é o `scripts/explore/nsc_read.py`.
-- **Diferença relativa, fixada em 2026-12-22 antes de existir qualquer escore `nsc`:** por par (sorteio, seed, dobra), o logaritmo de RMSE do braço sobre RMSE da referência; a tabela mostra $\exp(\text{média}) - 1$ e o intervalo com os limites transformados do mesmo jeito. É a média geométrica das razões por dobra, não a razão das duas médias impressas ao lado. O contraste primário é a diferença desses logaritmos entre a variante e o gêmeo, pareada em sorteio, seed e dobra. Os 2% da regra são lidos nessa escala.
-- **Viés:** o `nsc_read.py` imprime o viés com sinal sobre as células, em que colunas com vieses opostos se cancelam, e a média por coluna do viés absoluto. A condição "viés menor" do Go lê a segunda.
-- **Intervalo:** pareado por dobra, Nadeau–Bengio.
-- **Poder, e por que há um desfecho "inconclusivo".** Com 2 seeds (10 pares) a meia-largura é 1,34 DP pareado; com 4 seeds, 1,15: seeds a mais compram pouco. Com o DP assumido de 1–2%, isso dá 1,3–2,7% no contraste absoluto e 1,9–3,8% no primário (dois contrastes independentes). O análogo prevê −7% líquido, mas um efeito verdadeiro da metade disso pode cair dentro do intervalo só por poder.
-- **Pilotos locais não contam** (regra escrita em 2026-12-22, antes de qualquer piloto rodar): rodadas no Windows (RTX 3050, tabela subamostrada, sorteio e seed de 21 em diante, MLflow desligado) servem para ver se o caminho funciona e quanto custa o regime `[NULL]`. Não entram no portão, não mudam nenhum limiar acima, e o número de seeds continua vindo só do ruído B2 contra B2 da Etapa 0.
-- **Número de seeds:** 2 (11 e 12). Pode subir para 4 (11–14) só se o piso de ruído da Etapa 0 pedir, e essa escolha é feita **antes de ler qualquer escore `nsc`**. Depois disso, nenhuma extensão.
+- **Não mudou:** a variante que decide a leitura do padrão (`electricity`, 60%, slope 2,0, pares por posição), a métrica, os contrastes, o limiar de 2%, as 2 seeds de partida e a regra de que pilotos não contam.
+- **Mudou:** a pergunta que vem primeiro (B2 contra as árvores), o braço `null` condicionado a ela, a cláusula do controle B2 + constante, o que cada desfecho autoriza, as tolerâncias que não tinham número, o papel do MAE e o gatilho do número de seeds (antes, ruído B2 contra B2). A `mimic-sofa-donor` como alvo saiu até decisão do usuário. `dist_score` deixa de decidir, por causa do E269 e não dos pilotos.
 
-Desfechos:
+**Métrica e intervalo**
 
-- **Go (segue para a Etapa 2 e depois confirmação), todas:**
-  - contraste absoluto com ganho de pelo menos 2% e intervalo que exclui zero;
-  - mesmo sinal a 40% e no slope 1,0 (só o sinal: exigir ordem falharia por ruído);
-  - viés absoluto com sinal menor que o do B2 nas células de parceiro ausente;
-  - MAE e `dist_score` não piores na portadora; guardas (`natural`, `tmatch`) sem intervalo que exclua "até 1% pior".
-- **Leitura real, mas com imposto:** o contraste primário exclui zero a favor e o absoluto não passa. A leitura do padrão existe e o regime `[NULL]` custa mais do que rende. Segue só a mistura de vistas da Etapa 2, na exploração, sem confirmação.
-- **No-Go:** o intervalo do contraste primário exclui um ganho de 2% ou mais. Ou o token único do B2 já captura o padrão, ou o Transformer não o lê. A separação `[NULL]`/`[MASK]` fecha para imputação, com o melhor caso da teoria testado.
-- **Inconclusivo:** qualquer outro resultado. Reporta-se o intervalo; a linha não abre nem fecha, e não se acrescentam seeds.
-- **Padrão ou opt-in:** se um gêmeo MCAR ou `kc2` ficar mais de 1% pior, o que sobreviver é modo opt-in, nunca padrão. Pelo análogo, a previsão é opt-in.
+- **RMSE** por dobra das células das colunas dentro do mecanismo, lido do ledger (`induced` no B2, `induced_column_wise` no braço `null`), em unidades padronizadas da dobra.
+- **Diferença relativa:** por par (sorteio, seed, dobra), o logaritmo da razão dos RMSEs; a tabela mostra $\exp(\text{média}) - 1$. O contraste primário subtrai o mesmo logaritmo no gêmeo.
+- **Intervalo:** Nadeau–Bengio com fator 1/4, que decide; 2/7 (a razão real entre teste e treino) vai ao lado, sem decidir. É a convenção do `origin` (E246).
+- **Ao lado, sempre impressos:** MAE; a mediana por coluna; o RMSE em **unidade comum**, com cada coluna na escala da tabela completa. O scaler da dobra só vê os valores que a máscara deixou, e no piloto o DP de `vicprice` sob o mecanismo cai a 0,49 do completo: a variante e o gêmeo pesam as colunas de modo diferente. Nos pilotos a unidade comum muda o tamanho e não o sinal (dois tokens contra B2: −7,3% em vez de −4,8%).
+- **`dist_score`, W1 e `sw_score`:** ao lado, sem decidir.
 
-`mimic-sofa-donor_nsc` é lida e não decide; passa a decidir junto com a `electricity` só se o análogo validar lá na Etapa 0.
+**Seeds:** 11 e 12. Sobe para 11 a 14 só se o DP pareado do passo 3 da Etapa 0 passar de **2%**, e isso é decidido antes de ler qualquer escore `nsc`. Se aqueles arquivos não existirem mais, ficam 2. Com 10 pares a meia-largura é 1,34 DP pareado; com 20, 1,15.
 
-**Não chame isso de regra de manutenção:** a regra do README (mediana ≥ 1%, nenhuma variante mais de 3% pior) é definida na lista de 18 variantes, e aqui metade das variantes é controle com efeito previsto em zero.
+**Leitura única.** Cada parte é lida uma vez, com todas as células, os gêmeos e a régua prontos. Célula com `FAILED` volta para a fila antes da leitura. Nada de ler 5 pares e depois 10, e nenhuma seed a mais depois da leitura.
 
-**Previsão:** o contraste primário deve sair a favor na `electricity`, porque o viés do token único é estrutural e grande no slope 2,0. O absoluto é incerto: o imposto do `[NULL]` com forma casada foi de ~2 pontos sob MCAR na receita antiga, contra +0,5% no análogo. O desfecho que considero mais provável é "leitura real, mas com imposto".
+**Etapa 1a: o B2 fica atrás das árvores?**
 
-**Se passar:** a confirmação precisa de seeds novas e tabelas novas, registradas antes da leitura. As 7001–7003 estão gastas.
+- **Comparadores fixados agora:** o HGB do painel e a régua. LightGBM, missForest e o controle B2 + constante vão ao lado.
+- **Onde:** `electricity` a 60%, slope 2,0, nos dois grupos de pares.
+- **"B2 atrás":** em pelo menos uma das quatro leituras (dois comparadores, dois grupos) o intervalo do B2 contra o comparador exclui zero contra o B2. O gatilho é largo de propósito, porque só abre a 1b; no texto, cada leitura é dita por si.
+- **"B2 à frente":** alguma leitura exclui zero a favor e nenhuma contra. **"Sem diferença detectada":** o resto.
 
-**Custo:** 11 variantes × 2 braços × 2 seeds = 44 células, menos as de referência do B2 já em disco. Não há medição de tempo do B2 em `electricity` (45.312 linhas) nessas taxas.
+**Etapa 1b: os dois tokens ajudam o B2?** Desfechos, nesta ordem, nos pares por posição:
+
+| Desfecho | Condição | O que autoriza |
+|---|---|---|
+| **Go** | Contraste absoluto (braço `null` contra B2) com ganho de pelo menos 2% e intervalo que exclui zero; ganho, em estimativa pontual do contraste absoluto, também a 40% e no slope 1,0; viés absoluto menor que o do B2 nas células de parceiro ausente; MAE sem intervalo que exclua zero contra; guardas e controle de pé (abaixo) | Os dois tokens como modo opt-in, com confirmação própria (ticket, seeds novas) |
+| **Leitura real, mas com imposto** | O contraste primário exclui zero a favor e o Go falha | Uma frase diagnóstica. Nenhum código |
+| **No-Go** | O intervalo do contraste primário exclui um ganho de 2% ou mais | A separação `[NULL]`/`[MASK]` fecha para imputação |
+| **Inconclusivo** | O resto | Reporta-se o intervalo. Se o MAE excluir zero a favor nos dois contrastes, chama-se "inconclusivo em RMSE, com sinal em MAE": vale uma frase sobre MAE e não vira Go |
+
+- **Guardas** (`mimic-sofa_natural`, `mimic-sofa-donor_tmatch_20nan`): `impute_score`, log-razão por dobra. A guarda cai se o intervalo inteiro ficar acima de +1%.
+- **Controle:** se o braço `null` não ficar à frente do B2 + constante em RMSE nem em MAE (intervalo que exclua zero em pelo menos um dos dois), o Go vira "leitura real": o ganho é o de um deslocamento por coluna, que não pede segundo token.
+- **Padrão ou opt-in:** se o gêmeo ou a `kc2` ficar mais de 1% pior em estimativa pontual, é opt-in. A previsão continua sendo opt-in.
+- **Viés da ordem.** A 1b só roda se o B2 sair mal na 1a, e o mesmo B2 é a referência da 1b. Um B2 azarado abre a porta e facilita o contraste absoluto. O primário, líquido do gêmeo, sofre o mesmo; isso vai declarado junto do resultado.
+- **Pares dependentes:** as mesmas leituras, como segundo grupo. Não decidem o Go.
+
+**O que cada resultado compra para o artigo**
+
+| Resultado da 1a | Frase que autoriza (exploração; precisa de confirmação) |
+|---|---|
+| B2 atrás | "Sob MNAR entre colunas o B2 perde para árvores que veem a lacuna", com a régua no painel. O artigo não pode falar de "MNAR" sem dizer qual |
+| B2 à frente | O déficit do piloto não se repete na tabela inteira. O degrau `nsc` entra na escada com o B2 de pé, e a 1b não roda |
+| Sem diferença detectada | Só o intervalo. Não autoriza "o déficit era de tabela pequena". A 1b não roda sem ordem do usuário |
+
+**Etapa C, suspensa.** Reabre só com as três: na tabela inteira e nos pares dependentes, a régua à frente dos dois tokens com intervalo que exclui zero em RMSE **e** em MAE; uma regra nova escrita antes do código, com poder calculado (a de 5.9 tem 5% a 15% de chance de Go para um candidato do tamanho esperado); e autorização do usuário. Viés sozinho não serve de critério (seção 0).
+
+**Previsão:** na 1a, o B2 encosta nas árvores com 45 mil linhas nos pares por posição e fica atrás da régua nos dependentes. Na 1b, se rodar, "leitura real, mas com imposto".
+
+**Se passar:** a confirmação precisa de tabelas e seeds registradas antes da leitura; as 7001–7003 estão gastas e não há outro conjunto reservado.
+
+**Custo (células de GPU, 2 seeds):** 1a, 9 variantes de B2 (7 na `electricity`, 2 na `kc2`), 18 células. 1b, mais 22 do braço `null` e 4 do B2 nas guardas. A `electricity` domina: pela escala dos pilotos, 2 a 4 horas por célula na RTX 3050 local, menos nas placas do servidor; o tempo real sai das rodadas `b1-ple` da medusa1. A régua é CPU.
 
 ### 5.6 O que um Go compra para o artigo
 
-- O braço da Etapa 1 é o desenho de dois tokens que a seção 4.11 chama de incremental (Knockout, MaskTab, AID-MAE). Um Go **não** é "arquitetura nova publicável".
+> **A tabela de desfechos do 5.5 manda.** O texto abaixo é de 2026-12-22.
+
+- O braço da 1b é o desenho de dois tokens que a seção 4.11 chama de incremental (Knockout, MaskTab, AID-MAE). Um Go **não** é "arquitetura nova publicável".
 - A contribuição defensável seria dupla: um degrau **identificado** de MNAR numa avaliação em escada (MCAR, MAR, MNAR sem autocensura, self-masking, driver latente, esconder o meio), dizendo em cada degrau o que os dados identificam; e, no estimador, algo que ataque o viés que sobra depois dos dois tokens nas células de parceiro ausente. **Atualizado em 5.8:** a segunda parte agora tem derivação, três candidatos e evidência local (análogo e dois pilotos), mas nenhum código de modelo; a identidade e imputadores válidos para este mecanismo já estão publicados, e o baseline encadeado com indicadores é a régua.
-- Com No-Go, o degrau continua valendo como avaliação: mostra que o B2 já lê o padrão diluído, e a escada entra no artigo sem método novo.
+- Com No-Go, o degrau continua valendo como avaliação: mostra que o B2 já lê o padrão diluído, e a escada entra no artigo sem método novo, mas com a régua no painel. A ideia de escada tem precedentes que a wiki registra e o texto deve citar: PARCS, Nabi e Bhattacharya, e R-miss-tastic.
 
 ### 5.7 Sensibilidade, sem portão
 
 - **Self-masking** (`probit`, slopes 0,5 e 2,0), o **dial de seleção** (4.7) e o **TRIDENT-SM** (6-A) ficam como curvas de sensibilidade: quanto o preenchimento muda se a ausência depender do próprio valor. Sem alegação de acurácia e sem regra de Go.
-- O primeiro olhar continua sendo de zero GPU: nos ledgers do B2 (`nq-smoke-b2`, seed 11), inclinar os resíduos observados por $e^{\hat a_j r}$, com $\hat a_j$ o slope da regressão logística do indicador de lacuna em $\hat\mu_j$, e registrar o viés com sinal. Usar `actual_original_units` / `imputed_original_units` e repadronizar uma vez. Slope 2,0: `uv run --python 3.11 python datasets/generate_mnar.py --bases kc2 spambase --pct 0.6 --slope 2.0` (passar `--bases` sempre: o padrão reescreve `biodeg` e `vehicle`).
+- **O olhar de zero GPU já foi feito no `origin` e descartado** como ganho de acurácia (`docs/exploration/2026-12-23-mechanism-tilt.md`, com slope 0,5 e censura). Só o slope 2,0 com viés assinado não rodou; se ainda interessar como curva: nos ledgers do B2 (`nq-smoke-b2`, seed 11), inclinar os resíduos observados por $e^{\hat a_j r}$, com $\hat a_j$ o slope da regressão logística do indicador de lacuna em $\hat\mu_j$, e registrar o viés com sinal. Usar `actual_original_units` / `imputed_original_units` e repadronizar uma vez. Slope 2,0: `uv run --python 3.11 python datasets/generate_mnar.py --bases kc2 spambase --pct 0.6 --slope 2.0` (passar `--bases` sempre: o padrão reescreve `biodeg` e `vehicle`).
 - **Driver latente** (MAR numa gravidade $U$, depois apagar $U$) e **esconder o meio** são os degraus mais próximos da clínica e não são identificados: entram só como robustez do B2 contra os rivais, sem método.
 
 ### 5.8 Desenho da correção para parceiro ausente (2026-12-22): derivação, o que rodou localmente e o que muda
@@ -477,12 +578,14 @@ RTX 3050, 750 épocas, `electricity` subamostrada a 5.000 linhas, 60%, slope 2,0
 #### Novidade, revista depois da busca
 
 - **A identidade não é nova.** Malinsky et al. (2022, corolário 2) e Sadinle e Reiter (2017, eq. 3) já dão a lei das lacunas como a lei de um padrão mais observado inclinada pela razão de chances; Beesley et al. (2021) têm a versão por célula.
-- **Imputadores válidos para este mecanismo já existem**: equações encadeadas com indicadores de lacuna como preditores (Beesley et al. 2021; Ren et al. 2023, FCS-NSC), um encadeado com florestas (Phung et al. 2025) e um modelo latente profundo com identificação sob no-self-censoring condicional (Xie et al. 2026). Chegam à mesma lei **sem peso**, condicionando no valor imputado do parceiro dentro de um laço de Gibbs.
+- **Imputadores válidos para este mecanismo já existem** (os quatro lidos por resumo, nenhum tem ficha na wiki; até serem lidos no original, a régua deve ser chamada de "encadeado com indicadores, implementação nossa"): equações encadeadas com indicadores de lacuna como preditores (Beesley et al. 2021; Ren et al. 2023, FCS-NSC), um encadeado com florestas (Phung et al. 2025) e um modelo latente profundo com identificação sob no-self-censoring condicional (Xie et al. 2026). Chegam à mesma lei **sem peso**, condicionando no valor imputado do parceiro dentro de um laço de Gibbs.
 - **Peso por razão de chances de propensão na loss de imputação** existe para MAR (Shannon et al. 2026), onde o peso é função das entradas e some com um modelo flexível. Aqui o peso depende do próprio alvo e muda o ótimo.
 - **O que não foi achado:** um reconstrutor mascarado amortizado, de um passe, cujo peso é a razão de chances promediada sob a preditiva do próprio modelo para o parceiro (peso A), ou a versão sem indicador (peso D). É uma alegação estreita: a mesma lei que o encadeado atinge, em um passe, ao preço de estimar propensões. Dizer "primeiro imputador válido sob MNAR sem autocensura", ou "primeiro profundo", seria falso.
 - Limites da busca: 22 consultas, vários artigos lidos só por resumo ou trecho, sem Google Scholar nem grafo de citações. "Não achado" não é prova de ausência.
 
 #### Três candidatos para o estimador, nenhum implementado
+
+> **Nenhum vai a código agora** (etapa C suspensa, 5.5). Falta na tabela um quarto, que o análogo já rodou: a cabeça de padrão com peso sobre um modelo de token único (`A+head w`). Tem o menor viés de todos nos pares dependentes (0,07) e só 1,6% de RMSE sobre os dois tokens: viés corrigido, RMSE quase parado, o mesmo que o controle da seção 0 mostra no B2.
 
 | Candidato | O que muda no B2 | Passes na leitura | Estado |
 |---|---|---|---|
@@ -503,6 +606,8 @@ O que qualquer um deles pede no código de treino (lido no `explore/nsc-mnar`, n
 - **Análogo na tabela inteira:** os scripts agora desligam o `early_stopping` do HGB, que liga sozinho acima de 10.000 amostras e mudaria os braços com o tamanho da tabela.
 
 ### 5.9 Quick check do estimador: plano e desfechos, escritos antes de rodar (2026-12-22)
+
+> **Encerrado em 2026-12-24.** A diferença existe (10 pares, abaixo), mas a etapa C como escrita quase não decide; está suspensa. Regra atual em 5.5.
 
 **O que este teste decide:** se vale escrever código de treino para um estimador além dos dois tokens, e qual dos três candidatos do 5.8. Não decide o portão do 5.5 (a leitura por dois tokens), que é da Etapa 1 no servidor. Tudo aqui é piloto: tabela `electricity` subamostrada, local, fora do portão.
 
@@ -577,7 +682,7 @@ Scripts: `pilot/ruler_on_pilot_cells.py` (etapa A) e os braços `chain 1`, `chai
 - **Pela regra, o candidato "preenche uma vez, treina uma vez" não passa:** mantém zero do ganho numa tabela e piora na outra.
 - **A inferência que eu ia tirar ("precisa de muitos passes") não se sustenta.** O braço falha porque preenche com a **previsão**, não porque preenche uma vez: treze varreduras com preenchimento pontual falham igual. Nas linhas de treino o valor previsto do parceiro foi feito com o alvo à vista e correlaciona 0,5 a 0,8 com ele; nas linhas lidas foi feito sem o alvo e correlaciona zero. O segundo estágio aprende uma inclinação inflada e erra o sinal.
 - **Varreduras e média estavam confundidas:** só o encadeado de 13 promediava dez leituras. Um verificador rodou "preenche uma vez com 10 sorteios, treina uma vez na pilha, lê a média": na sintética (3.000 linhas) mantém cerca de 80% do ganho do encadeado (−9,1% contra −11,0%); na `electricity` a 3.000 linhas não decide.
-- **O que fica:** o candidato de dois estágios só é viável com **sorteios**, vários, e leitura promediada. Num Transformer isso é sortear de novo o preenchimento a cada época (sem custo de treino) e ler em alguns passes. A versão com preenchimento pela previsão está descartada.
+- **O que fica:** o candidato de dois estágios só é viável com **sorteios**, vários, e leitura promediada. Num Transformer isso é sortear de novo o preenchimento a cada época (sem custo de treino) e ler em alguns passes. A versão com preenchimento pela previsão falha no análogo, nas duas tabelas e com um mecanismo que explica a falha. Nas células do piloto não há poder para dizer (`pilot/nsc_read_pilot-2s-*.txt`, 5 pares: nenhum braço HGB se separa das árvores de um passe).
 
 **Consequência para a etapa C.** Nenhum dos dois candidatos (peso na loss; dois estágios com sorteios) foi eliminado, e a barra a bater não ficou estabelecida. Antes de escrever código de treino falta tornar a etapa A decisiva, sem código de modelo: um segundo sorteio das tabelas (22) com os dois braços reais, para 10 pares de dobra; e a régua como média de vários fluxos, ajustada nas mesmas 3.500 linhas do modelo real.
 
@@ -614,7 +719,7 @@ Reportados ao lado, como a regra pedia (calculados pelos verificadores; o `nsc_r
 **Conferência independente** (quatro verificadores; scripts e saídas em `pilot/verify22/`):
 - Todos os números acima saem dos ledgers sem o `nsc_read.py`. As 72.000 células pontuadas e suas verdades coincidem entre os braços e com a tabela completa.
 - A régua foi recomputada nas 20 dobras e bate com o ledger a 3e-15. Teste de vazamento por intervenção, numa dobra e num fluxo (sorteio 22, dobra 3): trocar as verdades das lacunas por lixo, ou embaralhar as linhas de validação e de teste, não muda nenhuma previsão; alterar 50 linhas de treino muda. Nas outras dobras a ausência de vazamento se apoia na leitura do código e na recomputação exata.
-- O fator de Nadeau–Bengio do `report.py` usa teste/treino 0,25; o treino real tem 3.500 linhas (500 vão para validação), e um verificador argumenta que o fator deveria ser 2/7. Move os limites em no máximo 0,4 ponto e não inverte nada aqui ([−10,2%, −4,0%] no contraste que decide). O valor é fixo no `report.py` do `origin` e vale para toda leitura de exploração; fica como achado à parte para decisão, não mexi no leitor.
+- O fator de Nadeau–Bengio do `report.py` usa teste/treino 0,25; o treino real tem 3.500 linhas (500 vão para validação), e um verificador argumenta que o fator deveria ser 2/7. Move os limites em no máximo 0,4 ponto e não inverte nada aqui ([−10,2%, −4,0%] no contraste que decide). O valor é fixo no `report.py` do `origin` e vale para toda leitura de exploração; o `origin` resolveu no E246: 1/4 decide, 2/7 ao lado. Não mexi no leitor.
 
 **O que os −7,2% contêm.** A regra decide num contraste que mistura quatro coisas, e só uma delas é o que um estimador novo no Transformer poderia fechar:
 
@@ -625,15 +730,15 @@ Reportados ao lado, como a regra pedia (calculados pelos verificadores; o `nsc_r
 | Encadear (régua contra o bagging) | −5,1% [−6,9%, −3,3%] | sim, −2,1% [−3,6%, −0,6%] |
 | Média de 5 fluxos contra 1 fluxo (dentro do encadeado) | −2,9% [−5,0%, −0,9%] | sim, e mais: −5,1% [−6,7%, −3,4%] |
 
-- **A evidência firme da parcela que só existe com o mecanismo é o viés:** régua menos árvores de um passe, células de parceiro ausente, −0,127 [−0,154, −0,101]. Um fluxo só tem o mesmo viés (0,276), então não é efeito de média.
+- *(Corrigido em 2026-12-25: o viés não é evidência firme de um estimador melhor; ver a seção 0.)* **A parcela que só existe com o mecanismo aparece no viés:** régua menos árvores de um passe, células de parceiro ausente, −0,127 [−0,154, −0,101]. Um fluxo só tem o mesmo viés (0,276), então não é efeito de média.
 - **Em RMSE a mesma parcela é marginal** (régua contra árvores de um passe, líquido do gêmeo): todas as células −2,3% [−5,5%, +1,1%]; parceiro ausente −4,6% [−8,8%, −0,3%], 10/10 dobras, mas o limite superior vai a −0,1% com o fator 2/7, os dois sorteios sozinhos incluem zero, e é uma entre dezenas de leituras laterais (−6,1% [−9,1%, −3,0%] sem as colunas de preço; MAE −5,0% [−8,4%, −1,4%]). Parceiro observado **+4,3% [−2,6%, +11,8%]** (MAE +6,9% [+1,2%, +12,9%]): o encadeado devolve ali o que ganha sob MCAR.
 - **O RMSE agregado é frágil à agregação:** 36 das 36.000 células carregam 48% do erro quadrático do braço `null`, e `vicprice` sozinha 52%. A direção é robusta (aparar caudas leva o contraste a cerca de −10%); o tamanho não.
 - **As células de parceiro ausente e de parceiro observado são dois efeitos diferentes** que por acaso dão o mesmo número (−7,2% e −7,3%): o primeiro é todo líquido do gêmeo, o segundo é todo genérico.
 
 **O que o desfecho autoriza e o que não autoriza.**
 - Autoriza: nesta subamostra de 5.000 linhas, com pares dependentes, 60% e slope 2,0, existe uma diferença entre a rota publicada e os dois tokens, e ela é a barra da etapa C.
-- Não autoriza: (a) "a diferença é o mecanismo" (o líquido de todas as células inclui zero); (b) "encadear é o que ganha" (parte é média de 50 ajustes por coluna, que o modelo real não tem); (c) qualquer coisa sobre a tabela inteira, pares por posição, outras taxas ou slopes; (d) qualquer coisa sobre o portão do 5.5; (e) a régua como teto: ela ainda deixa 0,27 de viés.
-- Não é um teste limpo de uma vez só: é o segundo olhar da etapa A (o sorteio 21 já tinha sido lido com a régua de um fluxo: −5,3%, −3,5%, −4,3%), a régua foi redefinida antes de rodar o 22, e a anterioridade da regra só se apoia nos horários dos arquivos, porque o relatório estava fora do git. Os dois sorteios também não são réplicas independentes da máscara: 77% das células pontuadas no 21 voltam a ser pontuadas no 22, contra 60% por acaso (o gêmeo).
+- Não autoriza: (a) "a diferença é o mecanismo": ela é nas células de parceiro ausente (líquido −8,1% [−13,7%, −2,1%]) e não é nas de parceiro observado (+3,6% [−3,0%, +10,5%]); (b) "encadear é o que ganha" (parte é média de 50 ajustes por coluna, que o modelo real não tem); (c) qualquer coisa sobre a tabela inteira, pares por posição, outras taxas ou slopes; (d) qualquer coisa sobre o portão do 5.5; (e) a régua como teto: ela ainda deixa 0,27 de viés; (f) a régua em qualquer célula: onde a verdade é o valor repetido de `transfer` ou `vicprice` ela erra mais que os Transformers (RMSE 0,32 contra 0,20), em células que somam 0,3% do erro quadrático; (g) "dois tokens leem o padrão em todas as colunas": o ganho vem de `date`, `nswdemand` e `vicdemand`, e sem o par de demanda cai para −2,3% [−4,2%, −0,3%].
+- Não é um teste limpo de uma vez só: é o segundo olhar da etapa A (o sorteio 21 já tinha sido lido com a régua de um fluxo: −5,3%, −3,5%, −4,3%), a régua foi redefinida antes de rodar o 22, e a anterioridade da regra só se apoia nos horários dos arquivos, porque o texto do 5.9 só foi commitado em `9218dec`, junto com o resultado. Pelo registro da sessão: regra às 00:01:22, primeiro treino às 00:01:58, de 2026-12-23 (GMT-3). As regras do 5.5, essas sim, estão em `15ed88e` (2026-12-22, 14:04), antes de qualquer piloto. Os dois sorteios também não são réplicas independentes da máscara: 77% das células pontuadas no 21 voltam a ser pontuadas no 22, contra 60% por acaso (o gêmeo).
 
 **Os critérios da etapa C, como escritos, têm dois problemas** (vistos agora, antes de qualquer código):
 1. **"No gêmeo, dentro de 1% do B2" já é violado pelo próprio braço `null`** (+2,6%, intervalo excluindo zero). Um candidato de dois tokens que seja inerte sob MCAR sai No-Go pela letra mesmo fechando a diferença inteira. Mantido como escrito, o critério só pode ser cumprido por um candidato de **token único** (peso D) ou por um de dois tokens que também elimine o custo. Isso coincide com o objetivo declarado (igual ou melhor que o B2), então **não afrouxo**; registro a consequência.
@@ -656,11 +761,25 @@ Esclarecimentos que proponho para a etapa C, **escritos depois de ver a etapa A 
 - **A ameaça ao artigo mudou de lugar:** neste mecanismo, a rota publicada com árvores fica 11,7% à frente do B2 e empata sob MCAR. Qualquer afirmação sobre MNAR sem autocensura precisa desse baseline no painel, e o que um estimador novo compraria é encostar nele, não passá-lo.
 - A escala continua sendo a maior incerteza: 3.500 linhas de treino favorecem árvores; na tabela inteira (45 mil linhas) a parcela "árvores contra Transformer" pode mudar de sinal. Isso só se vê no servidor.
 
+#### Como reproduzir os pilotos
+
+- **Tabela:** `electricity_00nan.csv` (sha256 `a9cc4bfe…0341`), `.sample(5000, random_state=21).sort_index()`, gravada como `elec5k_00nan.csv` e `elec5kp_00nan.csv` (sha256 `293df1b4…256d`), com `datasets/categorical_columns/<base>.txt` contendo `day`.
+- **Variantes:** `mnar_family.py nsc --bases elec5kp --pct 0.6 --slope {2,0} --seed {21,22} --pairs nswdemand:vicdemand date:transfer nswprice:vicprice`; `elec5k` sem `--pairs`, seed 21. Regeradas na revisão, saíram idênticas.
+- **Treinos:** `pilot/pilot_cell.py`, de uma worktree de `explore/nsc-mnar` em `15ed88e` (código de treino igual ao de `499e774`; de lá até `6fd3ccd` o `origin` só mudou pontuação, baselines e o que fica gravado, não o modelo nem o ajuste), `configs/b2.json`, `TRIDENT_DATASETS_ROOT` apontando para as tabelas, RTX 3050, cerca de 25 minutos por célula. O braço `null` leva `DECODE_GAP_TOKEN="null" score_column_wise=true`. Nesta placa a rodada é determinística: o gêmeo do sorteio 21 treinou duas vezes e deu ledgers idênticos. Em outra placa o dropout muda.
+- **Régua e árvores de um passe:** `pilot/ruler_averaged.py`, CPU.
+- **Leituras:** `nsc_read.py pilot-chain5 --against pilot-null --read headline --against-read column_wise --root results/explore-pilots-2026-12-22/runs --data-root results/explore-pilots-2026-12-22/data`, e as irmãs. No Windows, com `PYTHONIOENCODING=utf-8`.
+- **Onde estão:** 92 MB em `results/explore-pilots-2026-12-22/`, fora do git, só nesta máquina. Os hashes dos ledgers, inclusive o `pilot-chain5` congelado, estão em `pilot/ledgers.sha256`.
+
 ---
 
 ## 6. Onde investir, se esta linha fechar
 
-Os déficits replicados do B2 são nitidez (MAE) contra o TabPFN v2 sob MCAR em tabelas pequenas, células categóricas (`credit-g`, `kr-vs-kp`) e fidelidade distribucional. Um controle de verdade embaralhada bate todo imputador em sliced Wasserstein a 60–80nan e na MIMIC: o headroom distribucional está em **amostrar** de uma condicional, não em ponderar por propensão. Um dial de seleção também precisaria de uma cabeça distribucional que funcione para devolver uma mediana inclinada em vez de uma média. A frente de atenção entre linhas (F1) ataca o déficit certo.
+> **Reescrita em 2026-12-25** com E239 a E271. A versão anterior recomendava a atenção entre linhas, que já estava encerrada (`feat/row-attention`, dois testes negativos).
+
+- **O maior déficit medido é contra o TabPFN v3.5** (E270: +8,4% no Bloco 1, +4,6% em tabelas novas). As duas tentativas de baixar o MAE falharam: atenção entre linhas sem efeito, Huber troca MAE por `impute_score`.
+- **Fidelidade distribucional:** guardar a época pelo `sw_score` nas células observadas escondidas melhora o `sw_score` em 12 de 24 variantes e não piora nenhuma (E248), com `impute_score` +0,3%; quase não move o B2 sob MAR e MNAR (E257). Quatro camadas lideram os escores distribucionais em duas tabelas grandes (E254); o E274 testa isso em tabelas novas. E269 avisa que esses escores ficam ao lado do `impute_score`, nunca no lugar.
+- **Censura determinística:** o B2 perdeu no E261 e não se separou no E264. Corrigir depois do treino não funcionou; a nota do `origin` conclui que a próxima tentativa teria o mecanismo dentro do treino. É o TRIDENT-SM de 6-A, com os riscos que 6-A mediu, e contra um déficit ainda não replicado.
+- **Onde esta linha fica:** o degrau `nsc` é obrigatório como avaliação e fraco como alvo de método. Nenhuma das frentes acima, sozinha, traz a novidade que um periódico Q1 pede.
 
 ---
 
@@ -668,7 +787,7 @@ Os déficits replicados do B2 são nitidez (MAE) contra o TabPFN v2 sob MCAR em 
 
 Outra sessão propôs trocar o Caminho 1 por um modelo de seleção: cabeça gaussiana heteroscedástica, $p_\psi(M_{ij}=1\mid x)=\sigma(a_jx+b_j)$, lacunas reais contribuindo $-\log\int\sigma(a_jx+b_j)\,\mathcal N(x;\tilde\mu,\tilde\sigma^2)\,dx$ por Gauss–Hermite, e preenchimento por Bayes. A auditoria dela do Caminho 1 coincide com a das seções 2–3. O TRIDENT-SM é o elo (c) em forma de verossimilhança completa, isto é, o item que a seção 4.11 chama de único defensável. A matemática está correta. Três alegações não se sustentam como escritas.
 
-Simulação (`scratchpad\sm_check\sm.py`, `sm2.py`): modelo linear-gaussiano com um covariável de contexto, $n=4000$, 60% ausente, 6–8 réplicas; mudança de RMSE nas lacunas contra OLS em observadas. **Não é o B2.** $\lambda_a$ na escala de média por célula.
+Simulação (`audit/sm_check/sm.py`, `sm2.py`, com as saídas ao lado, refeitas em 2026-12-25): modelo linear-gaussiano com um covariável de contexto, $n=4000$, 60% ausente, 6–8 réplicas; mudança de RMSE nas lacunas contra OLS em observadas. **Não é o B2.** $\lambda_a$ na escala de média por célula.
 
 | Cenário | $\lambda_a=0$ | $\lambda_a=0{,}1$ | $\lambda_a=0{,}5$ |
 |---|---|---|---|
@@ -692,7 +811,7 @@ Sobre o portão proposto:
 - `mimic-sofa_natural` lido com $E[X\mid c,M=0]$ é cego à sobrecorreção: o modelo ajusta a lei observada, então essa leitura fica boa mesmo com $a_j$ espúrio. O dano aparece em `tmatch` (induzido, no máximo MAR, exames assimétricos) e em `marf`.
 - O braço `B2-Gauss` é necessário e bem colocado: a cabeça distribucional é pré-requisito e o HL-Gauss falhou duas vezes.
 
-**Posição (superada em 2026-12-22 pela troca de alvo; o TRIDENT-SM passa a ser sensibilidade, seção 5.7):** se a linha continuar, o TRIDENT-SM substitui a Etapa 2 da seção 5 (mistura de vistas) como candidato, porque o teto é maior e é o item com novidade. Ele entra como modo opt-in com hipótese nomeada e curva de sensibilidade, nunca como padrão. A ordem de custo fica: (0) Etapa 0, mais uma emulação offline do SM nos ledgers do B2 (ajustar $(a_j,b_j)$ pela verossimilhança marginal com o $\hat\mu$ do B2 e o $\hat\sigma$ residual por coluna; conferir sinal em `probit`, zero em MCAR, e o que faz em `marf`); (1) `B2-Gauss` contra `B2`; (2) SM só se os dois passarem, com slope 2,0, pares `marf`/`marfctl`, viés com sinal e duas seeds.
+**Posição (superada em 2026-12-22 pela troca de alvo; o TRIDENT-SM passa a ser sensibilidade, seção 5.7; e o passo (0) abaixo já rodou no `origin`, na forma do dial, e foi descartado):** se a linha continuar, o TRIDENT-SM substitui a Etapa 2 da seção 5 (mistura de vistas) como candidato, porque o teto é maior e é o item com novidade. Ele entra como modo opt-in com hipótese nomeada e curva de sensibilidade, nunca como padrão. A ordem de custo fica: (0) Etapa 0, mais uma emulação offline do SM nos ledgers do B2 (ajustar $(a_j,b_j)$ pela verossimilhança marginal com o $\hat\mu$ do B2 e o $\hat\sigma$ residual por coluna; conferir sinal em `probit`, zero em MCAR, e o que faz em `marf`); (1) `B2-Gauss` contra `B2`; (2) SM só se os dois passarem, com slope 2,0, pares `marf`/`marfctl`, viés com sinal e duas seeds.
 
 ## 7. Não verificado
 
@@ -704,13 +823,13 @@ Sobre o portão proposto:
 - A busca de trabalhos anteriores do 5.8: vários artigos lidos por resumo ou trecho; as citações de 2025 e 2026 (Phung, Xie, Yang, Shannon) não foram conferidas no original.
 - O análogo em `mimic-sofa-donor` (a tabela não está neste checkout) e a escolha dos pares clínicos.
 - Por que o braço de dois tokens piora em `kc2` no análogo: a explicação da seção 5.2 (pouco viés a corrigir, indicadores custam) é leitura minha dos números, sem teste.
-- A separação "parceiro observado / parceiro ausente" foi medida só no análogo, na `electricity` a 60%.
-- O caminho inteiro (gerador, treino dos dois braços, leitores) só rodou em `kc2`, com 6 épocas, no Windows. Não vistos: a `electricity`, o servidor, o `cell.py` propriamente dito (usei uma cópia com outra raiz de saída e MLflow desligado) e a `mimic-sofa-donor` (a correção do `round_trip` foi vista num substituto).
+- O caminho no servidor: o `cell.py` propriamente dito (os pilotos usaram uma cópia com outra raiz de saída e MLflow desligado), a `electricity` inteira, a receita de worktree do 5.4 (escrita lendo o código, nunca executada) e a `mimic-sofa-donor` (a correção do `round_trip` foi vista num substituto).
+- As leituras novas da seção 0 (controle B2 + constante, painel com 10 pares, unidade comum): feitas na revisão, depois de ver os resultados, em células já lidas muitas vezes. Refiz as duas primeiras a partir dos scripts da revisão; a unidade comum e a versão com pesos de oráculo, não.
+- As entradas E239 a E275 do `origin`: lidas no índice e, em E267, E269 e E270, no corpo. Os relatórios não foram abertos.
 - A guarda `kc2` usa `z` bruto e sai com mecanismo mais fraco (AUC 0,69) que o do análogo com `--log` (0,85); o dano previsto ali pode não aparecer por isso.
 
 - Transferência de qualquer número de brinquedo ou do análogo HGB para o B2: viés, teto, comportamento do portão e custo sob MCAR.
 - Sobrevivência dos ledgers `nq-smoke-b2` e `b1-ple` nos servidores; existência dos arquivos `marf`, `marfctl`, `trand` e slope 2,0 no cluster.
-- Se E67/E235 gravaram `impute/masked/*` para os dois braços.
 - O que causa o imposto do `[NULL]` com forma casada sob MCAR, e o que causou a perda do E65 nos controles.
 - Afirmações sobre artigos (Yang, Shannon, Li, DuETT, MISS, Marformer, MaskTab, AID-MAE): vêm das fichas da wiki e de busca; não foram relidas nos originais. Byrd & Lipton 2019 e Shimodaira 2000 são de memória.
 - A resposta dos resultados da identificação quando as colunas-sombra também sofrem self-masking a 60% sob sorteio de contagem fixa.

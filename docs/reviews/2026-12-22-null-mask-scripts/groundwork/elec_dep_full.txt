@@ -1,0 +1,23 @@
+45312 rows; share at the mode: {'transfer': 0.386, 'vicprice': 0.385, 'vicdemand': 0.385}; all three at once: 0.385
+pair                      all rows   varying   (varying = the 27888 rows outside the regime)
+nswdemand:vicdemand         +0.617    +0.814
+vicdemand:transfer          -0.587    -0.543
+period:nswdemand            +0.441    +0.498
+date:vicdemand              +0.323    +0.357
+period:vicdemand            -0.178    -0.316
+date:transfer               +0.511    +0.304
+nswprice:vicprice           +0.267    +0.301
+date:nswdemand              -0.039    -0.290
+nswdemand:transfer          +0.204    +0.249
+nswprice:nswdemand          +0.161    +0.145
+period:transfer             -0.094    -0.133
+date:period                 +0.018    +0.123
+date:nswprice               -0.126    +0.119
+period:nswprice             -0.028    -0.060
+nswprice:transfer           -0.074    -0.053
+nswdemand:vicprice          -0.037    -0.037
+date:vicprice               +0.039    -0.037
+vicprice:vicdemand          +0.046    +0.037
+nswprice:vicdemand          +0.058    +0.015
+period:vicprice             +0.004    +0.013
+vicprice:transfer           +0.003    -0.002

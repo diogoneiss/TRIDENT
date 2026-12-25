@@ -1,0 +1,5 @@
+elec5kp_nsc2p0_s21_60nan fold 1: StratifiedKFold mapping: 0 of 5778 ledger truths differ from the complete table; induced cells all gaps: True; gaps in test rows 4755 vs induced cells 4755; ledger max row 999 test size 1000
+   script test_rows: placed 1000 of 1000; equal to StratifiedKFold index at 1000 of them; unplaced (left in HGB train) 0
+   mismatched positions: 0; of them with scored numerical gaps: 0
+   repro of pilot-chain ledger: max |imputed - ledger| = 0.000e+00; rmse 1.9740 vs ledger 1.9740
+   {'null': 2.0776127292899034, 'ledger': 1.9740020257506974, 'repro(script train, seed 21)': 1.9740020257506974, 'seed 22 true-train': 1.9935518808071975, 'seed 23 true-train': 1.9840922569331438}  (188s)

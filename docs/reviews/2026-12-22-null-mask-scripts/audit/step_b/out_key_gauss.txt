@@ -1,0 +1,18 @@
+<scratchpad>/odds/gauss.csv: n=3000 d=6 pct=0.6 slope=2.0 splits=[1, 2, 3] mask_seed=4242
+columns: x0 x1 x2 x3 x4 x5
+
+== pair (187s) == partner missing
+    B              rmse median 0.8706 | vs B +0.0% | vs chain +12.4% | share of chain gain -0.00 | |bias| median 0.403 | bias per column -0.40 -0.39 -0.38 -0.44 -0.41 -0.46 | vs B per column +0.0% +0.0% +0.0% +0.0% +0.0% +0.0%
+    chain          rmse median 0.7678 | vs B -11.0% | vs chain +0.0% | share of chain gain +1.00 | |bias| median 0.221 | bias per column -0.12 -0.10 -0.20 -0.24 -0.30 -0.36 | vs B per column -13.8% -12.2% -10.6% -11.4% -7.5% -7.9%
+    2S draw        rmse median 0.8513 | vs B -2.1% | vs chain +9.1% | share of chain gain +0.19 | |bias| median 0.209 | bias per column -0.16 -0.16 -0.24 -0.22 -0.20 -0.30 | vs B per column -0.1% +0.2% -1.8% -4.1% -2.4% -4.7%
+    2S mean        rmse median 0.8214 | vs B -4.3% | vs chain +7.2% | share of chain gain +0.39 | |bias| median 0.200 | bias per column +0.26 +0.13 +0.20 +0.20 +0.22 +0.12 | vs B per column +1.8% -8.2% -3.2% -5.3% -0.5% -11.4%
+    2S draw x10    rmse median 0.7893 | vs B -8.8% | vs chain +2.3% | share of chain gain +0.80 | |bias| median 0.249 | bias per column -0.23 -0.23 -0.24 -0.28 -0.26 -0.35 | vs B per column -11.2% -9.1% -8.4% -9.5% -7.8% -8.4%
+    2S draw avg5   rmse median 0.7832 | vs B -9.8% | vs chain +1.6% | share of chain gain +0.89 | |bias| median 0.188 | bias per column -0.18 -0.16 -0.18 -0.27 -0.19 -0.31 | vs B per column -10.3% -10.8% -9.3% -9.3% -10.5% -9.4%
+
+== twin (193s) == partner missing
+    B              rmse median 1.0746 | vs B +0.0% | vs chain +5.3% | share of chain gain -0.00 | |bias| median 0.088 | bias per column +0.15 +0.10 -0.02 +0.08 +0.06 +0.14 | vs B per column +0.0% +0.0% +0.0% +0.0% +0.0% +0.0%
+    chain          rmse median 1.0125 | vs B -5.1% | vs chain +0.0% | share of chain gain +1.00 | |bias| median 0.085 | bias per column +0.13 +0.11 +0.02 +0.04 +0.07 +0.10 | vs B per column -6.7% -5.3% -5.9% -2.6% -4.0% -4.8%
+    2S draw        rmse median 1.1457 | vs B +7.2% | vs chain +13.2% | share of chain gain -1.41 | |bias| median 0.110 | bias per column +0.13 +0.09 +0.12 +0.06 +0.11 +0.12 | vs B per column +5.1% +4.1% +9.4% +11.2% +6.2% +8.1%
+    2S mean        rmse median 1.1114 | vs B +4.5% | vs chain +9.9% | share of chain gain -0.88 | |bias| median 0.040 | bias per column +0.16 +0.09 +0.02 -0.03 +0.03 +0.05 | vs B per column +0.7% +4.1% +4.3% +8.4% +4.9% +4.6%
+    2S draw x10    rmse median 1.0111 | vs B -5.6% | vs chain -0.5% | share of chain gain +1.10 | |bias| median 0.095 | bias per column +0.14 +0.11 +0.02 +0.07 +0.08 +0.13 | vs B per column -6.5% -5.8% -7.3% -3.4% -3.8% -5.3%
+    2S draw avg5   rmse median 1.0211 | vs B -4.5% | vs chain +0.8% | share of chain gain +0.89 | |bias| median 0.085 | bias per column +0.08 +0.09 +0.05 +0.06 +0.09 +0.10 | vs B per column -5.5% -4.6% -5.1% -2.2% -2.4% -4.5%

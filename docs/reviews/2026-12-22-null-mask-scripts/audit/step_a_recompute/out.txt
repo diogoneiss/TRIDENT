@@ -1,0 +1,170 @@
+
+######## elec5kp_nsc2p0_s21_60nan  drivers={'date': 'transfer', 'nswprice': 'vicprice', 'nswdemand': 'vicdemand', 'vicprice': 'nswprice', 'vicdemand': 'nswdemand', 'transfer': 'date'}
+fold 1: 3572 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 68.5%
+fold 2: 3609 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 70.0%
+fold 3: 3651 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 69.5%
+fold 4: 3589 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 70.7%
+fold 5: 3579 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 70.0%
+
+######## elec5kp_nsc0p0_s21_60nan  drivers={'date': 'transfer', 'nswprice': 'vicprice', 'nswdemand': 'vicdemand', 'vicprice': 'nswprice', 'vicdemand': 'nswdemand', 'transfer': 'date'}
+fold 1: 3607 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 60.2%
+fold 2: 3639 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 60.2%
+fold 3: 3594 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 59.4%
+fold 4: 3616 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 59.3%
+fold 5: 3544 cells, same (row, column) in all arms, max |actual diff| = 0.00e+00, partner missing 59.0%
+
+==== per-fold RMSE, paired columns pooled ====
+elec5kp_nsc2p0_s21_60nan     chain  1.9740 0.8977 0.9719 1.1959 1.0882  mean 1.2255
+elec5kp_nsc2p0_s21_60nan     null   2.0776 0.9311 1.0553 1.2942 1.1158  mean 1.2948
+elec5kp_nsc2p0_s21_60nan     b2     2.0961 0.9921 1.1503 1.3698 1.1835  mean 1.3584
+elec5kp_nsc2p0_s21_60nan     b0     2.0522 0.9227 0.9989 1.2596 1.0869  mean 1.2640
+elec5kp_nsc2p0_s21_60nan     2sm    2.0056 0.9428 1.0263 1.2150 1.0722  mean 1.2524
+elec5kp_nsc2p0_s21_60nan     2sd    2.0061 0.9248 1.0266 1.2769 1.1150  mean 1.2699
+elec5kp_nsc2p0_s21_60nan     nullh  2.3687 1.4254 1.5197 1.6711 1.5648  mean 1.7100
+elec5kp_nsc0p0_s21_60nan     chain  1.1928 0.7581 0.8193 0.7875 0.7543  mean 0.8624
+elec5kp_nsc0p0_s21_60nan     null   1.2526 0.7127 0.7796 0.7588 0.7600  mean 0.8527
+elec5kp_nsc0p0_s21_60nan     b2     1.2201 0.6926 0.7677 0.7537 0.7197  mean 0.8308
+elec5kp_nsc0p0_s21_60nan     b0     1.2038 0.7238 0.7852 0.7546 0.7521  mean 0.8439
+elec5kp_nsc0p0_s21_60nan     2sm    1.2031 0.7311 0.8135 0.7704 0.7824  mean 0.8601
+elec5kp_nsc0p0_s21_60nan     2sd    1.2482 0.7814 0.8478 0.8034 0.7920  mean 0.8946
+elec5kp_nsc0p0_s21_60nan     nullh  1.2506 0.7188 0.7842 0.7636 0.7627  mean 0.8560
+
+==== headline contrasts (NB 95%, plain paired t beside) ====
+chain  vs null   elec5kp_nsc2p0_s21_60nan     -5.3% [-9.7%, -0.7%] | plain t [-8.3%, -2.3%]   log-ratios -0.0512 -0.0365 -0.0824 -0.0790 -0.0250
+chain  vs null   elec5kp_nsc0p0_s21_60nan     +1.9% [-6.5%, +10.9%] | plain t [-3.8%, +7.8%]   log-ratios -0.0489 +0.0617 +0.0497 +0.0371 -0.0075
+chain  vs null   NET of twin                  -7.1% [-16.8%, +3.8%] | plain t [-13.7%, +0.0%]   diffs -0.0022 -0.0982 -0.1321 -0.1162 -0.0175
+chain  vs b2     elec5kp_nsc2p0_s21_60nan     -10.4% [-17.3%, -2.9%] | plain t [-15.0%, -5.5%]   log-ratios -0.0600 -0.1000 -0.1685 -0.1358 -0.0839
+chain  vs b2     elec5kp_nsc0p0_s21_60nan     +4.6% [-3.3%, +13.1%] | plain t [-0.7%, +10.2%]   log-ratios -0.0227 +0.0903 +0.0650 +0.0439 +0.0470
+chain  vs b2     NET of twin                  -14.3% [-25.5%, -1.5%] | plain t [-21.9%, -6.0%]   diffs -0.0374 -0.1903 -0.2335 -0.1798 -0.1309
+b0     vs null   elec5kp_nsc2p0_s21_60nan     -2.6% [-5.8%, +0.8%] | plain t [-4.7%, -0.3%]   log-ratios -0.0123 -0.0091 -0.0550 -0.0271 -0.0263
+b0     vs null   elec5kp_nsc0p0_s21_60nan     -0.7% [-4.5%, +3.3%] | plain t [-3.2%, +2.0%]   log-ratios -0.0397 +0.0154 +0.0071 -0.0056 -0.0105
+b0     vs null   NET of twin                  -1.9% [-7.6%, +4.1%] | plain t [-5.7%, +2.0%]   diffs +0.0274 -0.0245 -0.0621 -0.0215 -0.0158
+chain  vs b0     elec5kp_nsc2p0_s21_60nan     -2.8% [-6.3%, +0.8%] | plain t [-5.2%, -0.4%]   log-ratios -0.0388 -0.0274 -0.0274 -0.0520 +0.0012
+chain  vs b0     elec5kp_nsc0p0_s21_60nan     +2.5% [-2.3%, +7.7%] | plain t [-0.7%, +5.9%]   log-ratios -0.0092 +0.0462 +0.0426 +0.0427 +0.0029
+chain  vs b0     NET of twin                  -5.3% [-11.6%, +1.6%] | plain t [-9.6%, -0.7%]   diffs -0.0296 -0.0737 -0.0700 -0.0947 -0.0017
+null   vs b2     elec5kp_nsc2p0_s21_60nan     -5.3% [-10.2%, -0.2%] | plain t [-8.6%, -2.0%]   log-ratios -0.0089 -0.0635 -0.0862 -0.0568 -0.0589
+null   vs b2     elec5kp_nsc0p0_s21_60nan     +2.7% [-0.7%, +6.2%] | plain t [+0.4%, +5.0%]   log-ratios +0.0263 +0.0287 +0.0153 +0.0068 +0.0545
+null   vs b2     NET of twin                  -7.8% [-13.1%, -2.2%] | plain t [-11.3%, -4.1%]   diffs -0.0352 -0.0921 -0.1014 -0.0636 -0.1134
+2sm    vs null   elec5kp_nsc2p0_s21_60nan     -3.0% [-7.9%, +2.1%] | plain t [-6.3%, +0.3%]   log-ratios -0.0353 +0.0124 -0.0279 -0.0632 -0.0399
+2sm    vs null   elec5kp_nsc0p0_s21_60nan     +1.4% [-4.4%, +7.7%] | plain t [-2.5%, +5.6%]   log-ratios -0.0403 +0.0255 +0.0426 +0.0152 +0.0290
+2sm    vs null   NET of twin                  -4.4% [-11.0%, +2.7%] | plain t [-8.9%, +0.2%]   diffs +0.0051 -0.0130 -0.0704 -0.0784 -0.0689
+2sd    vs null   elec5kp_nsc2p0_s21_60nan     -1.7% [-4.2%, +1.0%] | plain t [-3.4%, +0.1%]   log-ratios -0.0350 -0.0068 -0.0276 -0.0134 -0.0008
+2sd    vs null   elec5kp_nsc0p0_s21_60nan     +5.6% [-1.7%, +13.3%] | plain t [+0.7%, +10.7%]   log-ratios -0.0035 +0.0919 +0.0839 +0.0571 +0.0412
+2sd    vs null   NET of twin                  -6.8% [-12.7%, -0.6%] | plain t [-10.8%, -2.7%]   diffs -0.0315 -0.0987 -0.1115 -0.0706 -0.0420
+b0     vs b2     elec5kp_nsc2p0_s21_60nan     -7.8% [-14.8%, -0.1%] | plain t [-12.5%, -2.7%]   log-ratios -0.0212 -0.0726 -0.1411 -0.0839 -0.0851
+b0     vs b2     elec5kp_nsc0p0_s21_60nan     +2.0% [-2.8%, +7.0%] | plain t [-1.2%, +5.3%]   log-ratios -0.0134 +0.0441 +0.0224 +0.0012 +0.0441
+b0     vs b2     NET of twin                  -9.6% [-19.0%, +0.9%] | plain t [-15.9%, -2.7%]   diffs -0.0078 -0.1167 -0.1635 -0.0851 -0.1292
+nullh  vs b2     elec5kp_nsc2p0_s21_60nan     +28.2% [+8.2%, +51.9%] | plain t [+14.5%, +43.5%]   log-ratios +0.1223 +0.3624 +0.2786 +0.1988 +0.2793
+nullh  vs b2     elec5kp_nsc0p0_s21_60nan     +3.1% [-0.2%, +6.6%] | plain t [+0.9%, +5.4%]   log-ratios +0.0247 +0.0372 +0.0212 +0.0131 +0.0581
+nullh  vs b2     NET of twin                  +24.3% [+6.2%, +45.5%] | plain t [+11.9%, +38.0%]   diffs +0.0976 +0.3251 +0.2574 +0.1857 +0.2212
+chain  vs nullh  elec5kp_nsc2p0_s21_60nan     -30.1% [-43.3%, -13.9%] | plain t [-39.2%, -19.6%]   log-ratios -0.1823 -0.4623 -0.4471 -0.3346 -0.3632
+chain  vs nullh  elec5kp_nsc0p0_s21_60nan     +1.4% [-6.3%, +9.7%] | plain t [-3.8%, +6.8%]   log-ratios -0.0473 +0.0531 +0.0438 +0.0309 -0.0111
+chain  vs nullh  NET of twin                  -31.1% [-48.0%, -8.6%] | plain t [-42.8%, -16.8%]   diffs -0.1350 -0.5155 -0.4909 -0.3655 -0.3521
+
+==== chain vs null by partner state ====
+elec5kp_nsc2p0_s21_60nan     partner missing  share 70%  -4.8% [-10.2%, +0.8%] | plain t [-8.4%, -1.1%]   -0.0504 -0.0245 -0.0765 -0.0833 -0.0126
+elec5kp_nsc2p0_s21_60nan     partner seen     share 30%  -8.0% [-13.3%, -2.4%] | plain t [-11.5%, -4.3%]   -0.0547 -0.0897 -0.1166 -0.0461 -0.1094
+elec5kp_nsc0p0_s21_60nan     partner missing  share 60%  +6.6% [-2.7%, +16.8%] | plain t [+0.3%, +13.3%]   -0.0162 +0.1009 +0.0941 +0.0915 +0.0508
+elec5kp_nsc0p0_s21_60nan     partner seen     share 40%  -7.2% [-13.0%, -1.1%] | plain t [-11.1%, -3.2%]   -0.0867 -0.0477 -0.0336 -0.0888 -0.1184
+chain vs b2 MECH partner missing  -11.0% [-18.0%, -3.3%] | plain t [-15.7%, -5.9%]
+chain vs b2 MECH partner seen     -6.3% [-15.6%, +4.1%] | plain t [-12.6%, +0.5%]
+b0 vs null MECH partner missing  -2.2% [-5.6%, +1.2%] | plain t [-4.5%, +0.1%]
+b0 vs null MECH partner seen     -4.7% [-9.5%, +0.3%] | plain t [-7.9%, -1.4%]
+chain vs b0 MECH partner missing  -2.7% [-7.7%, +2.6%] | plain t [-6.0%, +0.8%]
+chain vs b0 MECH partner seen     -3.4% [-11.5%, +5.5%] | plain t [-8.9%, +2.4%]
+
+==== chain vs null per column (MECH and TWIN) ====
+-- elec5kp_nsc2p0_s21_60nan: pooled over folds RMSE chain 1.2834 null 1.3557 ratio -5.3%; MSE diff -0.1908
+   date       n= 3000 sd(actual)=0.971 kurt=    -1.0 rmse chain 0.6373 null 0.6450 | -1.3% [-8.6%, +6.6%] | plain t [-6.2%, +3.9%] | folds<0: 3/5 | share of null SSE 3.8% | share of (SSE_chain-SSE_null) +0.9% | MSE contribution -0.0016
+   nswprice   n= 3000 sd(actual)=1.482 kurt=   274.1 rmse chain 1.4568 null 1.4769 | +3.6% [-14.9%, +26.1%] | plain t [-9.2%, +18.1%] | folds<0: 2/5 | share of null SSE 19.8% | share of (SSE_chain-SSE_null) +5.1% | MSE contribution -0.0098
+   nswdemand  n= 3000 sd(actual)=1.063 kurt=     0.2 rmse chain 0.7648 null 0.8431 | -9.3% [-12.1%, -6.5%] | plain t [-11.2%, -7.5%] | folds<0: 5/5 | share of null SSE 6.4% | share of (SSE_chain-SSE_null) +11.0% | MSE contribution -0.0210
+   vicprice   n= 3000 sd(actual)=2.268 kurt=   232.6 rmse chain 2.1971 null 2.2956 | -4.4% [-8.5%, -0.1%] | plain t [-7.2%, -1.6%] | folds<0: 5/5 | share of null SSE 47.8% | share of (SSE_chain-SSE_null) +38.7% | MSE contribution -0.0738
+   vicdemand  n= 3000 sd(actual)=0.997 kurt=     1.0 rmse chain 0.7736 null 0.8384 | -8.0% [-19.5%, +5.2%] | plain t [-15.8%, +0.6%] | folds<0: 4/5 | share of null SSE 6.4% | share of (SSE_chain-SSE_null) +9.1% | MSE contribution -0.0174
+   transfer   n= 3000 sd(actual)=1.771 kurt=    -0.7 rmse chain 1.1590 null 1.3215 | -12.2% [-16.4%, -7.8%] | plain t [-15.0%, -9.3%] | folds<0: 5/5 | share of null SSE 15.8% | share of (SSE_chain-SSE_null) +35.2% | MSE contribution -0.0672
+-- elec5kp_nsc0p0_s21_60nan: pooled over folds RMSE chain 0.8786 null 0.8763 ratio +0.3%; MSE diff +0.0041
+   date       n= 3000 sd(actual)=1.007 kurt=    -1.3 rmse chain 0.7805 null 0.7541 | +3.5% [-2.0%, +9.2%] | plain t [-0.2%, +7.2%] | folds<0: 0/5 | share of null SSE 12.3% | share of (SSE_chain-SSE_null) +166.1% | MSE contribution +0.0068
+   nswprice   n= 3000 sd(actual)=0.902 kurt=   282.9 rmse chain 0.8746 null 0.8391 | +8.9% [-12.4%, +35.4%] | plain t [-5.8%, +25.9%] | folds<0: 1/5 | share of null SSE 15.3% | share of (SSE_chain-SSE_null) +248.8% | MSE contribution +0.0101
+   nswdemand  n= 3000 sd(actual)=0.981 kurt=    -0.4 rmse chain 0.7605 null 0.7472 | +1.8% [-0.6%, +4.3%] | plain t [+0.2%, +3.5%] | folds<0: 0/5 | share of null SSE 12.1% | share of (SSE_chain-SSE_null) +82.2% | MSE contribution +0.0033
+   vicprice   n= 3000 sd(actual)=1.372 kurt=   256.7 rmse chain 1.1921 null 1.2384 | +2.2% [-15.7%, +23.9%] | plain t [-10.1%, +16.2%] | folds<0: 2/5 | share of null SSE 33.3% | share of (SSE_chain-SSE_null) -460.8% | MSE contribution -0.0187
+   vicdemand  n= 3000 sd(actual)=0.983 kurt=     0.9 rmse chain 0.7660 null 0.7466 | +2.5% [-3.6%, +9.0%] | plain t [-1.6%, +6.8%] | folds<0: 1/5 | share of null SSE 12.1% | share of (SSE_chain-SSE_null) +120.1% | MSE contribution +0.0049
+   transfer   n= 3000 sd(actual)=1.021 kurt=    -0.0 rmse chain 0.8192 null 0.8276 | -1.1% [-3.7%, +1.6%] | plain t [-2.8%, +0.7%] | folds<0: 4/5 | share of null SSE 14.9% | share of (SSE_chain-SSE_null) -56.5% | MSE contribution -0.0023
+
+==== chain vs null: column subsets ====
+all six                      elec5kp_nsc2p0_s21_60nan     -5.3% [-9.7%, -0.7%] | plain t [-8.3%, -2.3%]  folds<0 5/5
+all six                      elec5kp_nsc0p0_s21_60nan     +1.9% [-6.5%, +10.9%] | plain t [-3.8%, +7.8%]  folds<0 2/5
+all six                      NET                          -7.1% [-16.8%, +3.8%] | plain t [-13.7%, +0.0%]
+all six                      MECH partner missing         -4.8% [-10.2%, +0.8%] | plain t [-8.4%, -1.1%]
+all six                      MECH partner seen            -8.0% [-13.3%, -2.4%] | plain t [-11.5%, -4.3%]
+without vicprice,nswprice    elec5kp_nsc2p0_s21_60nan     -9.4% [-13.6%, -5.0%] | plain t [-12.2%, -6.5%]  folds<0 5/5
+without vicprice,nswprice    elec5kp_nsc0p0_s21_60nan     +1.6% [-1.8%, +5.0%] | plain t [-0.7%, +3.9%]  folds<0 1/5
+without vicprice,nswprice    NET                          -10.8% [-14.8%, -6.7%] | plain t [-13.5%, -8.1%]
+without vicprice,nswprice    MECH partner missing         -10.8% [-15.3%, -6.0%] | plain t [-13.8%, -7.6%]
+without vicprice,nswprice    MECH partner seen            -4.5% [-7.7%, -1.1%] | plain t [-6.6%, -2.3%]
+only vicprice,nswprice       elec5kp_nsc2p0_s21_60nan     -1.8% [-8.6%, +5.5%] | plain t [-6.4%, +3.0%]  folds<0 3/5
+only vicprice,nswprice       elec5kp_nsc0p0_s21_60nan     +4.8% [-13.7%, +27.2%] | plain t [-7.9%, +19.2%]  folds<0 2/5
+only vicprice,nswprice       NET                          -6.3% [-22.8%, +13.8%] | plain t [-17.7%, +6.7%]
+only vicprice,nswprice       MECH partner missing         -0.0% [-9.7%, +10.7%] | plain t [-6.6%, +7.0%]
+only vicprice,nswprice       MECH partner seen            -18.3% [-38.8%, +9.2%] | plain t [-32.6%, -0.9%]
+without date                 elec5kp_nsc2p0_s21_60nan     -5.6% [-10.1%, -0.8%] | plain t [-8.7%, -2.4%]  folds<0 5/5
+without date                 elec5kp_nsc0p0_s21_60nan     +1.6% [-7.3%, +11.4%] | plain t [-4.4%, +8.1%]  folds<0 2/5
+without date                 NET                          -7.1% [-17.7%, +4.8%] | plain t [-14.3%, +0.7%]
+without date                 MECH partner missing         -5.1% [-10.7%, +0.8%] | plain t [-8.9%, -1.2%]
+without date                 MECH partner seen            -8.0% [-14.0%, -1.5%] | plain t [-12.1%, -3.7%]
+without nswprice             elec5kp_nsc2p0_s21_60nan     -6.8% [-10.5%, -2.9%] | plain t [-9.3%, -4.2%]  folds<0 5/5
+without nswprice             elec5kp_nsc0p0_s21_60nan     +0.8% [-6.0%, +8.2%] | plain t [-3.8%, +5.7%]  folds<0 2/5
+without nswprice             NET                          -7.5% [-16.6%, +2.5%] | plain t [-13.6%, -1.0%]
+without nswprice             MECH partner missing         -6.7% [-11.0%, -2.3%] | plain t [-9.6%, -3.8%]
+without nswprice             MECH partner seen            -6.9% [-10.8%, -2.8%] | plain t [-9.5%, -4.2%]
+without nswdemand            elec5kp_nsc2p0_s21_60nan     -5.0% [-9.8%, +0.1%] | plain t [-8.2%, -1.6%]  folds<0 5/5
+without nswdemand            elec5kp_nsc0p0_s21_60nan     +2.1% [-7.3%, +12.4%] | plain t [-4.3%, +8.8%]  folds<0 2/5
+without nswdemand            NET                          -6.9% [-17.5%, +5.1%] | plain t [-14.1%, +0.9%]
+without nswdemand            MECH partner missing         -4.3% [-10.5%, +2.3%] | plain t [-8.5%, +0.1%]
+without nswdemand            MECH partner seen            -8.8% [-15.7%, -1.4%] | plain t [-13.5%, -3.9%]
+without vicprice             elec5kp_nsc2p0_s21_60nan     -6.3% [-11.9%, -0.4%] | plain t [-10.0%, -2.4%]  folds<0 5/5
+without vicprice             elec5kp_nsc0p0_s21_60nan     +2.5% [-3.0%, +8.3%] | plain t [-1.2%, +6.3%]  folds<0 1/5
+without vicprice             NET                          -8.6% [-15.8%, -0.7%] | plain t [-13.5%, -3.4%]
+without vicprice             MECH partner missing         -6.3% [-12.8%, +0.7%] | plain t [-10.7%, -1.7%]
+without vicprice             MECH partner seen            -6.3% [-10.3%, -2.2%] | plain t [-9.0%, -3.6%]
+without vicdemand            elec5kp_nsc2p0_s21_60nan     -5.2% [-9.2%, -1.0%] | plain t [-7.9%, -2.4%]  folds<0 5/5
+without vicdemand            elec5kp_nsc0p0_s21_60nan     +1.9% [-7.0%, +11.6%] | plain t [-4.1%, +8.2%]  folds<0 2/5
+without vicdemand            NET                          -6.9% [-17.2%, +4.6%] | plain t [-13.9%, +0.6%]
+without vicdemand            MECH partner missing         -4.6% [-9.5%, +0.6%] | plain t [-7.9%, -1.1%]
+without vicdemand            MECH partner seen            -8.6% [-14.3%, -2.6%] | plain t [-12.4%, -4.6%]
+without transfer             elec5kp_nsc2p0_s21_60nan     -3.3% [-8.6%, +2.3%] | plain t [-6.9%, +0.4%]  folds<0 5/5
+without transfer             elec5kp_nsc0p0_s21_60nan     +2.7% [-7.4%, +13.8%] | plain t [-4.1%, +10.0%]  folds<0 2/5
+without transfer             NET                          -5.9% [-16.2%, +5.7%] | plain t [-12.9%, +1.7%]
+without transfer             MECH partner missing         -2.2% [-9.1%, +5.2%] | plain t [-6.8%, +2.7%]
+without transfer             MECH partner seen            -9.9% [-17.8%, -1.2%] | plain t [-15.2%, -4.2%]
+
+==== chain vs null: other summaries on MECH ====
+elec5kp_nsc2p0_s21_60nan MAE log-ratio: -6.3% [-10.7%, -1.6%] | plain t [-9.3%, -3.2%]
+elec5kp_nsc2p0_s21_60nan equal-weight-per-column mean log RMSE ratio: -5.4% [-10.9%, +0.4%] | plain t [-9.1%, -1.6%]
+elec5kp_nsc2p0_s21_60nan median-over-columns log RMSE ratio per fold: -6.2% [-10.0%, -2.3%] | plain t [-8.8%, -3.6%]
+elec5kp_nsc0p0_s21_60nan MAE log-ratio: +0.1% [-7.7%, +8.5%] | plain t [-5.2%, +5.6%]
+elec5kp_nsc0p0_s21_60nan equal-weight-per-column mean log RMSE ratio: +2.9% [-4.1%, +10.5%] | plain t [-1.8%, +7.9%]
+elec5kp_nsc0p0_s21_60nan median-over-columns log RMSE ratio per fold: +2.4% [-2.9%, +8.1%] | plain t [-1.2%, +6.1%]
+leave-one-fold-out (MECH chain vs null, NB with n=4, ratio 0.25):
+   drop fold 1: -5.4% [-11.4%, +1.0%] | plain t [-9.7%, -0.9%]
+   drop fold 2: -5.8% [-11.3%, +0.1%] | plain t [-9.7%, -1.7%]
+   drop fold 3: -4.7% [-9.6%, +0.5%] | plain t [-8.2%, -1.1%]
+   drop fold 4: -4.8% [-9.9%, +0.7%] | plain t [-8.4%, -0.9%]
+   drop fold 5: -6.0% [-10.6%, -1.2%] | plain t [-9.3%, -2.7%]
+Wilcoxon signed-rank two-sided p (5 folds): 0.0625  sign:  5 of 5 negative
+NB t = -3.218, p = 0.0323; plain t = -4.827, p = 0.0085
+
+==== tail concentration (MECH), share of SSE in top 1% of cells by squared error ====
+chain: top 1% cells carry 59.4%; top 0.1% 47.7%; max |err| 45.62
+null: top 1% cells carry 58.7%; top 0.1% 46.5%; max |err| 48.09
+b2: top 1% cells carry 55.2%; top 0.1% 43.3%; max |err| 48.16
+b0: top 1% cells carry 60.7%; top 0.1% 48.4%; max |err| 48.94
+cells with |actual| <= 10 (kept 99.89%): MECH -6.4% [-11.2%, -1.4%] | plain t [-9.6%, -3.1%] ; TWIN +3.9% [-1.5%, +9.6%] ; NET -9.9% [-16.9%, -2.3%]
+cells with |actual| <= 5 (kept 99.47%): MECH -5.6% [-11.4%, +0.6%] | plain t [-9.5%, -1.5%] ; TWIN +4.7% [-0.6%, +10.4%] ; NET -9.9% [-17.9%, -1.0%]
+cells with |actual| <= 3 (kept 94.92%): MECH -1.8% [-8.3%, +5.1%] | plain t [-6.2%, +2.7%] ; TWIN +5.4% [-0.3%, +11.4%] ; NET -6.8% [-14.8%, +1.9%]
+
+==== bias (signed mean error) per column, MECH, pooled folds ====
+  date       chain -0.172 null -0.156 b2 -0.276 b0 -0.131
+  nswprice   chain -0.092 null -0.294 b2 -0.342 b0 -0.224
+  nswdemand  chain -0.163 null -0.289 b2 -0.445 b0 -0.237
+  vicprice   chain -0.344 null -0.561 b2 -0.625 b0 -0.514
+  vicdemand  chain -0.216 null -0.333 b2 -0.522 b0 -0.265
+  transfer   chain -0.211 null -0.395 b2 -0.459 b0 -0.351

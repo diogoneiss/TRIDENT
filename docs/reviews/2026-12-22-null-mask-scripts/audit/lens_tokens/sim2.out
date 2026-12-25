@@ -1,0 +1,57 @@
+== A. P(a training row has the all-[MASK] test shape) when S is drawn independently of M
+   d= 10 missing=20% g=  2  E[q^g], q~U(0.15,0.75) = 2.33e-01
+   d= 10 missing=60% g=  6  E[q^g], q~U(0.15,0.75) = 3.18e-02
+   d= 20 missing=20% g=  4  E[q^g], q~U(0.15,0.75) = 7.92e-02
+   d= 20 missing=60% g= 12  E[q^g], q~U(0.15,0.75) = 3.05e-03
+   d= 20 missing=80% g= 16  E[q^g], q~U(0.15,0.75) = 7.39e-04
+   d= 57 missing=60% g= 34  E[q^g], q~U(0.15,0.75) = 2.03e-06
+== A2. K random [MASK]/[NULL] partitions: passes until every gap of a row was [MASK] at least once (prob 0.99)
+   q=0.15 gaps=  4: K= 37
+   q=0.15 gaps= 12: K= 44
+   q=0.15 gaps= 34: K= 51
+   q=0.45 gaps=  4: K= 11
+   q=0.45 gaps= 12: K= 12
+   q=0.45 gaps= 34: K= 14
+   q=0.75 gaps=  4: K=  5
+   q=0.75 gaps= 12: K=  6
+   q=0.75 gaps= 34: K=  6
+== B. Loss weights that are a function of the value head's own context (x1); x2 60% missing; scored on the gaps
+   mechanism=mcar slope=0.0: ESS share of observed rows: 1/(1-pi) 1.00, pi/(1-pi) 1.00
+      linear  weights none       RMSE on gaps 0.8224 (sd 0.0107)  signed bias +0.0035
+      binned  weights none       RMSE on gaps 0.5153 (sd 0.0081)  signed bias +0.0045
+      linear  weights 1/(1-pi)   RMSE on gaps 0.8224 (sd 0.0107)  signed bias +0.0035
+      binned  weights 1/(1-pi)   RMSE on gaps 0.5153 (sd 0.0081)  signed bias +0.0045
+      linear  weights pi/(1-pi)  RMSE on gaps 0.8224 (sd 0.0107)  signed bias +0.0035
+      binned  weights pi/(1-pi)  RMSE on gaps 0.5153 (sd 0.0081)  signed bias +0.0045
+   mechanism=mar slope=1.5: ESS share of observed rows: 1/(1-pi) 0.53, pi/(1-pi) 0.28
+      linear  weights none       RMSE on gaps 0.8633 (sd 0.0207)  signed bias -0.2571
+      binned  weights none       RMSE on gaps 0.5337 (sd 0.0214)  signed bias -0.0033
+      linear  weights 1/(1-pi)   RMSE on gaps 0.8147 (sd 0.0127)  signed bias +0.0220
+      binned  weights 1/(1-pi)   RMSE on gaps 0.5338 (sd 0.0214)  signed bias -0.0033
+      linear  weights pi/(1-pi)  RMSE on gaps 0.8287 (sd 0.0278)  signed bias +0.0637
+      binned  weights pi/(1-pi)  RMSE on gaps 0.5338 (sd 0.0214)  signed bias -0.0032
+   mechanism=mar slope=3.0: ESS share of observed rows: 1/(1-pi) 0.38, pi/(1-pi) 0.14
+      linear  weights none       RMSE on gaps 1.1970 (sd 0.0534)  signed bias -0.8480
+      binned  weights none       RMSE on gaps 0.7860 (sd 0.1120)  signed bias -0.1963
+      linear  weights 1/(1-pi)   RMSE on gaps 0.8231 (sd 0.0157)  signed bias +0.0826
+      binned  weights 1/(1-pi)   RMSE on gaps 0.7860 (sd 0.1119)  signed bias -0.1944
+      linear  weights pi/(1-pi)  RMSE on gaps 1.1164 (sd 0.1065)  signed bias +0.3975
+      binned  weights pi/(1-pi)  RMSE on gaps 0.7860 (sd 0.1119)  signed bias -0.1938
+   mechanism=self slope=1.5: ESS share of observed rows: 1/(1-pi) 0.58, pi/(1-pi) 0.34
+      linear  weights none       RMSE on gaps 1.0975 (sd 0.0238)  signed bias -0.7930
+      binned  weights none       RMSE on gaps 0.5942 (sd 0.0141)  signed bias -0.3121
+      linear  weights 1/(1-pi)   RMSE on gaps 1.1141 (sd 0.0260)  signed bias -0.8106
+      binned  weights 1/(1-pi)   RMSE on gaps 0.5937 (sd 0.0141)  signed bias -0.3114
+      linear  weights pi/(1-pi)  RMSE on gaps 1.0975 (sd 0.0255)  signed bias -0.7820
+      binned  weights pi/(1-pi)  RMSE on gaps 0.5923 (sd 0.0140)  signed bias -0.3092
+   mechanism=self slope=3.0: ESS share of observed rows: 1/(1-pi) 0.36, pi/(1-pi) 0.15
+      linear  weights none       RMSE on gaps 1.4558 (sd 0.0329)  signed bias -1.2787
+      binned  weights none       RMSE on gaps 0.8237 (sd 0.0971)  signed bias -0.6072
+      linear  weights 1/(1-pi)   RMSE on gaps 1.3701 (sd 0.0332)  signed bias -1.1830
+      binned  weights 1/(1-pi)   RMSE on gaps 0.8236 (sd 0.0972)  signed bias -0.6069
+      linear  weights pi/(1-pi)  RMSE on gaps 1.3385 (sd 0.0348)  signed bias -1.1444
+      binned  weights pi/(1-pi)  RMSE on gaps 0.8215 (sd 0.0973)  signed bias -0.6042
+== C. BCE head's population target at a [MASK] position: pi*q_gap / (pi*q_gap + (1-pi)*q_obs)
+   pi=0.2: q_gap=0.45,q_obs=0.45 -> 0.200; q_gap=1.00,q_obs=0.45 -> 0.357; q_gap=0.00,q_obs=0.45 -> 0.000; q_gap=0.20,q_obs=0.60 -> 0.077
+   pi=0.6: q_gap=0.45,q_obs=0.45 -> 0.600; q_gap=1.00,q_obs=0.45 -> 0.769; q_gap=0.00,q_obs=0.45 -> 0.000; q_gap=0.20,q_obs=0.60 -> 0.333
+   pi=0.8: q_gap=0.45,q_obs=0.45 -> 0.800; q_gap=1.00,q_obs=0.45 -> 0.899; q_gap=0.00,q_obs=0.45 -> 0.000; q_gap=0.20,q_obs=0.60 -> 0.571

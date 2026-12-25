@@ -1,0 +1,4 @@
+=== F. shape-identified selection (Gaussian outcome x logistic self-mask, no shadow) under MCAR 60%, n=4000: profile likelihood in b
+  Gaussian            : b_hat on grid: min -1.25 max +1.50 (values [0.25, 1.5, -1.25, 0.0, 0.25, 0.75, 0.5, -0.25, 1.25, -1.25]) | LL gain over b=0, nats: median 0.04 max 1.64 | implied (missing mean - obs mean)/sd: median +0.24 range [-1.27,+1.53] | LL range over |b|<=1.5: median 3.80
+  exp(1)-1            : b_hat on grid: min -3.00 max -3.00 (values [-3.0, -3.0, -3.0, -3.0, -3.0]) | LL gain over b=0, nats: median 242.42 max 254.55 | implied (missing mean - obs mean)/sd: median -2.23 range [-2.30,-2.22] | LL range over |b|<=1.5: median 68.60
+  lognormal(0,.5) std : b_hat on grid: min -3.00 max -3.00 (values [-3.0, -3.0, -3.0, -3.0, -3.0]) | LL gain over b=0, nats: median 189.47 max 207.65 | implied (missing mean - obs mean)/sd: median -2.30 range [-2.35,-2.25] | LL range over |b|<=1.5: median 58.99

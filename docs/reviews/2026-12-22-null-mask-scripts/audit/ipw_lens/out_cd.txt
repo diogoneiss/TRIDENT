@@ -1,0 +1,70 @@
+=== Sim C: trace of the per-sample gradient covariance (divide by batch size B for a minibatch) ===
+rate slope weight | ESS/n_obs | trVar IW / trVar unweighted | trVar IS / trVar unweighted | IW / IS   (theta = half-trained; then at the weighted optimum)
+homo   0.6 1.5 E65 pi      | 0.76 | half-trained:   1.18   0.90  1.32 | at optimum:   1.15   0.89  1.29
+homo   0.6 1.5 1/(1-pi)    | 0.36 | half-trained:   5.51   1.00  5.52 | at optimum:   4.53   0.99  4.57
+homo   0.6 1.5 odds        | 0.17 | half-trained:  13.49   1.00 13.55 | at optimum:  10.69   0.98 10.87
+homo   0.6 1.5 odds ncap5  | 0.41 | half-trained:   2.44   0.90  2.71 | at optimum:   2.32   0.90  2.57
+homo   0.8 1.5 E65 pi      | 0.87 | half-trained:   0.99   0.89  1.11 | at optimum:   0.96   0.88  1.09
+homo   0.8 1.5 1/(1-pi)    | 0.24 | half-trained:   5.94   0.93  6.38 | at optimum:   5.32   0.93  5.72
+homo   0.8 1.5 odds        | 0.17 | half-trained:   8.74   0.91  9.56 | at optimum:   7.74   0.91  8.49
+homo   0.8 1.5 odds ncap5  | 0.40 | half-trained:   2.26   0.84  2.70 | at optimum:   2.07   0.82  2.51
+hetero 0.6 1.5 E65 pi      | 0.76 | half-trained:   1.63   1.08  1.51 | at optimum:   2.49   1.45  1.71
+hetero 0.6 1.5 1/(1-pi)    | 0.41 | half-trained:   5.44   1.30  4.18 | at optimum:   8.93   1.90  4.70
+hetero 0.6 1.5 odds        | 0.20 | half-trained:  12.71   1.50  8.45 | at optimum:  20.90   2.50  8.36
+hetero 0.6 1.5 odds ncap5  | 0.41 | half-trained:   4.24   1.33  3.18 | at optimum:   7.46   2.18  3.43
+hetero 0.8 1.5 E65 pi      | 0.87 | half-trained:   1.16   0.97  1.19 | at optimum:   1.61   1.19  1.35
+hetero 0.8 1.5 1/(1-pi)    | 0.26 | half-trained:   8.81   1.28  6.87 | at optimum:  18.33   2.31  7.92
+hetero 0.8 1.5 odds        | 0.18 | half-trained:  13.08   1.35  9.66 | at optimum:  27.33   2.64 10.33
+hetero 0.8 1.5 odds ncap5  | 0.40 | half-trained:   3.81   1.19  3.22 | at optimum:   8.06   2.17  3.72
+
+MC, odds weights, 80% missing, B=64, 20000 minibatches: trVar IW 1.574, self-normalised IW 0.908 (bias norm 0.018 vs |target| 1.032), IS 0.174
+
+=== Sim D: excess MSE on the MISSING cells (mean over 300 replications; SE in brackets) ===
+-- MAR, 60% missing, n=1500
+   flexible (cubic, well specified)   unweighted                 MSE on missing 0.260 (0.001)   signed bias +0.006
+   flexible (cubic, well specified)   E65 pi-hat                 MSE on missing 0.264 (0.001)   signed bias +0.006
+   flexible (cubic, well specified)   1/(1-pi-hat)               MSE on missing 0.265 (0.002)   signed bias +0.005
+   flexible (cubic, well specified)   odds pi-hat                MSE on missing 0.275 (0.002)   signed bias +0.004
+   misspecified (linear)              unweighted                 MSE on missing 1.871 (0.015)   signed bias -0.610
+   misspecified (linear)              E65 pi-hat                 MSE on missing 0.958 (0.009)   signed bias -0.293
+   misspecified (linear)              1/(1-pi-hat)               MSE on missing 0.843 (0.009)   signed bias -0.078
+   misspecified (linear)              odds pi-hat                MSE on missing 0.589 (0.005)   signed bias -0.059
+-- MAR, 80% missing, n=1500
+   flexible (cubic, well specified)   unweighted                 MSE on missing 0.278 (0.002)   signed bias -0.007
+   flexible (cubic, well specified)   E65 pi-hat                 MSE on missing 0.283 (0.003)   signed bias -0.007
+   flexible (cubic, well specified)   1/(1-pi-hat)               MSE on missing 0.295 (0.004)   signed bias -0.008
+   flexible (cubic, well specified)   odds pi-hat                MSE on missing 0.315 (0.006)   signed bias -0.009
+   misspecified (linear)              unweighted                 MSE on missing 2.124 (0.020)   signed bias -0.653
+   misspecified (linear)              E65 pi-hat                 MSE on missing 1.296 (0.013)   signed bias -0.401
+   misspecified (linear)              1/(1-pi-hat)               MSE on missing 0.856 (0.010)   signed bias -0.095
+   misspecified (linear)              odds pi-hat                MSE on missing 0.694 (0.007)   signed bias -0.099
+-- MCAR, 60% missing, n=1500
+   flexible (cubic, well specified)   unweighted                 MSE on missing 0.251 (0.001)   signed bias -0.000
+   flexible (cubic, well specified)   E65 pi-hat                 MSE on missing 0.251 (0.001)   signed bias -0.000
+   flexible (cubic, well specified)   1/(1-pi-hat)               MSE on missing 0.251 (0.001)   signed bias -0.000
+   flexible (cubic, well specified)   odds pi-hat                MSE on missing 0.251 (0.001)   signed bias -0.000
+   misspecified (linear)              unweighted                 MSE on missing 0.757 (0.004)   signed bias +0.000
+   misspecified (linear)              E65 pi-hat                 MSE on missing 0.754 (0.004)   signed bias -0.001
+   misspecified (linear)              1/(1-pi-hat)               MSE on missing 0.753 (0.004)   signed bias +0.000
+   misspecified (linear)              odds pi-hat                MSE on missing 0.753 (0.004)   signed bias -0.001
+-- MCAR, 80% missing, n=1500
+   flexible (cubic, well specified)   unweighted                 MSE on missing 0.254 (0.001)   signed bias -0.003
+   flexible (cubic, well specified)   E65 pi-hat                 MSE on missing 0.254 (0.001)   signed bias -0.003
+   flexible (cubic, well specified)   1/(1-pi-hat)               MSE on missing 0.254 (0.001)   signed bias -0.003
+   flexible (cubic, well specified)   odds pi-hat                MSE on missing 0.254 (0.001)   signed bias -0.003
+   misspecified (linear)              unweighted                 MSE on missing 0.761 (0.003)   signed bias -0.008
+   misspecified (linear)              E65 pi-hat                 MSE on missing 0.760 (0.003)   signed bias -0.008
+   misspecified (linear)              1/(1-pi-hat)               MSE on missing 0.757 (0.003)   signed bias -0.004
+   misspecified (linear)              odds pi-hat                MSE on missing 0.757 (0.003)   signed bias -0.004
+-- self, 60% missing, n=1500
+   flexible (cubic, well specified)   unweighted                 MSE on missing 0.384 (0.004)   signed bias -0.333
+   flexible (cubic, well specified)   E65 pi-hat                 MSE on missing 0.386 (0.005)   signed bias -0.334
+   flexible (cubic, well specified)   1/(1-pi-hat)               MSE on missing 0.402 (0.006)   signed bias -0.336
+   flexible (cubic, well specified)   odds pi-hat                MSE on missing 0.408 (0.007)   signed bias -0.337
+   flexible (cubic, well specified)   odds TRUE pi(y) (oracle)   MSE on missing 0.319 (0.005)   signed bias -0.079
+   misspecified (linear)              unweighted                 MSE on missing 1.936 (0.010)   signed bias -0.849
+   misspecified (linear)              E65 pi-hat                 MSE on missing 1.740 (0.009)   signed bias -0.766
+   misspecified (linear)              1/(1-pi-hat)               MSE on missing 1.375 (0.011)   signed bias -0.607
+   misspecified (linear)              odds pi-hat                MSE on missing 1.257 (0.010)   signed bias -0.533
+   misspecified (linear)              odds TRUE pi(y) (oracle)   MSE on missing 1.051 (0.009)   signed bias -0.247
+(noise floor of the MSE under MAR/MCAR: 0.25)

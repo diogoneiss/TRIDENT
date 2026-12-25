@@ -1,0 +1,26 @@
+elec5kp_nsc2p0_s21_60nan fold 1 pilot-b2: 0 of 5778 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4755, induced cells 4755
+elec5kp_nsc2p0_s21_60nan fold 1 pilot-null: 0 of 10533 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4755, induced cells 4755
+elec5kp_nsc2p0_s21_60nan fold 2 pilot-b2: 0 of 5832 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4811, induced cells 4811
+elec5kp_nsc2p0_s21_60nan fold 2 pilot-null: 0 of 10643 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4811, induced cells 4811
+   fold 2: {'null': 0.931112804510397, 'ledger': 0.8977256315128866, 'alt': 0.9453488252182515} (130s)
+elec5kp_nsc2p0_s21_60nan fold 3 pilot-b2: 0 of 5898 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4844, induced cells 4844
+elec5kp_nsc2p0_s21_60nan fold 3 pilot-null: 0 of 10742 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4844, induced cells 4844
+   fold 3: {'null': 1.0553086030158787, 'ledger': 0.9718777991809359, 'alt': 1.014469250634904} (88s)
+elec5kp_nsc2p0_s21_60nan fold 4 pilot-b2: 0 of 5812 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4783, induced cells 4783
+elec5kp_nsc2p0_s21_60nan fold 4 pilot-null: 0 of 10595 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4783, induced cells 4783
+   fold 4: {'null': 1.294197889699719, 'ledger': 1.1958517184528246, 'alt': 1.2139759418952893} (112s)
+elec5kp_nsc2p0_s21_60nan fold 5 pilot-b2: 0 of 5826 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4807, induced cells 4807
+elec5kp_nsc2p0_s21_60nan fold 5 pilot-null: 0 of 10633 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4807, induced cells 4807
+   fold 5: {'null': 1.115800924043052, 'ledger': 1.088197981561782, 'alt': 1.0602520240929616} (92s)
+elec5kp_nsc0p0_s21_60nan fold 1 pilot-b2: 0 of 5828 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4790, induced cells 4790
+elec5kp_nsc0p0_s21_60nan fold 1 pilot-null: 0 of 10618 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4790, induced cells 4790
+elec5kp_nsc0p0_s21_60nan fold 2 pilot-b2: 0 of 5866 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4841, induced cells 4841
+elec5kp_nsc0p0_s21_60nan fold 2 pilot-null: 0 of 10707 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4841, induced cells 4841
+elec5kp_nsc0p0_s21_60nan fold 3 pilot-b2: 0 of 5827 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4787, induced cells 4787
+elec5kp_nsc0p0_s21_60nan fold 3 pilot-null: 0 of 10614 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4787, induced cells 4787
+elec5kp_nsc0p0_s21_60nan fold 4 pilot-b2: 0 of 5834 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4810, induced cells 4810
+elec5kp_nsc0p0_s21_60nan fold 4 pilot-null: 0 of 10644 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4810, induced cells 4810
+elec5kp_nsc0p0_s21_60nan fold 5 pilot-b2: 0 of 5820 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4772, induced cells 4772
+elec5kp_nsc0p0_s21_60nan fold 5 pilot-null: 0 of 10592 truths differ under the StratifiedKFold mapping; induced cells that are not gaps: 0; gaps in test rows 4772, induced cells 4772
+mechanism variant, chain[ledger] vs null: -5.3% [-9.7%, -0.7%] | plain [-8.3%, -2.3%]   -0.0512 -0.0365 -0.0824 -0.0790 -0.0250
+mechanism variant, chain[alt] vs null: -3.5% [-8.8%, +2.0%] | plain [-7.1%, +0.1%]   -0.0413 +0.0152 -0.0395 -0.0640 -0.0511

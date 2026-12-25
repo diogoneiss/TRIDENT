@@ -1,0 +1,17 @@
+## spambase: 4601 rows, 57 numerical columns, 1 seed(s) x 5 folds
+
+### mcar_60nan: hgb RMSE(z) 1.163, impute_score-like hgb/mean 0.959; signed bias mean-fill -0.010, hgb +0.007
+- const: -0.2% (fold min -0.2%, max -0.1%; better on 5/5 folds); bias +0.000
+- sup_m1: +1.2% (fold min +0.2%, max +2.6%; better on 0/5 folds); bias +0.010
+- oracle_ab: -0.4% (fold min -0.9%, max -0.0%; better on 5/5 folds); bias -0.010
+- est_ab: +69.9% (fold min +60.2%, max +90.1%; better on 0/5 folds); bias -1.384
+- est_pat: +0.3% (fold min +0.1%, max +0.4%; better on 0/5 folds); bias +0.009
+- a_true: mean -0.000; a_hat: mean -3.113, sd 1.668, at the +-4 bound 78%; a_pat: mean +0.001, sd 0.053
+
+### probit_60nan: hgb RMSE(z) 2.029, impute_score-like hgb/mean 0.969; signed bias mean-fill -0.315, hgb -0.262
+- const: -1.1% (fold min -1.3%, max -1.0%; better on 5/5 folds); bias -0.000
+- sup_m1: +4.5% (fold min -4.3%, max +33.4%; better on 4/5 folds); bias +0.028
+- oracle_ab: +0.1% (fold min -0.1%, max +0.4%; better on 2/5 folds); bias -0.134
+- est_ab: +36.3% (fold min +30.9%, max +42.0%; better on 0/5 folds); bias -1.697
+- est_pat: -0.7% (fold min -0.8%, max -0.6%; better on 5/5 folds); bias -0.096
+- a_true: mean +0.106; a_hat: mean -3.338, sd 1.533, at the +-4 bound 84%; a_pat: mean +0.104, sd 0.082

@@ -1,0 +1,14 @@
+elec5kp_nsc2p0_s21_60nan fold 1: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc2p0_s21_60nan fold 2: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc2p0_s21_60nan fold 3: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc2p0_s21_60nan fold 4: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc2p0_s21_60nan fold 5: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc2p0_s21_60nan: covered 5000 of 5000
+    position 367: several table rows fit, took row 1854
+elec5kp_nsc0p0_s21_60nan fold 1: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 1 (with scored paired cells: 1), train masks differ at 2 rows (0s)
+elec5kp_nsc0p0_s21_60nan fold 2: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc0p0_s21_60nan fold 3: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+    position 365: several table rows fit, took row 1854
+elec5kp_nsc0p0_s21_60nan fold 4: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc0p0_s21_60nan fold 5: test size 1000, ledger positions 1000, placed 1000, unplaced 0, mismatched placed positions 0 (with scored paired cells: 0), train masks differ at 0 rows (0s)
+elec5kp_nsc0p0_s21_60nan: covered 4999 of 5000

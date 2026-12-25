@@ -1,0 +1,16 @@
+DRAFT (lens: token shape) - key claims before StructuredOutput
+F1 code: headline induced score always shows every gap as [MASK] (decoding.py L349-351 default as_mask=True, L736), whatever DECODE_GAP_TOKEN; `shown` only touches train/val/masked-test inputs; loss cells = masked_positions, untouched by gaps_as_mask; draw_row_mask hides only observed cells, >=1 hidden, >=1 shown.
+F2 arm table (E01, E30M, E31, E32/33 G, E36 PG, E45/46 Mx, E65 P, E67 N, E75 remask, E81/E235 null, null_query, B2).
+F3 E67/E81/E235 "null worse than mask" is read in the all-[MASK] view = E31's mismatch. Biodeg_60 dial, same seeds 42/7/13, same G/H reference:
+   N-G on H (all-MASK view):  MCAR +0.058 | 0.25 +0.030 | 0.5 +0.066 | 1.0 +0.076 | 2.0 +0.099   (ticket 22)
+   Mx-G on H (column-wise):   MCAR +0.021 | 0.25 +0.006 | 0.5 +0.010 | 1.0 +0.002 | 2.0 -0.006   (ticket 06)
+   implied view cost N-Mx:    +0.038 | +0.023 | +0.056 | +0.074 | +0.104 (cross-study assembly, not a paired test)
+F4 residual shape-matched null cost under MCAR ~1.5 pts (E32 secondary: G better than M column-wise on 12/21, worse 0; by level -0.015,-0.019,-0.014,0.000); at 20nan Mx-G +0.033..+0.049; null_query +2.1% 8/8 one seed. Cause not separated by any report; not supervision count.
+F5 protocols for Caminho 1: all-MASK (1 pass; out of support unless S>=G: E[q^g] 2e-6..0.23); all-NULL read head (E01: 1.5-2.0 vs 0.97-1.01 on kr-vs-kp; head never trained there; null_query the legit version, +2.1%); column-wise (<=d passes; E31/Mx); K partitions (K=6..51; never run; E75 nearest).
+F6 no zero-mismatch protocol: token shape removable, target selection (observed supervised, gaps asked) not: Yang Thm 2.1 / eq.7 via wiki.
+F7 BCE head target = pi*q_gap/(pi*q_gap+(1-pi)*q_obs); degenerate at q_gap=0; equals pi only if equal rates; under S>=G the context holds no M.
+F8 IPW with pi(context) is a no-op at the population optimum (derivation + sim: binned model RMSE changes in 4th decimal, ESS 0.14-0.58; self-masking bias untouched -0.31/-0.61); 1/(1-pi) targets all cells, odds target the gaps; E65 is its sampling cousin, lost 0/6/6 MAR and 0/7/5 control.
+F9 E50/E52/E53/E36/v2-vs-B2: redundancy not erasure.
+F10 joint single stage: removes the hand-off but not redundancy; BCE is the only term that is not a function of the value loss.
+F11 untested cell: single-stage, real gaps entering S at random (mixed [MASK]/[NULL] at gaps) with an in-model gap-vs-hidden head at [MASK].
+F12 smoke: log one model under >=2 views; cheapest first step uses existing flags (null arm under b2.json with --score_column_wise on the biodeg dial + twin).
