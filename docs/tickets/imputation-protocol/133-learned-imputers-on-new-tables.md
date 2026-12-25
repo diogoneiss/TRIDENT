@@ -1,6 +1,6 @@
 # 133: B2 against four learned imputers on X37's eight tables (E266)
 
-- **Status:** pre-registered 2026-12-24 GMT-3, before any item ran.
+- **Status:** done on 2026-12-25 GMT-3: **B2 ahead of MaCoDE, HyperImpute and GAIN on the new tables; ReMasker mixed under MCAR.** Pre-registered 2026-12-24 GMT-3, before any item ran.
 - **Question:** does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker, measured on tables B2 had already met, hold on the eight that no run had read ([131](131-x37-new-tables.md))?
 - **Asked for by** the user on 2026-12-24 ("repetir a execução dos baselines nas tabelas ineditas?", then the go). It opens a second family of comparisons and changes no verdict of E262.
 - *Pinned* marks the agent's choices.
@@ -52,3 +52,22 @@ Lists in `/scratch/diogoneiss/explore/e266-lists/` (`make.py` rewrites them); da
 
 The merge `9b581c8` moved the panel's Sliced Wasserstein code from `scripts/explore/e238_panel.py`, which this read imports, to `src/training/distribution_metrics.py`.
 The two gave equal values (rel 1e-6) on a numerical, a mixed and a MIMIC table before the merge, and `e266_read.py selftest` passes on the merged code. No rule changes.
+
+## Outcome, read once on 2026-12-25 at 00:15 GMT-3
+
+468 of 468 items, none FAILED. Report: `docs/reports/e266-learned-imputers-new-tables.md`. medusa1's 23 ReMasker items were copied beside the cluster's 49 as amended; no item existed on both. One of the 23 lacks its "done" line in `progress.log` (the worker was replaced as it ended); its five folds, five fills and the log's `DONE` are there.
+
+`impute_score`, better / none / worse for B2:
+
+| rival | MCAR, median gap | MCAR | call | MAR 60nan | `probit` 60nan |
+|---|---|---|---|---|---|
+| MaCoDE | -10.9% | 28 / 4 / 0 | **ahead** (Holm p 0.023) | 7 / 1 / 0, supported | 3 / 1 / 0, supported |
+| HyperImpute, transductive | -10.5% | 24 / 8 / 0 | **ahead** (Holm p 0.023) | 5 / 3 / 0, supported | 2 / 2 / 0, supported |
+| GAIN | -31.9% | 26 / 6 / 0 | **ahead** (Holm p 0.023) | 7 / 1 / 0, supported | 3 / 1 / 0, supported |
+| ReMasker, 4 numerical tables | -9.0% | 9 / 5 / 2 | **mixed** (tally rule) | 3 / 1 / 0, supported | 3 / 1 / 0, supported |
+
+- **ReMasker** is ahead only on `satimage` at 60 and 80nan, by 2 to 4%. One loss more than the rule allows, so no "ahead" is claimed.
+- **Not everything favours B2** (no call): under MCAR MaCoDE is ahead by count on `dist_score` (8 / 4 / 20) and `sw_score` (8 / 5 / 19) and on macro-F1 (0 / 6 / 10); HyperImpute likewise (5 / 11 / 16, 6 / 10 / 16, 1 / 7 / 8). `dist_score` and `sw_score` are read with E269's caution.
+- **HyperImpute explodes on `taiwan-bankruptcy`** (`impute_score` of 3e6 to 7e7 at 20, 40 and 80nan and under MAR): 33 of its 90 folds there hold fills above 1e4 in absolute value, in columns such as `Current_Ratio` and `Net_Value_Growth_Rate`. The cause was not traced; the likely one is those columns' rare raw values near 1e9.
+  The call does not rest on it: B2's mean gap is negative on all eight tables, so without this table seven of seven agree (p 0.0156, and 0.047 after Holm over three).
+- **Expected and seen:** ahead of MaCoDE and GAIN, yes. HyperImpute, which had no call on Block 1 (E242), is behind here. ReMasker was expected behind B2 and is mixed.

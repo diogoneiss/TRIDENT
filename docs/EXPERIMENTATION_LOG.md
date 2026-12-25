@@ -302,7 +302,7 @@ fails when an entry has no row or a row no entry.
 | E263 | Does B2's standing hold under MAR on Block 1's 12 tables, and does MAR cost it ground? | 2026-12-24 | done | No MAR cost detected; ahead of MaCoDE, ReMasker and GAIN at both rates and of `bar` at 60nan (Holm p 0.0488); behind TabPFN v2 at 20nan (+3.3%) |
 | E264 | Where does B2 stand under two MNAR mechanisms on Block 1's 8 numerical tables? | 2026-12-24 | done | Self-masking: ahead of `bar` (−5.9%, Holm p 0.0469), no call on TabPFN v2; censoring: no call on either, LOD (told the side) ahead on 7 of 8 tables |
 | E265 | Is B2's fill as useful downstream under MAR and MNAR on Block 1's tables? | 2026-12-24 | done | Descriptive: mostly level with TabPFN v2, HGB and HyperImpute under MAR and self-masking; under censoring B2 falls far from the truth (−0.52 macro-F1) and not-MIWAE's fills serve better |
-| E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | in progress | |
+| E266 | Does B2's standing against MaCoDE, HyperImpute, GAIN and ReMasker hold on X37's eight tables? | 2026-12-24 | done | MCAR: B2 ahead of MaCoDE (-10.9%), HyperImpute (-10.5%) and GAIN (-31.9%), Holm p 0.023 each; ReMasker mixed (9 / 5 / 2). MAR and `probit`: supported against all four. MaCoDE and HyperImpute ahead by count on the distribution scores under MCAR |
 | E267 | Can an imputer be chosen by hiding observed cells, under each mechanism (X44)? | 2026-12-24 | done | Descriptive: yes under MCAR from 40nan and under both MNAR (regret 0.4–1.3%), not under MAR (3.7–3.9%); never worse than always-B2; always TabPFN v2 has the lowest regret under MCAR and MAR |
 | E268 | What do the fills cost classifiers trained on imputed rows, not on complete ones (X45)? | 2026-12-24 | done | Descriptive: B2 stays level with or ahead of every imputer but TabPFN v2 outside censoring; no clear gain over no imputation for boosted trees (−0.069 F1 under censoring); E265's loss under censoring was mostly the complete-row training |
 | E269 | What do the distribution scores say of a shuffled truth under MAR and MNAR (X42)? | 2026-12-24 | done | Descriptive: `dist_score` is blind to rows (control 0.000); `sw_score` sees them on 71 of 72 variants, but ranks the shuffle ahead of B2 on 6 of 12 tables under MAR as under MCAR, and on 8 of 8 under censoring |
@@ -7865,11 +7865,13 @@ fails when an entry has no row or a row no entry.
 
 ### E266 · Four learned imputers on X37's eight tables (pre-registered 2026-12-24 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** as on the earlier tables, B2 is ahead of MaCoDE, GAIN and ReMasker, with no call on HyperImpute.
 - **Scenarios:** E262's 44 variants, seeds 7001–7003 and folds. MaCoDE, HyperImpute (transductive) and GAIN on all; ReMasker on the four numerical tables (24 variants). B2's runs are E262's, read before this registration and not rerun.
 - **Measures and decision rule:** `impute_score`. MCAR: Wilcoxon over 8 tables, Holm over MaCoDE, HyperImpute and GAIN; ReMasker by the tally rule. MAR and `probit`: the tally rule per method. RMSE, MAE, macro-F1, `dist_score` and `sw_score` beside. Read once.
 - **Amendment 2026-12-24 17:30 GMT-3, before the read:** 23 of ReMasker's 72 items run on medusa1 instead of the cluster; the cluster's copy counts whenever both exist (ticket 133).
+- **Results:** 468 of 468 items. MCAR: B2 ahead of MaCoDE (-10.9%, 28 / 4 / 0), HyperImpute (-10.5%, 24 / 8 / 0) and GAIN (-31.9%, 26 / 6 / 0), Holm p 0.023 each; ReMasker mixed (-9.0%, 9 / 5 / 2 of 16). MAR and `probit`: supported against all four. Beside, under MCAR: MaCoDE and HyperImpute are ahead by count on `dist_score`, `sw_score` and macro-F1. HyperImpute's fills explode on `taiwan-bankruptcy`; the call holds without that table.
+- **Conclusion:** B2's lead in error over MaCoDE and GAIN holds on tables it was not chosen on, and extends to HyperImpute there. No lead over ReMasker is claimed under MCAR. Report: `docs/reports/e266-learned-imputers-new-tables.md`.
 - **Sources:** ticket [133](tickets/imputation-protocol/133-learned-imputers-on-new-tables.md); `scripts/explore/e266_read.py`.
 
 ### E267 · Choosing an imputer by hiding observed cells (registered 2026-12-24 GMT-3)
