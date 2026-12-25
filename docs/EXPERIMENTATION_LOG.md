@@ -309,7 +309,7 @@ fails when an entry has no row or a row no entry.
 | E270 | Is TabPFN v3.5 a better imputer than v2, and where does B2 stand against it? | 2026-12-24 to 2026-12-25 | done | v3.5 ahead of v2 (median -6.6% on Block 1, -3.3% on new tables) and B2 behind v3.5 (+8.4%, +4.6%), both general. Stage 4: the same on four large tables (B2 +20.7% under MCAR); on MIMIC's natural gaps B2 against v3.5 is mixed (1 / 1 / 1). `sw_score` under MCAR: level on the first two sets, B2 behind on the four large tables |
 | E271 | With TabPFN v3.5 fixed, what does the way its predictions become fills change (our column-wise means against OTBench's sequential sampler)? | 2026-12-25 | done | OTBench's way is 40% behind on impute_score, nearly all from sampling; one draw at temperature 1 halves sw_score (exploration, one seed) |
 | E272 | Do the conclusions drawn against TabPFN v2 in E240, E247, E249 to E251, E261 and E263 stand with v3.5 in its place? | 2026-12-25 | in progress | |
-| E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | in progress | |
+| E273 | Would the calls involving TabPFN v3.5 differ had its predictions become fills OTBench's way? | 2026-12-25 | done | OTBench's way is 22% behind ours on `impute_score` on both sets (general), no call on `sw_score`; B2, behind v3.5 used our way, is not separated from v3.5 used OTBench's way |
 | E274 | Does B2 with 4 encoder layers keep, on tables it was not picked on, the lead on `sw_score` that E254 saw? | 2026-12-25 | in progress | |
 | E275 | Is a draw from TabPFN v3.5 a better fill than its mean, by `sw_score` and by the classifiers trained on it, and where does B2 stand against it? | 2026-12-25 | in progress | |
 
@@ -7943,13 +7943,13 @@ fails when an entry has no row or a row no entry.
 
 ### E273 · OTBench's way to impute with TabPFN v3.5, on the confirmation tables (registered 2026-12-25 GMT-3)
 
-- **Status:** in progress
+- **Status:** done
 - **Hypothesis:** OTBench's way is behind this repository's on `impute_score`, so the article's choice does not hold TabPFN back; on `sw_score` it may lead.
 - **Scenarios:** ten of E271's arms on E270's 132 variants of stages 1 to 3, seeds 7001–7003 (396 items). Registered before E271's read, whose results choose nothing here.
 - **Measures and decision rule:** MCAR, Block 1 (12 tables) and again X37 (8). P1, `e1_fed_near` against `e8_alone_mean` on `impute_score`; P2, the same on `sw_score`; P3, B2 against `e1_fed_near` on `impute_score`. Two-sided Wilcoxon over tables, Holm over the three; general only when both sets call it the same way. Steps and mechanisms: descriptive.
-- **Results:**
-- **Conclusion:**
-- **Sources:** ticket [139](tickets/imputation-protocol/139-otbench-way-confirmed.md); `scripts/explore/e271_routes.py`.
+- **Results:** 396 of 396 items, none left out. P1: OTBench's way behind ours, +22.2% on Block 1 (0 / 11 / 37 of 48, Holm p 0.0015) and +21.8% on X37 (0 / 5 / 27 of 32, 0.023), general. P2: no call (+7.0% and +0.7%). P3: no call (B2 -11.4%, 31 / 12 / 5, p 0.22; -17.0%, 23 / 6 / 3, 0.16). The near-zero temperature sample costs +22%; 1 estimator against 8 and feeding earlier fills cost under 1%. Under censoring at 60nan OTBench's way leads on both scores.
+- **Conclusion:** This repository's wrapper is the one that favours TabPFN v3.5 on cell error. B2 is behind v3.5 used our way and not separated from it used OTBench's way. Report: `docs/reports/e273-otbench-way-confirmed.md`.
+- **Sources:** ticket [139](tickets/imputation-protocol/139-otbench-way-confirmed.md); `scripts/explore/e271_routes.py`, `scripts/explore/e273_read.py`.
 
 ### E274 · B2 with 4 layers, on tables it was not picked on (registered 2026-12-25 GMT-3)
 

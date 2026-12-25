@@ -1,6 +1,6 @@
 # 139: OTBench's way to impute with TabPFN v3.5, on the confirmation tables (E273)
 
-- **Status:** registered 2026-12-25 GMT-3, before any arm of E271 or of this was scored against another. The user asked for a large line of work on v3.5 that also compares ways to use it.
+- **Status:** done, read once on 2026-12-25 08:31 GMT-3: **OTBench's way is behind ours on `impute_score`, general; no call on `sw_score`, nor for B2 against it.** Registered 2026-12-25 GMT-3, before any arm of E271 or of this was scored against another. The user asked for a large line of work on v3.5 that also compares ways to use it.
 - **Why:** E271 looks on exploration tables with one seed. The article needs to know whether its calls involving TabPFN depend on this repository's wrapper.
 - **Disclosed:** `e8_alone_mean` is E270's arm: its scores on these variants, and B2's, were read there.
 
@@ -26,3 +26,20 @@ An independent review of the reader found cases this ticket left open. They are 
 - **State of the data:** 396 of 396 items whole, none FAILED (03:40 to 06:00). No score opened.
 - **Reader:** `scripts/explore/e273_read.py`, committed with this amendment.
 - **Beside P2, no call:** `sw_score` against the shuffled truth, since a lead on it can be had without knowing the row (E269).
+
+## Outcome, 2026-12-25 08:31 GMT-3
+
+396 of 396 items, 132 of 132 variants, none left out. Report: `docs/reports/e273-otbench-way-confirmed.md`, reader at `e85c039`. A first launch stopped on a missing table file in the reading worktree, before printing anything.
+
+| | Block 1 (12 tables) | X37 (8 tables) | general |
+|---|---|---|---|
+| P1, OTBench's way against ours, `impute_score` | +22.2%, 0 / 11 / 37, Holm p 0.0015 | +21.8%, 0 / 5 / 27, 0.023 | yes, behind |
+| P2, the same, `sw_score` | +7.0%, 18 / 10 / 20, 0.85 | +0.7%, 12 / 9 / 11, 0.84 | no call |
+| P3, B2 against OTBench's way, `impute_score` | -11.4%, 31 / 12 / 5, 0.22 | -17.0%, 23 / 6 / 3, 0.16 | no call |
+
+- **The wrapper does matter to B2's call.** B2 is behind v3.5 used our way (0 / 4 / 44 on Block 1) and is not separated from v3.5 used OTBench's way. Our wrapper is the one that favours TabPFN on cell error, so the article's comparison does not hold it back.
+- **The step that costs is the near-zero temperature sample:** +22.0% on Block 1 and +22.2% on X37 against the mean from the same single estimator. One estimator against eight is +0.1% and +0.4%; feeding earlier fills +0.6% and +0.9%.
+- **That sample is near the mode, and buys no distribution:** no call on `sw_score`.
+- **Censoring is the exception:** on 8 variants at 60nan OTBench's way is ahead on both scores (4 / 4 / 0 and 8 / 0 / 0). Under MAR and self-masking it is behind on `impute_score`.
+- **Beside, no call:** the median beats the mean on MAE by 1.6 and 3.2% and costs 0.3 and 1.3% of `impute_score`.
+- **Expected and seen:** P1. The hypothesis left `sw_score` open; it stays open.
