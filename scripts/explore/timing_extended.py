@@ -28,8 +28,8 @@ workers only ever fill the gaps.) Folds, scaling and export are outside the cloc
   ``src/training/tabpfn_baseline.py`` is untouched. The pass over the context moves into the fit, once. All the columns' caches
   do not fit the card together, so one column is held at a time; ``cache_mb`` is their sum, what repeated imputation without
   refitting would have to hold.
-- **tabpfn35:** TabPFN v3.5 in the same imputer, without v2's row and class caps (E270). Each fit reads the weights from disk once,
-  inside ``fit_seconds``.
+- **tabpfn35:** TabPFN v3.5 in the same imputer, without v2's row and class caps (E270). The package keeps the weights in
+  the process after the warm-up reads them, so ``fit_seconds`` holds only each column's model build.
 - **remasker:** the paper's re-mask rule, tables without categorical columns only.
 - **gain:** its worker, with a clock around the class's ``fit`` and ``transform`` put on from outside.
 - **hyperimpute:** transductive, one call on training and test rows together. It has no separate imputing step: only

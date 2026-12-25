@@ -41,7 +41,7 @@ Seeds 7001 to 7003 from stage 1 on.
 - **Beside, no call:** MAE, macro-F1, `dist_score`, and `sw_score` with E269's shuffled control; stage 2 with and without the two tables over v2's ten classes.
 - **One read a stage,** when each of its items is whole or FAILED: `scripts/explore/e270_read.py read <stage>`, which prints no score before that. It refuses while an item is FAILED unless the command names it, which says the failure was explained here. A variant with a mean/mode mismatch (rel 1e-6), a fill of either version that does not align, scores equal to v2's (the version was not set) or a missing seed leaves the read and is listed.
 - **Where:** stage 1 on medusa1 after E266's ReMasker, beside other users' jobs, each item under a memory cap of 8 GB; stages 2 and 3 on the cluster. An item found on both machines counts from medusa1. An item that ran out of memory under a cap says nothing of v3.5 and runs again with more; any other FAILED is explained before it is repeated.
-- **Not here:** E268's classifiers, and seconds (the machines are shared). The extended timing may gain v3.5 later.
+- **Not here:** E268's classifiers, and seconds (the machines are shared). The extended timing gained v3.5 on 2026-12-25 GMT-3 (`tabpfn35` in `scripts/explore/timing_extended.py`). It restarts whole on one cluster node held alone, output `timing-extended-slurm/`: medusa1 lost a card after 59 of its items, and these are not mixed in, because one machine must time every method.
 
 ## What each outcome changes in the article
 
